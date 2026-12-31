@@ -276,12 +276,8 @@ pub(crate) fn convert(
         banks: banks(&lines),
         covers: written.pavings.covers(&projection, window, &mut report),
         lights: lights::read(&nodes, &plan, &mut report),
-        cables: street_things::cables(
-            lines
-                .iter()
-                .map(|line| (&*line.label, &line.points[..], line.tags)),
-            &mut report,
-        ),
+        cables: street_things::cables(as_tagged(&lines), &mut report),
+        murals: street_things::murals(as_tagged(&lines), &mut report),
         tracks: railway.tracks,
         platforms: railway.platforms,
         patinas,
@@ -2107,6 +2103,11 @@ fn areas(outlines: &[Outline], window: Aabb, found: &mut Found, report: &mut Rep
         }
     }
     areas
+}
+
+/// The lines of the map, each as its label, its points and its tags.
+fn as_tagged<'a>(lines: &'a [Line]) -> impl Iterator<Item = (&'a str, &'a [Vec2], &'a Tags)> {
+    (lines.iter()).map(|line| (&*line.label, &line.points[..], line.tags))
 }
 
 /// The banks somebody looked at: `man_made=quay` with the `material` and the

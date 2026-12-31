@@ -402,9 +402,10 @@ pub struct Chunk {
 /// says otherwise ([`Chunk::made_of`]).
 pub fn matter_of(surface: Surface) -> Matter {
     match surface {
-        Surface::Plaster | Surface::Roughcast => Matter::Plaster,
+        Surface::Plaster | Surface::Roughcast | Surface::Mural => Matter::Plaster,
         Surface::Brick
         | Surface::PaleBrick
+        | Surface::JointedBrick
         | Surface::OldBrick
         | Surface::WornBrick
         | Surface::PatchedBrick => Matter::Brick,

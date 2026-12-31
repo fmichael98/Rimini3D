@@ -261,6 +261,8 @@ una pull request piccola; quando è unito lo si spunta qui.
        i prati fra il ponte e il parco (31 dicembre): grigliato, sedute, erba
        consumata, il parapetto della riva, le pietre non rimontate; le terrazze di
        corten alte come sono, il piazzale di mattoni rossi coi gradoni, i pini;
+       i mattoni coi giunti in vista e invecchiati, il muro in piano che si può
+       dipingere (piazza sull'Acqua, 31 dicembre);
        si arriva a ogni ponte in un piano solo, le alghe a pelo d'acqua al posto
        delle canne, gli alberi sopra i muri, le scale dei prati salibili gradino
        per gradino dalle piattaforme. Restano: il ponte dei Mille com'è (tubi,

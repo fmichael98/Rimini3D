@@ -23,7 +23,7 @@ mod stains;
 mod track;
 
 pub use carving::Carving;
-pub use paint::PALE_BRICK_COURSES;
+pub use facings::JOINTED_COURSES;
 pub use sprays::{Frame, SHEET, SPRAY_MEAN, Spray};
 pub use stains::{BRICKS_ACROSS, Stain};
 
@@ -42,6 +42,10 @@ pub enum Surface {
     /// Bare brick that takes the colour of its building: the pale, the
     /// yellow and the rosy bricks a single red scan cannot be tinted into.
     PaleBrick,
+    /// New red bricks in wide pale mortar, every joint to be seen from across
+    /// a square: the stair and the court of piazza sull'Acqua. It has its own
+    /// two colours (a tint moves both).
+    JointedBrick,
     /// Brick six centuries in the weather, half of it under lime: the walls
     /// of a castle. The geometry brings its colour, for a mean of [`MIXED`].
     OldBrick,
@@ -167,14 +171,23 @@ pub enum Surface {
     /// A few centimetres of still water over a paving: one sees the stones
     /// through it, and the sky on it ([`Self::is_film`]).
     Shallows,
+    /// A picture of our own painted on a wall: the whole of it, cut in
+    /// [`MURAL_ROWS`] strips one under the other. A photograph's place, in
+    /// `assets/materials/mural`; painted in code it is the bare ground coat.
+    Mural,
 }
+
+/// In how many strips a painting is cut on its square picture
+/// ([`Surface::Mural`]).
+pub const MURAL_ROWS: u8 = 3;
 
 impl Surface {
     /// Every surface, in a fixed order.
-    pub const ALL: [Self; 49] = [
+    pub const ALL: [Self; 51] = [
         Self::Plaster,
         Self::Brick,
         Self::PaleBrick,
+        Self::JointedBrick,
         Self::OldBrick,
         Self::WornBrick,
         Self::PatchedBrick,
@@ -221,6 +234,7 @@ impl Surface {
         Self::Stains,
         Self::Carving,
         Self::Shallows,
+        Self::Mural,
     ];
 
     /// Whether the colour comes with each wall, roof, door or post: the
@@ -268,9 +282,10 @@ impl Surface {
     pub fn lightest(self) -> f32 {
         if matches!(self, Self::OldBrick | Self::WornBrick | Self::PatchedBrick) {
             1.0 / MIXED
-        } else if self == Self::Marble {
+        } else if matches!(self, Self::Marble | Self::JointedBrick) {
             // Istrian stone washed by the rain, in the sun, is whiter than the
-            // average of its picture.
+            // average of its picture; and so is a wall of bricks where the
+            // salt came out.
             1.25
         } else {
             1.0
@@ -285,6 +300,7 @@ impl Surface {
             Self::Plaster | Self::Slabs | Self::Grass | Self::Gravel => 3.0,
             Self::Track => track::SIDE,
             Self::Brick | Self::PaleBrick => 1.56,
+            Self::JointedBrick => facings::JOINTED,
             Self::OldBrick | Self::WornBrick | Self::PatchedBrick => ramparts::SIDE,
             Self::Stone | Self::Ashlar | Self::Marble => 2.4,
             Self::RoofTiles | Self::Sett | Self::Foliage | Self::Paint | Self::Corten => 2.0,
@@ -311,7 +327,7 @@ impl Surface {
             | Self::Glass
             | Self::Grating => 1.2,
             // One leaf (or one whole window, or the sheet of sprays), corner to corner.
-            Self::Window | Self::Shutter | Self::Door | Self::Fronds => 1.0,
+            Self::Window | Self::Shutter | Self::Door | Self::Fronds | Self::Mural => 1.0,
         }
     }
 
@@ -320,7 +336,9 @@ impl Surface {
         match self {
             Self::Plaster => "plaster",
             Self::Brick => "brick",
+            Self::Mural => "mural",
             Self::PaleBrick => "pale_brick",
+            Self::JointedBrick => "jointed_brick",
             Self::OldBrick => "old_brick",
             Self::WornBrick => "worn_brick",
             Self::PatchedBrick => "patched_brick",

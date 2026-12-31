@@ -9,7 +9,7 @@
 use glam::Vec2;
 use rimini_domain::math::to_world;
 use rimini_domain::rng::DetRng;
-use rimini_materials::PALE_BRICK_COURSES;
+use rimini_materials::JOINTED_COURSES;
 
 use super::refined;
 use super::run::Run;
@@ -50,8 +50,8 @@ pub(super) fn lay(
     run: &Run,
     world: &mut World,
 ) {
-    let tile = Surface::PaleBrick.tile_metres();
-    let row = tile / PALE_BRICK_COURSES as f32;
+    let tile = Surface::JointedBrick.tile_metres();
+    let row = tile / JOINTED_COURSES as f32;
     let corners = regions.iter().flatten().flatten();
     // Along the rows and across them, in metres.
     let (low, high) = corners
@@ -80,7 +80,7 @@ pub(super) fn lay(
         let mut lot = lot(handful, 1);
         let from_there = Vec2::new(
             lot.unit(),
-            lot.below(PALE_BRICK_COURSES) as f32 / PALE_BRICK_COURSES as f32,
+            lot.below(JOINTED_COURSES) as f32 / JOINTED_COURSES as f32,
         );
         let own = 1.0 - SHADES * lot.unit();
         let (points, indices) = triangles(&intersection(regions, &[band]));
@@ -94,7 +94,7 @@ pub(super) fn lay(
             let [a, b, c] = corners;
             let mesh = world
                 .chunk_at((a + b + c) / 3.0)
-                .surface(Surface::PaleBrick);
+                .surface(Surface::JointedBrick);
             mesh.triangle_tinted(
                 corners.map(|at| to_world(at, height(at))),
                 corners.map(|at| run.uv(at, tile) + from_there),
@@ -152,13 +152,13 @@ mod tests {
     #[test]
     fn a_row_goes_on_from_handful_to_handful_and_no_two_are_alike() {
         let run = court().1;
-        let tile = Surface::PaleBrick.tile_metres();
+        let tile = Surface::JointedBrick.tile_metres();
         let mut taken = std::collections::BTreeSet::new();
         for piece in laid() {
             for (place, picture, _) in piece {
                 let moved = picture - run.uv(place, tile);
                 // By whole rows: a joint stays a joint.
-                let rows = moved.y * PALE_BRICK_COURSES as f32;
+                let rows = moved.y * JOINTED_COURSES as f32;
                 assert!((rows - rows.round()).abs() < 1e-2, "{rows}");
                 taken.insert(((moved.x * 500.0).round() as i32, rows.round() as i32));
             }

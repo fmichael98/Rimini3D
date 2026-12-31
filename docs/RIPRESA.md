@@ -27,9 +27,10 @@ lavoro/porta-galliana`, si unisce `main`, si fanno passare i controlli.
 
 ## Difetti noti
 
-- **Piazza sull'Acqua**: il quadrato di mattoni, il muro macchiato e la scala di
-  mattoni non somigliano ancora al vero. Servono fotografie: dall'alto, di
-  fronte, della scala, del bordo sull'acqua.
+- **Piazza sull'Acqua**: rifatta il 31/12/2026 su fotografie (mattoni, scala,
+  gradoni, muro in piano, siepe, assito). Restano: i pannelli informativi sulla
+  ringhiera del belvedere, le panche con lo schienale lassù, il recinto di
+  legno attorno alle pietre romane nel prato.
 - **Arco d'Augusto**: le superfici di marmo sono ancora troppo lisce da vicino;
   fianchi, cima e intradosso sono stime.
 - **Ponte di Tiberio**: gli speroni in rovina sono nella forma giusta ma più

@@ -165,6 +165,10 @@ fn one(quay: &Quay, bounds: &Region, (worn, pieces): (&Worn, &[LetIn]), skin: &m
         let (surface, tint) = drawn_in(facet.laid());
         if surface == Surface::PaleBrick {
             let height = |at: Vec2| facet.height_at(at);
+            let tint = match facet.laid() {
+                Laid::Paved(_, Some(seen)) => crate::brickwork::tone(seen),
+                _ => crate::mesh::PLAIN,
+            };
             bricks::lay(&free, &height, tint, &run, skin.world);
             continue;
         }

@@ -15,8 +15,10 @@ const FAR_REACHING: f32 = 5.0;
 /// others have `size`.
 pub(crate) fn pixels(surface: Surface, size: u32) -> u32 {
     let far = surface.tile_metres() >= FAR_REACHING && !surface.is_film();
-    // The carved stone is a sheet of small things looked at from close by.
-    if far || surface.cut_out() || surface == Surface::Carving {
+    // The carved stone is a sheet of small things looked at from close by; a
+    // painting is a whole wall on one picture.
+    let close = matches!(surface, Surface::Carving | Surface::Mural);
+    if far || close || surface.cut_out() {
         size * 2
     } else {
         size

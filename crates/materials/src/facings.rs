@@ -1,13 +1,16 @@
-//! What the fronts of the last century are faced with, read on photographs
-//! of piazza Mazzini and of via Garibaldi at Rimini:
+//! What the fronts of the last century are faced with, and the brickwork of
+//! this one, read on photographs of Rimini (piazza Mazzini, via Garibaldi,
+//! piazza sull'Acqua):
 //!
 //! * [`travertine`]: slabs sixty centimetres high, sawn against the bed, so
 //!   that its veins run level and are full of small holes, longer than high;
 //!   joints as thin as a line;
 //! * [`roughcast`]: plaster thrown on thick and scratched while it was wet,
-//!   worm on worm, as on the blocks of a ground floor.
+//!   worm on worm, as on the blocks of a ground floor;
+//! * [`jointed_brick`]: new red bricks with a finger of pale mortar round
+//!   each.
 //!
-//! Neither has a colour of its own: the wall brings it.
+//! The first two have no colour of their own: the wall brings it.
 
 use crate::Texel;
 use crate::noise::{clouds, smoothstep, value};
@@ -17,6 +20,14 @@ use crate::paint::{blend, bond, mix, scaled, srgb};
 pub(crate) const TRAVERTINE: f32 = 4.8;
 /// The side of that of the roughcast.
 pub(crate) const ROUGHCAST: f32 = 2.4;
+/// The side of that of the jointed bricks, and how many courses are on it: one
+/// every six centimetres and a half.
+pub(crate) const JOINTED: f32 = 3.12;
+/// See [`JOINTED`].
+pub const JOINTED_COURSES: u32 = 48;
+/// Bricks of 25 centimetres, a centimetre between them.
+const JOINTED_ALONG: i32 = 12;
+
 /// Courses of sixty centimetres, slabs of a hundred and twenty.
 const COURSES: i32 = 8;
 /// See [`COURSES`].
@@ -74,6 +85,44 @@ pub(crate) fn roughcast(u: f32, v: f32) -> Texel {
     }
 }
 
+/// Bricks of this century in pale mortar.
+pub(crate) fn jointed_brick(u: f32, v: f32) -> Texel {
+    let (along, up, own, tone) = bond(u, v, JOINTED_COURSES as i32, JOINTED_ALONG, 431);
+    // How far the middle of the nearest joint is, in metres: the edges of a
+    // brick are not drawn with a ruler.
+    let ragged = 0.0016 * (clouds(u * 160.0, v * 160.0, (160, 160), 2, 432) - 0.5);
+    let joint = (along * JOINTED / JOINTED_ALONG as f32).min(up * JOINTED / JOINTED_COURSES as f32)
+        + ragged;
+    let brick = smoothstep(0.0042, 0.0066, joint);
+    let grit = clouds(u * 190.0, v * 190.0, (190, 190), 3, 433);
+    let slow = clouds(u * 5.0, v * 5.0, (5, 5), 3, 434);
+    let body = if own < 0.05 {
+        srgb(152, 88, 64) // overfired
+    } else if own < 0.17 {
+        srgb(206, 148, 110) // pale
+    } else {
+        mix(srgb(180, 103, 67), srgb(202, 124, 82), tone)
+    };
+    // Mortar is dirty here and washed clean there.
+    let mortar = scaled(
+        mix(srgb(168, 146, 126), srgb(212, 196, 176), slow),
+        0.86 + 0.28 * value(u * 700.0, v * 700.0, (700, 700), 435),
+    );
+    Texel {
+        height: blend(
+            0.2 + 0.12 * grit,
+            0.66 + 0.24 * (grit - 0.5) + 0.12 * (own - 0.5),
+            brick,
+        ),
+        colour: mix(
+            mortar,
+            scaled(body, (0.86 + 0.28 * grit) * (0.93 + 0.14 * slow)),
+            brick,
+        ),
+        roughness: blend(0.95, 0.84, brick),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -119,5 +168,16 @@ mod tests {
             .collect();
         heights.sort_by(f32::total_cmp);
         assert!(heights[1800] - heights[200] > 0.3);
+    }
+
+    #[test]
+    fn the_joints_of_new_brickwork_are_paler_than_its_bricks() {
+        let light = |u: f32, v: f32| jointed_brick(u, v).colour.iter().sum::<f32>();
+        let course = 1.0 / JOINTED_COURSES as f32;
+        let mean = |up: f32| {
+            let along = (0..400).map(|step| light(step as f32 / 400.0, (up + 11.0) * course));
+            along.sum::<f32>() / 400.0
+        };
+        assert!(mean(0.0) > mean(0.5) * 1.5, "{} {}", mean(0.0), mean(0.5));
     }
 }

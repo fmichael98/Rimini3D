@@ -313,6 +313,8 @@ pub enum Top {
     Grated,
     /// Plates of steel left to rust, sides and all.
     Rusted,
+    /// Bricks laid on edge, side by side: the step of a stair.
+    OnEdge,
 }
 
 /// The stone of a floor nobody said the colour of.

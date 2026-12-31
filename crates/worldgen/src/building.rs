@@ -313,6 +313,12 @@ impl WallPlane {
         self.origin + self.along * s + Vec3::Y * y + self.normal * out
     }
 
+    /// Where that point is on a picture `tile` metres wide that follows the
+    /// wall.
+    pub fn picture(&self, s: f32, y: f32, tile: f32) -> Vec2 {
+        Vec2::new((self.offset + s) / tile, -y / tile)
+    }
+
     /// A rectangle of wall, facing out, with the texture following the wall.
     pub fn rect(
         &self,

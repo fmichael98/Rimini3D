@@ -512,7 +512,7 @@ def dug_stairs(corrections: dict, level: list[dict]) -> list[dict]:
     return found
 
 
-BRICKS = "mattoni #a8623f"
+BRICKS = "mattoni #a9683f"
 WALL_SQUARE = "brick #a5714c"
 # Il filo fra i mattoni e il primo gradone, da ponente a levante, e il verso in cui i gradoni scendono nell'acqua.
 STEPS, INTO_THE_WATER = [(-387.15, 352.3), (-379.55, 358.3)], np.array((0.62, -0.785))
@@ -534,14 +534,29 @@ def square() -> list[dict]:
          "linee": [level([STEPS[1], (-373.9, 350.4), (-366.0, 356.6)], 0.6), level([(-378.2, 364.0), (-375.3, 366.1), (-371.3, 362.0)], 0.6)],
          "di": [BRICKS], "verso": 141.7, "muro": WALL_SQUARE},
     ]
-    for index, height in enumerate((0.42, 0.24, 0.06)):
+    made.append(upstairs())
+    # Pietra e mattone consumati, sempre più verdi d'alghe verso l'acqua: colori letti sulle stesse immagini.
+    for index, (height, tone) in enumerate(((0.42, "#94714f"), (0.24, "#7f7046"), (0.06, "#666a3e"))):
         lines = [[tuple(np.array(at) + INTO_THE_WATER * 0.6 * (index + out)) for at in STEPS] for out in (1, 0)]
         made.append({
             "_cosa": f"Gradone {index + 1} di piazza sull'Acqua, verso l'acqua.",
             "_nota": "Tre gradoni che scendono nell'acqua: immagini del Comune di Rimini mandate dall'autore (31/12/2026); fascia larga 1,8 m "
                      "sull'ortofoto a 20 cm. STIMA: alzate di 18 cm.",
-            "linee": [level(line, height) for line in lines], "di": ["mattoni #8d6a4a"], "verso": 51.7, "muro": WALL_SQUARE})
+            "linee": [level(line, height) for line in lines], "di": [f"mattoni {tone}"], "verso": 51.7, "muro": WALL_SQUARE})
     return made + lawn()
+
+
+def upstairs() -> dict:
+    """The ground above the painted wall: level up to the wall. The survey, whose points thin out under the pines, comes down with the lawn."""
+    behind = [(-404.6, 368.0), (-398.45, 367.3), (-392.05, 366.5), (-386.05, 365.8), (-378.6, 364.95)]
+    level = [3.98, 4.02, 4.08, 4.12, 4.2]
+    line = lambda back: [geo(np.array((east + 0.12 * back, north + back))) for east, north in behind]
+    return {
+        "_cosa": "Il marciapiede sopra il muro dipinto di piazza sull'Acqua.",
+        "_nota": "Laser 2023-24 della Regione (rive.json.gz): 4,1-4,2 m a cinque metri dal muro; più vicino, sotto i pini, i suoi punti scendono col prato "
+                 "di sotto, dove il muro c'è. STIMA: in piano fino al muro (±0,15 m), marciapiede largo 1,8 m.",
+        "linee": [{"punti": line(0.0), "quote": level}, {"punti": line(1.8), "quote": [at + 0.02 for at in level]}],
+        "ciglio": line(6.2), "di": ["cemento #bdb8ac", "asfalto"], "muro": "plaster #ece6da"}
 
 
 def lawn() -> list[dict]:
@@ -553,17 +568,20 @@ def lawn() -> list[dict]:
     return [
         {"_cosa": "L'assito lungo la riva fino all'angolo di piazza sull'Acqua, e il prato che gli scende addosso.", "_nota": note,
          "linee": [level([(-401.9, 335.3), (-394.1, 341.4), (-385.2, 348.5), (-386.03, 350.89), (-387.15, 352.3)]),
+                   level([(-402.0, 335.43), (-394.2, 341.53), (-385.4, 348.55), (-386.2, 350.85), (-387.4, 352.25)]),
                    level([(-403.8, 337.8), (-396.0, 343.9), (-389.0, 349.4), (-389.8, 350.24), (-391.0, 351.5)])],
-         "ciglio": place([(-405.6, 340.2), (-398.5, 346.8), (-393.5, 350.6), (-393.55, 350.75), (-393.6, 350.9)]), "di": [BOARDS, "prato"], "muro": WALL_SQUARE},
+         "ciglio": place([(-405.6, 340.2), (-398.5, 346.8), (-393.5, 350.6), (-393.55, 350.75), (-393.6, 350.9)]), "di": [EDGE, BOARDS, "prato"], "muro": "concrete #cdbfa6"},
         {"_cosa": "Il prato che scende al piazzale di mattoni di piazza sull'Acqua.", "_nota": note,
-         "linee": [level([(-390.9, 351.6), (-394.6, 354.3), (-398.3, 357.1), (-398.3, 361.0), (-398.3, 366.4)]),
-                   level([(-391.0, 351.5), (-394.7, 354.2), (-398.45, 357.0), (-398.45, 361.0), (-398.45, 366.4)])],
-         "ciglio": place([(-393.6, 350.9), (-396.3, 352.6), (-401.0, 354.9), (-402.4, 359.5), (-402.4, 366.4)]),
+         "linee": [level([(-390.9, 351.6), (-394.6, 354.3), (-398.3, 357.1), (-398.3, 361.0), (-398.3, 366.5)]),
+                   level([(-391.0, 351.5), (-394.7, 354.2), (-398.45, 357.0), (-398.45, 361.0), (-398.45, 366.52)])],
+         "ciglio": place([(-393.6, 350.9), (-396.3, 352.6), (-401.0, 354.9), (-402.4, 359.5), (-402.4, 366.98)]),
          "di": [BRICKS, "prato"], "muro": "plaster #ece6da"},
     ]
 
 
-BOARDS = "assito #7d5938"
+BOARDS = "assito #a08672"
+# Il cordolo chiaro fra le tavole e l'acqua.
+EDGE = "cemento #d6c9b2"
 
 
 def main() -> None:

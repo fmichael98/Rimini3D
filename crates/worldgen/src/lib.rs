@@ -16,6 +16,7 @@ mod basilica;
 mod bell_tower;
 mod blockwork;
 mod bollards;
+mod brickwork;
 mod bridges;
 mod building;
 mod canopy;
@@ -36,6 +37,7 @@ mod loggia;
 mod loose;
 pub mod mesh;
 mod monuments;
+mod mural;
 mod on_roof;
 mod patina;
 pub mod plan;
@@ -513,6 +515,7 @@ fn raised<'a>(city: &'a City, detail: Detail, mut loose: Option<&mut Vec<Loose<'
     fixtures::hang(city, &mut world);
     algae(city, &waters, &mut world);
     street_things::overhead(city, &mut world);
+    mural::paintings(city, &mut world);
     // Walls, fences and hedges follow the ground, and so do bridges: every
     // corner goes up by the height of the ground under it.
     let mark = world.mark();
@@ -965,6 +968,11 @@ mod tests {
         let mut chunk = Chunk::default();
         basilica::build(&temple.expect("a church"), 7, &mut chunk);
         surfaces.extend(chunk.surfaces().map(|(surface, _)| surface));
+        // Nor is anything there of the new brickwork of piazza sull'Acqua.
+        let (red, _) = brickwork::laid(rimini_domain::city::Colour([160, 98, 66]));
+        surfaces.insert(red);
+        // And no wall of the district is painted.
+        surfaces.insert(Surface::Mural);
         assert_eq!(
             surfaces.len(),
             Surface::ALL.len(),

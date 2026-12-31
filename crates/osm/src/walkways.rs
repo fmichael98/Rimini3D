@@ -12,7 +12,7 @@
 //! in metres (or `mare`, the height above the sea, for floors that have to
 //! meet each other whatever the ground does under them), `sotto` (only for a floor with air below: a footbridge, a
 //! gallery) the height of its underside. Both take a `colore` (`#d8d2c4`),
-//! what they are of when it is not stone (`"di": "metallo"`, `"mattone"`, `"legno"`, `"marmo"`, `"corten"`), and whatever
+//! what they are of when it is not stone (`"di": "metallo"`, `"mattone"`, `"coltello"` (steps of bricks on edge), `"legno"`, `"marmo"`, `"corten"`), and whatever
 //! starts with `_` as a note for people.
 //!
 //! A list called `ringhiere` holds railings: `linea`, places along the edge
@@ -59,6 +59,8 @@ enum Made {
     Pietra,
     Metallo,
     Mattone,
+    /// A step of bricks laid on edge.
+    Coltello,
     Legno,
     Marmo,
     Corten,
@@ -69,7 +71,7 @@ impl Made {
         match self {
             Self::Pietra => Matter::Paving,
             Self::Metallo | Self::Corten => Matter::Iron,
-            Self::Mattone => Matter::Brick,
+            Self::Mattone | Self::Coltello => Matter::Brick,
             Self::Legno => Matter::Wood,
             Self::Marmo => Matter::Marble,
         }
@@ -78,10 +80,10 @@ impl Made {
     /// The same floors, with the look of steel left to rust if that is what
     /// they are of.
     fn dress(self, floors: Walkway, tone: Colour) -> Walkway {
-        if matches!(self, Self::Corten) {
-            floors.looking(tone, Top::Rusted)
-        } else {
-            floors
+        match self {
+            Self::Corten => floors.looking(tone, Top::Rusted),
+            Self::Coltello => floors.looking(tone, Top::OnEdge),
+            _ => floors,
         }
     }
 }

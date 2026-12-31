@@ -513,7 +513,11 @@ nella repo). Alzate e scale di corten, lamiere, panche, piattaforme di ghiaietto
 piazzale di mattoni coi gradoni, pini, siepe, pali d'ormeggio, ringhiera del
 belvedere: forme e colori guardati su **immagini indicate dall'autore come prese dal
 sito del Comune di Rimini** (31/12/2026; autore non indicato), né nella repo né
-nel gioco; il dipinto sul muro non è riprodotto. Posto e misure in pianta:
+nel gioco. Mattoni, scala, cordolo, gradoni verdi e assito di piazza sull'Acqua
+anche su altre fotografie mandate dall'autore lo stesso giorno (solo forme e
+colori). Il dipinto sul muro vero è l'opera di un artista e **non è riprodotto
+né imitato**: sul muro va un quadro nostro, di altro soggetto, fatto con un
+generatore di immagini su una nostra descrizione (`scripts/murale.py`). Posto e misure in pianta:
 ortofoto RER 2023-24 a 20 cm; quote: DTM 0,5 m RER 2023-24. Regione
 Emilia-Romagna, CC BY 4.0.
 

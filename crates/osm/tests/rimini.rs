@@ -3596,8 +3596,8 @@ fn the_low_quays_of_the_harbour_are_at_the_foot_of_the_walls_and_the_stairs_go_d
             .filter(|quay| (quay.outline().centroid().y > 200.0) == north)
             .count()
     };
-    assert_eq!((along(true), along(false)), (78, 4 + 3 + 29));
-    assert_eq!(import.report.quays, 114);
+    assert_eq!((along(true), along(false)), (79, 4 + 3 + 29));
+    assert_eq!(import.report.quays, 115);
     assert!(
         !import
             .report

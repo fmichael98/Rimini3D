@@ -996,6 +996,7 @@ mod tests {
             marks: Vec::new(),
             inlays: Vec::new(),
             beds: Vec::new(),
+            murals: Vec::new(),
             walkways: Vec::new(),
             tracks: Vec::new(),
             platforms: Vec::new(),

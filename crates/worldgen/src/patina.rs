@@ -84,6 +84,7 @@ fn takes_dirt(surface: Surface) -> bool {
         Surface::Plaster
             | Surface::Brick
             | Surface::PaleBrick
+            | Surface::JointedBrick
             | Surface::OldBrick
             | Surface::WornBrick
             | Surface::PatchedBrick

@@ -36,6 +36,7 @@ use crate::light::Light;
 use crate::loggia::{Loggia, LoggiaError, LoggiaSpec};
 use crate::lot::Lot;
 use crate::matter::Matter;
+use crate::mural::Mural;
 use crate::on_roof::{OnRoof, OnRoofError, OnRoofSpec};
 use crate::patina::{Patina, Subject};
 use crate::planter::Planter;
@@ -2385,6 +2386,8 @@ pub struct CityParts {
     pub lights: Vec<Light>,
     /// The cables that hang across the streets.
     pub cables: Vec<Cable>,
+    /// What is painted on its walls.
+    pub murals: Vec<Mural>,
     /// Steps and platforms that stand on their own.
     pub walkways: Vec<Walkway>,
     /// Railway tracks.
@@ -2638,6 +2641,11 @@ impl City {
     /// The lids and the grates let into the ground.
     pub fn covers(&self) -> &[Cover] {
         &self.parts.covers
+    }
+
+    /// What is painted on its walls.
+    pub fn murals(&self) -> &[Mural] {
+        &self.parts.murals
     }
 
     /// The cables that hang across the streets.
@@ -3575,6 +3583,7 @@ mod tests {
             covers: Vec::new(),
             lights: Vec::new(),
             cables: Vec::new(),
+            murals: Vec::new(),
             walkways: Vec::new(),
             tracks: Vec::new(),
             platforms: Vec::new(),
@@ -3783,6 +3792,7 @@ mod tests {
             covers: Vec::new(),
             lights: Vec::new(),
             cables: Vec::new(),
+            murals: Vec::new(),
             walkways: Vec::new(),
             tracks: Vec::new(),
             platforms: Vec::new(),

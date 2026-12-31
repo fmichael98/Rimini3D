@@ -23,6 +23,8 @@ pub(crate) fn recipe(surface: Surface) -> Option<(Painter, f32)> {
         Surface::Plaster => (plaster, 1.0),
         Surface::Brick => (brick, 4.0),
         Surface::PaleBrick => (pale_brick, 3.0),
+        Surface::Mural => (ground_coat, 1.0),
+        Surface::JointedBrick => (facings::jointed_brick, 5.0),
         Surface::OldBrick => (ramparts::old_brick, 9.0),
         Surface::WornBrick => (ramparts::worn_brick, 28.0),
         Surface::PatchedBrick => (patchwork::patched_brick, 11.0),
@@ -145,6 +147,16 @@ fn plaster(u: f32, v: f32) -> Texel {
     }
 }
 
+/// A wall ready to be painted on: plaster under a pale coat.
+fn ground_coat(u: f32, v: f32) -> Texel {
+    let wall = plaster(u, v);
+    let [red, green, blue] = wall.colour;
+    Texel {
+        colour: [red, green * 0.96, blue * 0.86],
+        ..wall
+    }
+}
+
 fn brick(u: f32, v: f32) -> Texel {
     // Bricks of 26 x 6.5 cm with their joint, as laid in Romagna.
     let (du, dv, id, id2) = bond(u, v, 24, 6, 21);
@@ -174,7 +186,7 @@ fn brick(u: f32, v: f32) -> Texel {
 }
 
 /// How many courses of bricks the picture of the pale ones has.
-pub const PALE_BRICK_COURSES: u32 = 24;
+const PALE_BRICK_COURSES: u32 = 24;
 
 fn pale_brick(u: f32, v: f32) -> Texel {
     // The same bricks of 26 x 6.5 cm, fine-jointed and close to white: the

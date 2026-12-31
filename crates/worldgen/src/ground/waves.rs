@@ -11,7 +11,7 @@ use glam::Vec2;
 const STRAYING: (f32, f32) = (0.13, 9.0);
 
 /// A number between 0 and 1 that waves over about `length` metres.
-pub(super) fn wave(at: Vec2, length: f32, seed: u32) -> f32 {
+pub(crate) fn wave(at: Vec2, length: f32, seed: u32) -> f32 {
     fn knot(x: i32, y: i32, seed: u32) -> f32 {
         let mut mixed = (x as u32)
             .wrapping_mul(0x9E37_79B1)

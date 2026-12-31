@@ -16,6 +16,7 @@ use rimini_domain::matter::Matter;
 use rimini_domain::rng::DetRng;
 use rimini_domain::shape::Polygon;
 
+use crate::brickwork;
 use crate::bridges::{IRON, RAILING};
 use crate::building::WallPlane;
 use crate::mesh::{Chunk, PLAIN, Surface, Tint, World, shade, tint};
@@ -37,7 +38,11 @@ pub(crate) fn walkways(city: &City, world: &mut World) {
             // Iron that rusted does not shine: it has a surface of its own,
             // whose colour is its own too where the tone is of its mesh.
             let (surface, colour) = match floor.top() {
-                Top::Whole => (surface_of(floor.matter()), tint(floor.tone())),
+                Top::Whole | Top::OnEdge if jointed(&floor) => {
+                    masonry(city, &floor, chunk);
+                    continue;
+                }
+                Top::Whole | Top::OnEdge => (surface_of(floor.matter()), tint(floor.tone())),
                 Top::Rusted => (Surface::Corten, tint(floor.tone())),
                 Top::Grated => (Surface::Corten, PLAIN),
             };
@@ -50,6 +55,96 @@ pub(crate) fn walkways(city: &City, world: &mut World) {
             railing(posts, level, world);
         }
     }
+}
+
+/// Whether it is new brickwork: solid, and of a red one lays with pale
+/// joints. (Bricks of another colour are drawn like any other floor.)
+fn jointed(floor: &Floor) -> bool {
+    floor.matter() == Matter::Brick
+        && floor.under() == Under::Solid
+        && brickwork::laid(floor.tone()).0 == Surface::JointedBrick
+}
+
+/// The narrowest a floor of bricks is to be walked on, in metres: anything
+/// narrower is the top of a wall.
+const WALKED: f32 = 0.5;
+/// How high the bricks laid on edge along a step are, in metres: half of one.
+const ON_EDGE: f32 = 0.12;
+
+/// A floor of bricks: rows of them, or bricks on edge if it is a step; and
+/// its sides as the weather left them, black on top if it is a wall.
+fn masonry(city: &City, floor: &Floor, chunk: &mut Chunk) {
+    let mesh = chunk.made_of(Surface::JointedBrick, Matter::Brick);
+    let tile = Surface::JointedBrick.tile_metres();
+    let bricks = brickwork::tone(floor.tone());
+    let (outline, height) = (floor.outline(), floor.height());
+    let bare = outline.oriented_box().half_width * 2.0 < WALKED;
+    let on_edge = floor.top() == Top::OnEdge;
+    let along = longest(outline);
+    let (points, indices) = plan::triangles(&[plan::region_of(outline, &[])]);
+    for corner in indices.as_chunks::<3>().0 {
+        let corners = corner.map(|index| points.get(index as usize).copied());
+        let [Some(a), Some(b), Some(c)] = corners else {
+            continue;
+        };
+        let laid = |point: Vec2| {
+            let rows = Vec2::new(point.dot(along), point.perp_dot(along)) / tile;
+            if on_edge { rows.perp() } else { rows }
+        };
+        let top = if bare {
+            brickwork::sooty(bricks)
+        } else {
+            shade(bricks, if on_edge { 0.8 } else { 0.92 })
+        };
+        mesh.triangle(
+            [a, b, c].map(|point| to_world(point, height)),
+            [a, b, c].map(laid),
+            top,
+        );
+    }
+    let mut offset = 0.0;
+    for (from, to) in outline.edges() {
+        let Some(direction) = (to - from).try_normalize() else {
+            continue;
+        };
+        let wall = WallPlane::new(from, direction, offset);
+        for stretch in feet(city, (from, to), direction) {
+            let foot = [stretch[0].1.min(height), stretch[1].1.min(height)];
+            let s = (from.distance(stretch[0].0), from.distance(stretch[1].0));
+            let under = if on_edge { height - ON_EDGE } else { height };
+            if on_edge {
+                let corners = [(s.0, under), (s.1, under), (s.1, height), (s.0, height)];
+                mesh.quad(
+                    corners.map(|(s, y)| wall.at(s, y, 0.0)),
+                    corners.map(|(s, y)| wall.picture(s, y, tile).perp()),
+                    shade(bricks, 0.62),
+                );
+            }
+            let foot = (foot[0].min(under), foot[1].min(under));
+            brickwork::side(&wall, mesh, s, foot, (under, bare), bricks);
+        }
+        offset += from.distance(to);
+    }
+}
+
+/// Stretch by stretch along an edge of a floor, how far down its side goes:
+/// into the ground. Of the ground, the lowest a hand before it counts too: at
+/// the edge of a quay a floor stands on the street, and its side goes down
+/// to the quay.
+fn feet(city: &City, (from, to): (Vec2, Vec2), direction: Vec2) -> Vec<[(Vec2, f32); 2]> {
+    let terrain = city.terrain();
+    let before = Vec2::new(direction.y, -direction.x) * 0.1;
+    let stretches = relief::along(terrain, from, to);
+    let foot = |pair: &[Vec2]| {
+        let lowest = [0.02, 0.5, 0.98]
+            .map(|share| pair[0].lerp(pair[1], share))
+            .into_iter()
+            .flat_map(|point| [point, point + before])
+            .map(|point| terrain.height_at(point))
+            .fold(f32::INFINITY, f32::min);
+        [pair[0], pair[1]].map(|at| (at, terrain.height_at(at).min(lowest) - DUG_IN))
+    };
+    stretches.windows(2).map(foot).collect()
 }
 
 /// The grating in the frame of a floor of iron: a hair over the sheet the
@@ -197,33 +292,21 @@ fn draw(
     // The outline has the floor on its left: its sides look outwards.
     let mesh = chunk.made_of(facing, floor.matter());
     let tile = facing.tile_metres();
-    let terrain = city.terrain();
     let mut offset = 0.0;
     for (from, to) in floor.outline().edges() {
         let Some(direction) = (to - from).try_normalize() else {
             continue;
         };
         let wall = WallPlane::new(from, direction, offset);
-        // Stretch by stretch, down to where the ground is under each.
-        // Of the ground, the lowest a hand before it counts too: at the edge
-        // of a quay a floor stands on the street, and its side goes down to
-        // the quay.
-        let before = Vec2::new(direction.y, -direction.x) * 0.1;
-        for pair in relief::along(terrain, from, to).windows(2) {
-            let lowest = [0.02, 0.5, 0.98]
-                .map(|share| pair[0].lerp(pair[1], share))
-                .into_iter()
-                .flat_map(|point| [point, point + before])
-                .map(|point| terrain.height_at(point))
-                .fold(f32::INFINITY, f32::min);
-            let foot = |point: Vec2| {
-                below.unwrap_or_else(|| terrain.height_at(point).min(lowest) - DUG_IN)
-            };
+        for [near, far] in feet(city, (from, to), direction) {
             wall.sloped(
                 mesh,
                 tile,
-                (from.distance(pair[0]), from.distance(pair[1])),
-                (foot(pair[0]).min(height), foot(pair[1]).min(height)),
+                (from.distance(near.0), from.distance(far.0)),
+                (
+                    below.unwrap_or(near.1).min(height),
+                    below.unwrap_or(far.1).min(height),
+                ),
                 (height, height),
                 shade(colour, RISER),
             );
@@ -389,5 +472,53 @@ mod tests {
                 assert!(top.is_some_and(|top| (top - feet).abs() < 1e-3), "{at}");
             }
         }
+    }
+
+    #[test]
+    fn a_step_of_red_bricks_is_laid_on_edge_and_a_low_wall_is_black_on_top() {
+        let red = rimini_domain::city::Colour([160, 98, 66]);
+        let mut parts = fixtures::sloping_square_parts();
+        let floor = |from: f32, wide: f32| {
+            let corners = [(0.0, 0.0), (3.0, 0.0), (3.0, wide), (0.0, wide)]
+                .map(|(x, y)| Vec2::new(from + x, -20.0 + y));
+            let floor = Floor::new(corners, 0.9, Under::Solid, Matter::Brick).expect("a floor");
+            Walkway::platform(floor.toned(red))
+        };
+        parts.walkways = vec![
+            floor(40.0, 0.35),
+            floor(50.0, 2.0),
+            floor(60.0, 2.0).looking(red, Top::OnEdge),
+        ];
+        let city = City::new(parts).expect("a square");
+        let mut world = World::default();
+        walkways(&city, &mut world);
+        let tops = |from: f32| {
+            let on = |at: &[f32; 3]| (from - 0.1..from + 3.1).contains(&at[0]);
+            let meshes = world.chunks().flat_map(|(_, chunk)| chunk.surfaces());
+            let mut found = Vec::new();
+            for (surface, mesh) in meshes {
+                assert_eq!(surface, Surface::JointedBrick);
+                for index in 0..mesh.positions.len() {
+                    if on(&mesh.positions[index]) && mesh.normals[index][1] > 0.9 {
+                        found.push((mesh.uvs[index], mesh.colours[index][0]));
+                    }
+                }
+            }
+            found
+        };
+        let (wall, floor, step) = (tops(40.0), tops(50.0), tops(60.0));
+        assert!(!wall.is_empty() && !step.is_empty());
+        assert!(wall[0].1 < floor[0].1 * 0.5);
+        // Three metres long: along the rows of the one, across those of the
+        // other.
+        let wide = |found: &[([f32; 2], f32)], axis: usize| {
+            let values = found.iter().map(|(uv, _)| uv[axis]);
+            let (low, high) = values.fold((f32::MAX, f32::MIN), |(low, high), value| {
+                (low.min(value), high.max(value))
+            });
+            high - low
+        };
+        assert!(wide(&floor, 0) > wide(&floor, 1));
+        assert!(wide(&step, 0) < wide(&step, 1));
     }
 }

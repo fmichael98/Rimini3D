@@ -17193,7 +17193,7 @@
           }
         ],
         "di": [
-          "mattoni #a8623f"
+          "mattoni #a9683f"
         ],
         "verso": 141.7,
         "muro": "plaster #ece6da"
@@ -17246,10 +17246,105 @@
           }
         ],
         "di": [
-          "mattoni #a8623f"
+          "mattoni #a9683f"
         ],
         "verso": 141.7,
         "muro": "brick #a5714c"
+      },
+      {
+        "_cosa": "Il marciapiede sopra il muro dipinto di piazza sull'Acqua.",
+        "_nota": "Laser 2023-24 della Regione (rive.json.gz): 4,1-4,2 m a cinque metri dal muro; più vicino, sotto i pini, i suoi punti scendono col prato di sotto, dove il muro c'è. STIMA: in piano fino al muro (±0,15 m), marciapiede largo 1,8 m.",
+        "linee": [
+          {
+            "punti": [
+              [
+                44.0641166,
+                12.5625568
+              ],
+              [
+                44.0641103,
+                12.5626337
+              ],
+              [
+                44.0641031,
+                12.5627137
+              ],
+              [
+                44.0640968,
+                12.5627887
+              ],
+              [
+                44.0640891,
+                12.5628818
+              ]
+            ],
+            "quote": [
+              3.98,
+              4.02,
+              4.08,
+              4.12,
+              4.2
+            ]
+          },
+          {
+            "punti": [
+              [
+                44.0641328,
+                12.5625595
+              ],
+              [
+                44.0641265,
+                12.5626364
+              ],
+              [
+                44.0641193,
+                12.5627164
+              ],
+              [
+                44.064113,
+                12.5627914
+              ],
+              [
+                44.0641053,
+                12.5628845
+              ]
+            ],
+            "quote": [
+              4.0,
+              4.039999999999999,
+              4.1,
+              4.14,
+              4.22
+            ]
+          }
+        ],
+        "ciglio": [
+          [
+            44.0641725,
+            12.5625661
+          ],
+          [
+            44.0641662,
+            12.562643
+          ],
+          [
+            44.064159,
+            12.562723
+          ],
+          [
+            44.0641527,
+            12.562798
+          ],
+          [
+            44.064145,
+            12.5628911
+          ]
+        ],
+        "di": [
+          "cemento #bdb8ac",
+          "asfalto"
+        ],
+        "muro": "plaster #ece6da"
       },
       {
         "_cosa": "Gradone 1 di piazza sull'Acqua, verso l'acqua.",
@@ -17289,7 +17384,7 @@
           }
         ],
         "di": [
-          "mattoni #8d6a4a"
+          "mattoni #94714f"
         ],
         "verso": 51.7,
         "muro": "brick #a5714c"
@@ -17332,7 +17427,7 @@
           }
         ],
         "di": [
-          "mattoni #8d6a4a"
+          "mattoni #7f7046"
         ],
         "verso": 51.7,
         "muro": "brick #a5714c"
@@ -17375,7 +17470,7 @@
           }
         ],
         "di": [
-          "mattoni #8d6a4a"
+          "mattoni #666a3e"
         ],
         "verso": 51.7,
         "muro": "brick #a5714c"
@@ -17405,6 +17500,37 @@
               [
                 44.0639751,
                 12.5627749
+              ]
+            ],
+            "quote": [
+              0.6,
+              0.6,
+              0.6,
+              0.6,
+              0.6
+            ]
+          },
+          {
+            "punti": [
+              [
+                44.0638231,
+                12.5625893
+              ],
+              [
+                44.063878,
+                12.5626868
+              ],
+              [
+                44.0639413,
+                12.5627968
+              ],
+              [
+                44.063962,
+                12.5627868
+              ],
+              [
+                44.0639747,
+                12.5627718
               ]
             ],
             "quote": [
@@ -17470,10 +17596,11 @@
           ]
         ],
         "di": [
-          "assito #7d5938",
+          "cemento #d6c9b2",
+          "assito #a08672",
           "prato"
         ],
-        "muro": "brick #a5714c"
+        "muro": "concrete #cdbfa6"
       },
       {
         "_cosa": "Il prato che scende al piazzale di mattoni di piazza sull'Acqua.",
@@ -17498,7 +17625,7 @@
                 12.5626355
               ],
               [
-                44.0641022,
+                44.0641031,
                 12.5626355
               ]
             ],
@@ -17529,7 +17656,7 @@
                 12.5626337
               ],
               [
-                44.0641022,
+                44.0641033,
                 12.5626337
               ]
             ],
@@ -17560,12 +17687,12 @@
             12.5625843
           ],
           [
-            44.0641022,
+            44.0641074,
             12.5625843
           ]
         ],
         "di": [
-          "mattoni #a8623f",
+          "mattoni #a9683f",
           "prato"
         ],
         "muro": "plaster #ece6da"
@@ -26467,8 +26594,8 @@
           ]
         ],
         "quota": 0.157,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26490,8 +26617,8 @@
           ]
         ],
         "quota": 0.313,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26513,8 +26640,8 @@
           ]
         ],
         "quota": 0.47,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26536,8 +26663,8 @@
           ]
         ],
         "quota": 0.626,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26559,8 +26686,8 @@
           ]
         ],
         "quota": 0.783,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26582,8 +26709,8 @@
           ]
         ],
         "quota": 0.939,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26605,8 +26732,8 @@
           ]
         ],
         "quota": 1.096,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26628,8 +26755,8 @@
           ]
         ],
         "quota": 1.252,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26651,8 +26778,8 @@
           ]
         ],
         "quota": 1.409,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26674,8 +26801,8 @@
           ]
         ],
         "quota": 1.565,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26697,8 +26824,8 @@
           ]
         ],
         "quota": 1.722,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "_nota": "Ripiano.",
@@ -26721,7 +26848,7 @@
           ]
         ],
         "quota": 1.878,
-        "colore": "#a5795c",
+        "colore": "#b07a58",
         "di": "mattone"
       },
       {
@@ -26745,8 +26872,8 @@
           ]
         ],
         "quota": 2.035,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26768,8 +26895,8 @@
           ]
         ],
         "quota": 2.191,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26791,8 +26918,8 @@
           ]
         ],
         "quota": 2.348,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26814,8 +26941,8 @@
           ]
         ],
         "quota": 2.504,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26837,8 +26964,8 @@
           ]
         ],
         "quota": 2.661,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26860,8 +26987,8 @@
           ]
         ],
         "quota": 2.817,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26883,8 +27010,8 @@
           ]
         ],
         "quota": 2.974,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26906,8 +27033,8 @@
           ]
         ],
         "quota": 3.13,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26929,8 +27056,8 @@
           ]
         ],
         "quota": 3.287,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "contorno": [
@@ -26952,8 +27079,8 @@
           ]
         ],
         "quota": 3.443,
-        "colore": "#a5795c",
-        "di": "mattone"
+        "colore": "#b07a58",
+        "di": "coltello"
       },
       {
         "_nota": "Arrivo, a filo della città (4,2 m sul mare).",
@@ -26976,7 +27103,7 @@
           ]
         ],
         "quota": 3.6,
-        "colore": "#a5795c",
+        "colore": "#b07a58",
         "di": "mattone"
       },
       {
@@ -27000,7 +27127,7 @@
           ]
         ],
         "quota": 0.957,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27023,7 +27150,7 @@
           ]
         ],
         "quota": 1.23,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27046,7 +27173,7 @@
           ]
         ],
         "quota": 1.543,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27069,7 +27196,7 @@
           ]
         ],
         "quota": 1.857,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27092,7 +27219,7 @@
           ]
         ],
         "quota": 2.17,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27115,7 +27242,7 @@
           ]
         ],
         "quota": 2.483,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27138,7 +27265,7 @@
           ]
         ],
         "quota": 2.878,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27161,7 +27288,7 @@
           ]
         ],
         "quota": 2.878,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27184,7 +27311,7 @@
           ]
         ],
         "quota": 2.878,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27208,7 +27335,7 @@
           ]
         ],
         "quota": 1.079,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27231,7 +27358,7 @@
           ]
         ],
         "quota": 1.423,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27254,7 +27381,7 @@
           ]
         ],
         "quota": 1.767,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27277,7 +27404,7 @@
           ]
         ],
         "quota": 2.112,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27300,7 +27427,7 @@
           ]
         ],
         "quota": 2.456,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27324,7 +27451,7 @@
           ]
         ],
         "quota": 3.041,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27347,7 +27474,7 @@
           ]
         ],
         "quota": 3.041,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27370,7 +27497,7 @@
           ]
         ],
         "quota": 3.354,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27393,7 +27520,7 @@
           ]
         ],
         "quota": 3.354,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27416,7 +27543,7 @@
           ]
         ],
         "quota": 3.667,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27439,7 +27566,7 @@
           ]
         ],
         "quota": 3.667,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27462,7 +27589,7 @@
           ]
         ],
         "quota": 3.98,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27485,7 +27612,7 @@
           ]
         ],
         "quota": 3.98,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27508,7 +27635,7 @@
           ]
         ],
         "quota": 4.293,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27531,7 +27658,7 @@
           ]
         ],
         "quota": 4.293,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       },
       {
@@ -27554,7 +27681,7 @@
           ]
         ],
         "quota": 4.55,
-        "colore": "#b98c6e",
+        "colore": "#bf8a68",
         "di": "mattone"
       }
     ]
@@ -33407,7 +33534,7 @@
         ],
         "quota": 0.45,
         "sotto": 0.4,
-        "colore": "#b5a898",
+        "colore": "#b79a78",
         "di": "legno"
       },
       {
@@ -33500,7 +33627,7 @@
         ],
         "quota": 0.45,
         "sotto": 0.4,
-        "colore": "#b5a898",
+        "colore": "#b79a78",
         "di": "legno"
       },
       {
@@ -33593,7 +33720,7 @@
         ],
         "quota": 0.45,
         "sotto": 0.4,
-        "colore": "#b5a898",
+        "colore": "#b79a78",
         "di": "legno"
       },
       {
@@ -58565,78 +58692,220 @@
     "width": 4.0
   },
   "nuovo/muro-dipinto": {
-    "_cosa": "Il muro chiaro dietro il piazzale di piazza sull'Acqua, la parte che sporge dal suolo di sopra (sotto è il muro del piazzale, way/113883622). Dal vero è dipinto: qui solo il fondo chiaro e macchie di colore nostre, nessuna figura. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: dove comincia a ponente (±2 m), alto 0,7 m sul suolo di sopra.",
+    "_cosa": "Il muro intonacato dietro il piazzale di piazza sull'Acqua, col filo in piano: sale dal piazzale (0,6 m) alla quota del parapetto in cima alla gradonata. Ci si sta sopra. Immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: dove comincia a ponente (±2 m), la cima a 4,62 m sul mare, col cordolo (±0,2 m: il suolo di sopra sta a 4,1-4,2, laser 2023-24). Cordolo di mattoni, siepe dietro e panche a cassone: fotografia mandata dall'autore (31/12/2026).",
     "punti": [
       [
-        44.0641094,
+        44.0641082,
         12.562558
       ],
       [
-        44.0641035,
-        12.5626343
+        44.0641019,
+        12.5626342
       ],
       [
-        44.0640963,
-        12.5627143
+        44.0640947,
+        12.5627142
       ],
       [
-        44.06409,
-        12.5627893
+        44.0640884,
+        12.5627892
       ],
       [
-        44.0640819,
-        12.5628868
+        44.0640803,
+        12.5628867
       ]
     ],
-    "barrier": "wall",
-    "material": "plaster",
-    "colour": "#ece6da",
-    "height": 0.7,
-    "width": 0.25,
-    "coping": "no",
-    "patina": "macchie 0.7 #d78f7c; macchie 0.55 #6c98a3; macchie 0.4 #c8b27c"
-  },
-  "nuovo/macchie-muro-dipinto": {
-    "_cosa": "Macchie di colore generiche sul muro chiaro dietro il piazzale (dal vero un dipinto, che non si riproduce).",
-    "punti": [
-      [
-        44.0641067,
-        12.5626355
-      ],
-      [
-        44.0640995,
-        12.5627143
-      ],
-      [
-        44.0640932,
-        12.5627893
-      ],
-      [
-        44.0640851,
-        12.5628855
-      ],
-      [
-        44.0640761,
-        12.5628855
-      ],
-      [
-        44.0640842,
-        12.5627893
-      ],
-      [
-        44.0640905,
-        12.5627143
-      ],
-      [
-        44.0640977,
-        12.5626355
-      ],
-      [
-        44.0641067,
-        12.5626355
-      ]
-    ],
-    "patina": "macchie 0.7 da=0.6-5 #d78f7c; macchie 0.55 da=0.6-5 #6c98a3; macchie 0.4 da=0.6-5 #c8b27c"
+    "artwork_type": "mural",
+    "mural:scene": "pappagalli",
+    "mural:from": 0.95,
+    "mural:to": 4.5,
+    "_dipinto": "Sul muro vero c'è l'opera di un artista, che è sua e non si copia: questa è un'altra, fatta per noi: pappagalli in volo davanti al sole (assets/materials/mural, quando c'è; senza, il muro resta con la sua mano di fondo). La fascia sotto resta di intonaco nudo, come lo zoccolo vero.",
+    "pavimenti": [
+      {
+        "contorno": [
+          [
+            44.0641082,
+            12.562558
+          ],
+          [
+            44.0641019,
+            12.5626342
+          ],
+          [
+            44.0641046,
+            12.5626347
+          ],
+          [
+            44.0641109,
+            12.5625584
+          ]
+        ],
+        "mare": 4.5,
+        "colore": "#ece6da"
+      },
+      {
+        "contorno": [
+          [
+            44.0641019,
+            12.5626342
+          ],
+          [
+            44.0640947,
+            12.5627142
+          ],
+          [
+            44.0640974,
+            12.5627147
+          ],
+          [
+            44.0641046,
+            12.5626347
+          ]
+        ],
+        "mare": 4.5,
+        "colore": "#ece6da"
+      },
+      {
+        "contorno": [
+          [
+            44.0640947,
+            12.5627142
+          ],
+          [
+            44.0640884,
+            12.5627892
+          ],
+          [
+            44.0640911,
+            12.5627897
+          ],
+          [
+            44.0640974,
+            12.5627147
+          ]
+        ],
+        "mare": 4.5,
+        "colore": "#ece6da"
+      },
+      {
+        "contorno": [
+          [
+            44.0640884,
+            12.5627892
+          ],
+          [
+            44.0640803,
+            12.5628867
+          ],
+          [
+            44.064083,
+            12.5628872
+          ],
+          [
+            44.0640911,
+            12.5627897
+          ]
+        ],
+        "mare": 4.5,
+        "colore": "#ece6da"
+      },
+      {
+        "contorno": [
+          [
+            44.0641083,
+            12.562558
+          ],
+          [
+            44.064102,
+            12.5626342
+          ],
+          [
+            44.0641049,
+            12.5626347
+          ],
+          [
+            44.0641112,
+            12.5625584
+          ]
+        ],
+        "mare": 4.62,
+        "colore": "#a8866a",
+        "di": "coltello",
+        "_cosa": "Il cordolo di mattoni di coltello in cima al muro."
+      },
+      {
+        "contorno": [
+          [
+            44.064102,
+            12.5626342
+          ],
+          [
+            44.0640948,
+            12.5627143
+          ],
+          [
+            44.0640977,
+            12.5627147
+          ],
+          [
+            44.0641049,
+            12.5626347
+          ]
+        ],
+        "mare": 4.62,
+        "colore": "#a8866a",
+        "di": "coltello",
+        "_cosa": "Il cordolo di mattoni di coltello in cima al muro."
+      },
+      {
+        "contorno": [
+          [
+            44.0640948,
+            12.5627143
+          ],
+          [
+            44.0640885,
+            12.5627893
+          ],
+          [
+            44.0640914,
+            12.5627897
+          ],
+          [
+            44.0640977,
+            12.5627147
+          ]
+        ],
+        "mare": 4.62,
+        "colore": "#a8866a",
+        "di": "coltello",
+        "_cosa": "Il cordolo di mattoni di coltello in cima al muro."
+      },
+      {
+        "contorno": [
+          [
+            44.0640885,
+            12.5627893
+          ],
+          [
+            44.0640804,
+            12.5628868
+          ],
+          [
+            44.0640832,
+            12.5628872
+          ],
+          [
+            44.0640914,
+            12.5627897
+          ]
+        ],
+        "mare": 4.62,
+        "colore": "#a8866a",
+        "di": "coltello",
+        "_cosa": "Il cordolo di mattoni di coltello in cima al muro."
+      }
+    ]
   },
   "nuovo/muretto-sedute-piazza-acqua": {
     "_cosa": "Muretto di mattoni davanti al muro dipinto, con un'aiuola dietro e le panche di legno davanti. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate); filo dalle panche viste sull'ortofoto a 20 cm (±0,3 m). STIMA: alto 0,9 m.",
@@ -68274,5 +68543,80 @@
         }
       }
     ]
+  },
+  "nuovo/siepe-sopra-muro-dipinto": {
+    "_cosa": "La siepe fitta sotto i pini, dietro il muro dipinto. Vista su una fotografia mandata dall'autore (31/12/2026). STIMA: alta 1,3 m, larga 1,1; finisce prima della gradonata.",
+    "punti": [
+      [
+        44.0641207,
+        12.5625595
+      ],
+      [
+        44.0641144,
+        12.5626358
+      ],
+      [
+        44.0641072,
+        12.5627158
+      ],
+      [
+        44.0641031,
+        12.5627645
+      ]
+    ],
+    "barrier": "hedge",
+    "height": 1.3,
+    "width": 1.1,
+    "colour": "#3f5230"
+  },
+  "nuovo/sponda-assito-piazza-acqua": {
+    "_cosa": "Il fianco dell'assito verso l'acqua: cordolo liscio di cemento chiaro, nero d'alghe a pelo dell'acqua. Visto sulle immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate).",
+    "punti": [
+      [
+        44.0638219,
+        12.5625905
+      ],
+      [
+        44.0638769,
+        12.562688
+      ],
+      [
+        44.0639409,
+        12.5627993
+      ],
+      [
+        44.0639624,
+        12.5627889
+      ],
+      [
+        44.0639751,
+        12.5627749
+      ]
+    ],
+    "man_made": "quay",
+    "material": "concrete",
+    "colour": "#cdbfa6",
+    "quay:weed": 0.35
+  },
+  "nuovo/sponda-gradoni-piazza-acqua": {
+    "_cosa": "Il fianco dei gradoni di piazza sull'Acqua, sotto l'ultimo: mattoni.",
+    "punti": [
+      [
+        44.0639624,
+        12.5627889
+      ],
+      [
+        44.0640165,
+        12.5628839
+      ],
+      [
+        44.0640292,
+        12.5628699
+      ]
+    ],
+    "man_made": "quay",
+    "material": "brick",
+    "colour": "#8a6c4c",
+    "quay:weed": 0.3
   }
 }

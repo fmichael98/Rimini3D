@@ -173,12 +173,13 @@ pub(crate) fn old([red, green, blue, opaque]: Tint) -> Tint {
 fn masonry(make: &BarrierMake) -> ((Surface, Matter), Tint) {
     let seen = make.colour().map(tint);
     match make.masonry() {
-        // The scanned brick is red: one of another colour is laid in bricks
-        // painted pale, which take it.
-        Masonry::Brick => seen.map_or(
-            ((Surface::Brick, Matter::Brick), [0.93, 0.93, 0.93, 1.0]),
-            |seen| ((Surface::PaleBrick, Matter::Brick), seen),
-        ),
+        Masonry::Brick => {
+            let (surface, tint) = (make.colour()).map_or(
+                (Surface::Brick, [0.93, 0.93, 0.93, 1.0]),
+                crate::brickwork::laid,
+            );
+            ((surface, Matter::Brick), tint)
+        }
         Masonry::OldBrick => (
             (Surface::OldBrick, Matter::Brick),
             old(seen.unwrap_or(REDS)),

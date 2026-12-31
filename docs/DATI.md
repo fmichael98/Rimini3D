@@ -629,10 +629,24 @@ nella lista `pavimenti`:
 
 `quota` è l'altezza in metri sul suolo che ha sotto; con `"sotto": 3.7` è un
 pavimento con l'aria sotto (una passerella, un ballatoio: si passa sotto, e
-ci si sta sopra arrivandoci). `"di": "metallo"`, `"mattone"`, `"legno"`, `"marmo"` o `"corten"` li fa di metallo, di mattoni, di legno, di marmo (liscio e chiaro) o di lamiera arrugginita. Senza scala, un pavimento più alto di 30 cm è
+ci si sta sopra arrivandoci). `"di": "metallo"`, `"mattone"`, `"coltello"`, `"legno"`, `"marmo"` o `"corten"` li fa di metallo, di mattoni, di mattoni posati di coltello (i gradini), di legno, di marmo (liscio e chiaro) o di lamiera arrugginita. Senza scala, un pavimento più alto di 30 cm è
 un muretto: ci si sale saltando. Scale e pavimenti scritti così sono
 **disegnati** dal mondo come lastre di pietra del colore dato e si
 percorrono, nel gioco e nell'anteprima: non serve altro.
+
+**I mattoni rossi** (pavimenti, `barrier=wall` e rive di `brick` con un colore)
+sono posati coi giunti chiari in vista (`Surface::JointedBrick`), ognuno del
+colore scritto; un colore che non è un rosso va sui mattoni pallidi, come prima.
+Ciò che è `mattone` o `coltello` invecchia da solo (`worldgen/src/brickwork.rs`):
+nero in cima ai muretti più stretti di mezzo metro, rosso scuro d'umido fino a
+1,3 m sul mare, sbiancato dal sale appena sopra.
+
+**Un dipinto su un muro** è una linea con `artwork_type=mural`: il muro guarda a
+**destra** della linea. `mural:from` e `mural:to` sono le quote sul mare,
+`mural:scene` quale dei nostri dipinti (`pappagalli`). Le opere vere non si
+copiano: un `mural` della mappa senza `mural:scene` non disegna niente. Il
+quadro sta in `assets/materials/mural` e lo prepara `scripts/murale.py`; senza,
+sul muro c'è la mano di fondo.
 
 **Una ringhiera** su una scala o su un pavimento, anche della mappa: nella
 lista `ringhiere`, `{"linea": [[lat, lon], …]}` lungo il suo orlo. I montanti

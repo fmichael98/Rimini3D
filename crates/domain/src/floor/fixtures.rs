@@ -301,6 +301,7 @@ pub fn square_with(buildings: Vec<Building>) -> CityParts {
         marks: Vec::new(),
         inlays: Vec::new(),
         beds: Vec::new(),
+        murals: Vec::new(),
         walkways: Vec::new(),
         tracks: Vec::new(),
         platforms: Vec::new(),

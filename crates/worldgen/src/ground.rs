@@ -68,7 +68,8 @@ use blocks::Block;
 use covers::Where;
 use run::{Run, Sides};
 use sun::Sun;
-use waves::{straying, wave};
+use waves::straying;
+pub(crate) use waves::wave;
 
 /// The stone pavings and what each is laid in, the larger stones first:
 /// where two meet, the larger stay whole and the cubes are cut around them.
@@ -1681,9 +1682,7 @@ fn faced(masonry: Masonry, colour: Option<Colour>) -> (Surface, Tint) {
     let seen = colour.map(tint);
     let plain = [0.93, 0.93, 0.93, 1.0];
     match masonry {
-        // The scanned brick is red: one of another colour is laid in bricks
-        // painted pale, which take it.
-        Masonry::Brick => seen.map_or((Surface::Brick, plain), |seen| (Surface::PaleBrick, seen)),
+        Masonry::Brick => colour.map_or((Surface::Brick, plain), crate::brickwork::laid),
         Masonry::OldBrick => (
             Surface::OldBrick,
             crate::barriers::old(seen.unwrap_or(crate::barriers::REDS)),
