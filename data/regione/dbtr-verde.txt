@@ -1,0 +1,14 @@
+Database Topografico Regionale, gruppo «verde», 2026-12-30
+    il posto degli alberi è giusto: il servizio ne trova 5 su 5 dove diciamo noi
+  ALB_Albero_isolato: 1346 oggetti (1346 punti, 0 linee; 0 tratteggi scartati), 1 tinte
+  FIL_Filare_di_alberi: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  SIE_Siepe: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  PSR_Area_verde: 233 oggetti (0 punti, 315 linee; 0 tratteggi scartati), 2 tinte
+    {"fill": "#4CE600", "stroke": "#267300"}: aiuola / giardino
+    {"fill": "#4CE600"}: giardino
+  BSC_Bosco: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  VPR_Formazione_particolare: 1 oggetti (0 punti, 1 linee; 0 tratteggi scartati), 1 tinte
+    {"fill": "#66CDAB"}: formazione arbustiva generica
+  PAI_Pascolo_o_incolto: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  salvato data/regione/dbtr-verde.json.gz (73713 byte)
+  verde: 10 disegni, 931646 byte

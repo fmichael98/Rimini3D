@@ -1,0 +1,5 @@
+Dati aperti del Comune di Rimini, «edifici», 2026-12-30
+  si presenta così: {"titolo": "Edifici", "descrizione": "Edifici SIT su base catastale", "licenza": "Creative Commons Attribution 4.0 International Public License (CC BY 4.0)", "crediti": "", "accesso": "public", "aggiornato": "2024-12-11"}
+  strato: Edifici (esriGeometryPolygon), righe aggiornate non lo dice; campi: {'OBJECTID': 'OBJECTID', 'FOGLIO': 'Foglio', 'NUMERO': 'Mappale', 'Shape': 'SHAPE'}; crediti: 
+  dentro la mappa: 5557
+  salvato data/comune/edifici.json.gz (373222 byte, 5557 oggetti)

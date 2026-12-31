@@ -1,0 +1,5 @@
+Dati aperti del Comune di Rimini, «monumenti», 2026-12-30
+  si presenta così: {"titolo": "Monumenti e chiese", "descrizione": "Monumenti e chiese", "licenza": "Creative Commons Attribution 4.0 International Public License (CC BY 4.0)", "crediti": "", "accesso": "public", "aggiornato": "2025-11-17"}
+  strato: Monumenti e chiese (esriGeometryPoint), righe aggiornate non lo dice; campi: {'OBJECTID': 'OBJECTID', 'FONDAZIONE': 'FONDAZIONE', 'TIPOLOGIA': 'TIPOLOGIA', 'CATEGORIAU': 'CATEGORIAU', 'USO': 'USO', 'STATO_ATT': 'STATO_ATT', 'AMBITO': 'AMBITO', 'LOCALITA': 'LOCALITA', 'EPOCA': 'EPOCA', 'NOME': 'NOME', 'Numero': 'Numero', 'Shape': 'Shape'}; crediti: 
+  dentro la mappa: 72
+  salvato data/comune/monumenti.json.gz (3371 byte, 72 oggetti)

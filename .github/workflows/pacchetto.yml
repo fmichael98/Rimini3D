@@ -1,0 +1,54 @@
+name: Pacchetto mappa
+
+# Impacchetta la mappa per un altro programma: la città in glTF 2.0, i dati
+# per camminarci, i luoghi, il LEGGIMI e i crediti (docs/PACCHETTO.md).
+# Parte SOLO a mano (Actions → Pacchetto mappa → Run workflow, scegliendo il
+# ramo): consuma minuti e spazio del conto dell'autore, e quando farlo lo
+# decide lui. Lo zip resta 7 giorni come artefatto del giro. Il flusso legge
+# la repo e basta: niente release, niente etichette, niente push.
+on:
+  workflow_dispatch:
+    inputs:
+      leggera:
+        description: "Variante leggera (fronti piatti, texture a 512)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pacchetto-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  pacchetto:
+    name: Mappa in glTF + dati
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Toolchain (da rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: pacchetto
+      - name: Impacchetta Rimini intera
+        env:
+          LEGGERA: ${{ inputs.leggera && '--leggera' || '' }}
+        run: |
+          scripts/pacchetto_mappa.sh $LEGGERA dist
+          cat dist/*.sha256 >> "$GITHUB_STEP_SUMMARY"
+      # What is downloaded is a zip with the zip and its sum inside.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rimini-mappa
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error

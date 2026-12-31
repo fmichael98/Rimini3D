@@ -1,0 +1,94 @@
+{
+  "_cosa_e": "I set di texture fotografiche (scansioni) da prendere su Poly Haven, superficie per superficie. Per ogni superficie lo script prova i candidati nell'ordine e prende il primo che esiste. Tutti i materiali di Poly Haven sono CC0. Le superfici che qui non compaiono restano dipinte in codice.",
+  "_come_scegliere": "python3 scripts/texture_polyhaven.py --anteprime slabs:paving,flagstone  salva il colore dei più scaricati in assets/materials/_anteprime/ (cartella da non mettere nella repo): si guardano, si sceglie, si scrive qui il nome.",
+  "risoluzione": "1k",
+  "superfici": {
+    "plaster": {
+      "_perché": "intonaco tinteggiato, liscio, con aloni: il colore di ogni casa lo dà il gioco",
+      "candidati": [
+        "painted_plaster_wall",
+        "plastered_wall_04",
+        "plastered_wall_02"
+      ]
+    },
+    "brick": {
+      "_perché": "mattone antico a giunti larghi, come castello e palazzi comunali",
+      "candidati": [
+        "medieval_red_brick",
+        "castle_brick_02_red",
+        "red_brick_03"
+      ]
+    },
+    "stone": {
+      "_perché": "conci chiari a corsi regolari: ponte, arco, cornici",
+      "candidati": [
+        "sandstone_blocks_05",
+        "medieval_blocks_03",
+        "floor_tiles_02"
+      ]
+    },
+    "roof_tiles": {
+      "_perché": "cotto vecchio, sbiadito e macchiato; la tinta lo riporta verso il rosso dei coppi",
+      "candidati": [
+        "roof_09",
+        "roof_tiles_14",
+        "clay_roof_tiles_02"
+      ],
+      "tinta": [
+        1.0,
+        0.8,
+        0.66
+      ]
+    },
+    "sett": {
+      "_perché": "selciato a cubetti grigi",
+      "candidati": [
+        "cobblestone_floor_08",
+        "rock_tile_floor",
+        "cobblestone_floor_04"
+      ]
+    },
+    "slabs": {
+      "_perché": "grandi lastre di pietra chiara, da piazza",
+      "risoluzione": "2k",
+      "candidati": [
+        "floor_tiles_02",
+        "large_floor_tiles_02",
+        "large_square_pattern_01"
+      ]
+    },
+    "asphalt": {
+      "candidati": [
+        "asphalt_02",
+        "asphalt_04",
+        "asphalt_01"
+      ]
+    },
+    "gravel": {
+      "candidati": [
+        "gravel_floor_02",
+        "gravel_floor"
+      ]
+    },
+    "grass": {
+      "_perché": "prato di parco, verde ma non da campo da golf",
+      "candidati": [
+        "forrest_ground_01",
+        "leafy_grass",
+        "sparse_grass"
+      ]
+    },
+    "wood": {
+      "candidati": [
+        "wood_planks",
+        "weathered_planks"
+      ]
+    },
+    "bark": {
+      "candidati": [
+        "bark_brown_02",
+        "bark_brown_01"
+      ]
+    }
+  }
+}

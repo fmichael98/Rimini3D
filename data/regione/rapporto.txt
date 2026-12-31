@@ -1,0 +1,27 @@
+Istantanea dai servizi cartografici della Regione Emilia-Romagna, 2026-12-28
+area chiesta a OpenStreetMap (sud, ovest, nord, est): (44.054, 12.5565, 44.068, 12.579); con 200 m di margine: 2200 x 1958 celle di 1 m
+
+terreno (il suolo senza costruzioni):
+  quello già nella repo (scaricato il 2026-12-28T13:52:49Z); per rifarlo: --terreno
+  terreno composto: 0.0% senza dato; quote dal 0.55 (2%) al 6.94 m (98%), mediana 3.87 m
+
+superfici (tetti, chiome, mura: quello che vede un aereo):
+  public/DSMCosta_Lidar2019: celle di 0.9999143619999926 x 0.9999143619999935, tipo F32, capacità Catalog,Mensuration,Image,Metadata
+    riquadro disegnato dal servizio: quello chiesto (controllato sul primo pezzo)
+    impronte: 1 rilievi sull'area (DSMFirst2019lidar1m), coprono il 100.0%
+  public/DTMCosta_Lidar2019: celle di 1 x 1, tipo F32, capacità Image,Metadata,Catalog,Mensuration
+    riquadro disegnato dal servizio: quello chiesto (controllato sul primo pezzo)
+    impronte: 1 rilievi sull'area (DTM2019lidar1m), coprono il 100.0%
+    contro i contorni di OpenStreetMap: dentro gli edifici l'altezza media è 10.6 m (a 24 m di distanza 7.3 m): il rilievo è al suo posto
+    preso per il 6.0% dell'area (terreno: public/DTMCosta_Lidar2019)
+  public/DsmAgea2008: celle di 2 x 2, tipo F32, capacità Catalog,Image,Metadata
+    riquadro disegnato dal servizio: quello chiesto (controllato sul primo pezzo)
+    impronte: 4 rilievi sull'area (dsm_256110, dsm_256120, dsm_256150, dsm_256160), coprono il 100.0%
+    riportato sul terreno: spostato di -1.11 m (confronto con i tetti già misurati, sul 6.0% dell'area)
+    contro i contorni di OpenStreetMap: dentro gli edifici l'altezza media è 9.4 m (a 24 m di distanza 6.8 m); stava -1 m a est e +3 m a nord del disegno: rimesso al suo posto (dentro gli edifici ora 9.9 m)
+    preso per il 93.8% dell'area (terreno: quello composto)
+  altezza sul terreno: 0.1% senza dato, mediana 4.2 m, il 10% più alto sopra 13.9 m, massimo 104.1 m
+  salvato data/regione/altezze.json.gz (3928922 byte)
+  edifici di OpenStreetMap misurati: 2023 su 2023 (per modello: [70, 1953])
+  altezza tipica (mediana delle mediane): 10.4 m; i più alti: way/223829518 101.4 m, way/1588363310 65.0 m, way/223835877 34.9 m, way/223830878 33.4 m, way/1333450713 31.9 m
+  salvato data/regione/edifici.json.gz (39012 byte)

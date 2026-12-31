@@ -1,0 +1,106 @@
+/* Rimini sul web: la pagina è una finestra sulla città, con poche scritte sopra. */
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #ece6d9; color: #29241f;
+  font-family: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-user-select: none; user-select: none; touch-action: none; overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#scena { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* --- pagina d'attesa --- */
+#attesa {
+  position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 10px; padding: 24px; text-align: center; background: #ece6d9;
+}
+#attesa h1 {
+  margin: 0; font-family: "Cardo", Georgia, "Times New Roman", serif; font-weight: 400;
+  font-size: clamp(56px, 14vw, 150px); letter-spacing: .04em;
+}
+#attesa p { margin: 0; color: #6b6157; font-size: clamp(15px, 2.4vw, 22px); }
+#barra { width: min(420px, 70vw); height: 6px; margin-top: 26px; border-radius: 3px; background: #d6cdbd; overflow: hidden; }
+#barra i { display: block; width: 0; height: 100%; background: #b5653f; transition: width .2s; }
+#attesa #stato { margin-top: 10px; color: #29241f; }
+#attesa.errore #barra { display: none; }
+#attesa.errore #stato { color: #9c2f1f; max-width: 620px; }
+
+/* --- scritte sopra la scena --- */
+.scritta { position: fixed; z-index: 5; color: #faf5eb; text-shadow: 0 1px 3px rgba(0, 0, 0, .85); pointer-events: none; }
+#via { left: max(22px, env(safe-area-inset-left)); top: 16px; font-family: "Cardo", Georgia, serif; font-size: clamp(22px, 3.6vw, 44px); }
+#luogo { left: max(24px, env(safe-area-inset-left)); top: calc(16px + clamp(30px, 4.6vw, 56px)); font-size: clamp(13px, 1.8vw, 20px); opacity: .9; }
+#aiuto { left: 0; right: 0; bottom: 16px; text-align: center; font-size: 14px; opacity: .92; padding: 0 20px 0 calc(32px + clamp(130px, 24vmin, 240px)); }
+#mirino { position: fixed; left: 50%; top: 50%; z-index: 4; width: 4px; height: 4px; margin: -2px; border-radius: 2px; background: rgba(250, 245, 235, .7); pointer-events: none; }
+
+/* --- minimappa e mappa grande ---
+   La minimappa sta in basso a sinistra; sul telefono la levetta sta in basso a destra. */
+#minimappa {
+  position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: 16px; z-index: 6; width: clamp(130px, 24vmin, 240px); height: clamp(130px, 24vmin, 240px);
+  border-radius: 50%; border: 2px solid rgba(250, 245, 235, .9); box-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+  background: #e9e4d8; cursor: pointer;
+}
+#pianta { position: fixed; inset: 0; z-index: 15; display: none; background: rgba(20, 17, 14, .86); }
+#pianta.aperta { display: block; }
+#pianta canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+#pianta span { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; color: #faf5eb; font-size: 14px; text-shadow: 0 1px 3px #000; pointer-events: none; }
+
+/* --- elenco dei luoghi --- */
+#elenco {
+  position: fixed; left: 16px; top: 110px; bottom: 60px; z-index: 12; display: none; width: min(340px, 78vw); padding: 8px 0;
+  overflow-y: auto; border-radius: 10px; background: rgba(20, 17, 14, .82); -webkit-overflow-scrolling: touch; touch-action: pan-y;
+}
+#elenco.aperto { display: block; }
+#elenco h2 { margin: 10px 16px 4px; font: 400 20px "Cardo", Georgia, serif; color: #edb48f; }
+#elenco button { display: block; width: 100%; padding: 9px 16px; border: 0; background: none; color: #faf5eb; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+#elenco button:hover, #elenco button:active { background: rgba(237, 158, 107, .35); }
+
+/* --- informazioni: fonti e licenze stanno qui, non sopra la scena --- */
+#info {
+  position: fixed; left: 50%; top: 50%; z-index: 13; display: none; width: min(520px, 88vw); max-height: 80vh; padding: 10px 22px 16px;
+  transform: translate(-50%, -50%); overflow-y: auto; border-radius: 10px; background: rgba(20, 17, 14, .88); color: #faf5eb; cursor: pointer;
+}
+#info.aperto { display: block; }
+#info h2 { margin: 12px 0 4px; font: 400 20px "Cardo", Georgia, serif; color: #edb48f; }
+#info p { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+#info span { display: block; margin-top: 10px; font-size: 12px; opacity: .7; text-align: center; }
+
+/* --- tasti --- */
+#tasti { position: fixed; right: 12px; top: 12px; z-index: 7; display: flex; flex-direction: column; gap: 8px; }
+#tasti button, #quota button {
+  min-width: 78px; padding: 9px 12px; border: 1px solid rgba(250, 245, 235, .5); border-radius: 10px;
+  background: rgba(20, 17, 14, .55); color: #faf5eb; font: inherit; font-size: 14px; cursor: pointer;
+}
+#tasti button.attivo { background: rgba(181, 101, 63, .92); }
+#levetta {
+  position: fixed; right: max(26px, env(safe-area-inset-right)); bottom: 44px; z-index: 7; display: none; width: 124px; height: 124px;
+  border-radius: 50%; border: 1px solid rgba(250, 245, 235, .45); background: rgba(20, 17, 14, .28);
+}
+#levetta i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: rgba(250, 245, 235, .7); }
+#quota { position: fixed; right: calc(max(26px, env(safe-area-inset-right)) + 34px); bottom: 182px; z-index: 7; display: none; flex-direction: column; gap: 8px; }
+#quota button { min-width: 0; width: 56px; height: 48px; padding: 0; font-size: 18px; }
+
+/* Schermi piccoli (telefono): i tasti in una riga in alto. */
+@media (max-width: 760px), (max-height: 520px) {
+  #tasti { left: 12px; top: 8px; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  #tasti button { min-width: 0; padding: 8px 11px; font-size: 13px; }
+  #elenco { top: 56px; bottom: 16px; }
+}
+@media (max-width: 760px) {
+  #via { top: 54px; }
+  #luogo { top: calc(54px + clamp(30px, 4.6vw, 56px)); }
+}
+@media (max-height: 520px) and (min-width: 761px) {
+  #tasti { left: 45vw; }
+}
+
+body.tocco #aiuto { display: none; }
+/* Con le dita: la levetta in basso a destra, i tasti della quota sopra di lei, la minimappa
+   resta a sinistra. Su uno schermo basso (telefono coricato) i tasti della quota stanno di fianco alla levetta,
+   o finirebbero sui tasti in alto. */
+@media (max-height: 520px) {
+  #levetta { bottom: 20px; }
+  #quota { right: calc(max(26px, env(safe-area-inset-right)) + 136px); bottom: 20px; }
+}
+body.tocco #levetta { display: block; }
+body.tocco.volo #quota { display: flex; }
+body.nascosto .scritta, body.nascosto #minimappa, body.nascosto #tasti, body.nascosto #mirino,
+body.nascosto #levetta, body.nascosto #quota, body.nascosto #info { display: none; }
+@media (max-width: 760px) { #aiuto { display: none; } }

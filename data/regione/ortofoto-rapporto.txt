@@ -1,0 +1,7 @@
+Istantanea dai servizi cartografici della Regione Emilia-Romagna, 2026-12-28
+area chiesta a OpenStreetMap (sud, ovest, nord, est): (44.054, 12.5565, 44.068, 12.579); con 200 m di margine: 2200 x 1958 celle di 1 m
+
+fotografia dall'alto (i colori veri dei tetti):
+  public/RER2023_24_RGB: celle di 0.1999999999929711 x 0.19999999999297066, tipo U8, capacità Catalog,Mensuration,Image,Metadata
+    presa: 2200 x 1958 punti di 1 m, colore medio (128, 122, 120), 0.0% vuoto; diritti dichiarati: Regione Emilia-Romagna - DG REII - Settore Innovazione Digitale, Dati, Tecnologia e Polo Archivistico
+  salvato data/regione/ortofoto.jpg (2472164 byte)

@@ -1,0 +1,38 @@
+Rimini sul web
+==============
+
+Il centro storico di Rimini da esplorare nel browser: si cammina o si vola tra
+strade, piazze e monumenti, con minimappa, mappa grande ed elenco dei luoghi.
+È l'anteprima web del gioco «Rimini» (https://github.com/fmichael98/Rimini3D).
+
+Installazione con SMonitor
+  Carica questo zip dalla pagina dei servizi («Nuova app»): scegli le porte, il
+  resto lo fa da solo. Poi apri l'indirizzo che ti mostra: si entra senza
+  password (quella che SMonitor chiede a ogni app nuova qui non viene usata).
+  Per aggiornare: carica lo zip nuovo dalla pagina del servizio.
+
+Installazione a mano
+  unzip rimini-vX.Y.Z.zip && cd rimini-vX.Y.Z && sudo ./install.sh
+  Prende la prima porta libera dalla 8111.
+
+Comandi
+  Computer: clic sulla scena per entrare, WASD e mouse; un altro clic porta dove
+            si guarda. Maiusc corre, Spazio salta, F vola (attraversa i muri),
+            N notte, M mappa, L luoghi, O ombre, I info, H nasconde le scritte.
+  Telefono: levetta in basso a destra, si guarda trascinando, tasti in alto.
+
+Dove finisce
+  /usr/local/bin/rimini-web        il programma (un piccolo server, sola lettura)
+  /usr/local/share/rimini/web      la pagina e i dati della città
+  /etc/rimini/config.toml          porta e indirizzo pubblico
+  /etc/caddy/conf.d/rimini.caddy   solo se si è scelto l'accesso da fuori
+  servizio systemd: rimini         (utente di sistema: rimini)
+
+Per toglierla: sudo ./disinstalla.sh
+
+Crediti
+  Mappa © OpenStreetMap contributors, licenza ODbL (openstreetmap.org/copyright).
+  Dati di Regione Emilia-Romagna, Comune di Rimini, Agenzia delle Entrate e
+  Ministero dell'Ambiente, CC BY 4.0. L'elenco intero è nella pagina, tasto Info.
+  Materiali fotografici: Poly Haven, CC0 (polyhaven.com).
+  three.js, licenza MIT (web/lib/LICENSE-three.txt).

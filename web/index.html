@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#ece6d9">
+<title>Rimini</title>
+<meta name="claude:search" content="Il centro storico di Rimini da esplorare in 3D nel browser: si cammina o si vola tra strade, piazze, ponti e monumenti, con minimappa, mappa grande ed elenco dei luoghi. Comandi da tastiera e mouse sul computer, con le dita sul telefono. Mappa ricavata da OpenStreetMap, materiali fotografici liberi; è l'anteprima web di un gioco di esplorazione in prima persona.">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<canvas id="scena"></canvas>
+
+<div id="attesa">
+  <h1>RIMINI</h1>
+  <div id="barra"><i></i></div>
+  <p id="stato">Un momento…</p>
+</div>
+
+<div class="scritta" id="via"></div>
+<div class="scritta" id="luogo"></div>
+<div class="scritta" id="aiuto">clic per entrare · clic: salta dove guardi · WASD muovi · mouse guarda · Maiusc corri · Spazio salta · F vola libero (attraversa i muri) · M mappa · L luoghi · O ombre · N notte · I info · H nascondi</div>
+<div id="mirino"></div>
+
+<canvas id="minimappa" title="Mappa (M)"></canvas>
+
+<div id="tasti">
+  <button id="t-luoghi" type="button">Luoghi</button>
+  <button id="t-mappa" type="button">Mappa</button>
+  <button id="t-volo" type="button">Vola</button>
+  <button id="t-ombre" type="button">Ombre</button>
+  <button id="t-notte" type="button">Notte</button>
+  <button id="t-qualita" type="button">Qualità</button>
+  <button id="t-info" type="button">Info</button>
+</div>
+<div id="quota">
+  <button id="t-su" type="button" aria-label="Sali">▲</button>
+  <button id="t-giu" type="button" aria-label="Scendi">▼</button>
+</div>
+<div id="levetta"><i></i></div>
+
+<div id="elenco"></div>
+<div id="info">
+  <h2>Rimini</h2>
+  <p>Anteprima nel browser di un gioco di esplorazione: la città è ricostruita da dati liberi e da rilievi, non da immagini di mappe commerciali.</p>
+  <h2>Fonti e licenze</h2>
+  <p id="crediti"></p>
+  <span>tocca per chiudere</span>
+</div>
+<div id="pianta">
+  <canvas></canvas>
+  <span>tocca un punto della mappa per andarci · fuori dalla mappa per chiudere</span>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+name: Fonti Regione
+
+# Chiede ai servizi cartografici della Regione Emilia-Romagna che cosa pubblicano
+# di utile alla mappa e se copre Rimini (solo testo, poche richieste): il rapporto
+# è `data/regione/servizi.json`, da leggere prima di scaricare un dato nuovo
+# (`docs/FONTI.md`). Parte a mano ("Run workflow"), oppure da sola quando in un ramo
+# di lavoro cambia lo script.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, insieme]
+    paths:
+      - "scripts/servizi_regione.py"
+      - ".github/workflows/fonti-regione.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  # One at a time, whatever it asks for: the services close the door on who takes too much.
+  group: regione-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  servizi:
+    name: Che cosa pubblica la Regione su Rimini
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Chiede
+        # Started by hand it asks again; started by a push, only if nobody has asked yet.
+        run: python3 scripts/servizi_regione.py ${{ github.event_name == 'workflow_dispatch' && '--di-nuovo' || '' }}
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/regione/servizi.json
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: che cosa pubblica la Regione Emilia-Romagna su Rimini"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

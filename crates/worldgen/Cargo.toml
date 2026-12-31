@@ -1,0 +1,21 @@
+[package]
+name = "rimini-worldgen"
+description = "From the city to its geometry: buildings, roofs, ground, monuments. Pure: no engine, no I/O."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+rimini-domain.workspace = true
+rimini-materials.workspace = true
+glam.workspace = true
+i_overlay.workspace = true
+i_triangle.workspace = true
+
+[dev-dependencies]
+rimini-domain = { workspace = true, features = ["fixtures"] }
+
+[lints]
+workspace = true

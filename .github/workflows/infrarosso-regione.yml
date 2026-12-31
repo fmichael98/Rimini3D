@@ -1,0 +1,47 @@
+name: Infrarosso Regione
+
+# Prende dai servizi della Regione Emilia-Romagna la città fotografata dall'alto nell'infrarosso, dallo
+# stesso volo dell'ortofoto (RER 2023-24, CC BY 4.0): serve a sapere che cosa è pianta e che cosa no.
+# Salva in `data/regione/infrarosso*`, con fonte, licenza e data. Parte a mano ("Run workflow"), oppure
+# da sola quando in un ramo di lavoro cambia lo script.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, insieme]
+    paths:
+      - "scripts/infrarosso_regione.py"
+      - ".github/workflows/infrarosso-regione.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regione-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  infrarosso:
+    name: La città nell'infrarosso
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: |
+          python3 -m pip install --quiet numpy pillow scipy
+          python3 scripts/infrarosso_regione.py
+
+      - name: Salva nella repo
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/regione/infrarosso* data/regione/vegetazione.json.gz
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: la città nell'infrarosso, dal volo 2023-24 della Regione Emilia-Romagna"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

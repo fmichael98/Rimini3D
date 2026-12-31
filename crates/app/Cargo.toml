@@ -1,0 +1,19 @@
+[package]
+name = "rimini-app"
+description = "Application layer: the exploration session and the ports adapters implement."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+rimini-domain.workspace = true
+glam.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+rimini-domain = { workspace = true, features = ["fixtures"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,17 @@
+{
+  "superficie": "plaster",
+  "id": "painted_plaster_wall",
+  "nome": "Painted Plaster Wall",
+  "autori": [
+    "Amal Kumar"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/painted_plaster_wall",
+  "lato_metri": 2.0,
+  "risoluzione": "1k",
+  "file": {
+    "colore.jpg": 686726,
+    "normale.jpg": 900461,
+    "arm.jpg": 511105
+  }
+}

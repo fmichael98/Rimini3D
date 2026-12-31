@@ -1,0 +1,18 @@
+{
+ "fonte": "Regione Emilia-Romagna, servizi cartografici (geoportale.regione.emilia-romagna.it)",
+ "prodotto": "ortofoto a colori, alla risoluzione del volo",
+ "che cosa": "Porta Montanara e la sua zona: posto e verso della porta, l'aiuola e i lastricati attorno, il capo di via Garibaldi, piazza Mazzini, i bastioni (marciapiedi, alberi, tetti)",
+ "servizio": "https://servizigis.regione.emilia-romagna.it/arcgis/rest/services/public/RER2023_24_RGB/ImageServer",
+ "nome": "public/RER2023_24_RGB",
+ "descrizione": "Ortoimmagini a quattro bande visualizzabili a colori in RGB, con pixel medio di 20 cm. L'acquisizione delle immagini è realizzata in condizioni con limitata fogliazione, minimi residui di neve e inclinazione dei raggi solari non inferiori a 25°; taglio cartografico: 1000x1000metri. Per maggiori info",
+ "diritti": "Regione Emilia-Romagna - DG REII - Settore Innovazione Digitale, Dati, Tecnologia e Polo Archivistico",
+ "cella_m": 0.1999999999929711,
+ "licenza": "dati aperti della Regione Emilia-Romagna: citare la fonte (CC BY 4.0, come dichiarato per i voli della Regione)",
+ "scaricato": "2026-12-30T14:50:31Z",
+ "ovest": 12.563514,
+ "sud": 44.05607647138359,
+ "est": 12.566890295628543,
+ "nord": 44.05851,
+ "colonne": 1873,
+ "righe": 1350
+}

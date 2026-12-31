@@ -1,0 +1,18 @@
+Istantanea di OpenStreetMap per il centro storico di Rimini
+(c) OpenStreetMap contributors, Open Database License (ODbL) 1.0
+https://www.openstreetmap.org/copyright
+
+dati aggiornati al: 2026-12-28T09:11:06Z
+server: https://overpass-api.de/api/interpreter
+richiesta: data/osm/centro-storico.overpassql
+file: data/osm/centro-storico.osm.json.gz (828212 byte, 4864721 da aperto)
+
+nodes: 9779
+ways: 4560
+relations: 76
+buildings: 2026
+building parts: 6
+streets: 1723
+trees: 159
+with height: 1
+with levels: 32

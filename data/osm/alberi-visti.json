@@ -1,0 +1,2038 @@
+{
+ "_nota": "Ciò che degli alberi è stato visto a occhio sull'ortofoto della Regione a 20 cm (data/regione/dettagli/verde-*.jpg) o letto in una fonte scritta, luogo per luogo. Lo legge scripts/alberi_regione.py, che scrive alberi.json. 'togli': cime del modello delle altezze che non sono alberi (entro 3 m dal punto). 'aggiungi': alberi che i modelli non hanno. 'zone': dentro un contorno (o un elemento della mappa) gli alberi nuovi prendono il portamento che una fonte dice per quel luogo. 'misure': lo stesso per alberi e filari della mappa, per elemento. 'guardato': i riquadri passati albero per albero sull'ortofoto a 20 cm; fuori di lì un albero spogliante è tenuto solo in un parco della mappa o lontano dagli edifici. 'correggi': ciò che si è visto di un albero nuovo (il più vicino entro 4 m prende ciò che è scritto).",
+ "togli": [
+  {
+   "lat": 44.057842,
+   "lon": 12.572706,
+   "_perché": "tetto piano di una costruzione che la mappa non ha"
+  },
+  {
+   "lat": 44.057976,
+   "lon": 12.572906,
+   "_perché": "cortile con auto: nessun albero visibile sull'ortofoto 2023-24"
+  },
+  {
+   "lat": 44.057195,
+   "lon": 12.572231,
+   "_perché": "strada e spigolo delle mura: la cima del modello 2008 è il sempreverde accanto, spostato"
+  },
+  {
+   "lat": 44.056718,
+   "lon": 12.571806,
+   "_perché": "tratto di mura e mezzo arancione di cantiere, non alberi"
+  },
+  {
+   "lat": 44.056763,
+   "lon": 12.572094,
+   "_perché": "tratto di mura e mezzo arancione di cantiere, non alberi"
+  },
+  {
+   "lat": 44.055658,
+   "lon": 12.571506,
+   "_perché": "tetti in un cortile"
+  },
+  {
+   "lat": 44.055604,
+   "lon": 12.569931,
+   "_perché": "strada, strisce o autobus: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.055784,
+   "lon": 12.570031,
+   "_perché": "strada, strisce o autobus: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.055937,
+   "lon": 12.570594,
+   "_perché": "strada, strisce o autobus: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.056781,
+   "lon": 12.570406,
+   "_perché": "chiosco e siepe, non un albero"
+  },
+  {
+   "lat": 44.062855,
+   "lon": 12.563756,
+   "_perché": "isola della rotatoria: nessun albero sull'ortofoto"
+  },
+  {
+   "lat": 44.064635,
+   "lon": 12.565506,
+   "_perché": "prato sintetico in un cortile, non una chioma"
+  },
+  {
+   "lat": 44.062541,
+   "lon": 12.563094,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.062424,
+   "lon": 12.563069,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.062406,
+   "lon": 12.563019,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.062478,
+   "lon": 12.562619,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.062442,
+   "lon": 12.562331,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.062397,
+   "lon": 12.562144,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.062343,
+   "lon": 12.562856,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.064455,
+   "lon": 12.562169,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.064455,
+   "lon": 12.562419,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.064419,
+   "lon": 12.562506,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.064365,
+   "lon": 12.562369,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.064401,
+   "lon": 12.562031,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.064266,
+   "lon": 12.562056,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.06423,
+   "lon": 12.563331,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.062361,
+   "lon": 12.564306,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.063682,
+   "lon": 12.565619,
+   "_perché": "parcheggio o strada con auto: nessun albero sull'ortofoto 2023-24 (il modello è del 2008)"
+  },
+  {
+   "lat": 44.060609,
+   "lon": 12.564769,
+   "_perché": "piazza Malatesta rifatta nel 2021: l'albero del modello 2008 non c'è più sull'ortofoto 2023-24"
+  },
+  {
+   "lat": 44.060447,
+   "lon": 12.564356,
+   "_perché": "piazza Malatesta rifatta nel 2021: l'albero del modello 2008 non c'è più sull'ortofoto 2023-24"
+  },
+  {
+   "lat": 44.060259,
+   "lon": 12.564181,
+   "_perché": "piazza Malatesta rifatta nel 2021: l'albero del modello 2008 non c'è più sull'ortofoto 2023-24"
+  },
+  {
+   "lat": 44.060358,
+   "lon": 12.564569,
+   "_perché": "piazza Malatesta rifatta nel 2021: l'albero del modello 2008 non c'è più sull'ortofoto 2023-24"
+  },
+  {
+   "lat": 44.060043,
+   "lon": 12.564269,
+   "_perché": "piazza Malatesta rifatta nel 2021: l'albero del modello 2008 non c'è più sull'ortofoto 2023-24"
+  },
+  {
+   "lat": 44.059531,
+   "lon": 12.564569,
+   "_perché": "piazza Malatesta rifatta nel 2021: l'albero del modello 2008 non c'è più sull'ortofoto 2023-24"
+  },
+  {
+   "lat": 44.060969,
+   "lon": 12.566381,
+   "_perché": "piazza Cavour: nessun albero in piazza (banchi o tende nel modello 2008)"
+  },
+  {
+   "lat": 44.060852,
+   "lon": 12.565994,
+   "_perché": "piazza Cavour: nessun albero in piazza (banchi o tende nel modello 2008)"
+  },
+  {
+   "lat": 44.060807,
+   "lon": 12.566206,
+   "_perché": "piazza Cavour: nessun albero in piazza (banchi o tende nel modello 2008)"
+  },
+  {
+   "lat": 44.060663,
+   "lon": 12.565706,
+   "_perché": "piazza Cavour: nessun albero accanto alla fontana (banchi o tende nel modello 2008)"
+  },
+  {
+   "lat": 44.060681,
+   "lon": 12.565831,
+   "_perché": "piazza Cavour: nessun albero accanto alla fontana (banchi o tende nel modello 2008)"
+  },
+  {
+   "lat": 44.063332,
+   "lon": 12.564169,
+   "_perché": "strisce pedonali all'imbocco di via Bastioni Settentrionali davanti al ponte di Tiberio: nessun albero, né sull'ortofoto 2023-24 a 20 cm né nelle riprese stradali di anthony12 su KartaView, CC BY-SA 4.0; il modello del 2008 vi misura il salto fra l'acqua e la strada"
+  },
+  {
+   "lat": 44.063341,
+   "lon": 12.564231,
+   "_perché": "imbocco di via Bastioni Settentrionali davanti al ponte di Tiberio, accanto al muretto: nessun albero, né sull'ortofoto 2023-24 a 20 cm né nelle riprese stradali di anthony12 su KartaView, CC BY-SA 4.0"
+  },
+  {
+   "lat": 44.063197,
+   "lon": 12.563919,
+   "_perché": "marciapiede sopra il muro della riva, alla curva di via Circonvallazione Occidentale: nessun albero sull'ortofoto 2023-24 (il modello del 2008 vi misura il salto fra il prato in basso e la strada)"
+  },
+  {
+   "lat": 44.063116,
+   "lon": 12.563869,
+   "_perché": "marciapiede sopra il muro della riva, alla curva di via Circonvallazione Occidentale: nessun albero sull'ortofoto 2023-24 (il modello del 2008 vi misura il salto fra il prato in basso e la strada)"
+  },
+  {
+   "lat": 44.06308,
+   "lon": 12.563706,
+   "_perché": "prato sotto la strada, a monte del ponte di Tiberio: sull'ortofoto 2023-24 c'è l'erba, la chioma spoglia accanto è un altro albero"
+  },
+  {
+   "lat": 44.064302,
+   "lon": 12.572669,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.064356,
+   "lon": 12.572444,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.064419,
+   "lon": 12.572319,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.0645,
+   "lon": 12.572156,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.064527,
+   "lon": 12.572056,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.064599,
+   "lon": 12.571931,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.064185,
+   "lon": 12.572969,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.064068,
+   "lon": 12.573119,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.063853,
+   "lon": 12.573531,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.063422,
+   "lon": 12.573531,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.0637,
+   "lon": 12.573856,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.063682,
+   "lon": 12.573944,
+   "_perché": "cima del modello del 2008: il platano è qui accanto, rimesso dove sull'ortofoto si vede il tronco"
+  },
+  {
+   "lat": 44.064051,
+   "lon": 12.572469,
+   "_perché": "due cime dello stesso platano nel modello del 2008"
+  },
+  {
+   "lat": 44.06388,
+   "lon": 12.572844,
+   "_perché": "due cime dello stesso platano nel modello del 2008"
+  },
+  {
+   "lat": 44.063323,
+   "lon": 12.573694,
+   "_perché": "cima del modello del 2008: sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) qui c'è asfalto, un'auto o un tetto, nessun albero"
+  },
+  {
+   "lat": 44.063053,
+   "lon": 12.573094,
+   "_perché": "cima del modello del 2008: sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) qui c'è asfalto, un'auto o un tetto, nessun albero"
+  },
+  {
+   "lat": 44.063152,
+   "lon": 12.571994,
+   "_perché": "cima del modello del 2008: sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) qui c'è asfalto, un'auto o un tetto, nessun albero"
+  },
+  {
+   "lat": 44.063152,
+   "lon": 12.572131,
+   "_perché": "cima del modello del 2008: sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) qui c'è asfalto, un'auto o un tetto, nessun albero"
+  },
+  {
+   "lat": 44.063008,
+   "lon": 12.571944,
+   "_perché": "cima del modello del 2008: sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) qui c'è asfalto, un'auto o un tetto, nessun albero"
+  },
+  {
+   "lat": 44.063583,
+   "lon": 12.572269,
+   "_perché": "cima del modello del 2008: sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) qui c'è asfalto, un'auto o un tetto, nessun albero"
+  },
+  {
+   "lat": 44.065326,
+   "lon": 12.574669,
+   "_perché": "cima del modello del 2008: sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) qui c'è asfalto, un'auto o un tetto, nessun albero"
+  },
+  {
+   "lat": 44.062622,
+   "lon": 12.572281,
+   "_perché": "cima del modello del 2008: sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) qui c'è asfalto, un'auto o un tetto, nessun albero"
+  },
+  {
+   "lat": 44.064184,
+   "lon": 12.573107,
+   "_perché": "cima del modello del 2008: sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) qui c'è asfalto, un'auto o un tetto, nessun albero"
+  },
+  {
+   "lat": 44.064301,
+   "lon": 12.57279,
+   "_perché": "cima del modello del 2008: sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) qui c'è asfalto, un'auto o un tetto, nessun albero"
+  },
+  {
+   "lat": 44.064095,
+   "lon": 12.563219,
+   "_perché": "sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio) qui c'è il camminamento in ombra, non una chioma"
+  },
+  {
+   "lat": 44.059207,
+   "lon": 12.563119,
+   "_perché": "prato del fossato, attorno alle mura di Castel Sismondo: nessuna chioma e nessuna ombra d'albero sull'ortofoto 2023-24 a 20 cm (castel-sismondo) ne' sulle foto di Zairon del 30/4/2022"
+  },
+  {
+   "lat": 44.059252,
+   "lon": 12.563069,
+   "_perché": "prato del fossato, attorno alle mura di Castel Sismondo: nessuna chioma e nessuna ombra d'albero sull'ortofoto 2023-24 a 20 cm (castel-sismondo) ne' sulle foto di Zairon del 30/4/2022"
+  },
+  {
+   "lat": 44.059369,
+   "lon": 12.562919,
+   "_perché": "prato del fossato, attorno alle mura di Castel Sismondo: nessuna chioma e nessuna ombra d'albero sull'ortofoto 2023-24 a 20 cm (castel-sismondo) ne' sulle foto di Zairon del 30/4/2022"
+  },
+  {
+   "lat": 44.059387,
+   "lon": 12.563006,
+   "_perché": "prato del fossato, attorno alle mura di Castel Sismondo: nessuna chioma e nessuna ombra d'albero sull'ortofoto 2023-24 a 20 cm (castel-sismondo) ne' sulle foto di Zairon del 30/4/2022"
+  },
+  {
+   "lat": 44.05963,
+   "lon": 12.562844,
+   "_perché": "prato del fossato, attorno alle mura di Castel Sismondo: nessuna chioma e nessuna ombra d'albero sull'ortofoto 2023-24 a 20 cm (castel-sismondo) ne' sulle foto di Zairon del 30/4/2022"
+  },
+  {
+   "lat": 44.059738,
+   "lon": 12.563119,
+   "_perché": "corte grande di Castel Sismondo: solo prato sull'ortofoto 2023-24 a 20 cm"
+  },
+  {
+   "lat": 44.059971,
+   "lon": 12.563681,
+   "_perché": "prati nuovi davanti alla torre nord del castello: nessun albero sull'ortofoto 2023-24 a 20 cm"
+  },
+  {
+   "lat": 44.060088,
+   "lon": 12.563544,
+   "_perché": "vialetto a nord del castello: nessuna chioma larga sull'ortofoto 2023-24 a 20 cm"
+  },
+  {
+   "lat": 44.059324,
+   "lon": 12.563931,
+   "_perché": "lastricato nudo di piazza Malatesta a sud del castello sull'ortofoto 2023-24 a 20 cm"
+  },
+  {
+   "lat": 44.059405,
+   "lon": 12.564344,
+   "_perché": "attorno all'aiuola rotonda di piazza Malatesta: sull'ortofoto a 20 cm c'e' un albero solo, quello della mappa (node/11047407928)"
+  },
+  {
+   "lat": 44.059369,
+   "lon": 12.564319,
+   "_perché": "attorno all'aiuola rotonda di piazza Malatesta: sull'ortofoto a 20 cm c'e' un albero solo, quello della mappa (node/11047407928)"
+  },
+  {
+   "lat": 44.059297,
+   "lon": 12.564169,
+   "_perché": "attorno all'aiuola rotonda di piazza Malatesta: sull'ortofoto a 20 cm c'e' un albero solo, quello della mappa (node/11047407928)"
+  },
+  {
+   "lat": 44.059243,
+   "lon": 12.564144,
+   "_perché": "attorno all'aiuola rotonda di piazza Malatesta: sull'ortofoto a 20 cm c'e' un albero solo, quello della mappa (node/11047407928)"
+  },
+  {
+   "lat": 44.059225,
+   "lon": 12.564306,
+   "_perché": "attorno all'aiuola rotonda di piazza Malatesta: sull'ortofoto a 20 cm c'e' un albero solo, quello della mappa (node/11047407928)"
+  },
+  {
+   "lat": 44.059234,
+   "lon": 12.564419,
+   "_perché": "attorno all'aiuola rotonda di piazza Malatesta: sull'ortofoto a 20 cm c'e' un albero solo, quello della mappa (node/11047407928)"
+  },
+  {
+   "lat": 44.059908,
+   "lon": 12.562819,
+   "_perché": "prato del fossato, attorno alle mura di Castel Sismondo: nessuna chioma e nessuna ombra d'albero sull'ortofoto 2023-24 a 20 cm (castel-sismondo) ne' sulle foto di Zairon del 30/4/2022"
+  },
+  {
+   "lat": 44.059989,
+   "lon": 12.562806,
+   "_perché": "prato del fossato, attorno alle mura di Castel Sismondo: nessuna chioma e nessuna ombra d'albero sull'ortofoto 2023-24 a 20 cm (castel-sismondo) ne' sulle foto di Zairon del 30/4/2022"
+  },
+  {
+   "lat": 44.060052,
+   "lon": 12.562781,
+   "_perché": "prato del fossato, attorno alle mura di Castel Sismondo: nessuna chioma e nessuna ombra d'albero sull'ortofoto 2023-24 a 20 cm (castel-sismondo) ne' sulle foto di Zairon del 30/4/2022"
+  },
+  {
+   "lat": 44.0598,
+   "lon": 12.563269,
+   "_perché": "lastricato davanti alle mura nord del castello: nessuna chioma sull'ortofoto 2023-24 a 20 cm"
+  },
+  {
+   "lat": 44.059962,
+   "lon": 12.563056,
+   "_perché": "gradoni d'erba a nord-ovest del castello: nessuna chioma sull'ortofoto 2023-24 a 20 cm"
+  },
+  {
+   "lat": 44.060007,
+   "lon": 12.563069,
+   "_perché": "gradoni d'erba a nord-ovest del castello: nessuna chioma sull'ortofoto 2023-24 a 20 cm"
+  }
+ ],
+ "aggiungi": [
+  {
+   "lat": 44.057235,
+   "lon": 12.572827,
+   "_perché": "alberelli sempreverdi in fila nel prato del parco Cervi, visti sull'ortofoto 2023-24 a 20 cm; il modello del 2008 non li ha: altezza non misurata, chioma letta sulla foto (+-1 m), portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.057218,
+   "lon": 12.572754,
+   "_perché": "alberelli sempreverdi in fila nel prato del parco Cervi, visti sull'ortofoto 2023-24 a 20 cm; il modello del 2008 non li ha: altezza non misurata, chioma letta sulla foto (+-1 m), portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.057177,
+   "lon": 12.572707,
+   "_perché": "alberelli sempreverdi in fila nel prato del parco Cervi, visti sull'ortofoto 2023-24 a 20 cm; il modello del 2008 non li ha: altezza non misurata, chioma letta sulla foto (+-1 m), portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.057249,
+   "lon": 12.572917,
+   "_perché": "alberelli sempreverdi in fila nel prato del parco Cervi, visti sull'ortofoto 2023-24 a 20 cm; il modello del 2008 non li ha: altezza non misurata, chioma letta sulla foto (+-1 m), portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.05725,
+   "lon": 12.572995,
+   "_perché": "alberelli sempreverdi in fila nel prato del parco Cervi, visti sull'ortofoto 2023-24 a 20 cm; il modello del 2008 non li ha: altezza non misurata, chioma letta sulla foto (+-1 m), portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.057259,
+   "lon": 12.573086,
+   "_perché": "alberelli sempreverdi in fila nel prato del parco Cervi, visti sull'ortofoto 2023-24 a 20 cm; il modello del 2008 non li ha: altezza non misurata, chioma letta sulla foto (+-1 m), portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.057278,
+   "lon": 12.573161,
+   "_perché": "alberelli sempreverdi in fila nel prato del parco Cervi, visti sull'ortofoto 2023-24 a 20 cm; il modello del 2008 non li ha: altezza non misurata, chioma letta sulla foto (+-1 m), portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.064482,
+   "lon": 12.562819,
+   "height": 10.7,
+   "diameter_crown": 11.6,
+   "_perché": "boschetto di sempreverdi alla testa del ponte di Tiberio verso il Borgo, chiome scure fitte sull'ortofoto 2023-24; il portamento è dedotto dalla sagoma",
+   "_rilievo": "modello 2008",
+   "form": "stone_pine",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064176,
+   "lon": 12.563006,
+   "height": 11.7,
+   "diameter_crown": 8.9,
+   "_perché": "boschetto di sempreverdi alla testa del ponte di Tiberio verso il Borgo, chiome scure fitte sull'ortofoto 2023-24; il portamento è dedotto dalla sagoma",
+   "_rilievo": "modello 2008",
+   "form": "stone_pine",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064194,
+   "lon": 12.563069,
+   "height": 11.4,
+   "diameter_crown": 11.3,
+   "_perché": "boschetto di sempreverdi alla testa del ponte di Tiberio verso il Borgo, chiome scure fitte sull'ortofoto 2023-24; il portamento è dedotto dalla sagoma",
+   "_rilievo": "modello 2008",
+   "form": "stone_pine",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064095,
+   "lon": 12.563469,
+   "height": 7.8,
+   "diameter_crown": 10.5,
+   "_perché": "alberello in foglia accanto alla testa del ponte, visto sull'ortofoto 2023-24",
+   "_rilievo": "modello 2008",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.062526,
+   "lon": 12.563646,
+   "_perché": "alberelli in foglia lungo il marciapiede di via Tiberio/viale verso il ponte, chiome chiare piumose viste sull'ortofoto 2023-24 a 20 cm; i modelli non li hanno: altezza non misurata, specie non riconosciuta",
+   "form": "holm_oak",
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.062359,
+   "lon": 12.563658,
+   "_perché": "alberelli in foglia lungo il marciapiede di via Tiberio/viale verso il ponte, chiome chiare piumose viste sull'ortofoto 2023-24 a 20 cm; i modelli non li hanno: altezza non misurata, specie non riconosciuta",
+   "form": "holm_oak",
+   "diameter_crown": 4.5
+  },
+  {
+   "lat": 44.062278,
+   "lon": 12.563658,
+   "_perché": "alberelli in foglia lungo il marciapiede di via Tiberio/viale verso il ponte, chiome chiare piumose viste sull'ortofoto 2023-24 a 20 cm; i modelli non li hanno: altezza non misurata, specie non riconosciuta",
+   "form": "holm_oak",
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.062237,
+   "lon": 12.563552,
+   "_perché": "alberelli in foglia lungo il marciapiede di via Tiberio/viale verso il ponte, chiome chiare piumose viste sull'ortofoto 2023-24 a 20 cm; i modelli non li hanno: altezza non misurata, specie non riconosciuta",
+   "form": "holm_oak",
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.062224,
+   "lon": 12.563652,
+   "_perché": "alberelli in foglia lungo il marciapiede di via Tiberio/viale verso il ponte, chiome chiare piumose viste sull'ortofoto 2023-24 a 20 cm; i modelli non li hanno: altezza non misurata, specie non riconosciuta",
+   "form": "holm_oak",
+   "diameter_crown": 4.5
+  },
+  {
+   "lat": 44.060668,
+   "lon": 12.564524,
+   "_perché": "alberelli spogli nelle vasche quadrate lungo il lato nord-ovest di piazza Malatesta, visti sull'ortofoto 2023-24 a 20 cm (posizione +-1,5 m); altezza non misurata, specie non riconosciuta",
+   "form": "broadleaf",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.060621,
+   "lon": 12.564483,
+   "_perché": "alberelli spogli nelle vasche quadrate lungo il lato nord-ovest di piazza Malatesta, visti sull'ortofoto 2023-24 a 20 cm (posizione +-1,5 m); altezza non misurata, specie non riconosciuta",
+   "form": "broadleaf",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.06057,
+   "lon": 12.564432,
+   "_perché": "alberelli spogli nelle vasche quadrate lungo il lato nord-ovest di piazza Malatesta, visti sull'ortofoto 2023-24 a 20 cm (posizione +-1,5 m); altezza non misurata, specie non riconosciuta",
+   "form": "broadleaf",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.060518,
+   "lon": 12.564377,
+   "_perché": "alberelli spogli nelle vasche quadrate lungo il lato nord-ovest di piazza Malatesta, visti sull'ortofoto 2023-24 a 20 cm (posizione +-1,5 m); altezza non misurata, specie non riconosciuta",
+   "form": "broadleaf",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.060466,
+   "lon": 12.564327,
+   "_perché": "alberelli spogli nelle vasche quadrate lungo il lato nord-ovest di piazza Malatesta, visti sull'ortofoto 2023-24 a 20 cm (posizione +-1,5 m); altezza non misurata, specie non riconosciuta",
+   "form": "broadleaf",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.060418,
+   "lon": 12.564283,
+   "_perché": "alberelli spogli nelle vasche quadrate lungo il lato nord-ovest di piazza Malatesta, visti sull'ortofoto 2023-24 a 20 cm (posizione +-1,5 m); altezza non misurata, specie non riconosciuta",
+   "form": "broadleaf",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.060368,
+   "lon": 12.564233,
+   "_perché": "alberelli spogli nelle vasche quadrate lungo il lato nord-ovest di piazza Malatesta, visti sull'ortofoto 2023-24 a 20 cm (posizione +-1,5 m); altezza non misurata, specie non riconosciuta",
+   "form": "broadleaf",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.060321,
+   "lon": 12.564191,
+   "_perché": "alberelli spogli nelle vasche quadrate lungo il lato nord-ovest di piazza Malatesta, visti sull'ortofoto 2023-24 a 20 cm (posizione +-1,5 m); altezza non misurata, specie non riconosciuta",
+   "form": "broadleaf",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.060279,
+   "lon": 12.564138,
+   "_perché": "alberelli spogli nelle vasche quadrate lungo il lato nord-ovest di piazza Malatesta, visti sull'ortofoto 2023-24 a 20 cm (posizione +-1,5 m); altezza non misurata, specie non riconosciuta",
+   "form": "broadleaf",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.061306,
+   "lon": 12.564947,
+   "_perché": "sempreverdi in un cortile dietro i palazzi di piazza Cavour, visti sull'ortofoto 2023-24 a 20 cm; altezza non misurata, specie non riconosciuta",
+   "form": "holm_oak",
+   "diameter_crown": 4.0
+  },
+  {
+   "lat": 44.061356,
+   "lon": 12.565026,
+   "_perché": "sempreverdi in un cortile dietro i palazzi di piazza Cavour, visti sull'ortofoto 2023-24 a 20 cm; altezza non misurata, specie non riconosciuta",
+   "form": "holm_oak",
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.061363,
+   "lon": 12.564901,
+   "_perché": "sempreverdi in un cortile dietro i palazzi di piazza Cavour, visti sull'ortofoto 2023-24 a 20 cm; altezza non misurata, specie non riconosciuta",
+   "form": "holm_oak",
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.063869,
+   "lon": 12.565746,
+   "height": 12.0,
+   "diameter_crown": 11.0,
+   "_perché": "grande conifera a rami larghi nel cortile dietro i capannoni di via Bastioni Settentrionali, vista sull'ortofoto 2023-24 a 20 cm (due chiome che si toccano); altezza dal modello del 2008 (+-2 m), piede stimato sotto la chioma (+-2 m), specie non riconosciuta",
+   "form": "conifer",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.063815,
+   "lon": 12.565796,
+   "height": 12.7,
+   "diameter_crown": 10.0,
+   "_perché": "grande conifera a rami larghi nel cortile dietro i capannoni di via Bastioni Settentrionali, vista sull'ortofoto 2023-24 a 20 cm (due chiome che si toccano); altezza dal modello del 2008 (+-2 m), piede stimato sotto la chioma (+-2 m), specie non riconosciuta",
+   "form": "conifer",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064626,
+   "lon": 12.57194,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.06459,
+   "lon": 12.572021,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.064554,
+   "lon": 12.572102,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.064486,
+   "lon": 12.572252,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.06445,
+   "lon": 12.572334,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.064419,
+   "lon": 12.572409,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.064382,
+   "lon": 12.572477,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.064346,
+   "lon": 12.572559,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.064279,
+   "lon": 12.572709,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.064216,
+   "lon": 12.57284,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.064144,
+   "lon": 12.573002,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 10.5,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.064067,
+   "lon": 12.573171,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 10.5,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.063986,
+   "lon": 12.573365,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 10.5,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.063765,
+   "lon": 12.573871,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 10.5,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.063716,
+   "lon": 12.573978,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 10.5,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.063463,
+   "lon": 12.573546,
+   "_perché": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)",
+   "form": "plane",
+   "diameter_crown": 11,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.062801,
+   "lon": 12.57199,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 7.5,
+   "leaf_cycle": "evergreen",
+   "height": 10.9
+  },
+  {
+   "lat": 44.062828,
+   "lon": 12.57249,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 7,
+   "leaf_cycle": "evergreen",
+   "height": 5.8
+  },
+  {
+   "lat": 44.062792,
+   "lon": 12.572615,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 6.5,
+   "leaf_cycle": "evergreen",
+   "height": 11.8
+  },
+  {
+   "lat": 44.063954,
+   "lon": 12.572565,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 6.5,
+   "leaf_cycle": "evergreen",
+   "height": 8.8
+  },
+  {
+   "lat": 44.063878,
+   "lon": 12.572521,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 6,
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.063927,
+   "lon": 12.57269,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 5,
+   "leaf_cycle": "evergreen",
+   "height": 5.3
+  },
+  {
+   "lat": 44.063738,
+   "lon": 12.57289,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 4.5,
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064054,
+   "lon": 12.572102,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 3.5,
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.062733,
+   "lon": 12.572077,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 7,
+   "leaf_cycle": "evergreen",
+   "height": 10.9
+  },
+  {
+   "lat": 44.065239,
+   "lon": 12.57404,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 7.5,
+   "leaf_cycle": "evergreen",
+   "height": 6.1
+  },
+  {
+   "lat": 44.065086,
+   "lon": 12.574571,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 7.5,
+   "leaf_cycle": "evergreen",
+   "height": 12.1
+  },
+  {
+   "lat": 44.065027,
+   "lon": 12.574453,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 8,
+   "leaf_cycle": "evergreen",
+   "height": 10.9
+  },
+  {
+   "lat": 44.065009,
+   "lon": 12.574359,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 10,
+   "leaf_cycle": "evergreen",
+   "height": 14.2
+  },
+  {
+   "lat": 44.065275,
+   "lon": 12.57514,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 8.5,
+   "leaf_cycle": "evergreen",
+   "height": 11.1
+  },
+  {
+   "lat": 44.065405,
+   "lon": 12.575153,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; portamento tondo scuro non riconosciuto",
+   "form": "holm_oak",
+   "diameter_crown": 8,
+   "leaf_cycle": "evergreen",
+   "height": 6.1
+  },
+  {
+   "lat": 44.063301,
+   "lon": 12.572684,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; chioma grigio-verde: conifera, dedotta dal colore",
+   "form": "conifer",
+   "diameter_crown": 7.5,
+   "leaf_cycle": "evergreen",
+   "height": 14.6
+  },
+  {
+   "lat": 44.063734,
+   "lon": 12.572446,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; chioma grigio-verde: conifera, dedotta dal colore",
+   "form": "conifer",
+   "diameter_crown": 8,
+   "leaf_cycle": "evergreen",
+   "height": 13.6
+  },
+  {
+   "lat": 44.063607,
+   "lon": 12.572696,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; chioma grigio-verde: conifera, dedotta dal colore",
+   "form": "conifer",
+   "diameter_crown": 8,
+   "leaf_cycle": "evergreen",
+   "height": 13.0
+  },
+  {
+   "lat": 44.065081,
+   "lon": 12.574709,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; ombrello largo e granuloso: pino domestico, dedotto dalla sagoma",
+   "form": "stone_pine",
+   "diameter_crown": 10.5,
+   "leaf_cycle": "evergreen",
+   "height": 10.6
+  },
+  {
+   "lat": 44.065252,
+   "lon": 12.575678,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; ombrello largo e granuloso: pino domestico, dedotto dalla sagoma",
+   "form": "stone_pine",
+   "diameter_crown": 17,
+   "leaf_cycle": "evergreen",
+   "height": 18.1
+  },
+  {
+   "lat": 44.065387,
+   "lon": 12.57564,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; ombrello largo e granuloso: pino domestico, dedotto dalla sagoma",
+   "form": "stone_pine",
+   "diameter_crown": 11,
+   "leaf_cycle": "evergreen",
+   "height": 16.2
+  },
+  {
+   "lat": 44.065387,
+   "lon": 12.575778,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; ombrello largo e granuloso: pino domestico, dedotto dalla sagoma",
+   "form": "stone_pine",
+   "diameter_crown": 10,
+   "leaf_cycle": "evergreen",
+   "height": 15.1
+  },
+  {
+   "lat": 44.06518,
+   "lon": 12.575765,
+   "_perché": "sempreverde visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione) nei giardini attorno alla stazione; chioma letta sulla foto (±1 m), altezza dal modello delle superfici dove c'è; ombrello largo e granuloso: pino domestico, dedotto dalla sagoma",
+   "form": "stone_pine",
+   "diameter_crown": 9,
+   "leaf_cycle": "evergreen",
+   "height": 13.2
+  },
+  {
+   "lat": 44.06418,
+   "lon": 12.565839,
+   "_perché": "pino domestico: aghi e portamento si vedono nella ripresa 4 di anthony12 su KartaView (CC BY-SA 4.0); posto e chioma dall'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio) (±0,5 m). Altezza stimata (il modello del 2008 dava 8,4 m)",
+   "form": "stone_pine",
+   "diameter_crown": 11.0,
+   "leaf_cycle": "evergreen",
+   "height": 10.0,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064265,
+   "lon": 12.566064,
+   "_perché": "pino del filare lungo il fiume, visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio); altezza dal modello del 2008",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.4,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064324,
+   "lon": 12.566133,
+   "_perché": "pino del filare lungo il fiume, visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio); altezza dal modello del 2008",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.4,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064354,
+   "lon": 12.56624,
+   "_perché": "STIMA: filare di pini della mappa fuori dal riquadro a 20 cm, uno ogni 10 m; altezza e chioma dal modello del 2008",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.4,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064405,
+   "lon": 12.566352,
+   "_perché": "STIMA: filare di pini della mappa fuori dal riquadro a 20 cm, uno ogni 10 m; altezza e chioma dal modello del 2008",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.4,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064456,
+   "lon": 12.566465,
+   "_perché": "STIMA: filare di pini della mappa fuori dal riquadro a 20 cm, uno ogni 10 m; altezza e chioma dal modello del 2008",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.4,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064507,
+   "lon": 12.566577,
+   "_perché": "STIMA: filare di pini della mappa fuori dal riquadro a 20 cm, uno ogni 10 m; altezza e chioma dal modello del 2008",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.4,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064553,
+   "lon": 12.566677,
+   "_perché": "STIMA: filare di pini della mappa fuori dal riquadro a 20 cm, uno ogni 10 m; altezza e chioma dal modello del 2008",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.4,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.063941,
+   "lon": 12.563477,
+   "_perché": "grande pino domestico subito dietro il muro della riva, alla testa del ponte verso il Borgo, lato monte (Terragio67, «Rimini - Ponte di Tiberio e centro storico - 2024-09-28 20-34-19 001.jpg», Wikimedia Commons, CC BY-SA 4.0): è la chioma accanto al ponte sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio) (±0,5 m). Altezza non misurata: nel 2008 era alto 4-5 m",
+   "form": "stone_pine",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "evergreen",
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064013,
+   "lon": 12.563414,
+   "_perché": "chioma in foglia dietro il pino grande, vista sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio); portamento dedotto; altezza dal modello del 2008",
+   "form": "stone_pine",
+   "diameter_crown": 7.0,
+   "leaf_cycle": "evergreen",
+   "height": 8.4,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064072,
+   "lon": 12.563127,
+   "_perché": "il cedro «più indietro» di Terragio67, «Rimini - Ponte di Tiberio e centro storico - 2024-09-28 20-34-19 001.jpg», Wikimedia Commons, CC BY-SA 4.0: DEDOTTO, è la sola chioma liscia e grigia del gruppo sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio)",
+   "form": "conifer",
+   "diameter_crown": 7.5,
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.063936,
+   "lon": 12.563764,
+   "_perché": "albero verde chiaro sulla riva a valle della testa del ponte, visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio); specie e altezza ignote",
+   "form": "broadleaf",
+   "diameter_crown": 10.0,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.0646,
+   "lon": 12.556606,
+   "_perché": "Viale San Gottardo, primo dei tre pini davanti al palazzo a L: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "stone_pine",
+   "diameter_crown": 8.0
+  },
+  {
+   "lat": 44.064685,
+   "lon": 12.556698,
+   "_perché": "Viale San Gottardo, terzo dei tre pini davanti al palazzo a L: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "stone_pine",
+   "diameter_crown": 9.5
+  },
+  {
+   "lat": 44.064339,
+   "lon": 12.556301,
+   "_perché": "Viale San Gottardo, boschetto sempreverde fitto in testa al viale, a ovest (un albero ogni 5-6 m: quanti siano è una stima): visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 6.5
+  },
+  {
+   "lat": 44.064382,
+   "lon": 12.556337,
+   "_perché": "Viale San Gottardo, boschetto sempreverde fitto in testa al viale, a ovest (un albero ogni 5-6 m: quanti siano è una stima): visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 6.5
+  },
+  {
+   "lat": 44.064421,
+   "lon": 12.556392,
+   "_perché": "Viale San Gottardo, boschetto sempreverde fitto in testa al viale, a ovest (un albero ogni 5-6 m: quanti siano è una stima): visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 6.5
+  },
+  {
+   "lat": 44.064465,
+   "lon": 12.556425,
+   "_perché": "Viale San Gottardo, boschetto sempreverde fitto in testa al viale, a ovest (un albero ogni 5-6 m: quanti siano è una stima): visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 6.5
+  },
+  {
+   "lat": 44.064479,
+   "lon": 12.556491,
+   "_perché": "Viale San Gottardo, boschetto sempreverde fitto in testa al viale, a ovest (un albero ogni 5-6 m: quanti siano è una stima): visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 5.5
+  },
+  {
+   "lat": 44.064437,
+   "lon": 12.556494,
+   "_perché": "Viale San Gottardo, boschetto sempreverde fitto in testa al viale, a ovest (un albero ogni 5-6 m: quanti siano è una stima): visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 6
+  },
+  {
+   "lat": 44.064402,
+   "lon": 12.556449,
+   "_perché": "Viale San Gottardo, boschetto sempreverde fitto in testa al viale, a ovest (un albero ogni 5-6 m: quanti siano è una stima): visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 6
+  },
+  {
+   "lat": 44.064368,
+   "lon": 12.556392,
+   "_perché": "Viale San Gottardo, boschetto sempreverde fitto in testa al viale, a ovest (un albero ogni 5-6 m: quanti siano è una stima): visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 6
+  },
+  {
+   "lat": 44.064327,
+   "lon": 12.556355,
+   "_perché": "Viale San Gottardo, boschetto sempreverde fitto in testa al viale, a ovest (un albero ogni 5-6 m: quanti siano è una stima): visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 5.5
+  },
+  {
+   "lat": 44.065309,
+   "lon": 12.556975,
+   "_perché": "Viale San Gottardo, alberello nel giardino del 19, verso viale Tredici Aviatori: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.065333,
+   "lon": 12.556929,
+   "_perché": "Viale San Gottardo, conifera dalla chioma grigio-azzurra nel giardino del 19: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "conifer",
+   "diameter_crown": 5.5
+  },
+  {
+   "lat": 44.065446,
+   "lon": 12.557089,
+   "_perché": "Viale San Gottardo, conifera dalla chioma grigio-azzurra fra il 19 e il 13: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "conifer",
+   "diameter_crown": 6.0
+  },
+  {
+   "lat": 44.065354,
+   "lon": 12.556793,
+   "_perché": "Viale San Gottardo, grande sempreverde dietro il 19, su viale Tredici Aviatori: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 8.5
+  },
+  {
+   "lat": 44.065637,
+   "lon": 12.5572,
+   "_perché": "Viale San Gottardo, alberello che sporge sul viale dal giardino dell'11: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 2.6
+  },
+  {
+   "lat": 44.065782,
+   "lon": 12.557244,
+   "_perché": "Viale San Gottardo, alberello fra il 9 e l'11: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 2.8
+  },
+  {
+   "lat": 44.065942,
+   "lon": 12.557333,
+   "_perché": "Viale San Gottardo, albero spoglio nel giardino del 9, all'angolo con viale Cenci: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "broadleaf",
+   "diameter_crown": 4.0
+  },
+  {
+   "lat": 44.066087,
+   "lon": 12.557323,
+   "_perché": "Viale San Gottardo, grande chioma grigio-verde all'angolo del 7 con viale Cenci: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "broadleaf",
+   "diameter_crown": 8.5
+  },
+  {
+   "lat": 44.066085,
+   "lon": 12.557428,
+   "_perché": "Viale San Gottardo, sempreverde sul fronte del 7: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 4.2
+  },
+  {
+   "lat": 44.066118,
+   "lon": 12.557447,
+   "_perché": "Viale San Gottardo, sempreverde sul fronte del 7: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 4.2
+  },
+  {
+   "lat": 44.066157,
+   "lon": 12.55747,
+   "_perché": "Viale San Gottardo, sempreverde sul fronte del 7: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 3.4
+  },
+  {
+   "lat": 44.06622,
+   "lon": 12.557521,
+   "_perché": "Viale San Gottardo, grande sempreverde sul fronte del 7, sporge sul viale: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 8.8
+  },
+  {
+   "lat": 44.066593,
+   "lon": 12.55769,
+   "_perché": "Viale San Gottardo, alberello nell'aiuola dell'1m: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 3.4
+  },
+  {
+   "lat": 44.066706,
+   "lon": 12.557589,
+   "_perché": "Viale San Gottardo, sempreverde fra l'1m e l'1: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 3.2
+  },
+  {
+   "lat": 44.066705,
+   "lon": 12.557634,
+   "_perché": "Viale San Gottardo, sempreverde fra l'1m e l'1: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.066694,
+   "lon": 12.557692,
+   "_perché": "Viale San Gottardo, sempreverde fra l'1m e l'1: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.066491,
+   "lon": 12.557788,
+   "_perché": "Viale San Gottardo, grande sempreverde nel giardino del 2, sporge sul viale: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 7.3
+  },
+  {
+   "lat": 44.066564,
+   "lon": 12.557865,
+   "_perché": "Viale San Gottardo, sempreverde nel giardino del 2: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.066599,
+   "lon": 12.557923,
+   "_perché": "Viale San Gottardo, sempreverde nel giardino del 2: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 5.5
+  },
+  {
+   "lat": 44.06656,
+   "lon": 12.558013,
+   "_perché": "Viale San Gottardo, sempreverde nel giardino del 2: visto sull'ortofoto 2023-24 a 20 cm, vivo sull'infrarosso; altezza non scritta (la dirà il laser), chioma ±1 m, specie dedotta dalla sagoma e dal colore",
+   "form": "holm_oak",
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.063157,
+   "lon": 12.562333,
+   "_perché": "spogliante alto e snello lungo il vialetto del parco, specie non riconosciuta; ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "broadleaf",
+   "diameter_crown": 6.0,
+   "leaf_cycle": "deciduous",
+   "height": 12.0
+  },
+  {
+   "lat": 44.063101,
+   "lon": 12.562342,
+   "_perché": "spogliante alto e snello lungo il vialetto del parco, specie non riconosciuta; ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "broadleaf",
+   "diameter_crown": 6.5,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.062932,
+   "lon": 12.562377,
+   "_perché": "spogliante alto e snello lungo il vialetto del parco, specie non riconosciuta; ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "broadleaf",
+   "diameter_crown": 8.0,
+   "leaf_cycle": "deciduous",
+   "height": 15.0
+  },
+  {
+   "lat": 44.06295,
+   "lon": 12.562633,
+   "_perché": "spogliante alto e snello lungo il vialetto del parco, specie non riconosciuta; ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "broadleaf",
+   "diameter_crown": 6.5,
+   "leaf_cycle": "deciduous",
+   "height": 12.5
+  },
+  {
+   "lat": 44.062948,
+   "lon": 12.561955,
+   "_perché": "spogliante dal tronco e dai rami bianchi (pioppo bianco? non riconosciuto), chioma larga e rada; l'ombra è tagliata: altezza STIMA; ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "broadleaf",
+   "diameter_crown": 14.0,
+   "leaf_cycle": "deciduous",
+   "height": 14.0
+  },
+  {
+   "lat": 44.06276,
+   "lon": 12.562421,
+   "_perché": "sempreverde a chioma stretta, ombra a punta: conifera, specie non riconosciuta; ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "conifer",
+   "diameter_crown": 6.0,
+   "leaf_cycle": "evergreen",
+   "height": 16.0
+  },
+  {
+   "lat": 44.062783,
+   "lon": 12.562714,
+   "_perché": "sempreverde a chioma tonda e larga, specie non riconosciuta; ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "holm_oak",
+   "diameter_crown": 10.0,
+   "leaf_cycle": "evergreen",
+   "height": 11.0
+  },
+  {
+   "lat": 44.062715,
+   "lon": 12.562033,
+   "_perché": "sempreverde a chioma tonda, specie non riconosciuta; ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "holm_oak",
+   "diameter_crown": 6.5,
+   "leaf_cycle": "evergreen",
+   "height": 12.0
+  },
+  {
+   "lat": 44.063842,
+   "lon": 12.561927,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.06388,
+   "lon": 12.56202,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 7.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.063891,
+   "lon": 12.562102,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 7.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.063921,
+   "lon": 12.562208,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 7.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.063944,
+   "lon": 12.562307,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 7.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.063998,
+   "lon": 12.562352,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.064043,
+   "lon": 12.562421,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.064083,
+   "lon": 12.562496,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.064131,
+   "lon": 12.562564,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.060198,
+   "lon": 12.564103,
+   "_perché": "albero alto e spoglio in una vasca quadrata di piazza Malatesta, accanto alla vasca d'acqua: chioma di circa 9 m sull'ortofoto 2023-24 a 20 cm (+-1 m), tronco grosso in una fotografia dell'autore (13); altezza STIMATA da quella foto",
+   "form": "broadleaf",
+   "diameter_crown": 9.0,
+   "height": 15.0
+  },
+  {
+   "lat": 44.056903,
+   "lon": 12.564524,
+   "_perché": "San Gaudenzo, giardino di piazza Mazzini: chioma bruna con le foglie secche ancora attaccate sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), chioma a fiamma larga e verde nella fotografia di settembre dell'autore: carpino piramidale (DEDOTTO). Posto ±1 m; altezza dalla fotografia (8 m ±1)",
+   "form": "poplar",
+   "leaf_cycle": "deciduous",
+   "height": 8.0,
+   "diameter_crown": 4.2
+  },
+  {
+   "lat": 44.056882,
+   "lon": 12.564159,
+   "_perché": "San Gaudenzo, davanti al fronte e nel giardino di piazza Mazzini: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara) (volo d'inverno), posto ±1 m; altezza dalla fotografia dell'autore (9-10 m ±1); specie non riconosciuta, portamento dalla sagoma",
+   "form": "cypress",
+   "leaf_cycle": "evergreen",
+   "height": 9.0,
+   "diameter_crown": 3.2
+  },
+  {
+   "lat": 44.056853,
+   "lon": 12.564201,
+   "_perché": "San Gaudenzo, davanti al fronte e nel giardino di piazza Mazzini: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara) (volo d'inverno), posto ±1 m; altezza dalla fotografia dell'autore (9-10 m ±1); specie non riconosciuta, portamento dalla sagoma",
+   "form": "cypress",
+   "leaf_cycle": "evergreen",
+   "height": 9.5,
+   "diameter_crown": 3.5
+  },
+  {
+   "lat": 44.056823,
+   "lon": 12.564241,
+   "_perché": "San Gaudenzo, davanti al fronte e nel giardino di piazza Mazzini: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara) (volo d'inverno), posto ±1 m; altezza STIMATA; specie non riconosciuta, portamento dalla sagoma",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 4.0
+  },
+  {
+   "lat": 44.056762,
+   "lon": 12.5643,
+   "_perché": "San Gaudenzo, davanti al fronte e nel giardino di piazza Mazzini: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara) (volo d'inverno), posto ±1 m; altezza STIMATA; specie non riconosciuta, portamento dalla sagoma",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 4.0,
+   "diameter_crown": 2.6
+  },
+  {
+   "lat": 44.056735,
+   "lon": 12.564318,
+   "_perché": "San Gaudenzo, davanti al fronte e nel giardino di piazza Mazzini: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara) (volo d'inverno), posto ±1 m; altezza STIMATA; specie non riconosciuta, portamento dalla sagoma",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 4.0,
+   "diameter_crown": 3.0
+  },
+  {
+   "lat": 44.057013,
+   "lon": 12.564297,
+   "_perché": "piazza Mazzini, chioma spoglia bruno-viola accanto alle case, ortofoto 2023-24 della Regione a 20 cm (porta-montanara): posto ±1 m; altezza STIMATA; specie non riconosciuta",
+   "leaf_cycle": "deciduous",
+   "height": 7.0,
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.058402,
+   "lon": 12.563807,
+   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.05833,
+   "lon": 12.56385,
+   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.058225,
+   "lon": 12.563956,
+   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.5
+  },
+  {
+   "lat": 44.058221,
+   "lon": 12.56404,
+   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.058249,
+   "lon": 12.563906,
+   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 4.0
+  },
+  {
+   "lat": 44.057668,
+   "lon": 12.564586,
+   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.5,
+   "form": "holm_oak"
+  },
+  {
+   "lat": 44.057821,
+   "lon": 12.564382,
+   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.0,
+   "form": "holm_oak"
+  },
+  {
+   "lat": 44.057872,
+   "lon": 12.564342,
+   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
+   "leaf_cycle": "evergreen",
+   "height": 5.0,
+   "diameter_crown": 3.6,
+   "form": "holm_oak"
+  },
+  {
+   "lat": 44.058033,
+   "lon": 12.564289,
+   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma spoglia sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
+   "leaf_cycle": "deciduous",
+   "height": 6.0,
+   "diameter_crown": 5.0
+  }
+ ],
+ "zone": [
+  {
+   "nome": "parco Cervi: i sempreverdi a chioma larga sono pini domestici",
+   "elemento": "way/37281210",
+   "solo": "evergreen",
+   "non": "cypress",
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032"
+  },
+  {
+   "nome": "piazza Ferrari: i sempreverdi a chioma tonda sono lecci",
+   "elemento": "way/26610614",
+   "solo": "evergreen",
+   "non": "conifer",
+   "form": "holm_oak",
+   "species": "Quercus ilex",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, censimento IBC (M. E. Tosi, 2014): piazza Ferrari ha «alberatura di lecci, giovani cedri e un filare di kaki», un platano e un grande cedro del Libano — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197029. Quale chioma sia un cedro non si distingue: tutti i sempreverdi sono messi lecci tranne il più alto"
+  }
+ ],
+ "misure": {
+  "way/1551529231": {
+   "genus": "Tilia",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032; che questi filari siano quelli di tigli è dedotto: sono i soli filari spoglianti del parco"
+  },
+  "way/1551529232": {
+   "genus": "Tilia",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032; che questi filari siano quelli di tigli è dedotto: sono i soli filari spoglianti del parco"
+  },
+  "way/1551529234": {
+   "genus": "Tilia",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032; che questi filari siano quelli di tigli è dedotto: sono i soli filari spoglianti del parco"
+  },
+  "way/1551529235": {
+   "genus": "Tilia",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032; che questi filari siano quelli di tigli è dedotto: sono i soli filari spoglianti del parco"
+  },
+  "way/1551529228": {
+   "genus": "Tilia",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032; che questi filari siano quelli di tigli è dedotto: sono i soli filari spoglianti del parco"
+  },
+  "way/1551529229": {
+   "genus": "Tilia",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032; che questi filari siano quelli di tigli è dedotto: sono i soli filari spoglianti del parco"
+  },
+  "way/1551529230": {
+   "genus": "Tilia",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032; che questi filari siano quelli di tigli è dedotto: sono i soli filari spoglianti del parco"
+  },
+  "way/1116943556": {
+   "genus": "Tilia",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032; che questi filari siano quelli di tigli è dedotto: sono i soli filari spoglianti del parco"
+  },
+  "way/1511188527": {
+   "species": "Pinus pinea",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032; la mappa li dice aghifogli (leaf_type=needleleaved)"
+  },
+  "way/1511188528": {
+   "species": "Pinus pinea",
+   "_fonte": "Regione Emilia-Romagna, catalogo del patrimonio culturale, scheda «Parco Giovanni Paolo II e altre aree verdi lungo l'Ausa» (M. E. Tosi, 2014): al parco Cervi «pini domestici, cipressi, tamerici, filari di tigli» e un bagolaro presso le mura — https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197032; la mappa li dice aghifogli (leaf_type=needleleaved)"
+  },
+  "way/1474332099": {
+   "form": "stone_pine",
+   "_fonte": "dedotto: la mappa dice aghifoglie (leaf_type=needleleaved) e l'ortofoto 2023-24 a 20 cm mostra chiome larghe e tonde in foglia; specie da verificare"
+  },
+  "node/11047407932": {
+   "diameter_crown": 25,
+   "_fonte": "chioma spoglia misurata sull'ortofoto 2023-24 a 20 cm (verde-cavour): circa 27 m da est a ovest e 25 da nord a sud, +-2 m. Specie, altezza e giro del tronco sono della mappa"
+  },
+  "way/1120616069": {
+   "trees": "listed",
+   "_fonte": "il primo tratto è guardato sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): i pini non stanno uno ogni 8 m, i loro posti sono nell'elenco"
+  },
+  "node/14138806575": {
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "diameter_crown": 6.0,
+   "_fonte": "visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): sempreverde tondo e scuro. Che sia un leccio è dedotto; chioma ±1 m, altezza stimata"
+  },
+  "node/14138806600": {
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "diameter_crown": 6.0,
+   "_fonte": "visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): sempreverde tondo e scuro. Che sia un leccio è dedotto; chioma ±1 m, altezza stimata"
+  },
+  "node/14138864003": {
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "diameter_crown": 6.0,
+   "_fonte": "visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): sempreverde tondo e scuro. Che sia un leccio è dedotto; chioma ±1 m, altezza stimata"
+  },
+  "node/14138864038": {
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "diameter_crown": 6.0,
+   "_fonte": "visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): sempreverde tondo e scuro. Che sia un leccio è dedotto; chioma ±1 m, altezza stimata"
+  },
+  "node/14197127710": {
+   "genus": "Platanus",
+   "height": 14.0,
+   "diameter_crown": 10.5,
+   "_fonte": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)"
+  },
+  "node/14197127711": {
+   "genus": "Platanus",
+   "height": 14.0,
+   "diameter_crown": 10.5,
+   "_fonte": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)"
+  },
+  "node/14197127712": {
+   "genus": "Platanus",
+   "height": 14.0,
+   "diameter_crown": 10.5,
+   "_fonte": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)"
+  },
+  "node/14197127713": {
+   "genus": "Platanus",
+   "height": 14.0,
+   "diameter_crown": 10.5,
+   "_fonte": "platano adulto, spoglio sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): posto letto sulla buca bruna o sul capo dell'ombra del tronco (±1 m). Platani: scheda IBC 2014 della Regione (doppio filare di platani molto vecchi) e foto libere del piazzale (Cicciotto 2011, Aktron 2024). Altezza 14 m dall'ombra di quello accanto all'aiuola a sud (21 m, sole a 34°), chioma stimata dai rami (±2 m)"
+  },
+  "way/1465021999": {
+   "count": 5,
+   "height": 7.5,
+   "diameter_crown": 5.0,
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "_fonte": "visto sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione): sempreverde tondo e scuro. Che sia un leccio è dedotto; cinque chiome contate, altezza dall'ombra (11 m, sole a 34°: ±1 m)"
+  },
+  "way/1551529211": {
+   "form": "broadleaf",
+   "leaf_cycle": "deciduous",
+   "_fonte": "ortofoto 2023-24 della Regione (CC BY 4.0): lungo questa linea il bosco del parco è quasi tutto di chiome grigie e spoglie; pochi i sempreverdi, che l'elenco ha uno per uno. Specie non riconosciute"
+  },
+  "node/13820099064": {
+   "form": "poplar",
+   "leaf_cycle": "deciduous",
+   "height": 8.0,
+   "diameter_crown": 4.5,
+   "_fonte": "San Gaudenzo, giardino di piazza Mazzini: chioma bruna con le foglie secche ancora attaccate sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), chioma a fiamma larga e verde nella fotografia di settembre dell'autore: carpino piramidale (DEDOTTO). Posto ±1 m; altezza dalla fotografia (8 m ±1)"
+  },
+  "node/13820099065": {
+   "form": "poplar",
+   "leaf_cycle": "deciduous",
+   "height": 8.0,
+   "diameter_crown": 4.0,
+   "_fonte": "San Gaudenzo, giardino di piazza Mazzini: chioma bruna con le foglie secche ancora attaccate sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), chioma a fiamma larga e verde nella fotografia di settembre dell'autore: carpino piramidale (DEDOTTO). Posto ±1 m; altezza dalla fotografia (8 m ±1)"
+  },
+  "node/13820099066": {
+   "form": "poplar",
+   "leaf_cycle": "deciduous",
+   "height": 7.0,
+   "diameter_crown": 5.0,
+   "_fonte": "San Gaudenzo, giardino di piazza Mazzini: chioma bruna con le foglie secche ancora attaccate sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), chioma a fiamma larga e verde nella fotografia di settembre dell'autore: carpino piramidale (DEDOTTO). Posto ±1 m; altezza dalla fotografia (7 m ±1)"
+  },
+  "node/13820099058": {
+   "form": "poplar",
+   "leaf_cycle": "deciduous",
+   "height": 7.0,
+   "diameter_crown": 4.5,
+   "_fonte": "San Gaudenzo, giardino di piazza Mazzini: chioma bruna con le foglie secche ancora attaccate sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), chioma a fiamma larga e verde nella fotografia di settembre dell'autore: carpino piramidale (DEDOTTO). Posto ±1 m; altezza STIMATA come le vicine"
+  },
+  "node/13820099059": {
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.0,
+   "_fonte": "San Gaudenzo, giardino di piazza Mazzini: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara) (volo d'inverno); altezza dalla fotografia dell'autore (4-6 m ±1); specie non riconosciuta"
+  },
+  "node/13820099060": {
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 4.5,
+   "diameter_crown": 4.5,
+   "_fonte": "San Gaudenzo, giardino di piazza Mazzini: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara) (volo d'inverno); altezza dalla fotografia dell'autore (4-6 m ±1); specie non riconosciuta"
+  },
+  "node/13820099061": {
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 4.5,
+   "diameter_crown": 4.0,
+   "_fonte": "San Gaudenzo, giardino di piazza Mazzini: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara) (volo d'inverno); altezza dalla fotografia dell'autore (4-6 m ±1); specie non riconosciuta"
+  },
+  "node/13820099062": {
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 4.5,
+   "diameter_crown": 3.5,
+   "_fonte": "San Gaudenzo, giardino di piazza Mazzini: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara) (volo d'inverno); altezza dalla fotografia dell'autore (4-6 m ±1); specie non riconosciuta"
+  },
+  "node/13820099063": {
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 4.5,
+   "diameter_crown": 4.0,
+   "_fonte": "San Gaudenzo, giardino di piazza Mazzini: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara) (volo d'inverno); altezza dalla fotografia dell'autore (4-6 m ±1); specie non riconosciuta"
+  }
+ },
+ "guardato": [
+  {
+   "nome": "attorno all'Arco d'Augusto (ortofoto verde-arco)",
+   "sud": 44.055365,
+   "ovest": 12.569015,
+   "nord": 44.058429,
+   "est": 12.573265
+  },
+  {
+   "nome": "attorno al ponte di Tiberio (ortofoto verde-tiberio)",
+   "sud": 44.061845,
+   "ovest": 12.561889,
+   "nord": 44.06491,
+   "est": 12.56614
+  },
+  {
+   "nome": "attorno a piazza Cavour (ortofoto verde-cavour)",
+   "sud": 44.059186,
+   "ovest": 12.563827,
+   "nord": 44.062251,
+   "est": 12.568077
+  },
+  {
+   "nome": "attorno alla stazione (ortofoto verde-stazione)",
+   "sud": 44.062403,
+   "ovest": 12.571752,
+   "nord": 44.065469,
+   "est": 12.576004
+  }
+ ],
+ "correggi": [
+  {
+   "lat": 44.062694,
+   "lon": 12.562319,
+   "form": "broadleaf",
+   "leaf_cycle": "deciduous",
+   "_perché": "chioma grigia di rami spogli sull'ortofoto 2023-24: spogliante, non sempreverde"
+  },
+  {
+   "lat": 44.064104,
+   "lon": 12.562669,
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "_perché": "fila di chiome scure in foglia sull'ortofoto 2023-24; portamento tondo, specie non riconosciuta; altezza dall'ombra (12,6 m, sole a 34°: 8,5 m ±1), non quella del 2008, quando erano alberelli",
+   "height": 8.5,
+   "diameter_crown": 8.0
+  },
+  {
+   "lat": 44.064095,
+   "lon": 12.562744,
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "_perché": "fila di chiome scure in foglia sull'ortofoto 2023-24; portamento tondo, specie non riconosciuta; altezza dall'ombra (12,6 m, sole a 34°: 8,5 m ±1), non quella del 2008, quando erano alberelli",
+   "height": 8.5,
+   "diameter_crown": 8.0
+  },
+  {
+   "lat": 44.064095,
+   "lon": 12.562831,
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "_perché": "fila di chiome scure in foglia sull'ortofoto 2023-24; portamento tondo, specie non riconosciuta; altezza dall'ombra (12,6 m, sole a 34°: 8,5 m ±1), non quella del 2008, quando erano alberelli",
+   "height": 8.5,
+   "diameter_crown": 8.0
+  },
+  {
+   "lat": 44.064095,
+   "lon": 12.562969,
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "_perché": "fila di chiome scure in foglia sull'ortofoto 2023-24 (nel 2008 erano alberelli: l'altezza è di allora); portamento tondo, specie non riconosciuta"
+  },
+  {
+   "lat": 44.06414,
+   "lon": 12.563231,
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "_perché": "fila di chiome scure in foglia sull'ortofoto 2023-24 (nel 2008 erano alberelli: l'altezza è di allora); portamento tondo, specie non riconosciuta"
+  },
+  {
+   "lat": 44.062658,
+   "lon": 12.565669,
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "_perché": "chioma in foglia sull'ortofoto 2023-24, in un cortile"
+  },
+  {
+   "lat": 44.064051,
+   "lon": 12.563331,
+   "form": "stone_pine",
+   "leaf_cycle": "evergreen",
+   "_perché": "pino del boschetto alla testa del ponte verso il Borgo, chioma larga vista sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio); portamento dedotto dalla sagoma"
+  },
+  {
+   "lat": 44.06246,
+   "lon": 12.563481,
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "_perché": "chioma in foglia sull'ortofoto 2023-24"
+  },
+  {
+   "lat": 44.060465,
+   "lon": 12.564906,
+   "form": "plane",
+   "leaf_cycle": "deciduous",
+   "_perché": "albero spoglio dalla chioma ridotta in piazza Malatesta verso l'Arengo, visto sull'ortofoto 2023-24. Platano: DEDOTTO dalla scheda IBC 2014 della Regione («un altro grande platano, dalla parte opposta della piazza, chioma molto ridotta dalle potature», https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197029): da verificare"
+  },
+  {
+   "lat": 44.061975,
+   "lon": 12.567681,
+   "form": "conifer",
+   "leaf_cycle": "evergreen",
+   "_perché": "il più alto dei sempreverdi di piazza Ferrari (19 m nel modello 2008), chioma scura in foglia sull'ortofoto 2023-24. Cedro: DEDOTTO dalla scheda IBC 2014 della Regione, che in piazza dice «un grande cedro del Libano» (https://bbcc.regione.emilia-romagna.it/samira/api/print/card/197029): da verificare"
+  },
+  {
+   "lat": 44.064302,
+   "lon": 12.571869,
+   "form": "plane",
+   "leaf_cycle": "deciduous",
+   "_perché": "platano del filare verso gli alberghi: chioma nel modello del 2008 e rami spogli sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione); posizione ±2-3 m"
+  },
+  {
+   "lat": 44.064248,
+   "lon": 12.572006,
+   "form": "plane",
+   "leaf_cycle": "deciduous",
+   "_perché": "platano del filare verso gli alberghi: chioma nel modello del 2008 e rami spogli sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione); posizione ±2-3 m"
+  },
+  {
+   "lat": 44.064167,
+   "lon": 12.572219,
+   "form": "plane",
+   "leaf_cycle": "deciduous",
+   "_perché": "platano del filare verso gli alberghi: chioma nel modello del 2008 e rami spogli sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione); posizione ±2-3 m"
+  },
+  {
+   "lat": 44.064086,
+   "lon": 12.572481,
+   "form": "plane",
+   "leaf_cycle": "deciduous",
+   "_perché": "platano del filare verso gli alberghi: chioma nel modello del 2008 e rami spogli sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione); posizione ±2-3 m"
+  },
+  {
+   "lat": 44.063916,
+   "lon": 12.572794,
+   "form": "plane",
+   "leaf_cycle": "deciduous",
+   "_perché": "platano del filare verso gli alberghi: chioma nel modello del 2008 e rami spogli sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione); posizione ±2-3 m"
+  },
+  {
+   "lat": 44.063844,
+   "lon": 12.572919,
+   "form": "plane",
+   "leaf_cycle": "deciduous",
+   "_perché": "platano del filare verso gli alberghi: chioma nel modello del 2008 e rami spogli sull'ortofoto 2023-24 della Regione a 20 cm (verde-stazione); posizione ±2-3 m"
+  },
+  {
+   "lat": 44.064644,
+   "lon": 12.556644,
+   "_perché": "Viale San Gottardo, il pino di mezzo dei tre davanti al palazzo a L: chioma vista sull'ortofoto 2023-24 a 20 cm",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.062936,
+   "lon": 12.562652,
+   "_perché": "spogliante: sull'ortofoto 2023-24 a 20 cm (verde-tiberio) si vedono i rami e l'ombra di una chioma nuda, non un pino; altezza dall'ombra (±2 m)",
+   "form": "broadleaf",
+   "leaf_cycle": "deciduous",
+   "height": 15.0,
+   "diameter_crown": 8.0
+  }
+ ]
+}

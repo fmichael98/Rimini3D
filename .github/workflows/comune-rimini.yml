@@ -1,0 +1,94 @@
+name: Comune Rimini
+
+# Prende dai dati aperti del Comune di Rimini (Creative Commons Attribuzione) edifici, monumenti e parchi
+# dell'area della mappa, un insieme per lavoro. Salva in `data/comune/`, con fonte, scheda, licenza e data.
+# Ciò che c'è già non si riscarica. Parte a mano ("Run workflow"), oppure da sola quando in un ramo di
+# lavoro cambia lo script.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, insieme]
+    paths:
+      - "scripts/comune_rimini.py"
+      - ".github/workflows/comune-rimini.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: comune-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  parchi:
+    name: Parchi col nome
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: python3 scripts/comune_rimini.py parchi
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/comune
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: parchi dai dati aperti del Comune di Rimini (CC BY)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  monumenti:
+    name: Monumenti e chiese
+    needs: parchi
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: python3 scripts/comune_rimini.py monumenti
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/comune
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: monumenti dai dati aperti del Comune di Rimini (CC BY)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  edifici:
+    name: Edifici
+    needs: monumenti
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: python3 scripts/comune_rimini.py edifici
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/comune
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: edifici dai dati aperti del Comune di Rimini (CC BY)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

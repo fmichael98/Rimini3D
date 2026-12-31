@@ -1,0 +1,13 @@
+[package]
+name = "rimini-materials"
+description = "Procedural PBR textures (plaster, brick, stone, roof tiles, paving...), painted in code. Pure."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

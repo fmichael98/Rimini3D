@@ -1,0 +1,18 @@
+{
+ "fonte": "Regione Emilia-Romagna, servizi cartografici (geoportale.regione.emilia-romagna.it)",
+ "prodotto": "ortofoto a colori, alla risoluzione del volo",
+ "che cosa": "Borgo San Giuliano: i tetti delle case e della chiesa di San Giuliano Martire, i selciati delle vie, le piazzette, le terrazze e i cortili",
+ "servizio": "https://servizigis.regione.emilia-romagna.it/arcgis/rest/services/public/RER2023_24_RGB/ImageServer",
+ "nome": "public/RER2023_24_RGB",
+ "descrizione": "Ortoimmagini a quattro bande visualizzabili a colori in RGB, con pixel medio di 20 cm. L'acquisizione delle immagini è realizzata in condizioni con limitata fogliazione, minimi residui di neve e inclinazione dei raggi solari non inferiori a 25°; taglio cartografico: 1000x1000metri. Per maggiori info",
+ "diritti": "Regione Emilia-Romagna - DG REII - Settore Innovazione Digitale, Dati, Tecnologia e Polo Archivistico",
+ "cella_m": 0.1999999999929711,
+ "licenza": "dati aperti della Regione Emilia-Romagna: citare la fonte (CC BY 4.0, come dichiarato per i voli della Regione)",
+ "scaricato": "2026-12-31T02:32:53Z",
+ "ovest": 12.562014,
+ "sud": 44.06370040739081,
+ "est": 12.566015802613649,
+ "nord": 44.066316,
+ "colonne": 2220,
+ "righe": 1451
+}

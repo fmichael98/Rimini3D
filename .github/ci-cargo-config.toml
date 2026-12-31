@@ -1,0 +1,13 @@
+# Appended to ~/.cargo/config.toml by the CI jobs.
+#
+# The dev profile in Cargo.toml optimises dependencies (so debug builds of the
+# game are playable). CI only needs to know that everything compiles and the
+# tests pass, so here everything is built unoptimised and without debug info:
+# several times faster.
+[profile.dev]
+opt-level = 0
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 0
+debug = false

@@ -1,0 +1,17 @@
+{
+  "superficie": "brick",
+  "id": "medieval_red_brick",
+  "nome": "Medieval Red Brick",
+  "autori": [
+    "Rob Tuytel"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/medieval_red_brick",
+  "lato_metri": 2.0,
+  "risoluzione": "1k",
+  "file": {
+    "colore.jpg": 872053,
+    "normale.jpg": 1186400,
+    "arm.jpg": 741039
+  }
+}

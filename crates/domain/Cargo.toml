@@ -1,0 +1,23 @@
+[package]
+name = "rimini-domain"
+description = "The city and the rules for walking through it: pure and deterministic. No engine, no I/O."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[features]
+# A ready-made valid district for tests, tools and the game without data.
+fixtures = []
+
+[dependencies]
+glam.workspace = true
+libm.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,17 @@
+{
+  "superficie": "bark",
+  "id": "bark_brown_02",
+  "nome": "Bark Brown 02",
+  "autori": [
+    "Rob Tuytel"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/bark_brown_02",
+  "lato_metri": 1.0,
+  "risoluzione": "1k",
+  "file": {
+    "colore.jpg": 659592,
+    "normale.jpg": 1015623,
+    "arm.jpg": 232742
+  }
+}

@@ -1,0 +1,22 @@
+Database Topografico Regionale, gruppo «acque», 2026-12-30
+  AAI_Alveo: 0 oggetti (0 punti, 0 linee; 979 tratteggi scartati), 0 tinte
+  ABA_Area_bagnata: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  SDA_Specchio_di_acqua: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  MAR_Area_di_mare: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  CAN_Canale: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  FIU_Corso_di_acqua_naturale: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  COS_Linea_di_costa_marina: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  OPT_Opera_portuale_o_di_difesa_costa: 1 oggetti (0 punti, 1 linee; 0 tratteggi scartati), 1 tinte
+    {"fill": "#9C9C9C", "stroke": "#0070FF"}: molo
+  OIR_Opera_idraulica_di_regolazione: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  ARG_Argine: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  ITS_POR_Area_a_servizio_portuale: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  PON_Ponte_viadotto_cavalcavia: 5 oggetti (0 punti, 5 linee; 0 tratteggi scartati), 1 tinte
+  GAL_Galleria: 1 oggetti (0 punti, 2 linee; 0 tratteggi scartati), 1 tinte
+  salvato data/regione/dbtr-acque.json.gz (2133 byte)
+  acque: 13 disegni, 736028 byte
+
+Database Topografico Regionale, gruppo «acque», 2026-12-30
+  già nella repo (per rifarlo: --di-nuovo); chiedo solo ciò che manca
+  AAI_Alveo (alveo dei corsi d'acqua): 1 oggetti (0 punti, 1 linee; 979 tratteggi scartati)
+  salvato data/regione/dbtr-acque.json.gz (2249 byte)

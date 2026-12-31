@@ -1,0 +1,22 @@
+{
+  "superficie": "roof_tiles",
+  "id": "roof_09",
+  "nome": "Roof 09",
+  "autori": [
+    "Rob Tuytel"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/roof_09",
+  "lato_metri": 4.0,
+  "risoluzione": "1k",
+  "file": {
+    "colore.jpg": 553309,
+    "normale.jpg": 325412,
+    "arm.jpg": 278085
+  },
+  "tinta": [
+    1.0,
+    0.8,
+    0.66
+  ]
+}

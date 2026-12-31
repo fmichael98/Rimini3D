@@ -1,0 +1,82 @@
+name: Dati Regione
+
+# Scarica dai servizi cartografici pubblici della Regione Emilia-Romagna ciò
+# che OpenStreetMap non dice del centro storico: le altezze vere di ciò che
+# sta sul terreno (modello delle superfici meno modello del terreno),
+# riassunte anche edificio per edificio, e la città fotografata dall'alto.
+# Salva tutto in `data/regione/`, con fonte, diritti dichiarati e data. Parte a mano ("Run
+# workflow"), oppure da sola quando in un ramo di lavoro cambia lo script.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "scripts/istantanea_regione.py"
+      - ".github/workflows/dati-regione.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dati-regione-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Two jobs, one after the other, each on its own machine: the services of
+  # the Region close the door on whoever takes much in one go, and half a
+  # snapshot is worth nothing. So each job asks for one thing, and keeps it
+  # only if it came whole.
+  altezze:
+    name: Altezze di ciò che sta sul terreno
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: |
+          python3 -m pip install --quiet numpy pillow
+          python3 scripts/istantanea_regione.py
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/regione
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: istantanea dalla cartografia della Regione Emilia-Romagna"
+          # Someone may have pushed while the download ran.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  ortofoto:
+    name: La città fotografata dall'alto
+    # Also when the heights did not come: the two do not depend on each other.
+    needs: altezze
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: |
+          python3 -m pip install --quiet numpy pillow
+          python3 scripts/istantanea_regione.py --foto
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/regione
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: la città fotografata dall'alto, dalla cartografia della Regione Emilia-Romagna"
+          # The other job, or somebody, may have pushed meanwhile.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

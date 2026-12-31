@@ -1,0 +1,17 @@
+{
+  "superficie": "sett",
+  "id": "cobblestone_floor_08",
+  "nome": "Cobblestone Floor 08",
+  "autori": [
+    "Rob Tuytel"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/cobblestone_floor_08",
+  "lato_metri": 2.0,
+  "risoluzione": "1k",
+  "file": {
+    "colore.jpg": 585727,
+    "normale.jpg": 1002410,
+    "arm.jpg": 198270
+  }
+}

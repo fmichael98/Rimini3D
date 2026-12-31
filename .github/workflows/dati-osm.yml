@@ -1,0 +1,46 @@
+name: Dati OSM
+
+# Scarica da OpenStreetMap (server Overpass) l'istantanea del centro storico e
+# la salva nella repo, così il gioco e chi ci lavora hanno gli stessi dati,
+# fermi a una data. Parte a mano ("Run workflow"), oppure da sola quando in un
+# ramo di lavoro cambia la richiesta.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "data/osm/*.overpassql"
+      - "scripts/istantanea_osm.py"
+      - ".github/workflows/dati-osm.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dati-osm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  istantanea:
+    name: Istantanea da OpenStreetMap
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: python3 scripts/istantanea_osm.py
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/osm
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto all'istantanea già salvata."
+            exit 0
+          fi
+          git commit -m "Dati: istantanea OpenStreetMap del centro storico"
+          # Someone may have pushed while the download ran.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

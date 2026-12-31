@@ -1,0 +1,20 @@
+/target
+**/*.rs.bk
+*.pdb
+.DS_Store
+Thumbs.db
+/captures
+/cache
+/assets/materials/_anteprime
+
+# The city packed for the web preview: made by `rimini-tools web`, never committed.
+/web/dati
+
+# Python leaves these beside the scripts.
+__pycache__/
+
+# The packages made by scripts/pacchetto_web.sh.
+/dist
+
+# The package of the map: made by `rimini-tools pack`, never committed.
+/pacchetto

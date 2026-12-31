@@ -1,0 +1,147 @@
+# Rimini — workspace.
+#
+# The root package is the game executable (composition root): `cargo run`
+# starts the game with `assets/` next to this file. Everything else lives in
+# `crates/*`; the dependency direction between crates is enforced by
+# `cargo xtask arch` (see docs/ARCHITECTURE.md).
+
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.4.1"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+repository = "https://github.com/fmichael98/Rimini3D"
+
+[workspace.dependencies]
+# --- internal crates -------------------------------------------------------
+rimini-domain = { path = "crates/domain" }
+rimini-worldgen = { path = "crates/worldgen" }
+rimini-materials = { path = "crates/materials" }
+rimini-app = { path = "crates/app" }
+rimini-osm = { path = "crates/osm" }
+rimini-scans = { path = "crates/scans" }
+rimini-client = { path = "crates/client" }
+
+# --- pure-logic dependencies (allowed in the hexagon core) -----------------
+# Same glam release Bevy 0.20 uses, so vectors cross the boundary for free.
+# `libm` makes every transcendental function bit-identical across platforms.
+glam = { version = "0.33", default-features = false, features = ["std", "libm"] }
+libm = "0.2"
+thiserror = "2"
+# Robust polygon clipping, offsetting and triangulation (integer arithmetic
+# inside: no "almost parallel" surprises with real-world footprints).
+i_overlay = "9.5"
+i_triangle = "0.54"
+
+# --- adapter dependencies --------------------------------------------------
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+clap = { version = "4", features = ["derive"] }
+png = "0.18"
+# Without rayon: a few dozen pictures are decoded once, in a thread of ours.
+# The same picture gives the same colours on every machine (the roofs are read from one).
+jpeg-decoder = { version = "0.3", default-features = false, features = ["platform_independent"] }
+# The pictures of the web preview: small files, no helper programs.
+jpeg-encoder = { version = "0.7", default-features = false, features = ["std"] }
+bevy = { version = "0.20.1", default-features = false, features = [
+    "3d",
+    "ui",
+    "bevy_post_process",
+    "bevy_anti_alias",
+] }
+
+# The little server of the web preview (crates/web, see docs/adr/0005): a
+# plain HTTP server without async machinery.
+tiny_http = { version = "0.12", default-features = false }
+sha2 = { version = "0.11", default-features = false }
+
+# --- test-only -------------------------------------------------------------
+proptest = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# No hidden panics in game code: errors are values.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+# Pedantic lints that fight game/math code more than they help.
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+similar_names = "allow"
+many_single_char_names = "allow"
+float_cmp = "allow"
+# The error types say what can go wrong; a section repeating it adds nothing.
+missing_errors_doc = "allow"
+
+# ---------------------------------------------------------------------------
+# The game executable
+# ---------------------------------------------------------------------------
+[package]
+name = "rimini"
+description = "Rimini — il centro storico da esplorare a piedi (eseguibile del gioco)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+rimini-domain = { workspace = true, features = ["fixtures"] }
+rimini-app.workspace = true
+rimini-osm.workspace = true
+rimini-scans.workspace = true
+rimini-materials.workspace = true
+rimini-client.workspace = true
+clap.workspace = true
+
+[lints]
+workspace = true
+
+# ---------------------------------------------------------------------------
+# Profiles
+# ---------------------------------------------------------------------------
+# Debug builds stay playable: our code lightly optimised, dependencies (Bevy)
+# fully optimised. First build is slow, incremental builds are fast.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Building the city and painting its textures is number crunching done once
+# at start-up: unoptimised it takes a minute instead of a second.
+[profile.dev.package.rimini-worldgen]
+opt-level = 3
+
+[profile.dev.package.rimini-materials]
+opt-level = 3
+
+# Reading the map lays the whole town on the grid of the survey: the same.
+[profile.dev.package.rimini-osm]
+opt-level = 3
+
+[profile.release]
+codegen-units = 16
+
+# What the release workflow ships: `cargo build --profile dist`.
+[profile.dist]
+inherits = "release"
+strip = true

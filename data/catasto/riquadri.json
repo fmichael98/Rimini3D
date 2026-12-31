@@ -1,0 +1,44 @@
+{
+ "ponte-di-tiberio": {
+  "che cosa": "la testa del corso d'Augusto davanti al ponte di Tiberio e le case fino alla piazzetta dei Servi: i confini delle case dentro gli isolati",
+  "ovest": 12.563489,
+  "sud": 44.062332,
+  "est": 12.565364,
+  "nord": 44.063684
+ },
+ "piazza-cavour": {
+  "che cosa": "piazza Cavour e il corso d'Augusto ai suoi lati: i confini delle case dentro gli isolati",
+  "ovest": 12.564085,
+  "sud": 44.059278,
+  "est": 12.567835,
+  "nord": 44.061982
+ },
+ "arco-d-augusto": {
+  "che cosa": "il corso d'Augusto dall'Arco verso piazza Tre Martiri: i confini delle case dentro gli isolati",
+  "ovest": 12.568525,
+  "sud": 44.056248,
+  "est": 12.572275,
+  "nord": 44.058952
+ },
+ "stazione": {
+  "che cosa": "il piazzale della stazione e gli isolati fra la stazione e il centro: i confini delle case dentro gli isolati",
+  "ovest": 12.570925,
+  "sud": 44.061848,
+  "est": 12.574675,
+  "nord": 44.064552
+ },
+ "porta-montanara": {
+  "che cosa": "Porta Montanara e la sua zona: il capo di via Garibaldi, vicolo Contenti, piazza Mazzini, i bastioni: i confini delle case dentro gli isolati",
+  "ovest": 12.563389,
+  "sud": 44.055987,
+  "est": 12.567015,
+  "nord": 44.058601
+ },
+ "borgo-san-giuliano": {
+  "che cosa": "Borgo San Giuliano, dal ponte di Tiberio al canale e fino a viale Matteotti: i confini delle case dentro gli isolati",
+  "ovest": 12.562164,
+  "sud": 44.063702,
+  "est": 12.565889,
+  "nord": 44.066316
+ }
+}

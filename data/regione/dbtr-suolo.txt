@@ -1,0 +1,14 @@
+Database Topografico Regionale, gruppo «suolo», 2026-12-30 (scaricato alle 2026-12-30T09:46:06Z, ripulito dopo senza altre richieste)
+  ACS_Area_di_circolazione_veicolare (carreggiate): 1076 oggetti (0 punti, 1185 linee; 0 tratteggi scartati)
+  ACP_Area_di_circolazione_pedonale (marciapiedi e aree pedonali): 323 oggetti (0 punti, 386 linee; 0 tratteggi scartati)
+  ACI_Area_di_circolazione_ciclabile (piste ciclabili): 40 oggetti (0 punti, 41 linee; 0 tratteggi scartati)
+  AVS_Area_di_viabilita_mista_secondaria (viali e passaggi): 3 oggetti (0 punti, 3 linee; 0 tratteggi scartati)
+  DIV_Elemento_divisorio_lineare (muretti, recinzioni): 3300 oggetti (405 punti, 2896 linee; 0 tratteggi scartati)
+  MED_Manufatto_monumentale_e_di_arredo_urbano (monumenti, fontane, scale): 1907 oggetti (0 punti, 1932 linee; 9170 tratteggi scartati)
+  MTR_Manufatto_del_trasporto (banchine, pensiline): 78 oggetti (0 punti, 82 linee; 0 tratteggi scartati)
+
+Database Topografico Regionale, gruppo «suolo», 2026-12-30
+  già nella repo (per rifarlo: --di-nuovo); chiedo solo ciò che manca
+    una domanda senza risposta (<urlopen error [Errno 111] Connection refused>)
+    una domanda senza risposta (<urlopen error i servizi non rispondono più (connessione rifiutata)>)
+  salvato data/regione/dbtr-suolo.json.gz (501751 byte)

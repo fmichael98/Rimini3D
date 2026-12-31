@@ -1,0 +1,18 @@
+{
+  "superficie": "gravel",
+  "id": "gravel_floor_02",
+  "nome": "Gravel Floor 02",
+  "autori": [
+    "Dimitrios Savva",
+    "Jenelle van Heerden"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/gravel_floor_02",
+  "lato_metri": 2.0,
+  "risoluzione": "1k",
+  "file": {
+    "colore.jpg": 1240441,
+    "normale.jpg": 1545680,
+    "arm.jpg": 1103127
+  }
+}

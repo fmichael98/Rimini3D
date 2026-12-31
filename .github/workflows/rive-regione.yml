@@ -1,0 +1,46 @@
+name: Rive Regione
+
+# Prende dal laser 2023-24 della Regione Emilia-Romagna (CC BY 4.0) le quote del suolo ogni mezzo metro in
+# una striscia attorno all'acqua della mappa: banchine, argini, gradinate. Salva in
+# `data/regione/rive.json.gz`, con fonte, licenza e data. Parte a mano ("Run workflow"), oppure da sola
+# quando in un ramo di lavoro cambia lo script.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, insieme]
+    paths:
+      - "scripts/rive_regione.py"
+      - ".github/workflows/rive-regione.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regione-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rive:
+    name: Le rive, quota per quota
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: |
+          python3 -m pip install --quiet numpy pillow scipy
+          python3 scripts/rive_regione.py
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/regione/rive.json.gz
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: le rive ogni mezzo metro, dal laser 2023-24 della Regione Emilia-Romagna"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

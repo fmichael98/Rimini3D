@@ -1,0 +1,57 @@
+name: Release
+
+# Costruisce il gioco per Windows. A mano (Actions → Release → Run workflow)
+# lascia la cartella del gioco come artefatto della build; con un'etichetta
+# `v*` la pubblica anche come release di GitHub.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    name: Windows (x64)
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Toolchain (da rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: dist-windows
+      - name: Build
+        run: cargo build --profile dist --locked -p rimini
+      - name: Pacchetto
+        shell: pwsh
+        run: |
+          $name = "Rimini-windows-${{ github.ref_name }}".Replace("/", "-")
+          New-Item -ItemType Directory -Path "dist/$name" | Out-Null
+          Copy-Item "target/dist/rimini.exe" "dist/$name/Rimini.exe"
+          Copy-Item "assets" "dist/$name/assets" -Recurse
+          Copy-Item "README.md" "dist/$name/LEGGIMI.md"
+          Copy-Item "docs/CREDITI.md" "dist/$name/CREDITI.md"
+          "FOLDER=dist/$name" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "NAME=$name" | Out-File -FilePath $env:GITHUB_ENV -Append
+      # The folder, not a zip of it: GitHub zips artefacts by itself.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ env.FOLDER }}
+          if-no-files-found: error
+      - name: Zip per la release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: Compress-Archive -Path "${{ env.FOLDER }}" -DestinationPath "${{ env.FOLDER }}.zip"
+      - name: Pubblica la release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.FOLDER }}.zip
+          generate_release_notes: true

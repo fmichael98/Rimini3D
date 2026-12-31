@@ -1,0 +1,17 @@
+{
+  "superficie": "asphalt",
+  "id": "asphalt_02",
+  "nome": "Asphalt 02",
+  "autori": [
+    "Rob Tuytel"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/asphalt_02",
+  "lato_metri": 3.0,
+  "risoluzione": "1k",
+  "file": {
+    "colore.jpg": 731707,
+    "normale.jpg": 1240122,
+    "arm.jpg": 296770
+  }
+}

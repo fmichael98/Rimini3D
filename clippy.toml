@@ -1,0 +1,7 @@
+# Workspace-wide clippy configuration.
+# NOTE: crates/domain and crates/ai carry their own clippy.toml (clippy uses
+# the nearest one), which repeats these lines and adds the determinism rules.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-dbg-in-tests = true

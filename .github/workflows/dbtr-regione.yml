@@ -1,0 +1,121 @@
+name: DBTR Regione
+
+# Prende dal Database Topografico Regionale (Regione Emilia-Romagna, CC BY 4.0) i contorni di ciò che
+# serve alla mappa: acque, sponde e ponti; alberi, filari e siepi; carreggiate, marciapiedi e muri;
+# edifici pezzo per pezzo. Salva in `data/regione/dbtr-*.json.gz`, con fonte, licenza e data. Parte a
+# mano ("Run workflow"), oppure da sola quando in un ramo di lavoro cambia lo script.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main, insieme]
+    paths:
+      - "scripts/dbtr_regione.py"
+      - ".github/workflows/dbtr-regione.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regione-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # One group after the other, each on its own machine: the services of the Region close the door on
+  # whoever takes much in one go, and a group is kept only if it came whole.
+  acque:
+    name: Acque, sponde e ponti
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: python3 scripts/dbtr_regione.py acque
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/regione
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: acque, sponde e ponti, dal Database Topografico della Regione Emilia-Romagna"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  verde:
+    name: Alberi, filari, siepi e prati
+    needs: acque
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: python3 scripts/dbtr_regione.py verde
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/regione
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: alberi, filari, siepi e prati, dal Database Topografico della Regione Emilia-Romagna"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  suolo:
+    name: Carreggiate, marciapiedi e muri
+    needs: verde
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: python3 scripts/dbtr_regione.py suolo
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/regione
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: carreggiate, marciapiedi e muri, dal Database Topografico della Regione Emilia-Romagna"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  volumi:
+    name: Edifici, pezzo per pezzo
+    needs: suolo
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: python3 scripts/dbtr_regione.py volumi
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/regione
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+            exit 0
+          fi
+          git commit -m "Dati: edifici, pezzo per pezzo, dal Database Topografico della Regione Emilia-Romagna"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

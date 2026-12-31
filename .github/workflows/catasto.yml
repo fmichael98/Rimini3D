@@ -1,0 +1,55 @@
+name: Catasto
+
+# Per i riquadri elencati in `data/catasto/riquadri.json`, prende le particelle
+# della cartografia catastale dell'Agenzia delle Entrate (dati aperti, CC BY
+# 4.0) dal suo servizio WFS: poche richieste piccole, un centro alla volta.
+# Salva in `data/catasto/` con fonte, licenza e data. Parte a mano ("Run
+# workflow"), oppure da sola quando in un ramo di lavoro cambia l'elenco dei
+# riquadri.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "data/catasto/riquadri.json"
+      - "scripts/catasto.py"
+      - ".github/workflows/catasto.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catasto-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  catasto:
+    name: Particelle del catasto, riquadro per riquadro
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        id: scarica
+        continue-on-error: true
+        run: python3 scripts/catasto.py
+
+      - name: Salva nella repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/catasto
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto a quanto già salvato."
+          else
+            git commit -m "Dati: particelle del catasto (Agenzia delle Entrate, CC BY 4.0)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Dice se qualcosa non è arrivato
+        if: steps.scarica.outcome == 'failure'
+        run: |
+          cat data/catasto/rapporto.txt || true
+          exit 1

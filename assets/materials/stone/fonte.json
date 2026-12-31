@@ -1,0 +1,17 @@
+{
+  "superficie": "stone",
+  "id": "sandstone_blocks_05",
+  "nome": "Sandstone Blocks 05",
+  "autori": [
+    "Rob Tuytel"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/sandstone_blocks_05",
+  "lato_metri": 3.0,
+  "risoluzione": "1k",
+  "file": {
+    "colore.jpg": 635678,
+    "normale.jpg": 1224895,
+    "arm.jpg": 160386
+  }
+}

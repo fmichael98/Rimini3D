@@ -1,0 +1,47 @@
+name: Texture
+
+# Scarica da Poly Haven (materiali CC0) i set di texture fotografiche elencati
+# in assets/materials/elenco.json e li salva nella repo. Parte a mano ("Run
+# workflow"), oppure da sola quando in un ramo di lavoro cambia l'elenco.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths:
+      - "assets/materials/elenco.json"
+      - "scripts/texture_polyhaven.py"
+      - ".github/workflows/texture.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: texture-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scarica:
+    name: Set fotografici da Poly Haven
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scarica e controlla
+        run: python3 scripts/texture_polyhaven.py
+
+      - name: Salva nella repo
+        # Anche se manca qualche superficie: quelle trovate si tengono.
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/materials
+          if git diff --cached --quiet; then
+            echo "Nessuna novità rispetto ai set già salvati."
+            exit 0
+          fi
+          git commit -m "Texture: set fotografici da Poly Haven (CC0)"
+          # Someone may have pushed while the download ran.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

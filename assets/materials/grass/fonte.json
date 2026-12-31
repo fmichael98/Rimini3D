@@ -1,0 +1,17 @@
+{
+  "superficie": "grass",
+  "id": "forrest_ground_01",
+  "nome": "Forest Ground 01",
+  "autori": [
+    "Rob Tuytel"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/forrest_ground_01",
+  "lato_metri": 2.0,
+  "risoluzione": "1k",
+  "file": {
+    "colore.jpg": 833711,
+    "normale.jpg": 1428763,
+    "arm.jpg": 296969
+  }
+}

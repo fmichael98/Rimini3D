@@ -1,0 +1,19 @@
+{
+ "fonte": "Regione Emilia-Romagna, servizi cartografici (geoportale.regione.emilia-romagna.it)",
+ "prodotto": "ortofoto nell'infrarosso: le bande sono infrarosso, rosso, verde",
+ "che cosa": "tutta la città",
+ "servizio": "https://servizigis.regione.emilia-romagna.it/arcgis/rest/services/public/RER2023_24_NIR/ImageServer",
+ "nome": "public/RER2023_24_NIR",
+ "descrizione": "Ortoimmagini a quattro bande visualizzabili a colori in NIR, con pixel medio di 20 cm. L'acquisizione delle immagini è realizzata in condizioni con limitata fogliazione, minimi residui di neve e inclinazione dei raggi solari non inferiori a 25°; taglio cartografico: 1000x1000metri. Per maggiori info",
+ "diritti": "Regione Emilia-Romagna - DG REII - Settore Innovazione Digitale, Dati, Tecnologia e Polo Archivistico",
+ "cella_m": 0.1999999999929711,
+ "licenza": "CC BY 4.0: Regione Emilia-Romagna, Ortofoto RER 2023-24 NIR (va citata la fonte)",
+ "scaricato": "2026-12-30T09:59:33Z",
+ "ovest": 12.553999829126685,
+ "sud": 44.05220337765002,
+ "est": 12.581500170873316,
+ "nord": 44.06979662234998,
+ "colonne": 2200,
+ "righe": 1958,
+ "passo_m": 1.0
+}

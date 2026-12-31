@@ -1,0 +1,11 @@
+Database Topografico Regionale, gruppo «volumi», 2026-12-30
+  EDI_Edificio: 4682 oggetti (0 punti, 4744 linee; 0 tratteggi scartati), 2 tinte
+    {"fill": "#FFBEBE", "stroke": "#CD6666"}: generica, CTR5 azimut
+    {"fill": "#FFBEBE"}: generica, CTR5 azimut
+  UVL_Unita_volumetrica: 6030 oggetti (0 punti, 6080 linee; 0 tratteggi scartati), 1 tinte
+  FDA_Falda: 0 oggetti (0 punti, 0 linee; 0 tratteggi scartati), 0 tinte
+  MIN_Manufatto_industriale: 7 oggetti (0 punti, 7 linee; 0 tratteggi scartati), 2 tinte
+    {"fill": "#895A44", "stroke": "#6E6E6E"}: silo
+    {"fill": "#D79E9E", "stroke": "#6E6E6E"}: cabina di trasformazione di energia elettrica
+  salvato data/regione/dbtr-volumi.json.gz (574099 byte)
+  volumi: 7 disegni, 6010088 byte

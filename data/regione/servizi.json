@@ -1,0 +1,1016 @@
+{
+ "fonte": "Regione Emilia-Romagna, servizi cartografici (geoportale.regione.emilia-romagna.it)",
+ "chiesto": "2026-12-30T09:37:51Z",
+ "servizi": [
+  "Utilities/Geometry (GeometryServer)",
+  "Utilities/RasterUtilities (GPServer)",
+  "base_sgss/Dtm100_Ext (ImageServer)",
+  "base_sgss/Dtm100_Ext_22 (ImageServer)",
+  "base_sgss/Dtm100_Rer (ImageServer)",
+  "base_sgss/Dtm100_Rer_22 (ImageServer)",
+  "base_sgss/Dtm10_Ext (ImageServer)",
+  "base_sgss/Dtm10_Ext_22 (ImageServer)",
+  "base_sgss/Dtm10_Rer (ImageServer)",
+  "base_sgss/Dtm10_Rer_22 (ImageServer)",
+  "base_sgss/Dtm40_Ext (ImageServer)",
+  "base_sgss/Dtm40_Ext_22 (ImageServer)",
+  "base_sgss/Dtm40_Rer (ImageServer)",
+  "base_sgss/Dtm40_Rer_22 (ImageServer)",
+  "base_sgss/Dtm5_Ext (ImageServer)",
+  "base_sgss/Dtm5_Ext_22 (ImageServer)",
+  "base_sgss/Dtm5_Rer (ImageServer)",
+  "base_sgss/Dtm5_Rer_22 (ImageServer)",
+  "base_sgss/Dtm70_Ext (ImageServer)",
+  "base_sgss/Dtm70_Ext_22 (ImageServer)",
+  "base_sgss/Dtm_Europa_Ext (ImageServer)",
+  "base_sgss/Dtm_Europa_Ext_22 (ImageServer)",
+  "base_sgss/SfumoAltimetrico100_Ext (ImageServer)",
+  "base_sgss/SfumoAltimetrico100_Ext_22 (ImageServer)",
+  "base_sgss/SfumoAltimetrico100_Rer (ImageServer)",
+  "base_sgss/SfumoAltimetrico100_Rer_22 (ImageServer)",
+  "base_sgss/SfumoAltimetrico10_Ext (ImageServer)",
+  "base_sgss/SfumoAltimetrico10_Ext_22 (ImageServer)",
+  "base_sgss/SfumoAltimetrico10_Rer (ImageServer)",
+  "base_sgss/SfumoAltimetrico10_Rer_22 (ImageServer)",
+  "base_sgss/SfumoAltimetrico40_Ext (ImageServer)",
+  "base_sgss/SfumoAltimetrico40_Ext_22 (ImageServer)",
+  "base_sgss/SfumoAltimetrico40_Rer (ImageServer)",
+  "base_sgss/SfumoAltimetrico40_Rer_22 (ImageServer)",
+  "base_sgss/SfumoAltimetrico5_Ext (ImageServer)",
+  "base_sgss/SfumoAltimetrico5_Ext_22 (ImageServer)",
+  "base_sgss/SfumoAltimetrico5_Rer (ImageServer)",
+  "base_sgss/SfumoAltimetrico5_Rer_22 (ImageServer)",
+  "base_sgss/SfumoAltimetrico70_Ext (ImageServer)",
+  "base_sgss/SfumoAltimetrico70_Ext_22 (ImageServer)",
+  "cache/agea2008_es32 (MapServer)",
+  "cache/agea2008_wgs84wm (MapServer)",
+  "cache/agea2011_es32 (MapServer)",
+  "cache/agea2011_wgs84wm (MapServer)",
+  "cache/agea2019_montecopiolo_sassofeltrio_rdn32 (MapServer)",
+  "cache/agea2019_montecopiolo_sassofeltrio_wgs84wm (MapServer)",
+  "cache/agea2020_rgb_rdn32 (MapServer)",
+  "cache/agea2020_rgb_wgs84wm (MapServer)",
+  "cache/agea2023_rgb_rdn32 (MapServer)",
+  "cache/agea2023_rgb_wgs84wm (MapServer)",
+  "cache/cartastorica1853_es32 (MapServer)",
+  "cache/cgr2018_nir_es32 (MapServer)",
+  "cache/cgr2018_nir_wgs84wm (MapServer)",
+  "cache/cgr2018_rgb_es32 (MapServer)",
+  "cache/cgr2018_rgb_wgs84wm (MapServer)",
+  "cache/ctrmultiscala_es32 (MapServer)",
+  "cache/dbtr_ctrmultiscala_es32 (MapServer)",
+  "cache/dbtr_ctrmultiscala_lg_es32 (MapServer)",
+  "cache/dbtr_ctrmultiscala_rdn32 (MapServer)",
+  "cache/dbtr_ctrmultiscala_wgs84wm (MapServer)",
+  "cache/dbtr_es32 (MapServer)",
+  "cache/dbtr_wgs84wm (MapServer)",
+  "cache/sfumo_altimetrico5x5_wgs84wm (MapServer)",
+  "cache/sfumo_ni_color_es32 (MapServer)",
+  "cache/sfumo_ni_es32 (MapServer)",
+  "cache/sfumo_uso_suolo_wgs84wm (MapServer)",
+  "cache/volorer_1976_78_rdn32 (MapServer)",
+  "cache/volorer_1976_78_wgs84wm (MapServer)",
+  "public/APC_ParmaBaganza2023_NIR (ImageServer)",
+  "public/APC_ParmaBaganza2023_RGB (ImageServer)",
+  "public/APC_Reno2021_NIR (ImageServer)",
+  "public/APC_Reno2021_RGB (ImageServer)",
+  "public/APC_fiumi_2024_NIR (ImageServer)",
+  "public/APC_fiumi_2024_RGB (ImageServer)",
+  "public/Agea2004_RGB_ValMarecchia (ImageServer)",
+  "public/Agea2007_RGB_ValMarecchia (ImageServer)",
+  "public/Agea2008_IR (ImageServer)",
+  "public/Agea2008_RGB (ImageServer)",
+  "public/Agea2011_IR (ImageServer)",
+  "public/Agea2011_RGB (ImageServer)",
+  "public/Agea2019_RGB_Montecopiolo_Sassofeltrio (ImageServer)",
+  "public/Agea2020_NIR (ImageServer)",
+  "public/Agea2020_RGB (ImageServer)",
+  "public/Agea2023_NIR (ImageServer)",
+  "public/Agea2023_RGB (ImageServer)",
+  "public/Apc_emg_202409_ndvi (ImageServer)",
+  "public/Apc_emg_202409_nir (ImageServer)",
+  "public/Apc_emg_202409_rgb (ImageServer)",
+  "public/Apc_emg_202410_ndvi (ImageServer)",
+  "public/Apc_emg_202410_nir (ImageServer)",
+  "public/Apc_emg_202410_rgb (ImageServer)",
+  "public/CT25NEW (ImageServer)",
+  "public/CTR10_Valmarecchia (ImageServer)",
+  "public/CTR_Marche_WGS84 (ImageServer)",
+  "public/Carta_AChiesa_1742 (ImageServer)",
+  "public/Carta_AChiesa_1762 (ImageServer)",
+  "public/Cgr2018_NIR (ImageServer)",
+  "public/Cgr2018_RGB (ImageServer)",
+  "public/Cgr_Copernicus230505_NIR (ImageServer)",
+  "public/Cgr_Copernicus230505_RGB (ImageServer)",
+  "public/Cgr_emg_202305_NDVI (ImageServer)",
+  "public/Cgr_emg_202305_NIR (ImageServer)",
+  "public/Cgr_emg_202305_RGB (ImageServer)",
+  "public/Cgr_emg_fiumi_202305_NDVI (ImageServer)",
+  "public/Cgr_emg_fiumi_202305_NIR (ImageServer)",
+  "public/Cgr_emg_fiumi_202305_RGB (ImageServer)",
+  "public/Comune_BO_2023_NIR (ImageServer)",
+  "public/Comune_BO_2023_RGB (ImageServer)",
+  "public/Comune_MO_2024_NIR (ImageServer)",
+  "public/Comune_MO_2024_RGB (ImageServer)",
+  "public/Ctr25 (ImageServer)",
+  "public/Ctr250 (ImageServer)",
+  "public/Ctr250_ed2016 (ImageServer)",
+  "public/Ctr250bn (ImageServer)",
+  "public/Ctr250c (ImageServer)",
+  "public/Ctr250c_ed2016 (ImageServer)",
+  "public/Ctr25_Rimini (ImageServer)",
+  "public/Ctr25_Rimini_Bosco (ImageServer)",
+  "public/Ctr5 (ImageServer)",
+  "public/Ctr50 (ImageServer)",
+  "public/CtrMultiscala (ImageServer)",
+  "public/DBTR2013_Ctr25 (ImageServer)",
+  "public/DBTR2013_Ctr5 (ImageServer)",
+  "public/DBTR2013_Ctr5_Light (ImageServer)",
+  "public/DBTR_Ctr10 (ImageServer)",
+  "public/DBTR_Ctr10_Light (ImageServer)",
+  "public/DBTR_Ctr25 (ImageServer)",
+  "public/DBTR_Ctr25_Light (ImageServer)",
+  "public/DBTR_Ctr5 (ImageServer)",
+  "public/DBTR_Ctr50 (ImageServer)",
+  "public/DBTR_Ctr50_Light (ImageServer)",
+  "public/DBTR_Ctr5_Light (ImageServer)",
+  "public/DBTR_CtrMultiscala (ImageServer)",
+  "public/DSMCosta_Lidar2019 (ImageServer)",
+  "public/DTMCosta_Lidar2019 (ImageServer)",
+  "public/Dem20x20 (ImageServer)",
+  "public/DsmAgea2008 (ImageServer)",
+  "public/Dtm10k_ed2014 (ImageServer)",
+  "public/Dtm1x1PST (ImageServer)",
+  "public/Dtm5x5 (ImageServer)",
+  "public/Dtm5x5_anni70_90 (ImageServer)",
+  "public/DtmRER2022 (ImageServer)",
+  "public/DtmRER2023_24 (ImageServer)",
+  "public/DtmRER2025_26 (ImageServer)",
+  "public/DtmTopobatimetrico_Costa2012 (ImageServer)",
+  "public/Dtm_APC_ParmaBaganza2023 (ImageServer)",
+  "public/Dtm_APC_Reno2021 (ImageServer)",
+  "public/Dtm_APC_fiumi_2024 (ImageServer)",
+  "public/Dtm_cgr_emg_fiumi_202305 (ImageServer)",
+  "public/Dtm_comune_BO_2023 (ImageServer)",
+  "public/Dtm_comune_MO_2024 (ImageServer)",
+  "public/Ducato_modena_1821 (ImageServer)",
+  "public/Ducato_parma_1828 (ImageServer)",
+  "public/FotoRAF (ImageServer)",
+  "public/HillShade20x20 (ImageServer)",
+  "public/IGM_1860 (ImageServer)",
+  "public/IGM_250k (ImageServer)",
+  "public/IGM_50k (ImageServer)",
+  "public/Planet_emg_202305_NDVI (ImageServer)",
+  "public/Planet_emg_202305_NIR (ImageServer)",
+  "public/Planet_emg_202305_RGB (ImageServer)",
+  "public/Ptpr93_Dissesto (ImageServer)",
+  "public/Ptpr93_Tutele (ImageServer)",
+  "public/Ptpr93_Uso_Suolo (ImageServer)",
+  "public/RER2022_NIR (ImageServer)",
+  "public/RER2022_RGB (ImageServer)",
+  "public/RER2023_24_NIR (ImageServer)",
+  "public/RER2023_24_RGB (ImageServer)",
+  "public/RER2025_26_NIR (ImageServer)",
+  "public/RER2025_26_RGB (ImageServer)",
+  "public/RER_1976_78 (ImageServer)",
+  "public/SfumoAltimetrico70x70_NI_Color (ImageServer)",
+  "public/SfumoAltimetrico70x70_NordItalia (ImageServer)",
+  "public/Sfumo_Altimetrico40_Bosco (ImageServer)",
+  "public/Sfumo_Altimetrico40x40 (ImageServer)",
+  "public/Sfumo_Altimetrico5_Bosco (ImageServer)",
+  "public/Sfumo_Altimetrico5x5 (ImageServer)",
+  "public/Territorio_ferrarese_1814 (ImageServer)",
+  "public/VoloCosta1982 (ImageServer)",
+  "public/VoloCosta1991 (ImageServer)",
+  "public/VoloCosta1992 (ImageServer)",
+  "public/VoloCosta2005 (ImageServer)",
+  "public/VoloCostaRAF (ImageServer)",
+  "public/VoloCosta_Lidar2019 (ImageServer)",
+  "public/VoloGAI1954 (ImageServer)",
+  "public/Volo_IGM_1936 (ImageServer)",
+  "public/ambiti_ricerca_metadati (MapServer)",
+  "public/carta_storica_regionale_1853 (ImageServer)",
+  "public/ms_ricercaPosizMultipla (MapServer)",
+  "public/provaCTR (ImageServer)",
+  "public/qu_sistema_download (MapServer)",
+  "sisma2012/hillshade_sisma_FVG_23052012 (ImageServer)",
+  "sisma2012/ortofoto_sisma_BLOM_23052012 (ImageServer)",
+  "sisma2012/ortofoto_sisma_EUSI_30052012 (ImageServer)",
+  "sisma2012/ortofoto_sisma_FVG_23052012 (ImageServer)",
+  "test/AGEA2020_RGB_test_image_cached (ImageServer)",
+  "test/AGEA2023_RGB_RDN32_TEST (ImageServer)",
+  "test/DTM5X5_RDN32_TEST (ImageServer)",
+  "test/Servizio_dismesso_RDN32_RMD (ImageServer)"
+ ],
+ "immagini": {
+  "public/RER2023_24_NIR": {
+   "perché": "infrarosso dello stesso volo dell'ortofoto",
+   "descrizione": "Ortoimmagini a quattro bande visualizzabili a colori in NIR, con pixel medio di 20 cm. L'acquisizione delle immagini è realizzata in condizioni con limitata fogliazione, minimi residui di neve e inclinazione dei raggi solari non inferiori a 25°; taglio cartografico: 1000x1000metri. Per maggiori info",
+   "diritti": "Regione Emilia-Romagna - DG REII - Settore Innovazione Digitale, Dati, Tecnologia e Polo Archivistico",
+   "cella_m": 0.1999999999929711,
+   "pixelSizeX": 0.1999999999929711,
+   "pixelSizeY": 0.19999999999297066,
+   "bandCount": 3,
+   "bandNames": null,
+   "pixelType": "U8",
+   "capabilities": "Catalog,Mensuration,Image,Metadata",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [
+    2,
+    22,
+    18
+   ],
+   "maxValues": [
+    244,
+    244,
+    242
+   ],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 523990,
+    "ymin": 4857980.000004992,
+    "xmax": 802019.9999902288,
+    "ymax": 5000010,
+    "spatialReference": {
+     "wkid": 7791,
+     "latestWkid": 7791
+    }
+   },
+   "rilievi": [
+    {
+     "OBJECTID": 8008,
+     "Name": "32_78404884",
+     "MinPS": 0,
+     "MaxPS": 2,
+     "LowPS": 0.2,
+     "HighPS": 0.2,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 784500,
+     "CenterY": 4884500,
+     "Shape_Length": 4160,
+     "Shape_Area": 1081600
+    },
+    {
+     "OBJECTID": 8009,
+     "Name": "32_78404885",
+     "MinPS": 0,
+     "MaxPS": 2,
+     "LowPS": 0.2,
+     "HighPS": 0.2,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 784500,
+     "CenterY": 4885500,
+     "Shape_Length": 4160,
+     "Shape_Area": 1081600
+    },
+    {
+     "OBJECTID": 8033,
+     "Name": "32_78504884",
+     "MinPS": 0,
+     "MaxPS": 2,
+     "LowPS": 0.2,
+     "HighPS": 0.2,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 785500,
+     "CenterY": 4884500,
+     "Shape_Length": 4160,
+     "Shape_Area": 1081600
+    },
+    {
+     "OBJECTID": 8034,
+     "Name": "32_78504885",
+     "MinPS": 0,
+     "MaxPS": 2,
+     "LowPS": 0.2,
+     "HighPS": 0.2,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 785500,
+     "CenterY": 4885500,
+     "Shape_Length": 4160,
+     "Shape_Area": 1081600
+    },
+    {
+     "OBJECTID": 8058,
+     "Name": "32_78604884",
+     "MinPS": 0,
+     "MaxPS": 2,
+     "LowPS": 0.2,
+     "HighPS": 0.2,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 786500,
+     "CenterY": 4884500,
+     "Shape_Length": 4160,
+     "Shape_Area": 1081600
+    },
+    {
+     "OBJECTID": 8059,
+     "Name": "32_78604885",
+     "MinPS": 0,
+     "MaxPS": 2,
+     "LowPS": 0.2,
+     "HighPS": 0.2,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 786500,
+     "CenterY": 4885500,
+     "Shape_Length": 4160,
+     "Shape_Area": 1081600
+    }
+   ]
+  },
+  "public/RER2025_26_NIR": {
+   "perché": "infrarosso del volo più nuovo",
+   "descrizione": "Ortoimmagini a quattro bande visualizzabili a colori in NIR, con pixel medio di 20 cm. L'acquisizione delle immagini è realizzata in condizioni con limitata fogliazione, minimi residui di neve e inclinazione dei raggi solari non inferiori a 25°; taglio cartografico: 1000x1000metri. Per maggiori info",
+   "diritti": "Regione Emilia-Romagna - DG Strategie territoriali ed europee, programmazione, innovazione e organizzazione - Settore Trasformazione Digitale, Sistemi Informativi e Data Governance",
+   "cella_m": 0.15000000000000005,
+   "pixelSizeX": 0.15000000000000005,
+   "pixelSizeY": 0.15,
+   "bandCount": 3,
+   "bandNames": null,
+   "pixelType": "U8",
+   "capabilities": "Image,Metadata,Catalog,Mensuration",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [],
+   "maxValues": [],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 588980,
+    "ymin": 4847576.130000001,
+    "xmax": 754020.05,
+    "ymax": 4987964.880000001,
+    "spatialReference": {
+     "wkid": 7791,
+     "latestWkid": 7791
+    }
+   },
+   "rilievi": []
+  },
+  "public/RER2025_26_RGB": {
+   "perché": "ortofoto del volo più nuovo",
+   "descrizione": "Ortoimmagini a quattro bande visualizzabili a colori in RGB, con pixel medio di 20 cm. L'acquisizione delle immagini è realizzata in condizioni con limitata fogliazione, minimi residui di neve e inclinazione dei raggi solari non inferiori a 25°; taglio cartografico: 1000x1000metri. Per maggiori info",
+   "diritti": "Regione Emilia-Romagna - DG Strategie territoriali ed europee, programmazione, innovazione e organizzazione - Settore Trasformazione Digitale, Sistemi Informativi e Data Governance",
+   "cella_m": 0.15000000000000005,
+   "pixelSizeX": 0.15000000000000005,
+   "pixelSizeY": 0.15,
+   "bandCount": 3,
+   "bandNames": null,
+   "pixelType": "U8",
+   "capabilities": "Image,Metadata,Catalog,Mensuration",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [],
+   "maxValues": [],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 588980,
+    "ymin": 4847576.130000001,
+    "xmax": 754020.05,
+    "ymax": 4987964.880000001,
+    "spatialReference": {
+     "wkid": 7791,
+     "latestWkid": 7791
+    }
+   },
+   "rilievi": []
+  },
+  "public/RER2022_NIR": {
+   "perché": "infrarosso del 2022",
+   "descrizione": "public/RER2022_NIR",
+   "diritti": "",
+   "cella_m": 0.2,
+   "pixelSizeX": 0.2,
+   "pixelSizeY": 0.2,
+   "bandCount": 3,
+   "bandNames": null,
+   "pixelType": "U8",
+   "capabilities": "Catalog,Image,Metadata",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [
+    13,
+    24,
+    32
+   ],
+   "maxValues": [
+    211,
+    206,
+    206
+   ],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 602490,
+    "ymin": 4845790,
+    "xmax": 787840,
+    "ymax": 4982020,
+    "spatialReference": {
+     "wkid": 7791,
+     "latestWkid": 7791
+    }
+   },
+   "rilievi": []
+  },
+  "public/Agea2020_NIR": {
+   "perché": "infrarosso del 2020",
+   "descrizione": "public/Agea2020_NIR",
+   "diritti": "",
+   "cella_m": 0.19999999999997775,
+   "pixelSizeX": 0.19999999999997775,
+   "pixelSizeY": 0.19999999999997733,
+   "bandCount": 3,
+   "bandNames": null,
+   "pixelType": "U8",
+   "capabilities": "Image,Metadata,Catalog",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [],
+   "maxValues": [],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 513050,
+    "ymin": 4845629.766200017,
+    "xmax": 804400.1999999676,
+    "ymax": 5000069.9662,
+    "spatialReference": {
+     "wkid": 7791,
+     "latestWkid": 7791
+    }
+   },
+   "rilievi": [
+    {
+     "OBJECTID": 2459,
+     "Name": "256112w",
+     "MinPS": 0,
+     "MaxPS": 1.599999999998742,
+     "LowPS": 0.19999999999999746,
+     "HighPS": 1.5999999999999797,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 785250.0747000001,
+     "CenterY": 4884749.9731,
+     "Shape_Length": 13560.800000002608,
+     "Shape_Area": 11420556.040004672
+    },
+    {
+     "OBJECTID": 2462,
+     "Name": "256123w",
+     "MinPS": 0,
+     "MaxPS": 1.599999999998742,
+     "LowPS": 0.19999999999999746,
+     "HighPS": 1.5999999999999797,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 788289.6653524826,
+     "CenterY": 4884864.336983888,
+     "Shape_Length": 13631.776599999517,
+     "Shape_Area": 9854333.855749823
+    }
+   ]
+  },
+  "public/Agea2020_RGB": {
+   "perché": "ortofoto AGEA del 2020 (volo estivo, con le foglie)",
+   "descrizione": "public/Agea2020_RGB",
+   "diritti": "",
+   "cella_m": 0.19999999999997775,
+   "pixelSizeX": 0.19999999999997775,
+   "pixelSizeY": 0.19999999999997733,
+   "bandCount": 3,
+   "bandNames": null,
+   "pixelType": "U8",
+   "capabilities": "Catalog,Image,Metadata",
+   "maxImageWidth": 4096,
+   "maxImageHeight": 4096,
+   "minValues": [],
+   "maxValues": [],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 513050,
+    "ymin": 4845629.766200017,
+    "xmax": 804400.1999999676,
+    "ymax": 5000069.9662,
+    "spatialReference": {
+     "wkid": 7791,
+     "latestWkid": 7791
+    }
+   },
+   "rilievi": [
+    {
+     "OBJECTID": 2459,
+     "Name": "256112w",
+     "MinPS": 0,
+     "MaxPS": 1.599999999998742,
+     "LowPS": 0.19999999999999746,
+     "HighPS": 1.5999999999999797,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 785250.0747000001,
+     "CenterY": 4884749.9731,
+     "Shape_Length": 13560.800000002608,
+     "Shape_Area": 11420556.040004672
+    },
+    {
+     "OBJECTID": 2462,
+     "Name": "256123w",
+     "MinPS": 0,
+     "MaxPS": 1.599999999998742,
+     "LowPS": 0.19999999999999746,
+     "HighPS": 1.5999999999999797,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 788289.6653524826,
+     "CenterY": 4884864.336983888,
+     "Shape_Length": 13631.776599999517,
+     "Shape_Area": 9854333.855749823
+    }
+   ]
+  },
+  "public/Cgr2018_NIR": {
+   "perché": "infrarosso del 2018",
+   "descrizione": "public/Cgr2018_NIR",
+   "diritti": "",
+   "cella_m": 0.2999999999999613,
+   "pixelSizeX": 0.2999999999999613,
+   "pixelSizeY": 0.29999999999996163,
+   "bandCount": 3,
+   "bandNames": null,
+   "pixelType": "U8",
+   "capabilities": "Catalog,Image,Metadata",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 10000,
+   "minValues": [
+    7,
+    9,
+    19
+   ],
+   "maxValues": [
+    238,
+    238,
+    229
+   ],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 513049.7999999998,
+    "ymin": 4845670.20000002,
+    "xmax": 804200.0999999623,
+    "ymax": 5000070,
+    "spatialReference": {
+     "wkid": 25832,
+     "latestWkid": 25832
+    }
+   },
+   "rilievi": [
+    {
+     "OBJECTID": 2449,
+     "Name": "256112w",
+     "MinPS": 0,
+     "MaxPS": 3.599999999997939,
+     "LowPS": 0.29999999999999605,
+     "HighPS": 1.1999999999999842,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 785225.1000000001,
+     "CenterY": 4884874.95,
+     "Shape_Length": 13120.200000001118,
+     "Shape_Area": 10685746.980001884
+    }
+   ]
+  },
+  "public/DtmRER2025_26": {
+   "perché": "terreno del volo più nuovo",
+   "descrizione": "Modello digitale del Terreno in formato griglia. Il prodotto rappresenta l'altimetria attraverso un modello a celle di 0,5 metri x 0,5 metri a cui è associata l'informazione di quota. Il modello è derivato dalle informazioni altimetriche ricavate da rilievi LiDAR (aereo) L'acquisizione delle immagin",
+   "diritti": "Regione Emilia-Romagna - DG Strategie territoriali ed europee, programmazione, innovazione e organizzazione - Settore Trasformazione Digitale, Sistemi Informativi e Data Governance",
+   "cella_m": 0.5,
+   "pixelSizeX": 0.5,
+   "pixelSizeY": 0.5,
+   "bandCount": 1,
+   "bandNames": null,
+   "pixelType": "F32",
+   "capabilities": "Image,Metadata,Catalog",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [
+    18.896562576293945
+   ],
+   "maxValues": [
+    1646.0872802734375
+   ],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 589000,
+    "ymin": 4847576,
+    "xmax": 753939,
+    "ymax": 4987103,
+    "spatialReference": {
+     "wkid": 7791,
+     "latestWkid": 7791
+    }
+   },
+   "rilievi": []
+  },
+  "public/DtmRER2022": {
+   "perché": "terreno a 0,5 m del 2022",
+   "descrizione": "WCS del DTM 0,5x0,5 metri della Regione Emilia Romagna. Modello digitale del Terreno in formato griglia. Il prodotto rappresenta l'altimetria attraverso un modello a celle di 0,5 metri x 0,5 metri a cui è associata l'informazione di quota. Il modello è derivato dalle informazioni altimetriche ricava",
+   "diritti": "Regione Emilia-Romagna",
+   "cella_m": 0.5,
+   "pixelSizeX": 0.5,
+   "pixelSizeY": 0.5,
+   "bandCount": 1,
+   "bandNames": null,
+   "pixelType": "F32",
+   "capabilities": "Image,Metadata,Catalog",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [
+    -3.5185203552246094
+   ],
+   "maxValues": [
+    2132.46484375
+   ],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 605163.5,
+    "ymin": 4846922,
+    "xmax": 784598,
+    "ymax": 4981947,
+    "spatialReference": {
+     "wkid": 7791,
+     "latestWkid": 7791
+    }
+   },
+   "rilievi": []
+  },
+  "public/Dtm_APC_fiumi_2024": {
+   "perché": "terreno dei fiumi, Protezione civile",
+   "descrizione": "public/Dtm_APC_fiumi_2024",
+   "diritti": "",
+   "cella_m": 0.5,
+   "pixelSizeX": 0.5,
+   "pixelSizeY": 0.5,
+   "bandCount": 1,
+   "bandNames": null,
+   "pixelType": "F32",
+   "capabilities": "Image,Metadata,Catalog",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [
+    -21.13950538635254
+   ],
+   "maxValues": [
+    1004.5032958984375
+   ],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 606104,
+    "ymin": 4862599.5,
+    "xmax": 801552,
+    "ymax": 4974171,
+    "spatialReference": {
+     "wkid": 7791,
+     "latestWkid": 7791
+    }
+   },
+   "rilievi": []
+  },
+  "public/APC_fiumi_2024_RGB": {
+   "perché": "ortofoto dei fiumi, Protezione civile",
+   "descrizione": "public/APC_fiumi_2024_RGB",
+   "diritti": "",
+   "cella_m": 0.15,
+   "pixelSizeX": 0.15,
+   "pixelSizeY": 0.15,
+   "bandCount": 3,
+   "bandNames": null,
+   "pixelType": "U8",
+   "capabilities": "Catalog,Image,Metadata",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [
+    31,
+    38,
+    31
+   ],
+   "maxValues": [
+    230,
+    231,
+    226
+   ],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 605985,
+    "ymin": 4861485,
+    "xmax": 802515,
+    "ymax": 4975515,
+    "spatialReference": {
+     "wkid": 7791,
+     "latestWkid": 7791
+    }
+   },
+   "rilievi": []
+  },
+  "public/DtmTopobatimetrico_Costa2012": {
+   "perché": "terreno e fondali della costa",
+   "descrizione": "public/DtmTopobatimetrico_Costa2012",
+   "diritti": "",
+   "cella_m": 5,
+   "pixelSizeX": 5,
+   "pixelSizeY": 5,
+   "bandCount": 1,
+   "bandNames": null,
+   "pixelType": "F32",
+   "capabilities": "Catalog,Image,Metadata",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [
+    -10.98491580225527
+   ],
+   "maxValues": [
+    97.05814749933779
+   ],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 265906.73230000027,
+    "ymin": 4869114.2359,
+    "xmax": 320191.73230000027,
+    "ymax": 4972079.2359,
+    "spatialReference": {
+     "wkid": 32633,
+     "latestWkid": 32633
+    }
+   },
+   "rilievi": [
+    {
+     "OBJECTID": 1,
+     "Name": "DTM_Topobatimetrico_2012",
+     "MinPS": 0,
+     "MaxPS": 200,
+     "LowPS": 5,
+     "HighPS": 20,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 293049.23230000027,
+     "CenterY": 4920596.7359,
+     "Shape_Length": 314500,
+     "Shape_Area": 5589455025
+    }
+   ]
+  },
+  "public/Volo_IGM_1936": {
+   "perché": "la città dall'alto prima della guerra",
+   "descrizione": "public/Volo_IGM_1936",
+   "diritti": "",
+   "cella_m": 0.31131400000001436,
+   "pixelSizeX": 0.31131400000001436,
+   "pixelSizeY": 0.3113140000000154,
+   "bandCount": 1,
+   "bandNames": null,
+   "pixelType": "U8",
+   "capabilities": "Image,Metadata,Catalog",
+   "maxImageWidth": 15000,
+   "maxImageHeight": 4100,
+   "minValues": [
+    0
+   ],
+   "maxValues": [
+    255
+   ],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 619623.5120783441,
+    "ymin": 4846550.55067954,
+    "xmax": 788880.5754823519,
+    "ymax": 4986397.157875547,
+    "spatialReference": {
+     "wkid": 25832,
+     "latestWkid": 25832
+    }
+   },
+   "rilievi": []
+  },
+  "public/VoloGAI1954": {
+   "perché": "la città dall'alto nel 1954",
+   "descrizione": "public/VoloGAI1954",
+   "diritti": "",
+   "cella_m": 0.6999999999999895,
+   "pixelSizeX": 0.6999999999999895,
+   "pixelSizeY": 0.6999999999999895,
+   "bandCount": 3,
+   "bandNames": null,
+   "pixelType": "U8",
+   "capabilities": "Catalog,Image,Metadata",
+   "maxImageWidth": 4096,
+   "maxImageHeight": 4096,
+   "minValues": [
+    0,
+    0,
+    0
+   ],
+   "maxValues": [
+    255,
+    255,
+    255
+   ],
+   "funzioni": [
+    "None"
+   ],
+   "estensione": {
+    "xmin": 515775.9801780473,
+    "ymin": 847771.6397377267,
+    "xmax": 801375.2801780431,
+    "ymax": 1004085.1397377243,
+    "spatialReference": {
+     "wkid": 5659,
+     "latestWkid": 5659
+    }
+   },
+   "rilievi": [
+    {
+     "OBJECTID": 7,
+     "Name": "007_-_orto_str1_8094",
+     "MinPS": 0,
+     "MaxPS": 24.89347585679993,
+     "LowPS": 1,
+     "HighPS": 4,
+     "Category": 1,
+     "Tag": "Dataset",
+     "CenterX": 743639.4020481334,
+     "CenterY": 875866.5360619681,
+     "ZOrder": 7,
+     "Shape_Length": 28833.789809706606,
+     "Shape_Area": 47188939.33853746
+    }
+   ]
+  }
+ },
+ "vettoriali": {
+  "cache/dbtr_ctrmultiscala_es32/MapServer": {
+   "descrizione": "",
+   "diritti": "",
+   "capacità": "Data,Map,Query,Tilemap",
+   "formati": "JSON, geoJSON",
+   "al più": 1000,
+   "strati": [
+    {
+     "id": 0,
+     "name": "dbtr_ctrmultiscala",
+     "geometryType": "esriGeometryPolygon",
+     "minScale": 0,
+     "maxScale": 5000
+    }
+   ]
+  },
+  "cache/dbtr_ctrmultiscala_lg_es32/MapServer": {
+   "descrizione": "",
+   "diritti": "",
+   "capacità": "Data,Map,Query,Tilemap",
+   "formati": "JSON, geoJSON",
+   "al più": 1000,
+   "strati": [
+    {
+     "id": 0,
+     "name": "dbtr_ctrmultiscala_lg",
+     "geometryType": "esriGeometryPolygon",
+     "minScale": 0,
+     "maxScale": 5000
+    }
+   ]
+  },
+  "cache/dbtr_ctrmultiscala_rdn32/MapServer": {
+   "descrizione": "",
+   "diritti": "",
+   "capacità": "Map,Query,Data",
+   "formati": "JSON, geoJSON",
+   "al più": 1000,
+   "strati": [
+    {
+     "id": 0,
+     "name": "dbtr_ctrmultiscala",
+     "geometryType": "esriGeometryPolygon",
+     "minScale": 0,
+     "maxScale": 5000
+    }
+   ]
+  },
+  "cache/dbtr_ctrmultiscala_wgs84wm/MapServer": {
+   "descrizione": "",
+   "diritti": "",
+   "capacità": "Data,Map,Query,Tilemap",
+   "formati": "JSON, geoJSON",
+   "al più": 1000,
+   "strati": [
+    {
+     "id": 0,
+     "name": "dbtr_ctrmultiscala",
+     "geometryType": "esriGeometryPolygon",
+     "minScale": 0,
+     "maxScale": 5000
+    }
+   ]
+  },
+  "cache/dbtr_es32/MapServer": {
+   "descrizione": "",
+   "diritti": "",
+   "capacità": "Data,Map,Query,Tilemap",
+   "formati": "JSON, geoJSON",
+   "al più": 1000,
+   "strati": [
+    {
+     "id": 0,
+     "name": "dbtr",
+     "geometryType": "esriGeometryPolygon",
+     "minScale": 0,
+     "maxScale": 5000
+    }
+   ]
+  },
+  "cache/dbtr_wgs84wm/MapServer": {
+   "descrizione": "",
+   "diritti": "",
+   "capacità": "Data,Map,Query,Tilemap",
+   "formati": "JSON, geoJSON",
+   "al più": 1000,
+   "strati": [
+    {
+     "id": 0,
+     "name": "dbtr",
+     "geometryType": "esriGeometryPolygon",
+     "minScale": 0,
+     "maxScale": 5000
+    }
+   ]
+  },
+  "cache/sfumo_uso_suolo_wgs84wm/MapServer": {
+   "descrizione": "",
+   "diritti": "",
+   "capacità": "Map,Query,Data",
+   "formati": "JSON, geoJSON",
+   "al più": 1000,
+   "strati": [
+    {
+     "id": 0,
+     "name": "sfumo_uso_suolo",
+     "geometryType": "esriGeometryPolygon",
+     "minScale": 0,
+     "maxScale": 5000
+    }
+   ]
+  }
+ },
+ "rapporto": [
+  "Servizi della Regione Emilia-Romagna, 2026-12-30",
+  "  cartelle: base_sgss, cache, public, public_moka, sisma2012, test, Utilities",
+  "  199 servizi in elenco",
+  "  public/RER2023_24_NIR: 3 bande, celle di 0.1999999999929711, rilievi sull'area: 6",
+  "  public/RER2025_26_NIR: 3 bande, celle di 0.15000000000000005, rilievi sull'area: 0",
+  "  public/RER2025_26_RGB: 3 bande, celle di 0.15000000000000005, rilievi sull'area: 0",
+  "  public/RER2022_NIR: 3 bande, celle di 0.2, rilievi sull'area: 0",
+  "  public/Agea2020_NIR: 3 bande, celle di 0.19999999999997775, rilievi sull'area: 2",
+  "  public/Agea2020_RGB: 3 bande, celle di 0.19999999999997775, rilievi sull'area: 2",
+  "  public/Cgr2018_NIR: 3 bande, celle di 0.2999999999999613, rilievi sull'area: 1",
+  "  public/DtmRER2025_26: 1 bande, celle di 0.5, rilievi sull'area: 0",
+  "  public/DtmRER2022: 1 bande, celle di 0.5, rilievi sull'area: 0",
+  "  public/Dtm_APC_fiumi_2024: 1 bande, celle di 0.5, rilievi sull'area: 0",
+  "  public/APC_fiumi_2024_RGB: 3 bande, celle di 0.15, rilievi sull'area: 0",
+  "  public/DtmTopobatimetrico_Costa2012: 1 bande, celle di 5, rilievi sull'area: 1",
+  "  public/Volo_IGM_1936: 1 bande, celle di 0.31131400000001436, rilievi sull'area: 0",
+  "  public/VoloGAI1954: 3 bande, celle di 0.6999999999999895, rilievi sull'area: 1",
+  "  cache/dbtr_ctrmultiscala_es32: 1 strati, capacità Data,Map,Query,Tilemap",
+  "  cache/dbtr_ctrmultiscala_lg_es32: 1 strati, capacità Data,Map,Query,Tilemap",
+  "  cache/dbtr_ctrmultiscala_rdn32: 1 strati, capacità Map,Query,Data",
+  "  cache/dbtr_ctrmultiscala_wgs84wm: 1 strati, capacità Data,Map,Query,Tilemap",
+  "  cache/dbtr_es32: 1 strati, capacità Data,Map,Query,Tilemap",
+  "  cache/dbtr_wgs84wm: 1 strati, capacità Data,Map,Query,Tilemap",
+  "  cache/sfumo_uso_suolo_wgs84wm: 1 strati, capacità Map,Query,Data"
+ ]
+}

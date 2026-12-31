@@ -1,0 +1,17 @@
+{
+  "superficie": "wood",
+  "id": "wood_planks",
+  "nome": "Wood Planks",
+  "autori": [
+    "Amal Kumar"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/wood_planks",
+  "lato_metri": 1.5,
+  "risoluzione": "1k",
+  "file": {
+    "colore.jpg": 609525,
+    "normale.jpg": 652441,
+    "arm.jpg": 383696
+  }
+}

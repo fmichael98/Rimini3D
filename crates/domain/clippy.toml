@@ -1,0 +1,32 @@
+# Same as the workspace clippy.toml ...
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-dbg-in-tests = true
+
+# ... plus the determinism rule: the simulation must give bit-identical
+# results on every machine, so platform-dependent float functions are banned.
+# Use `rimini_domain::math` (backed by pure-Rust libm) instead.
+disallowed-methods = [
+    { path = "f32::sin", reason = "non-deterministic across platforms: use rimini_domain::math::sin_cos" },
+    { path = "f32::cos", reason = "non-deterministic across platforms: use rimini_domain::math::sin_cos" },
+    { path = "f32::sin_cos", reason = "non-deterministic across platforms: use rimini_domain::math::sin_cos" },
+    { path = "f32::tan", reason = "non-deterministic across platforms: use rimini_domain::math::tan" },
+    { path = "f32::asin", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::acos", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::atan", reason = "non-deterministic across platforms: use rimini_domain::math::atan2" },
+    { path = "f32::atan2", reason = "non-deterministic across platforms: use rimini_domain::math::atan2" },
+    { path = "f32::exp", reason = "non-deterministic across platforms: use rimini_domain::math::exp" },
+    { path = "f32::exp2", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::ln", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::log", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::log2", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::log10", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::powf", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::powi", reason = "unspecified precision: multiply explicitly" },
+    { path = "f32::sinh", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::cosh", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::tanh", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+    { path = "f32::hypot", reason = "non-deterministic across platforms: use glam lengths" },
+    { path = "f32::cbrt", reason = "non-deterministic across platforms: add a libm wrapper to rimini_domain::math" },
+]

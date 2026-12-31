@@ -1,0 +1,5 @@
+Dati aperti del Comune di Rimini, «parchi», 2026-12-30
+  si presenta così: {"titolo": "Parchi denominati", "descrizione": "Parchi denominati", "licenza": "Creative Commons Attribution 4.0 International Public License (CC BY 4.0)", "crediti": "Comune di Rimini", "accesso": "public", "aggiornato": "2024-12-11"}
+  strato: Parchi denominati (esriGeometryPolygon), righe aggiornate non lo dice; campi: {'OBJECTID': 'OBJECTID', 'CATEGORIA': 'Categoria', 'TOPONIMO': 'Toponimo', 'DENOMINAZI': 'Denominazione', 'DELIBERA': 'N. delibera', 'DATA_DELIB': 'Data delibera', 'Shape': 'Shape', 'Shape.STArea()': 'Area', 'Shape.STLength()': 'Perimetro'}; crediti: 
+  dentro la mappa: 30
+  salvato data/comune/parchi.json.gz (10891 byte, 30 oggetti)

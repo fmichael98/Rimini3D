@@ -1,0 +1,17 @@
+{
+  "superficie": "slabs",
+  "id": "floor_tiles_02",
+  "nome": "Floor Tiles 02",
+  "autori": [
+    "Rob Tuytel"
+  ],
+  "licenza": "CC0 1.0 (pubblico dominio)",
+  "pagina": "https://polyhaven.com/a/floor_tiles_02",
+  "lato_metri": 4.0,
+  "risoluzione": "2k",
+  "file": {
+    "colore.jpg": 1381118,
+    "normale.jpg": 540151,
+    "arm.jpg": 686577
+  }
+}

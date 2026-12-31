@@ -1,0 +1,6804 @@
+{
+ "_cosa_e": "Ciò che è disegnato nelle pavimentazioni con una pietra più chiara: fasce, anelli, soli. La mappa non lo dice: si misura su una fotografia dall'alto e si scrive qui, luogo per luogo. Le righe che cominciano con _ sono note per chi legge.",
+ "_come_si_scrive": "fasce: da e a sono [latitudine, longitudine] dei due capi, larga in metri. anelli: centro, raggio fino a metà della fascia, larga, e arco (due direzioni in gradi da nord, da una all'altra in senso orario) se il cerchio non si chiude. soli: centro, raggio del disco, fin dove arrivano le punte, quanti raggi, e verso dove punta uno di essi (gradi da nord, girando verso est). posa: un pezzo di piazza (contorno, [latitudine, longitudine] angolo per angolo) e dove guardano i colmi dei suoi archi (verso, gradi da nord); vale il primo che copre un punto. ventagli: centro, raggio, quanti archi girano attorno e verso dove guarda il colmo di uno. malta: un contorno dentro il quale i giunti sono di malta chiara. quadri: lastre in corsi che girano a quadri attorno a un centro, con un angolo verso dove dice verso; corsi larghi (47 cm) o stretti (37,5). cerchi: cubetti in file attorno a un centro fino al raggio. pietra: grigia, scura, listello (un corso sottile della stessa pietra delle lastre, fra due giunti), cubetti (file di cubetti grigi e chiari), vernice.",
+ "piazza-tre-martiri": {
+  "_cosa": "Piazza Tre Martiri: lastre di arenaria grigia a spacco in corsi che girano a quadri, a 45 gradi, attorno al sole; due coppie di fasce chiare con in mezzo tre file di cubetti lungo l'asse del Corso, fasce singole ai lati, fasce sottili di traverso; dentro ogni campo una cornice di listelli; il sole a dodici fiamme nel suo anello, l'anello del Tempietto e l'arco davanti alla chiesa; cubetti grigi e chiari dentro gli anelli e lungo le case.",
+  "_fonte": "MISURATO. (1) Posti: ortofoto 2023-24 della Regione Emilia-Romagna a 20 cm (data/regione/dettagli/tre-martiri.jpg, CC BY 4.0), con le ombre schiarite: la piazza corre a 140,8 gradi; fasce di traverso ogni 18 m con una coppia (2,75 m) a meta', ±0,1 m. (2) Forme e formati: cinque fotografie dell'autore e dei suoi familiari (30/12/2026) raddrizzate sulle fasce e sugli anelli dell'ortofoto (scarto mediano 2 pixel): corsi di 37,5 cm ai lati (cinque misure fra 37 e 38,5) e 46-47 in mezzo, lastre lunghe da 25 a 150 cm; fasce lunghe 39 cm, di traverso 19-21, anello del sole 38, del tempietto 28-33, arco 41; listelli 18 cm a 1,1-1,25 m dal mezzo della fascia; cubetti in file di 14 cm, tre file fra le due fasce; fiamme del sole ricalcate (±10 cm); griglie agli incroci delle fasce singole. I corsi a quadri si vedono in quattro punti su quattro quadranti e, sull'ortofoto, a nord-ovest. STIMA: la fascia e la striscia di cubetti davanti al palazzo bianco e lungo il lato sud-ovest (sull'ortofoto si confondono con le gronde), i listelli del lato sud-ovest e quelli oltre le fasce singole verso le case, il verso delle file di cubetti lontano dalla torre. NON VISTI: gli scavi con la pavimentazione romana di cui parlano le guide (dove sono), le griglie a sud-est del sole.",
+  "fasce": [
+   {
+    "da": [
+     44.059435,
+     12.5687158
+    ],
+    "a": [
+     44.0593042,
+     12.5688512
+    ],
+    "larga": 0.9,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0591392,
+     12.56826
+    ],
+    "a": [
+     44.0591095,
+     12.5682976
+    ],
+    "larga": 0.8,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0591327,
+     12.5683367
+    ],
+    "a": [
+     44.0590807,
+     12.5682383
+    ],
+    "larga": 0.7,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0590809,
+     12.5682381
+    ],
+    "a": [
+     44.0590357,
+     12.568269
+    ],
+    "larga": 0.75,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0592111,
+     12.5687967
+    ],
+    "a": [
+     44.059172,
+     12.5688163
+    ],
+    "larga": 0.46,
+    "pietra": "grigia"
+   },
+   {
+    "da": [
+     44.0592134,
+     12.5687987
+    ],
+    "a": [
+     44.0591733,
+     12.5688204
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.05921,
+     12.5687929
+    ],
+    "a": [
+     44.0591711,
+     12.5688119
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0592143,
+     12.5688002
+    ],
+    "a": [
+     44.0592091,
+     12.5687915
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.059174,
+     12.5688207
+    ],
+    "a": [
+     44.0591712,
+     12.568811
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0597721,
+     12.5680072
+    ],
+    "a": [
+     44.0593294,
+     12.5685079
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0592187,
+     12.5686332
+    ],
+    "a": [
+     44.0588634,
+     12.5690351
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0597281,
+     12.5680699
+    ],
+    "a": [
+     44.0593306,
+     12.5685195
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0592266,
+     12.5686371
+    ],
+    "a": [
+     44.0589541,
+     12.5689454
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0597112,
+     12.5679374
+    ],
+    "a": [
+     44.0592801,
+     12.568425
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.05917,
+     12.5685496
+    ],
+    "a": [
+     44.0588996,
+     12.5688554
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0596466,
+     12.5679976
+    ],
+    "a": [
+     44.0592721,
+     12.5684211
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0591689,
+     12.5685379
+    ],
+    "a": [
+     44.0588971,
+     12.5688453
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0597258,
+     12.568066
+    ],
+    "a": [
+     44.0593301,
+     12.5685136
+    ],
+    "larga": 0.41,
+    "pietra": "cubetti"
+   },
+   {
+    "da": [
+     44.0592226,
+     12.5686353
+    ],
+    "a": [
+     44.058953,
+     12.5689403
+    ],
+    "larga": 0.41,
+    "pietra": "cubetti"
+   },
+   {
+    "da": [
+     44.0596489,
+     12.5680014
+    ],
+    "a": [
+     44.0592762,
+     12.5684229
+    ],
+    "larga": 0.41,
+    "pietra": "cubetti"
+   },
+   {
+    "da": [
+     44.0591694,
+     12.5685438
+    ],
+    "a": [
+     44.0588994,
+     12.5688492
+    ],
+    "larga": 0.41,
+    "pietra": "cubetti"
+   },
+   {
+    "da": [
+     44.059773,
+     12.5681463
+    ],
+    "a": [
+     44.0591186,
+     12.5688866
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0590435,
+     12.5689716
+    ],
+    "a": [
+     44.0589991,
+     12.5690218
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0594902,
+     12.56805
+    ],
+    "a": [
+     44.0590047,
+     12.5685991
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0594774,
+     12.5685485
+    ],
+    "a": [
+     44.0591537,
+     12.5689147
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0593807,
+     12.568107
+    ],
+    "a": [
+     44.0591076,
+     12.568416
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0595558,
+     12.568484
+    ],
+    "a": [
+     44.0595353,
+     12.5684531
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0595353,
+     12.5684531
+    ],
+    "a": [
+     44.0594638,
+     12.5685204
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0594638,
+     12.5685204
+    ],
+    "a": [
+     44.0594767,
+     12.5685493
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0598186,
+     12.5682238
+    ],
+    "a": [
+     44.0595558,
+     12.568484
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0596517,
+     12.5679746
+    ],
+    "a": [
+     44.0595386,
+     12.5680236
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0595386,
+     12.5680236
+    ],
+    "a": [
+     44.0594551,
+     12.5680616
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0594551,
+     12.5680616
+    ],
+    "a": [
+     44.0593862,
+     12.5681007
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0591076,
+     12.568416
+    ],
+    "a": [
+     44.0590529,
+     12.5684971
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0590529,
+     12.5684971
+    ],
+    "a": [
+     44.0589986,
+     12.5686085
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0589986,
+     12.5686085
+    ],
+    "a": [
+     44.0589418,
+     12.5687374
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0589418,
+     12.5687374
+    ],
+    "a": [
+     44.0588961,
+     12.5688415
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0596569,
+     12.5681536
+    ],
+    "a": [
+     44.0597425,
+     12.5682992
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0595966,
+     12.568051
+    ],
+    "a": [
+     44.059572,
+     12.5680091
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0595315,
+     12.5682954
+    ],
+    "a": [
+     44.0596106,
+     12.5684298
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0594712,
+     12.5681928
+    ],
+    "a": [
+     44.0594093,
+     12.5680876
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0594058,
+     12.5684376
+    ],
+    "a": [
+     44.0594736,
+     12.5685528
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0593455,
+     12.568335
+    ],
+    "a": [
+     44.059279,
+     12.568222
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0593011,
+     12.5686165
+    ],
+    "a": [
+     44.0593475,
+     12.5686954
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0591985,
+     12.5684421
+    ],
+    "a": [
+     44.059153,
+     12.5683646
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.059154,
+     12.5687224
+    ],
+    "a": [
+     44.0592218,
+     12.5688377
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0590937,
+     12.5686198
+    ],
+    "a": [
+     44.0590387,
+     12.5685263
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0597292,
+     12.5680718
+    ],
+    "a": [
+     44.0598186,
+     12.5682238
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0597103,
+     12.5680931
+    ],
+    "a": [
+     44.0597988,
+     12.5682435
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.05965,
+     12.5679905
+    ],
+    "a": [
+     44.0596429,
+     12.5679785
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0596038,
+     12.5682136
+    ],
+    "a": [
+     44.0596867,
+     12.5683545
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0595435,
+     12.568111
+    ],
+    "a": [
+     44.0595019,
+     12.5680403
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0595857,
+     12.5682341
+    ],
+    "a": [
+     44.0596675,
+     12.5683734
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0595253,
+     12.5681316
+    ],
+    "a": [
+     44.059478,
+     12.5680511
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0594781,
+     12.5683558
+    ],
+    "a": [
+     44.0595353,
+     12.5684531
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0594178,
+     12.5682532
+    ],
+    "a": [
+     44.0593513,
+     12.5681402
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0594585,
+     12.5683779
+    ],
+    "a": [
+     44.0595143,
+     12.5684728
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0593982,
+     12.5682754
+    ],
+    "a": [
+     44.0593318,
+     12.5681624
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0593524,
+     12.568498
+    ],
+    "a": [
+     44.0594201,
+     12.5686133
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.059292,
+     12.5683954
+    ],
+    "a": [
+     44.0592256,
+     12.5682824
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0593329,
+     12.5685192
+    ],
+    "a": [
+     44.0594009,
+     12.568635
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.059273,
+     12.5684175
+    ],
+    "a": [
+     44.0592064,
+     12.5683042
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0592263,
+     12.5686397
+    ],
+    "a": [
+     44.0592944,
+     12.5687555
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0591665,
+     12.568538
+    ],
+    "a": [
+     44.0591007,
+     12.5684261
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0592071,
+     12.5686624
+    ],
+    "a": [
+     44.0592749,
+     12.5687776
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0591468,
+     12.5685598
+    ],
+    "a": [
+     44.0590833,
+     12.5684519
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0591002,
+     12.5687833
+    ],
+    "a": [
+     44.059168,
+     12.5688985
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0590399,
+     12.5686807
+    ],
+    "a": [
+     44.0589981,
+     12.5686097
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0590817,
+     12.5688042
+    ],
+    "a": [
+     44.0591256,
+     12.5688787
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0590214,
+     12.5687016
+    ],
+    "a": [
+     44.0589849,
+     12.5686396
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0590279,
+     12.568865
+    ],
+    "a": [
+     44.0590555,
+     12.568912
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0589745,
+     12.5689254
+    ],
+    "a": [
+     44.0590173,
+     12.5689982
+    ],
+    "larga": 0.2,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0589552,
+     12.5689472
+    ],
+    "a": [
+     44.0590001,
+     12.5690237
+    ],
+    "larga": 0.39,
+    "pietra": "avorio"
+   },
+   {
+    "da": [
+     44.0597338,
+     12.5680825
+    ],
+    "a": [
+     44.0593326,
+     12.5685363
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0592381,
+     12.5686432
+    ],
+    "a": [
+     44.058962,
+     12.5689556
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0597653,
+     12.5681361
+    ],
+    "a": [
+     44.0591073,
+     12.5688804
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0590439,
+     12.568952
+    ],
+    "a": [
+     44.0589935,
+     12.5690091
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0597787,
+     12.5681589
+    ],
+    "a": [
+     44.0595301,
+     12.5684402
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0594588,
+     12.5685208
+    ],
+    "a": [
+     44.0591382,
+     12.5688835
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0596434,
+     12.5679822
+    ],
+    "a": [
+     44.0592605,
+     12.5684153
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0591671,
+     12.5685209
+    ],
+    "a": [
+     44.0589239,
+     12.568796
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0595115,
+     12.5680448
+    ],
+    "a": [
+     44.0589947,
+     12.5686295
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0594618,
+     12.568063
+    ],
+    "a": [
+     44.0590301,
+     12.5685513
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0596652,
+     12.5681443
+    ],
+    "a": [
+     44.0597512,
+     12.5682906
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0596048,
+     12.5680416
+    ],
+    "a": [
+     44.0595829,
+     12.5680044
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0596487,
+     12.5681629
+    ],
+    "a": [
+     44.0597338,
+     12.5683077
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0595883,
+     12.5680602
+    ],
+    "a": [
+     44.059561,
+     12.5680139
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0595398,
+     12.5682861
+    ],
+    "a": [
+     44.0596192,
+     12.5684212
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0594794,
+     12.5681834
+    ],
+    "a": [
+     44.0594196,
+     12.5680817
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0595233,
+     12.5683048
+    ],
+    "a": [
+     44.0596019,
+     12.5684384
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0594629,
+     12.5682021
+    ],
+    "a": [
+     44.0593991,
+     12.5680934
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0594141,
+     12.5684283
+    ],
+    "a": [
+     44.0594666,
+     12.5685177
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0593537,
+     12.5683256
+    ],
+    "a": [
+     44.0592873,
+     12.5682127
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0593976,
+     12.568447
+    ],
+    "a": [
+     44.0594653,
+     12.5685622
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0593372,
+     12.5683443
+    ],
+    "a": [
+     44.0592708,
+     12.5682313
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.05931,
+     12.5686084
+    ],
+    "a": [
+     44.0593557,
+     12.5686861
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0592056,
+     12.5684308
+    ],
+    "a": [
+     44.0591612,
+     12.5683553
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0592935,
+     12.568627
+    ],
+    "a": [
+     44.0593393,
+     12.5687048
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0591891,
+     12.5684495
+    ],
+    "a": [
+     44.0591447,
+     12.5683739
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0591623,
+     12.5687131
+    ],
+    "a": [
+     44.05923,
+     12.5688283
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0591019,
+     12.5686105
+    ],
+    "a": [
+     44.0590449,
+     12.5685136
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0591458,
+     12.5687318
+    ],
+    "a": [
+     44.0592135,
+     12.568847
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0590854,
+     12.5686291
+    ],
+    "a": [
+     44.0590325,
+     12.5685391
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0597021,
+     12.5681025
+    ],
+    "a": [
+     44.0597901,
+     12.5682521
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0596121,
+     12.5682043
+    ],
+    "a": [
+     44.0596953,
+     12.5683459
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0595517,
+     12.5681016
+    ],
+    "a": [
+     44.0595127,
+     12.5680353
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0595774,
+     12.5682435
+    ],
+    "a": [
+     44.0596589,
+     12.568382
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0595171,
+     12.5681408
+    ],
+    "a": [
+     44.0594672,
+     12.568056
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0594864,
+     12.5683465
+    ],
+    "a": [
+     44.059563,
+     12.5684769
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.059426,
+     12.5682439
+    ],
+    "a": [
+     44.0593596,
+     12.5681309
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0594503,
+     12.5683873
+    ],
+    "a": [
+     44.0595055,
+     12.5684811
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0593899,
+     12.5682846
+    ],
+    "a": [
+     44.0593235,
+     12.5681717
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0593606,
+     12.5684888
+    ],
+    "a": [
+     44.0594284,
+     12.5686039
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0593003,
+     12.5683861
+    ],
+    "a": [
+     44.0592338,
+     12.5682731
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0593322,
+     12.5685415
+    ],
+    "a": [
+     44.0593927,
+     12.5686443
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0592573,
+     12.568414
+    ],
+    "a": [
+     44.0591981,
+     12.5683135
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0592425,
+     12.5686439
+    ],
+    "a": [
+     44.0593027,
+     12.5687462
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.059167,
+     12.5685154
+    ],
+    "a": [
+     44.0591081,
+     12.5684153
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0591989,
+     12.5686717
+    ],
+    "a": [
+     44.0592666,
+     12.5687869
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0591385,
+     12.5685691
+    ],
+    "a": [
+     44.059076,
+     12.5684628
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0591085,
+     12.568774
+    ],
+    "a": [
+     44.0591762,
+     12.5688892
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0590481,
+     12.5686713
+    ],
+    "a": [
+     44.0590043,
+     12.5685969
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0590735,
+     12.5688136
+    ],
+    "a": [
+     44.0591142,
+     12.5688827
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0590131,
+     12.5687109
+    ],
+    "a": [
+     44.0589791,
+     12.5686529
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0590362,
+     12.5688558
+    ],
+    "a": [
+     44.0590616,
+     12.5688989
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0590197,
+     12.5688744
+    ],
+    "a": [
+     44.0590486,
+     12.5689236
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   },
+   {
+    "da": [
+     44.0589828,
+     12.5689162
+    ],
+    "a": [
+     44.0590266,
+     12.5689907
+    ],
+    "larga": 0.18,
+    "pietra": "listello"
+   }
+  ],
+  "anelli": [
+   {
+    "centro": [
+     44.0592498,
+     12.5685293
+    ],
+    "raggio": 9.0,
+    "larga": 0.38,
+    "pietra": "avorio"
+   },
+   {
+    "centro": [
+     44.059098,
+     12.5689543
+    ],
+    "raggio": 5.84,
+    "larga": 0.3,
+    "pietra": "avorio"
+   },
+   {
+    "centro": [
+     44.0590754,
+     12.5689422
+    ],
+    "raggio": 8.94,
+    "larga": 0.41,
+    "arco": [
+     318.5,
+     143
+    ],
+    "pietra": "avorio"
+   }
+  ],
+  "soli": [
+   {
+    "centro": [
+     44.0592498,
+     12.5685293
+    ],
+    "disco": 2.6,
+    "punte": 8.58,
+    "raggi": 12,
+    "verso": 140.8
+   }
+  ],
+  "quadri": [
+   {
+    "_cosa": "In mezzo, fra le due coppie di fasce: corsi larghi",
+    "contorno": [
+     [
+      44.0597981,
+      12.5679784
+     ],
+     [
+      44.0588412,
+      12.5690608
+     ],
+     [
+      44.0587917,
+      12.5689765
+     ],
+     [
+      44.0597486,
+      12.5678941
+     ]
+    ],
+    "centro": [
+     44.0592498,
+     12.5685293
+    ],
+    "verso": 140.8,
+    "corsi": "larghi"
+   },
+   {
+    "_cosa": "Tutto il resto: corsi stretti",
+    "contorno": [
+     [
+      44.0599275,
+      12.5681983
+     ],
+     [
+      44.0589706,
+      12.5692807
+     ],
+     [
+      44.05868,
+      12.5687867
+     ],
+     [
+      44.0596369,
+      12.5677042
+     ]
+    ],
+    "centro": [
+     44.0592498,
+     12.5685293
+    ],
+    "verso": 140.8,
+    "corsi": "stretti"
+   }
+  ],
+  "cerchi": [
+   {
+    "centro": [
+     44.0592498,
+     12.5685293
+    ],
+    "raggio": 8.81
+   },
+   {
+    "centro": [
+     44.059098,
+     12.5689543
+    ],
+    "raggio": 5.69
+   }
+  ],
+  "chiusini": [
+   {
+    "centro": [
+     44.0591978,
+     12.5684736
+    ],
+    "largo": 0.62
+   }
+  ],
+  "caditoie": [
+   {
+    "centro": [
+     44.0597007,
+     12.5682281
+    ],
+    "lunga": 0.4,
+    "larga": 0.37,
+    "verso": 140.8
+   },
+   {
+    "centro": [
+     44.0595754,
+     12.5683699
+    ],
+    "lunga": 0.4,
+    "larga": 0.37,
+    "verso": 140.8
+   },
+   {
+    "centro": [
+     44.0594283,
+     12.5681199
+    ],
+    "lunga": 0.4,
+    "larga": 0.37,
+    "verso": 140.8
+   },
+   {
+    "centro": [
+     44.0594496,
+     12.5685121
+    ],
+    "lunga": 0.4,
+    "larga": 0.37,
+    "verso": 140.8
+   },
+   {
+    "centro": [
+     44.0593026,
+     12.5682621
+    ],
+    "lunga": 0.4,
+    "larga": 0.37,
+    "verso": 140.8
+   },
+   {
+    "centro": [
+     44.0593236,
+     12.5686548
+    ],
+    "lunga": 0.4,
+    "larga": 0.37,
+    "verso": 140.8
+   },
+   {
+    "centro": [
+     44.0591765,
+     12.5684047
+    ],
+    "lunga": 0.4,
+    "larga": 0.37,
+    "verso": 140.8
+   },
+   {
+    "centro": [
+     44.0590518,
+     12.5689057
+    ],
+    "lunga": 0.4,
+    "larga": 0.37,
+    "verso": 140.8
+   },
+   {
+    "centro": [
+     44.0589896,
+     12.5689809
+    ],
+    "lunga": 0.36,
+    "larga": 0.36,
+    "verso": 140.8
+   },
+   {
+    "centro": [
+     44.0590791,
+     12.5689966
+    ],
+    "lunga": 0.42,
+    "larga": 0.32,
+    "verso": 140.8
+   }
+  ],
+  "strade": [
+   {
+    "_cosa": "via IV Novembre: la stessa pietra da muro a muro (STIMA, da fotografare)",
+    "vie": [
+     "way/1231642957",
+     "way/225731485"
+    ],
+    "fino_alle_case": "lastre grigie",
+    "colore": "#98948a"
+   },
+   {
+    "_cosa": "via Garibaldi: la stessa pietra da muro a muro (STIMA, da fotografare)",
+    "vie": [
+     "way/26806520",
+     "way/1384319078"
+    ],
+    "fino_alle_case": "lastre grigie",
+    "colore": "#857f7b"
+   }
+  ],
+  "posa": [
+   {
+    "_cosa": "I cubetti: file che vanno dalle case verso il mezzo della piazza",
+    "contorno": [
+     [
+      44.0599148,
+      12.5681965
+     ],
+     [
+      44.0589649,
+      12.569271
+     ],
+     [
+      44.05868,
+      12.5687867
+     ],
+     [
+      44.0596299,
+      12.5677121
+     ]
+    ],
+    "verso": 230.8
+   }
+  ]
+ },
+ "piazza-cavour": {
+  "_cosa": "Piazza Cavour: il cordolo del marciapiede davanti a palazzo Garampi (dal piede dei gradoni dell'Arengo fino al Corso, dove gira), quello lungo il lato sud-est, e l'anello di lastre su cui stanno i paracarri della fontana della Pigna. Poi come sono posati i cubetti di porfido (che siano porfido ad archi lo dice correzioni.json): da che parte guardano gli archi, i ventagli attorno alla fontana, dove i giunti sono di malta.",
+  "_fonte": "Cordolo di Garampi: misurato sull'ortofoto 2023-24 della Regione a 20 cm (data/regione/dettagli/piazza-cavour.jpg, CC BY 4.0), a 5,8 m dal filo del palazzo sulla mappa, con la curva verso il Corso (raggio circa 4,4 m); che sia un cordolo di pietra grigia con le bocche di lupo si vede in File:Piazza Cavour, Rimini.jpg (Xstg, CC BY-SA 3.0) e in File:Rimini, palazzo garampi (comune) 01.JPG (Sailko, CC BY-SA 3.0). Cordolo del lato sud-est: sull'ortofoto è una linea in ombra a 5,0 m dal filo delle case (±0,4 m, capi a stima). Anello della fontana: si vede in File:IT-RN-Rimini089.jpg (Szeder László, CC BY-SA 4.0); il raggio è quello del cerchio dei paracarri (4,4 m: i punti chiari dell'ortofoto), la larghezza (0,35 m) è stimata sulla fotografia. Larghezza dei cordoli (0,3 m) stimata. Nel gioco i marciapiedi sono a raso: nella realtà sono rialzati di un gradino.",
+  "fasce": [
+   {
+    "da": [
+     44.0608408,
+     12.565937
+    ],
+    "a": [
+     44.0610912,
+     12.5664047
+    ],
+    "larga": 0.3,
+    "pietra": "grigia"
+   },
+   {
+    "da": [
+     44.0610912,
+     12.5664047
+    ],
+    "a": [
+     44.0611027,
+     12.5664191
+    ],
+    "larga": 0.3,
+    "pietra": "grigia"
+   },
+   {
+    "da": [
+     44.0611027,
+     12.5664191
+    ],
+    "a": [
+     44.0611173,
+     12.5664264
+    ],
+    "larga": 0.3,
+    "pietra": "grigia"
+   },
+   {
+    "da": [
+     44.0611173,
+     12.5664264
+    ],
+    "a": [
+     44.0611327,
+     12.5664253
+    ],
+    "larga": 0.3,
+    "pietra": "grigia"
+   },
+   {
+    "da": [
+     44.0611327,
+     12.5664253
+    ],
+    "a": [
+     44.0611467,
+     12.5664161
+    ],
+    "larga": 0.3,
+    "pietra": "grigia"
+   },
+   {
+    "da": [
+     44.0604325,
+     12.5657173
+    ],
+    "a": [
+     44.0608516,
+     12.5664369
+    ],
+    "larga": 0.3,
+    "pietra": "grigia"
+   }
+  ],
+  "anelli": [
+   {
+    "centro": [
+     44.0606335,
+     12.5659576
+    ],
+    "raggio": 4.4,
+    "larga": 0.35,
+    "pietra": "grigia"
+   }
+  ],
+  "_fonte_posa": "Come sono posati i cubetti. VERSO, misurato: la direzione dei giunti in tre fotografie, di cui si è ricostruito il punto di ripresa (arcate dell'Arengo o colonne del teatro, fontana, monumento, quote del terreno della Regione), è stata confrontata con archi disegnati nei due versi. Colmi verso il teatro ai due lati della fontana in File:Rimini - Fontana della Pigna - 2026-09-30 19-04-04 001.jpg (Clarkfor, CC BY-SA 4.0), dal capo verso il Corso in File:Rimini Cavour Square.jpg (Paperoastro, CC BY-SA 4.0) e una dozzina di metri a sud-ovest della fontana in File:Teatro Amintore Galli e Palazzo del Podestà.jpg (Congolandia.g, CC BY-SA 4.0). Più vicino al teatro i giunti non si leggono: lì il verso è STIMATO per continuità. File parallele al lato lungo della piazza: dalle stesse foto (entro mezzo grado) e dall'ortofoto regionale a 20 cm, dove si vedono strisce parallele ogni 1,5-1,6 m. CORDA di un arco: 1,75 m (Clarkfor), 1,5 (Paperoastro), 1,55 (Congolandia.g), 1,55 (ortofoto): nel gioco 1,6. FILARI ogni 9,4 cm (Clarkfor): cubetti 8/10. FRECCIA fra 0,14 e 0,32 di corda secondo il punto: nel gioco un quinto. VENTAGLI attorno alla fontana, colmi in fuori e cuspidi ai paracarri: visti in File:IT-RN-Rimini089.jpg (Szeder László, CC BY-SA 4.0) e nella foto di Clarkfor; che siano uno per ogni intervallo è visto per tre, stimato per gli altri. MALTA chiara nei giunti: vista al piede dei paracarri a sud-ovest e accanto al chiusino (Szeder László, Clarkfor), accanto alla botola davanti a palazzo Garampi (Paperoastro); posizione letta sulle foto, contorni a stima. Non ci sono ancora la botola e la caditoia dentro l'anello.",
+  "posa": [
+   {
+    "_cosa": "tutta la piazza: file di archi parallele al lato lungo, colmi verso il teatro (misurato dal Corso fino a una quindicina di metri oltre la fontana; negli ultimi venticinque davanti al teatro continua per stima)",
+    "contorno": [
+     [
+      44.0602178,
+      12.5654533
+     ],
+     [
+      44.0609288,
+      12.5667763
+     ],
+     [
+      44.0612179,
+      12.5664775
+     ],
+     [
+      44.0605069,
+      12.5651544
+     ]
+    ],
+    "verso": 233.3
+   }
+  ],
+  "ventagli": [
+   {
+    "_cosa": "fra la vasca e i paracarri della fontana: un ventaglio per ogni intervallo fra due paracarri, colmi in fuori",
+    "centro": [
+     44.0606335,
+     12.5659576
+    ],
+    "raggio": 4.4,
+    "archi": 15,
+    "verso": 18.0
+   }
+  ],
+  "malta": [
+   {
+    "_cosa": "al piede di un paracarro",
+    "contorno": [
+     [
+      44.0605954,
+      12.5659461
+     ],
+     [
+      44.060598,
+      12.5659448
+     ],
+     [
+      44.0605993,
+      12.5659414
+     ],
+     [
+      44.0605997,
+      12.5659369
+     ],
+     [
+      44.0605969,
+      12.5659347
+     ],
+     [
+      44.0605936,
+      12.5659337
+     ],
+     [
+      44.0605909,
+      12.5659368
+     ],
+     [
+      44.0605916,
+      12.5659413
+     ],
+     [
+      44.0605924,
+      12.5659453
+     ]
+    ]
+   },
+   {
+    "_cosa": "al piede di un paracarro",
+    "contorno": [
+     [
+      44.0606037,
+      12.5659269
+     ],
+     [
+      44.0606063,
+      12.5659246
+     ],
+     [
+      44.060608,
+      12.5659214
+     ],
+     [
+      44.0606074,
+      12.5659174
+     ],
+     [
+      44.0606054,
+      12.5659138
+     ],
+     [
+      44.0606021,
+      12.5659142
+     ],
+     [
+      44.0605993,
+      12.5659168
+     ],
+     [
+      44.0605994,
+      12.5659214
+     ],
+     [
+      44.060601,
+      12.5659249
+     ]
+    ]
+   },
+   {
+    "_cosa": "al piede di un paracarro",
+    "contorno": [
+     [
+      44.0606172,
+      12.5659138
+     ],
+     [
+      44.0606199,
+      12.5659113
+     ],
+     [
+      44.0606209,
+      12.5659077
+     ],
+     [
+      44.0606209,
+      12.5659038
+     ],
+     [
+      44.0606186,
+      12.5659015
+     ],
+     [
+      44.0606154,
+      12.5658998
+     ],
+     [
+      44.0606136,
+      12.5659039
+     ],
+     [
+      44.0606132,
+      12.5659078
+     ],
+     [
+      44.0606146,
+      12.565911
+     ]
+    ]
+   },
+   {
+    "_cosa": "al piede di un paracarro",
+    "contorno": [
+     [
+      44.0606335,
+      12.5659089
+     ],
+     [
+      44.0606366,
+      12.5659071
+     ],
+     [
+      44.0606383,
+      12.5659031
+     ],
+     [
+      44.0606374,
+      12.5658988
+     ],
+     [
+      44.060635,
+      12.5658963
+     ],
+     [
+      44.0606318,
+      12.5658954
+     ],
+     [
+      44.0606299,
+      12.5658991
+     ],
+     [
+      44.060629,
+      12.5659031
+     ],
+     [
+      44.060631,
+      12.565906
+     ]
+    ]
+   },
+   {
+    "_cosa": "accanto al chiusino tondo",
+    "contorno": [
+     [
+      44.0606053,
+      12.565926
+     ],
+     [
+      44.0606078,
+      12.5659275
+     ],
+     [
+      44.060611,
+      12.5659279
+     ],
+     [
+      44.0606139,
+      12.5659246
+     ],
+     [
+      44.0606145,
+      12.5659207
+     ],
+     [
+      44.0606134,
+      12.5659175
+     ],
+     [
+      44.0606105,
+      12.5659162
+     ],
+     [
+      44.0606075,
+      12.565919
+     ],
+     [
+      44.0606055,
+      12.5659223
+     ]
+    ]
+   },
+   {
+    "_cosa": "accanto alla botola rettangolare davanti a palazzo Garampi (la botola non c'è ancora)",
+    "contorno": [
+     [
+      44.0609578,
+      12.5664211
+     ],
+     [
+      44.0609584,
+      12.5664179
+     ],
+     [
+      44.0609568,
+      12.5664132
+     ],
+     [
+      44.0609528,
+      12.56641
+     ],
+     [
+      44.0609489,
+      12.566409
+     ],
+     [
+      44.0609482,
+      12.5664127
+     ],
+     [
+      44.0609495,
+      12.566417
+     ],
+     [
+      44.0609523,
+      12.5664208
+     ],
+     [
+      44.0609563,
+      12.5664242
+     ]
+    ]
+   },
+   {
+    "_cosa": "davanti al teatro Galli, sul lato della piazza: gli stessi cubetti coi giunti di malta bianca. Che siano così si vede su una fotografia dell'autore, dove il bordo segue gli archi. MISURATA la larghezza: sull'ortofoto 2023-24 a 20 cm una striscia più chiara lungo tutto il fronte, fino a 4,8 m dal filo del teatro (±0,5 m)",
+    "contorno": [
+     [
+      44.0605208,
+      12.5651661
+     ],
+     [
+      44.0602706,
+      12.5654274
+     ],
+     [
+      44.0602993,
+      12.5654803
+     ],
+     [
+      44.0605495,
+      12.5652191
+     ]
+    ]
+   }
+  ],
+  "_fonte_chiusini": "Il chiusino tondo della fontana: a 4,0 m dal centro, verso il teatro (rilevamento 233), diametro 0,6 m: misurato su File:Rimini - Fontana della Pigna - 2026-09-30 19-04-04 001.jpg (Clarkfor, CC BY-SA 4.0), dove torna tondo raddrizzando il suolo; si vede anche in File:IT-RN-Rimini089.jpg (Szeder László, CC BY-SA 4.0). Della botola rettangolare davanti a palazzo Garampi e della caditoia dentro l'anello non è misurata la grandezza: non ci sono.",
+  "chiusini": [
+   {
+    "centro": [
+     44.0606121,
+     12.5659176
+    ],
+    "largo": 0.6
+   }
+  ]
+ },
+ "corso-d-augusto": {
+  "_cosa": "Che cosa sta ai lati della carreggiata del Corso, dal suo bordo verso le case. Carreggiata, larghezza e asse sono in correzioni.json, strada per strada.",
+  "_fonte": "MISURATO in due modi che si controllano a vicenda. (1) Ortofoto 2023-24 della Regione a 20 cm (CC BY 4.0), profilo medio di traverso su 30 m di strada in due tratti (via Serpieri - vicolo Cima e vicolo Cima - via Castracane), al sole da una parte e in ombra dall'altra: chiari e scuri si ripetono uguali ai due lati dell'asse, scuro a 2,15 m (corso di lastre), chiaro a 2,60 (cubetti), scuro a 3,05 (secondo corso), chiaro da 3,5 (cubetti); ±0,1 m. (2) File:L'eterno ARCO IMPERIALE da SECOLI osserva passanti e viandanti.JPG (Claudio Casadei, CC BY-SA 4.0, 2015) raddrizzata: le stesse fasce nelle stesse proporzioni, larghe 0,40-0,45 m. Che nel tratto pedonale dopo i cubetti ci siano lastre lisce fino alle case, e nella banda le caditoie, si vede in File:Rimini Corso d'Augusto.JPG (RiminiCity, CC BY-SA 3.0, 2011); che verso l'Arco ci siano il secondo corso di lastre e poi cubetti di più colori (la fascia dove si parcheggia) in File:IT-RN-Rimini034.jpg (Szeder László, CC BY-SA 4.0, 2016). STIMATO: lunghezza delle pietre dei corsi; che fra piazza Tre Martiri e via Serpieri il marciapiede sia di lastre come prima della piazza. MANCA: dietro i cubetti, davanti ai palazzi verso l'Arco, un cordolo chiaro e un marciapiede di lastre (visti davanti al civico 12, posizione non misurata).",
+  "strade": [
+   {
+    "_cosa": "tratti pedonali, da piazza Cavour a via Serpieri",
+    "vie": [
+     "way/1384319077",
+     "way/230584253",
+     "way/1384319079",
+     "way/1395136953"
+    ],
+    "lati": [
+     {
+      "di": "guida grigia",
+      "larga": 0.42
+     },
+     {
+      "di": "cubetti",
+      "larga": 0.46
+     }
+    ],
+    "fino_alle_case": "lastre grigie"
+   },
+   {
+    "_cosa": "da via Serpieri a largo Giulio Cesare: un secondo corso di lastre, poi cubetti",
+    "vie": [
+     "way/1194467377",
+     "way/1571245529",
+     "way/225731469"
+    ],
+    "lati": [
+     {
+      "di": "guida grigia",
+      "larga": 0.42
+     },
+     {
+      "di": "cubetti",
+      "larga": 0.46
+     },
+     {
+      "di": "guida grigia",
+      "larga": 0.42
+     }
+    ],
+    "fino_alle_case": "cubetti"
+   },
+   {
+    "_cosa": "dal ponte a via Ducale: marciapiedi di cubetti chiari con un cordolo di pietra chiara (visti alla testa del ponte, nelle riprese di KartaView e sull'ortofoto; oltre i primi 8 m STIMA)",
+    "vie": [
+     "way/23372733"
+    ],
+    "lati": [
+     {
+      "di": "guida chiara",
+      "larga": 0.18
+     }
+    ],
+    "fino_alle_case": "cubetti",
+    "colore": "#bfbaad"
+   }
+  ],
+  "_fonte_vernice": "Fra via Ducale e piazza Cavour: la riga bianca continua sul lato sud-ovest e le quattro strisce pedonali larghe 0,5 m, lunghe 3,2, passo 1 m, misurate sull'ortofoto 2023-24 della Regione a 20 cm (data/regione/dettagli/corso-servi-tiberio.jpg, CC BY 4.0; ±0,15 m; la riga si legge ogni 4 m, dove passa un'auto è interpolata).",
+  "fasce": [
+   {
+    "da": [
+     44.0629591,
+     12.5643969
+    ],
+    "a": [
+     44.0628493,
+     12.5645167
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0628493,
+     12.5645167
+    ],
+    "a": [
+     44.0627921,
+     12.5645777
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0627921,
+     12.5645777
+    ],
+    "a": [
+     44.0626355,
+     12.5647378
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0625923,
+     12.5647845
+    ],
+    "a": [
+     44.06256,
+     12.5648189
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.06256,
+     12.5648189
+    ],
+    "a": [
+     44.0624212,
+     12.5649792
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0624212,
+     12.5649792
+    ],
+    "a": [
+     44.0622778,
+     12.5651493
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0622778,
+     12.5651493
+    ],
+    "a": [
+     44.062252,
+     12.5652043
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.062252,
+     12.5652043
+    ],
+    "a": [
+     44.0621827,
+     12.5652843
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0621827,
+     12.5652843
+    ],
+    "a": [
+     44.0621252,
+     12.5653445
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0621252,
+     12.5653445
+    ],
+    "a": [
+     44.0620373,
+     12.5654316
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0620373,
+     12.5654316
+    ],
+    "a": [
+     44.0619205,
+     12.565549
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0619205,
+     12.565549
+    ],
+    "a": [
+     44.0618051,
+     12.5656691
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0618051,
+     12.5656691
+    ],
+    "a": [
+     44.061694,
+     12.5657998
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.061694,
+     12.5657998
+    ],
+    "a": [
+     44.0615688,
+     12.5659609
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0626412,
+     12.564768
+    ],
+    "a": [
+     44.0626183,
+     12.5647934
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0626356,
+     12.5647582
+    ],
+    "a": [
+     44.0626127,
+     12.5647836
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0626299,
+     12.5647484
+    ],
+    "a": [
+     44.0626071,
+     12.5647738
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0626243,
+     12.5647387
+    ],
+    "a": [
+     44.0626014,
+     12.5647641
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   }
+  ],
+  "_fonte_caditoie": "Le caditoie nella banda di cubetti: sul lato sud-ovest sono i punti scuri larghi 0,3-0,6 m che interrompono la banda ogni 10 m circa sull'ortofoto 2023-24 della Regione a 20 cm (CC BY 4.0), posizione ±0,2 m; quelle sotto un'auto, una persona o un tetto mancano. Che siano griglie larghe quasi quanto la banda si vede in File:Rimini Corso d'Augusto.JPG (RiminiCity, CC BY-SA 3.0, 2011), dove ce n'è una per lato alla stessa altezza: nel tratto pedonale il lato nord-est è messo di fronte all'altro per STIMA. Lato di 0,4 m: letto sulla stessa fotografia (±0,05). MANCANO i chiusini tondi sull'asse (visti in due posti, posizione non misurata).",
+  "caditoie": [
+   {
+    "centro": [
+     44.0604373,
+     12.5671979
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 141.4
+   },
+   {
+    "centro": [
+     44.0604665,
+     12.5672487
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 141.4
+   },
+   {
+    "centro": [
+     44.0605868,
+     12.5670327
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 141.4
+   },
+   {
+    "centro": [
+     44.060616,
+     12.5670835
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 141.4
+   },
+   {
+    "centro": [
+     44.0606594,
+     12.5669525
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 141.4
+   },
+   {
+    "centro": [
+     44.0606886,
+     12.5670033
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 141.4
+   },
+   {
+    "centro": [
+     44.0607364,
+     12.5668722
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 143.6
+   },
+   {
+    "centro": [
+     44.0607643,
+     12.5669245
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 143.6
+   },
+   {
+    "centro": [
+     44.0608278,
+     12.5667787
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 143.6
+   },
+   {
+    "centro": [
+     44.0608557,
+     12.566831
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 143.6
+   },
+   {
+    "centro": [
+     44.0602896,
+     12.5673595
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 142.1
+   },
+   {
+    "centro": [
+     44.0603184,
+     12.5674107
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 142.1
+   },
+   {
+    "centro": [
+     44.0601528,
+     12.5675054
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 145.4
+   },
+   {
+    "centro": [
+     44.0601795,
+     12.5675589
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 145.4
+   },
+   {
+    "centro": [
+     44.0600661,
+     12.5675886
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 145.4
+   },
+   {
+    "centro": [
+     44.0600927,
+     12.567642
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 145.4
+   },
+   {
+    "centro": [
+     44.059997,
+     12.5676564
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 143.3
+   },
+   {
+    "centro": [
+     44.060025,
+     12.5677086
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 143.3
+   },
+   {
+    "centro": [
+     44.0599327,
+     12.5677229
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 143.3
+   },
+   {
+    "centro": [
+     44.0599607,
+     12.567775
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 143.3
+   },
+   {
+    "centro": [
+     44.0598683,
+     12.5677893
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 143.3
+   },
+   {
+    "centro": [
+     44.0598963,
+     12.5678415
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 143.3
+   },
+   {
+    "centro": [
+     44.058122,
+     12.5697675
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 140.2
+   },
+   {
+    "centro": [
+     44.0580707,
+     12.5698267
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 140.2
+   },
+   {
+    "centro": [
+     44.058034,
+     12.569869
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 140.2
+   },
+   {
+    "centro": [
+     44.0579646,
+     12.5699494
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 139.6
+   },
+   {
+    "centro": [
+     44.0576883,
+     12.5702676
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 142.3
+   },
+   {
+    "centro": [
+     44.0575878,
+     12.5703755
+    ],
+    "lunga": 0.4,
+    "larga": 0.4,
+    "verso": 142.3
+   }
+  ]
+ },
+ "testa-del-ponte-di-tiberio": {
+  "_cosa": "Testa del ponte lato Corso, via Bastioni Settentrionali e slargo di via dei Cavalieri: versi dei corsi di lastre, cordoli chiari a raso, strisce pedonali una per una, righe bianche. Aree e strade sono in correzioni.json.",
+  "_fonte": "Misurato sulle riprese stradali di anthony12 su KartaView, CC BY-SA 4.0 (link della ripresa da aggiungere), raddrizzate sul piano del suolo (±0,2 m), e sull'ortofoto 2023-24 della Regione a 20 cm (CC BY 4.0). VERSO dei corsi: come il ponte (333 gradi) a ovest, girati di 42 gradi (15) a est; s'incontrano sulla linea da (-281,3; 276,4) a (-278,5; 270,9), qui prolungata fino ai bordi. STRISCE: quattro, larghe 0,5 m, lunghe 3,1, passo 1,27 m, larghezza della strada fra i cordoli 5,6 m; la posizione è a metà fra riprese e ortofoto, che distano 0,7 m. RIGHE bianche larghe 0,14 m, 3,4 m l'una dall'altra, dalla piega del muro (-249,5; 285,9) allo slargo; lì una corre a 0,4 m dal cordolo, l'altra gira l'angolo della casa rossa. MANCANO: la zebratura fra le strisce e la casa grigia, i paletti all'ingresso dell'assito.",
+  "posa": [
+   {
+    "_cosa": "il campo a est della linea d'incontro",
+    "contorno": [
+     [
+      44.0633721,
+      12.5640406
+     ],
+     [
+      44.0631973,
+      12.5641644
+     ],
+     [
+      44.0631071,
+      12.5643394
+     ],
+     [
+      44.0634136,
+      12.5643894
+     ],
+     [
+      44.0634316,
+      12.5641144
+     ]
+    ],
+    "verso": 15.0
+   },
+   {
+    "_cosa": "il campo a ovest, coi corsi come sul ponte",
+    "contorno": [
+     [
+      44.0634136,
+      12.5639894
+     ],
+     [
+      44.0631612,
+      12.5639644
+     ],
+     [
+      44.0631432,
+      12.5641894
+     ],
+     [
+      44.0632153,
+      12.5641894
+     ],
+     [
+      44.0634136,
+      12.5640644
+     ]
+    ],
+    "verso": 333.0
+   }
+  ],
+  "strade": [
+   {
+    "_cosa": "via Bastioni Settentrionali fra il muretto e le case: niente marciapiede",
+    "vie": [
+     "way/1384319082"
+    ],
+    "fino_alle_case": "asfalto"
+   }
+  ],
+  "fasce": [
+   {
+    "da": [
+     44.063346,
+     12.5641231
+    ],
+    "a": [
+     44.0633289,
+     12.5641369
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0633289,
+     12.5641369
+    ],
+    "a": [
+     44.0633208,
+     12.5641531
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0633208,
+     12.5641531
+    ],
+    "a": [
+     44.0633181,
+     12.5641669
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0633181,
+     12.5641669
+    ],
+    "a": [
+     44.0633253,
+     12.5642156
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0633253,
+     12.5642156
+    ],
+    "a": [
+     44.063346,
+     12.5642906
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0633135,
+     12.5643219
+    ],
+    "a": [
+     44.0632865,
+     12.5642356
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0632865,
+     12.5642356
+    ],
+    "a": [
+     44.0632757,
+     12.5642144
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0632757,
+     12.5642144
+    ],
+    "a": [
+     44.0632721,
+     12.5641869
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0632721,
+     12.5641869
+    ],
+    "a": [
+     44.0632477,
+     12.5642031
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0632477,
+     12.5642031
+    ],
+    "a": [
+     44.0632153,
+     12.5642294
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0632153,
+     12.5642294
+    ],
+    "a": [
+     44.0631982,
+     12.5642444
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0640932,
+     12.5657345
+    ],
+    "a": [
+     44.0641563,
+     12.565877
+    ],
+    "larga": 0.15,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0641563,
+     12.565877
+    ],
+    "a": [
+     44.0641698,
+     12.565907
+    ],
+    "larga": 0.15,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0633054,
+     12.5640844
+    ],
+    "a": [
+     44.0632982,
+     12.5640856
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0632982,
+     12.5640856
+    ],
+    "a": [
+     44.063291,
+     12.5640781
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.063291,
+     12.5640781
+    ],
+    "a": [
+     44.0632793,
+     12.5640581
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0632793,
+     12.5640581
+    ],
+    "a": [
+     44.0632676,
+     12.5640344
+    ],
+    "larga": 0.18,
+    "pietra": "chiara"
+   },
+   {
+    "da": [
+     44.0633114,
+     12.564178
+    ],
+    "a": [
+     44.0633175,
+     12.5642158
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0633009,
+     12.5641842
+    ],
+    "a": [
+     44.0633069,
+     12.564222
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0632903,
+     12.5641905
+    ],
+    "a": [
+     44.0632964,
+     12.5642283
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0632798,
+     12.5641967
+    ],
+    "a": [
+     44.0632859,
+     12.5642345
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641527,
+     12.5658795
+    ],
+    "a": [
+     44.0640914,
+     12.565742
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640914,
+     12.565742
+    ],
+    "a": [
+     44.0639237,
+     12.5653802
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639237,
+     12.5653802
+    ],
+    "a": [
+     44.0638762,
+     12.5653192
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638762,
+     12.5653192
+    ],
+    "a": [
+     44.0636048,
+     12.5649216
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0636048,
+     12.5649216
+    ],
+    "a": [
+     44.0635686,
+     12.5648726
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0635686,
+     12.5648726
+    ],
+    "a": [
+     44.0634052,
+     12.5644692
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641139,
+     12.565877
+    ],
+    "a": [
+     44.0641022,
+     12.565852
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641022,
+     12.565852
+    ],
+    "a": [
+     44.0640603,
+     12.5657682
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640603,
+     12.5657682
+    ],
+    "a": [
+     44.0638999,
+     12.5654074
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638999,
+     12.5654074
+    ],
+    "a": [
+     44.0638546,
+     12.5653494
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638546,
+     12.5653494
+    ],
+    "a": [
+     44.063583,
+     12.5649514
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.063583,
+     12.5649514
+    ],
+    "a": [
+     44.063544,
+     12.5648988
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.063544,
+     12.5648988
+    ],
+    "a": [
+     44.0633784,
+     12.56449
+    ],
+    "larga": 0.14,
+    "pietra": "vernice"
+   }
+  ],
+  "_fonte_chiusini": "I chiusini tondi della testa del ponte (tre piccoli nelle lastre, uno sul marciapiede della casa gialla) e dell'incrocio con via dei Cavalieri (uno grande e quattro piccoli), letti sulle riprese di anthony12 su KartaView raddrizzate: ±0,2 m, diametro ±20%.",
+  "chiusini": [
+   {
+    "centro": [
+     44.0632378,
+     12.564126
+    ],
+    "largo": 0.2
+   },
+   {
+    "centro": [
+     44.0632441,
+     12.5641374
+    ],
+    "largo": 0.2
+   },
+   {
+    "centro": [
+     44.0632369,
+     12.5641349
+    ],
+    "largo": 0.2
+   },
+   {
+    "centro": [
+     44.0632568,
+     12.5641956
+    ],
+    "largo": 0.65
+   },
+   {
+    "centro": [
+     44.0641382,
+     12.5658907
+    ],
+    "largo": 0.75
+   },
+   {
+    "centro": [
+     44.0641497,
+     12.5658886
+    ],
+    "largo": 0.3
+   },
+   {
+    "centro": [
+     44.0641464,
+     12.5658807
+    ],
+    "largo": 0.2
+   },
+   {
+    "centro": [
+     44.06414,
+     12.5658795
+    ],
+    "largo": 0.25
+   },
+   {
+    "centro": [
+     44.0641274,
+     12.5658932
+    ],
+    "largo": 0.15
+   }
+  ]
+ },
+ "piazzale-della-stazione": {
+  "_cosa": "Piazzale Cesare Battisti: le fasce chiare ogni 5-7,5 m, la goccia di lastre bianche con i getti a raso, la guida scura per chi non vede, le strisce pedonali",
+  "_fonte": "Misurato sull'ortofoto 2023-24 della Regione a 20 cm (data/regione/dettagli/stazione.jpg), raddrizzata lungo il fabbricato: ±0,3 m. La guida e le fasce si vedono anche su «Rimini, přednádražní prostor.jpg» (Aktron, 2024, CC BY-SA 4.0). I corsi di 60 cm della goccia sono una STIMA: nell'ortofoto è una macchia chiara sola.",
+  "fasce": [
+   {
+    "da": [
+     44.0641524,
+     12.573097
+    ],
+    "a": [
+     44.0638298,
+     12.5738049
+    ],
+    "larga": 0.55,
+    "pietra": "scura"
+   },
+   {
+    "da": [
+     44.0638298,
+     12.5738049
+    ],
+    "a": [
+     44.0636313,
+     12.5742402
+    ],
+    "larga": 0.55,
+    "pietra": "scura"
+   },
+   {
+    "da": [
+     44.0639806,
+     12.5734669
+    ],
+    "a": [
+     44.0638892,
+     12.5733867
+    ],
+    "larga": 0.55,
+    "pietra": "scura"
+   },
+   {
+    "da": [
+     44.0637712,
+     12.5737625
+    ],
+    "a": [
+     44.0634579,
+     12.5738441
+    ],
+    "larga": 0.55,
+    "pietra": "scura"
+   },
+   {
+    "da": [
+     44.0634558,
+     12.5738452
+    ],
+    "a": [
+     44.0634042,
+     12.5739583
+    ],
+    "larga": 0.55,
+    "pietra": "scura"
+   },
+   {
+    "da": [
+     44.0634539,
+     12.5738436
+    ],
+    "a": [
+     44.0633678,
+     12.5737681
+    ],
+    "larga": 0.55,
+    "pietra": "scura"
+   },
+   {
+    "da": [
+     44.0633666,
+     12.5737707
+    ],
+    "a": [
+     44.0633967,
+     12.5737047
+    ],
+    "larga": 0.55,
+    "pietra": "scura"
+   },
+   {
+    "da": [
+     44.0633944,
+     12.5737027
+    ],
+    "a": [
+     44.0633769,
+     12.5736873
+    ],
+    "larga": 0.55,
+    "pietra": "scura"
+   },
+   {
+    "da": [
+     44.0638308,
+     12.5736389
+    ],
+    "a": [
+     44.0637362,
+     12.5738465
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0636392,
+     12.5740593
+    ],
+    "a": [
+     44.0635539,
+     12.5742463
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0635452,
+     12.5742653
+    ],
+    "a": [
+     44.0632491,
+     12.5749152
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.063237,
+     12.5749416
+    ],
+    "a": [
+     44.0631648,
+     12.5751001
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.063745,
+     12.5736587
+    ],
+    "a": [
+     44.063726,
+     12.5737002
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0636961,
+     12.5737659
+    ],
+    "a": [
+     44.0636039,
+     12.5739682
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0635368,
+     12.5741154
+    ],
+    "a": [
+     44.0635179,
+     12.5741569
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0635024,
+     12.5741908
+    ],
+    "a": [
+     44.0634495,
+     12.5743071
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0636734,
+     12.5736403
+    ],
+    "a": [
+     44.0636603,
+     12.573669
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0636011,
+     12.5737988
+    ],
+    "a": [
+     44.0635502,
+     12.5739105
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0634732,
+     12.5740794
+    ],
+    "a": [
+     44.0633986,
+     12.5742432
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0636081,
+     12.5736105
+    ],
+    "a": [
+     44.0635929,
+     12.5736437
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0635159,
+     12.5738128
+    ],
+    "a": [
+     44.0633528,
+     12.5741706
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0633528,
+     12.5741706
+    ],
+    "a": [
+     44.063348,
+     12.5741811
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0635649,
+     12.5735812
+    ],
+    "a": [
+     44.0635429,
+     12.5736295
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0634755,
+     12.5737774
+    ],
+    "a": [
+     44.0633933,
+     12.5739578
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0633692,
+     12.5740106
+    ],
+    "a": [
+     44.0633124,
+     12.5741351
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0635219,
+     12.573554
+    ],
+    "a": [
+     44.0634854,
+     12.573634
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0634586,
+     12.5736928
+    ],
+    "a": [
+     44.0633536,
+     12.573923
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.063333,
+     12.5739683
+    ],
+    "a": [
+     44.0632831,
+     12.5740778
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0633795,
+     12.5736932
+    ],
+    "a": [
+     44.0632336,
+     12.5740132
+    ],
+    "larga": 0.4
+   },
+   {
+    "da": [
+     44.0637357,
+     12.5737267
+    ],
+    "a": [
+     44.0637275,
+     12.5737447
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0637357,
+     12.5737128
+    ],
+    "a": [
+     44.0637189,
+     12.5737496
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0637317,
+     12.5737075
+    ],
+    "a": [
+     44.0637103,
+     12.5737545
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0637277,
+     12.5737022
+    ],
+    "a": [
+     44.0637016,
+     12.5737594
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0637228,
+     12.573699
+    ],
+    "a": [
+     44.063693,
+     12.5737643
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0637175,
+     12.5736966
+    ],
+    "a": [
+     44.0636844,
+     12.5737692
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0637121,
+     12.5736943
+    ],
+    "a": [
+     44.0636758,
+     12.5737741
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0637068,
+     12.5736919
+    ],
+    "a": [
+     44.0636678,
+     12.5737775
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0637015,
+     12.5736895
+    ],
+    "a": [
+     44.0636601,
+     12.5737803
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636962,
+     12.5736872
+    ],
+    "a": [
+     44.0636524,
+     12.5737831
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636909,
+     12.5736847
+    ],
+    "a": [
+     44.0636448,
+     12.5737859
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636856,
+     12.5736823
+    ],
+    "a": [
+     44.0636371,
+     12.5737888
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636803,
+     12.5736798
+    ],
+    "a": [
+     44.0636294,
+     12.5737916
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636751,
+     12.5736773
+    ],
+    "a": [
+     44.0636217,
+     12.5737944
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636698,
+     12.5736749
+    ],
+    "a": [
+     44.063614,
+     12.5737972
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636645,
+     12.5736724
+    ],
+    "a": [
+     44.0636066,
+     12.5737996
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636592,
+     12.5736699
+    ],
+    "a": [
+     44.0635991,
+     12.5738019
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.063654,
+     12.5736675
+    ],
+    "a": [
+     44.0635916,
+     12.5738042
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636487,
+     12.5736651
+    ],
+    "a": [
+     44.0635842,
+     12.5738066
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636433,
+     12.5736629
+    ],
+    "a": [
+     44.0635767,
+     12.5738089
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636379,
+     12.5736607
+    ],
+    "a": [
+     44.0635693,
+     12.5738112
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636325,
+     12.5736585
+    ],
+    "a": [
+     44.0635618,
+     12.5738136
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636271,
+     12.5736563
+    ],
+    "a": [
+     44.0635547,
+     12.5738151
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636217,
+     12.5736541
+    ],
+    "a": [
+     44.0635487,
+     12.5738143
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636163,
+     12.5736519
+    ],
+    "a": [
+     44.0635426,
+     12.5738135
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636109,
+     12.5736497
+    ],
+    "a": [
+     44.0635366,
+     12.5738126
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0636055,
+     12.5736476
+    ],
+    "a": [
+     44.0635306,
+     12.5738118
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635999,
+     12.5736457
+    ],
+    "a": [
+     44.0635246,
+     12.573811
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635944,
+     12.5736438
+    ],
+    "a": [
+     44.0635186,
+     12.5738101
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635889,
+     12.5736419
+    ],
+    "a": [
+     44.0635127,
+     12.573809
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635833,
+     12.57364
+    ],
+    "a": [
+     44.0635081,
+     12.573805
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635778,
+     12.5736381
+    ],
+    "a": [
+     44.0635036,
+     12.573801
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635723,
+     12.5736362
+    ],
+    "a": [
+     44.063499,
+     12.5737969
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635667,
+     12.5736343
+    ],
+    "a": [
+     44.0634944,
+     12.5737929
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635612,
+     12.5736324
+    ],
+    "a": [
+     44.0634898,
+     12.5737889
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635556,
+     12.5736307
+    ],
+    "a": [
+     44.0634853,
+     12.5737849
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635494,
+     12.5736302
+    ],
+    "a": [
+     44.0634814,
+     12.5737794
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635432,
+     12.5736297
+    ],
+    "a": [
+     44.0634781,
+     12.5737725
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.063537,
+     12.5736292
+    ],
+    "a": [
+     44.0634748,
+     12.5737657
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635309,
+     12.5736288
+    ],
+    "a": [
+     44.0634715,
+     12.5737589
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635247,
+     12.5736283
+    ],
+    "a": [
+     44.0634683,
+     12.5737521
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635175,
+     12.57363
+    ],
+    "a": [
+     44.0634655,
+     12.5737442
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.06351,
+     12.5736323
+    ],
+    "a": [
+     44.0634647,
+     12.5737317
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0635026,
+     12.5736347
+    ],
+    "a": [
+     44.063464,
+     12.5737193
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0634951,
+     12.573637
+    ],
+    "a": [
+     44.0634633,
+     12.5737068
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.0634835,
+     12.5736485
+    ],
+    "a": [
+     44.0634669,
+     12.5736848
+    ],
+    "larga": 0.6
+   },
+   {
+    "da": [
+     44.063886,
+     12.5733633
+    ],
+    "a": [
+     44.0638716,
+     12.573395
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638786,
+     12.5733557
+    ],
+    "a": [
+     44.0638641,
+     12.5733874
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638711,
+     12.5733482
+    ],
+    "a": [
+     44.0638567,
+     12.5733799
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638637,
+     12.5733407
+    ],
+    "a": [
+     44.0638492,
+     12.5733724
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638562,
+     12.5733332
+    ],
+    "a": [
+     44.0638418,
+     12.5733649
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638488,
+     12.5733257
+    ],
+    "a": [
+     44.0638343,
+     12.5733574
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638413,
+     12.5733182
+    ],
+    "a": [
+     44.0638269,
+     12.5733499
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638339,
+     12.5733107
+    ],
+    "a": [
+     44.0638194,
+     12.5733424
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638264,
+     12.5733031
+    ],
+    "a": [
+     44.063812,
+     12.5733348
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.063819,
+     12.5732956
+    ],
+    "a": [
+     44.0638045,
+     12.5733273
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638115,
+     12.5732881
+    ],
+    "a": [
+     44.0637971,
+     12.5733198
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638041,
+     12.5732806
+    ],
+    "a": [
+     44.0637896,
+     12.5733123
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637966,
+     12.5732731
+    ],
+    "a": [
+     44.0637822,
+     12.5733048
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637892,
+     12.5732656
+    ],
+    "a": [
+     44.0637747,
+     12.5732973
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637817,
+     12.5732581
+    ],
+    "a": [
+     44.0637673,
+     12.5732898
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637743,
+     12.5732505
+    ],
+    "a": [
+     44.0637598,
+     12.5732822
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0645108,
+     12.5720136
+    ],
+    "a": [
+     44.0640798,
+     12.5729593
+    ],
+    "larga": 0.15,
+    "pietra": "vernice gialla"
+   },
+   {
+    "da": [
+     44.0640798,
+     12.5729593
+    ],
+    "a": [
+     44.06399,
+     12.5731468
+    ],
+    "larga": 0.15,
+    "pietra": "vernice gialla"
+   },
+   {
+    "da": [
+     44.06399,
+     12.5731468
+    ],
+    "a": [
+     44.063917,
+     12.5732603
+    ],
+    "larga": 0.15,
+    "pietra": "vernice gialla"
+   },
+   {
+    "da": [
+     44.063917,
+     12.5732603
+    ],
+    "a": [
+     44.063864,
+     12.5733321
+    ],
+    "larga": 0.15,
+    "pietra": "vernice gialla"
+   },
+   {
+    "da": [
+     44.0638334,
+     12.5733688
+    ],
+    "a": [
+     44.0637757,
+     12.5734322
+    ],
+    "larga": 0.15,
+    "pietra": "vernice gialla"
+   },
+   {
+    "da": [
+     44.0637757,
+     12.5734322
+    ],
+    "a": [
+     44.0637295,
+     12.5734656
+    ],
+    "larga": 0.15,
+    "pietra": "vernice gialla"
+   },
+   {
+    "da": [
+     44.0637295,
+     12.5734656
+    ],
+    "a": [
+     44.0636844,
+     12.5734852
+    ],
+    "larga": 0.15,
+    "pietra": "vernice gialla"
+   },
+   {
+    "da": [
+     44.0636844,
+     12.5734852
+    ],
+    "a": [
+     44.0636373,
+     12.5734972
+    ],
+    "larga": 0.15,
+    "pietra": "vernice gialla"
+   },
+   {
+    "da": [
+     44.0636373,
+     12.5734972
+    ],
+    "a": [
+     44.0636064,
+     12.5734996
+    ],
+    "larga": 0.15,
+    "pietra": "vernice gialla"
+   },
+   {
+    "da": [
+     44.0637982,
+     12.5733454
+    ],
+    "a": [
+     44.0637681,
+     12.5733811
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637681,
+     12.5733811
+    ],
+    "a": [
+     44.0637257,
+     12.5734179
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637257,
+     12.5734179
+    ],
+    "a": [
+     44.0636989,
+     12.5734299
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637899,
+     12.5733263
+    ],
+    "a": [
+     44.0637653,
+     12.5733639
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637653,
+     12.5733639
+    ],
+    "a": [
+     44.0637331,
+     12.5733948
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637331,
+     12.5733948
+    ],
+    "a": [
+     44.0636974,
+     12.5734286
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637777,
+     12.5733688
+    ],
+    "a": [
+     44.063766,
+     12.5733638
+    ],
+    "larga": 0.4,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637642,
+     12.5733836
+    ],
+    "a": [
+     44.0637516,
+     12.5733778
+    ],
+    "larga": 0.4,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.063749,
+     12.5733969
+    ],
+    "a": [
+     44.0637371,
+     12.5733917
+    ],
+    "larga": 0.4,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637337,
+     12.5734101
+    ],
+    "a": [
+     44.0637226,
+     12.5734055
+    ],
+    "larga": 0.4,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0637186,
+     12.5734205
+    ],
+    "a": [
+     44.0637096,
+     12.5734178
+    ],
+    "larga": 0.4,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0636961,
+     12.573429
+    ],
+    "a": [
+     44.0636549,
+     12.5734446
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0636549,
+     12.5734446
+    ],
+    "a": [
+     44.0636115,
+     12.5734509
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0636115,
+     12.5734509
+    ],
+    "a": [
+     44.0635644,
+     12.5734466
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0635644,
+     12.5734466
+    ],
+    "a": [
+     44.0635006,
+     12.5734276
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0635006,
+     12.5734276
+    ],
+    "a": [
+     44.063462,
+     12.573407
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0644205,
+     12.5719566
+    ],
+    "a": [
+     44.0644157,
+     12.5719672
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0644133,
+     12.5719725
+    ],
+    "a": [
+     44.0644085,
+     12.5719831
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0644061,
+     12.5719883
+    ],
+    "a": [
+     44.0644013,
+     12.5719989
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643989,
+     12.5720042
+    ],
+    "a": [
+     44.0643941,
+     12.5720147
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643916,
+     12.57202
+    ],
+    "a": [
+     44.0643868,
+     12.5720306
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643844,
+     12.5720359
+    ],
+    "a": [
+     44.0643796,
+     12.5720464
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643772,
+     12.5720517
+    ],
+    "a": [
+     44.0643724,
+     12.5720623
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.06437,
+     12.5720676
+    ],
+    "a": [
+     44.0643652,
+     12.5720781
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643627,
+     12.5720834
+    ],
+    "a": [
+     44.0643579,
+     12.572094
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643555,
+     12.5720993
+    ],
+    "a": [
+     44.0643507,
+     12.5721098
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643483,
+     12.5721151
+    ],
+    "a": [
+     44.0643435,
+     12.5721257
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643411,
+     12.572131
+    ],
+    "a": [
+     44.0643363,
+     12.5721415
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643339,
+     12.5721468
+    ],
+    "a": [
+     44.064329,
+     12.5721574
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643266,
+     12.5721627
+    ],
+    "a": [
+     44.0643218,
+     12.5721732
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643194,
+     12.5721785
+    ],
+    "a": [
+     44.0643146,
+     12.5721891
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643122,
+     12.5721944
+    ],
+    "a": [
+     44.0643074,
+     12.5722049
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.064305,
+     12.5722102
+    ],
+    "a": [
+     44.0643001,
+     12.5722208
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642977,
+     12.5722261
+    ],
+    "a": [
+     44.0642929,
+     12.5722366
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642905,
+     12.5722419
+    ],
+    "a": [
+     44.0642857,
+     12.5722525
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642833,
+     12.5722578
+    ],
+    "a": [
+     44.0642785,
+     12.5722683
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642761,
+     12.5722736
+    ],
+    "a": [
+     44.0642712,
+     12.5722842
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642688,
+     12.5722895
+    ],
+    "a": [
+     44.064264,
+     12.5723
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642616,
+     12.5723053
+    ],
+    "a": [
+     44.0642568,
+     12.5723159
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642544,
+     12.5723212
+    ],
+    "a": [
+     44.0642496,
+     12.5723317
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642472,
+     12.572337
+    ],
+    "a": [
+     44.0642423,
+     12.5723476
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642399,
+     12.5723529
+    ],
+    "a": [
+     44.0642351,
+     12.5723634
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642327,
+     12.5723687
+    ],
+    "a": [
+     44.0642279,
+     12.5723793
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642255,
+     12.5723846
+    ],
+    "a": [
+     44.0642207,
+     12.5723951
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642183,
+     12.5724004
+    ],
+    "a": [
+     44.0642134,
+     12.572411
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.064211,
+     12.5724163
+    ],
+    "a": [
+     44.0642062,
+     12.5724268
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0642038,
+     12.5724321
+    ],
+    "a": [
+     44.064199,
+     12.5724427
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641966,
+     12.572448
+    ],
+    "a": [
+     44.0641918,
+     12.5724585
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641894,
+     12.5724638
+    ],
+    "a": [
+     44.0641846,
+     12.5724744
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641821,
+     12.5724797
+    ],
+    "a": [
+     44.0641773,
+     12.5724902
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641749,
+     12.5724955
+    ],
+    "a": [
+     44.0641701,
+     12.5725061
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641677,
+     12.5725114
+    ],
+    "a": [
+     44.0641629,
+     12.5725219
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641605,
+     12.5725272
+    ],
+    "a": [
+     44.0641557,
+     12.5725378
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641532,
+     12.5725431
+    ],
+    "a": [
+     44.0641484,
+     12.5725536
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.064146,
+     12.5725589
+    ],
+    "a": [
+     44.0641412,
+     12.5725695
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641388,
+     12.5725748
+    ],
+    "a": [
+     44.064134,
+     12.5725853
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641316,
+     12.5725906
+    ],
+    "a": [
+     44.0641268,
+     12.5726012
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641243,
+     12.5726065
+    ],
+    "a": [
+     44.0641195,
+     12.572617
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641171,
+     12.5726223
+    ],
+    "a": [
+     44.0641123,
+     12.5726329
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641099,
+     12.5726382
+    ],
+    "a": [
+     44.0641051,
+     12.5726487
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0641027,
+     12.572654
+    ],
+    "a": [
+     44.0640979,
+     12.5726646
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640955,
+     12.5726699
+    ],
+    "a": [
+     44.0640906,
+     12.5726804
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640882,
+     12.5726857
+    ],
+    "a": [
+     44.0640834,
+     12.5726963
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.064081,
+     12.5727016
+    ],
+    "a": [
+     44.0640762,
+     12.5727121
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640738,
+     12.5727174
+    ],
+    "a": [
+     44.064069,
+     12.572728
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640666,
+     12.5727333
+    ],
+    "a": [
+     44.0640617,
+     12.5727438
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640593,
+     12.5727491
+    ],
+    "a": [
+     44.0640545,
+     12.5727597
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640521,
+     12.572765
+    ],
+    "a": [
+     44.0640473,
+     12.5727755
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640449,
+     12.5727808
+    ],
+    "a": [
+     44.0640401,
+     12.5727914
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640377,
+     12.5727967
+    ],
+    "a": [
+     44.0640328,
+     12.5728072
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640304,
+     12.5728125
+    ],
+    "a": [
+     44.0640256,
+     12.5728231
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640232,
+     12.5728284
+    ],
+    "a": [
+     44.0640184,
+     12.5728389
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.064016,
+     12.5728442
+    ],
+    "a": [
+     44.0640112,
+     12.5728548
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640088,
+     12.5728601
+    ],
+    "a": [
+     44.0640039,
+     12.5728706
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0640015,
+     12.5728759
+    ],
+    "a": [
+     44.0639967,
+     12.5728865
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639943,
+     12.5728918
+    ],
+    "a": [
+     44.0639895,
+     12.5729023
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639871,
+     12.5729076
+    ],
+    "a": [
+     44.0639823,
+     12.5729182
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639799,
+     12.5729235
+    ],
+    "a": [
+     44.063975,
+     12.572934
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639726,
+     12.5729393
+    ],
+    "a": [
+     44.0639678,
+     12.5729499
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639654,
+     12.5729552
+    ],
+    "a": [
+     44.0639606,
+     12.5729657
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639582,
+     12.572971
+    ],
+    "a": [
+     44.0639534,
+     12.5729816
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.063951,
+     12.5729869
+    ],
+    "a": [
+     44.0639462,
+     12.5729974
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639437,
+     12.5730027
+    ],
+    "a": [
+     44.0639389,
+     12.5730133
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639365,
+     12.5730186
+    ],
+    "a": [
+     44.0639317,
+     12.5730291
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639293,
+     12.5730344
+    ],
+    "a": [
+     44.0639245,
+     12.573045
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639221,
+     12.5730503
+    ],
+    "a": [
+     44.0639173,
+     12.5730608
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639148,
+     12.5730661
+    ],
+    "a": [
+     44.06391,
+     12.5730767
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639076,
+     12.573082
+    ],
+    "a": [
+     44.0639028,
+     12.5730925
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0639004,
+     12.5730978
+    ],
+    "a": [
+     44.0638956,
+     12.5731084
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638932,
+     12.5731137
+    ],
+    "a": [
+     44.0638884,
+     12.5731242
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638859,
+     12.5731295
+    ],
+    "a": [
+     44.0638811,
+     12.5731401
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638787,
+     12.5731454
+    ],
+    "a": [
+     44.0638739,
+     12.5731559
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638715,
+     12.5731612
+    ],
+    "a": [
+     44.0638667,
+     12.5731718
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638643,
+     12.5731771
+    ],
+    "a": [
+     44.0638595,
+     12.5731876
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638571,
+     12.5731929
+    ],
+    "a": [
+     44.0638522,
+     12.5732035
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638498,
+     12.5732088
+    ],
+    "a": [
+     44.063845,
+     12.5732193
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638426,
+     12.5732246
+    ],
+    "a": [
+     44.0638378,
+     12.5732352
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638354,
+     12.5732405
+    ],
+    "a": [
+     44.0638306,
+     12.573251
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0638282,
+     12.5732563
+    ],
+    "a": [
+     44.0638233,
+     12.5732669
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643567,
+     12.5717691
+    ],
+    "a": [
+     44.0643408,
+     12.571755
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643518,
+     12.5717799
+    ],
+    "a": [
+     44.0643358,
+     12.5717658
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643469,
+     12.5717906
+    ],
+    "a": [
+     44.0643309,
+     12.5717766
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.064342,
+     12.5718014
+    ],
+    "a": [
+     44.064326,
+     12.5717874
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643371,
+     12.5718122
+    ],
+    "a": [
+     44.0643211,
+     12.5717982
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0643322,
+     12.571823
+    ],
+    "a": [
+     44.0643162,
+     12.5718089
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   }
+  ],
+  "posa": [
+   {
+    "contorno": [
+     [
+      44.0642456,
+      12.5730751
+     ],
+     [
+      44.0632775,
+      12.575199
+     ],
+     [
+      44.0631282,
+      12.575068
+     ],
+     [
+      44.0632004,
+      12.5749095
+     ],
+     [
+      44.0632211,
+      12.5748685
+     ],
+     [
+      44.0632836,
+      12.5747584
+     ],
+     [
+      44.0633367,
+      12.5746456
+     ],
+     [
+      44.0633796,
+      12.5745694
+     ],
+     [
+      44.0634016,
+      12.5745319
+     ],
+     [
+      44.0634275,
+      12.574475
+     ],
+     [
+      44.0634367,
+      12.5744261
+     ],
+     [
+      44.0634394,
+      12.5743716
+     ],
+     [
+      44.0634302,
+      12.574318
+     ],
+     [
+      44.063412,
+      12.574268
+     ],
+     [
+      44.0633848,
+      12.5742305
+     ],
+     [
+      44.0633533,
+      12.5741915
+     ],
+     [
+      44.0633248,
+      12.574146
+     ],
+     [
+      44.0632971,
+      12.574099
+     ],
+     [
+      44.0632635,
+      12.5740467
+     ],
+     [
+      44.0632203,
+      12.5740066
+     ],
+     [
+      44.0633746,
+      12.5736898
+     ],
+     [
+      44.0634026,
+      12.5736285
+     ],
+     [
+      44.0634555,
+      12.5735264
+     ],
+     [
+      44.0635005,
+      12.5735447
+     ],
+     [
+      44.063539,
+      12.5735605
+     ],
+     [
+      44.0635509,
+      12.5735678
+     ],
+     [
+      44.0635652,
+      12.5735698
+     ],
+     [
+      44.0635956,
+      12.57357
+     ],
+     [
+      44.0636331,
+      12.5735712
+     ],
+     [
+      44.0636679,
+      12.5735701
+     ],
+     [
+      44.0637123,
+      12.5735562
+     ],
+     [
+      44.0637513,
+      12.5735375
+     ],
+     [
+      44.063791,
+      12.5735089
+     ],
+     [
+      44.0638252,
+      12.5734756
+     ],
+     [
+      44.0638575,
+      12.5734299
+     ],
+     [
+      44.063874,
+      12.5734021
+     ],
+     [
+      44.0639261,
+      12.5733211
+     ],
+     [
+      44.0639665,
+      12.5732826
+     ],
+     [
+      44.0639981,
+      12.5732468
+     ],
+     [
+      44.0640365,
+      12.573196
+     ],
+     [
+      44.0641056,
+      12.5730559
+     ],
+     [
+      44.0641397,
+      12.5729822
+     ]
+    ],
+    "verso": 122.3
+   }
+  ]
+ },
+ "corso-verso-l-arco": {
+  "_cosa": "Il cordolo chiaro del marciapiede attorno al palazzo ai civici 12-16",
+  "_fonte": "Fonte: «IT-RN-Rimini034.jpg» (Szeder László, CC BY-SA 4.0), macchina ricostruita: bordo a 1,9 m dal muro sui due lati (± 0,3 m). Lastre lisce scure con un cordolo di pietra chiara, a raso sull'angolo; lungo via Castracane il cordolo cresce fino a pochi centimetri, qui è a raso. Larghezza 0,22 m: STIMA dalla stessa fotografia.",
+  "fasce": [
+   {
+    "da": [
+     44.0577168,
+     12.5701809
+    ],
+    "a": [
+     44.0575297,
+     12.5703872
+    ],
+    "larga": 0.22
+   },
+   {
+    "da": [
+     44.0575297,
+     12.5703872
+    ],
+    "a": [
+     44.0574249,
+     12.5702044
+    ],
+    "larga": 0.22
+   }
+  ]
+ },
+ "viale-san-gottardo": {
+  "_fonte": "ortofoto RER 2023-24 a 20 cm della Regione Emilia-Romagna (data/regione/dettagli/viale-san-gottardo.jpg, CC BY 4.0), letta lungo il viale: posizione ±0,3 m",
+  "strade": [
+   {
+    "_cosa": "tutto il viale: asfalto da muro a muro, senza marciapiedi né cordoli",
+    "vie": [
+     "way/112268798",
+     "way/224963127",
+     "way/224963126"
+    ],
+    "fino_alle_case": "asfalto"
+   }
+  ],
+  "fasce": [
+   {
+    "da": [
+     44.0651892,
+     12.5570775
+    ],
+    "a": [
+     44.0651998,
+     12.5570376
+    ],
+    "larga": 0.35,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651492,
+     12.557011
+    ],
+    "a": [
+     44.0652,
+     12.557037
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651777,
+     12.5570341
+    ],
+    "a": [
+     44.0651762,
+     12.5570397
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651777,
+     12.5570341
+    ],
+    "a": [
+     44.0651692,
+     12.5570297
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651692,
+     12.5570297
+    ],
+    "a": [
+     44.0651677,
+     12.5570354
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651677,
+     12.5570354
+    ],
+    "a": [
+     44.0651593,
+     12.557031
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651593,
+     12.557031
+    ],
+    "a": [
+     44.0651608,
+     12.5570254
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651757,
+     12.5570417
+    ],
+    "a": [
+     44.0651742,
+     12.5570473
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651749,
+     12.5570445
+    ],
+    "a": [
+     44.065158,
+     12.5570358
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651567,
+     12.5570407
+    ],
+    "a": [
+     44.0651736,
+     12.5570493
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651736,
+     12.5570493
+    ],
+    "a": [
+     44.0651721,
+     12.5570549
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651721,
+     12.5570549
+    ],
+    "a": [
+     44.0651552,
+     12.5570463
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651552,
+     12.5570463
+    ],
+    "a": [
+     44.0651567,
+     12.5570407
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651547,
+     12.5570483
+    ],
+    "a": [
+     44.0651716,
+     12.5570569
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651716,
+     12.5570569
+    ],
+    "a": [
+     44.0651701,
+     12.5570626
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651701,
+     12.5570626
+    ],
+    "a": [
+     44.0651617,
+     12.5570582
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0651617,
+     12.5570582
+    ],
+    "a": [
+     44.0651632,
+     12.5570526
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0649085,
+     12.5568451
+    ],
+    "a": [
+     44.0649144,
+     12.5568321
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0649128,
+     12.5568473
+    ],
+    "a": [
+     44.0649186,
+     12.5568343
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.064917,
+     12.5568495
+    ],
+    "a": [
+     44.0649228,
+     12.5568365
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0649085,
+     12.5568451
+    ],
+    "a": [
+     44.0649189,
+     12.5568511
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0650024,
+     12.5568932
+    ],
+    "a": [
+     44.0650082,
+     12.5568802
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.065009,
+     12.5568966
+    ],
+    "a": [
+     44.0650148,
+     12.5568836
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0650156,
+     12.5568999
+    ],
+    "a": [
+     44.0650214,
+     12.556887
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0650024,
+     12.5568932
+    ],
+    "a": [
+     44.0650187,
+     12.5569022
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0649343,
+     12.5568583
+    ],
+    "a": [
+     44.0649423,
+     12.5568628
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0649521,
+     12.5568674
+    ],
+    "a": [
+     44.06496,
+     12.5568719
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0649681,
+     12.5568757
+    ],
+    "a": [
+     44.0649761,
+     12.5568801
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0649834,
+     12.5568834
+    ],
+    "a": [
+     44.0649913,
+     12.5568879
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659309,
+     12.5574746
+    ],
+    "a": [
+     44.0659527,
+     12.5573925
+    ],
+    "larga": 0.3,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659216,
+     12.5573759
+    ],
+    "a": [
+     44.0659529,
+     12.5573919
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659757,
+     12.5574869
+    ],
+    "a": [
+     44.0659947,
+     12.5574153
+    ],
+    "larga": 0.3,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.065995,
+     12.5574142
+    ],
+    "a": [
+     44.0660204,
+     12.5574272
+    ],
+    "larga": 0.12,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659354,
+     12.5574034
+    ],
+    "a": [
+     44.0659339,
+     12.5574091
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659354,
+     12.5574034
+    ],
+    "a": [
+     44.0659278,
+     12.5573995
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659278,
+     12.5573995
+    ],
+    "a": [
+     44.0659263,
+     12.5574052
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659263,
+     12.5574052
+    ],
+    "a": [
+     44.0659187,
+     12.5574013
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659187,
+     12.5574013
+    ],
+    "a": [
+     44.0659202,
+     12.5573956
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659334,
+     12.5574111
+    ],
+    "a": [
+     44.0659319,
+     12.5574167
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659326,
+     12.5574139
+    ],
+    "a": [
+     44.0659174,
+     12.5574061
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659161,
+     12.5574109
+    ],
+    "a": [
+     44.0659314,
+     12.5574187
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659314,
+     12.5574187
+    ],
+    "a": [
+     44.0659299,
+     12.5574243
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659299,
+     12.5574243
+    ],
+    "a": [
+     44.0659146,
+     12.5574165
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659146,
+     12.5574165
+    ],
+    "a": [
+     44.0659161,
+     12.5574109
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659141,
+     12.5574185
+    ],
+    "a": [
+     44.0659293,
+     12.5574263
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659293,
+     12.5574263
+    ],
+    "a": [
+     44.0659278,
+     12.5574319
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659278,
+     12.5574319
+    ],
+    "a": [
+     44.0659202,
+     12.557428
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659202,
+     12.557428
+    ],
+    "a": [
+     44.0659217,
+     12.5574224
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659949,
+     12.557465
+    ],
+    "a": [
+     44.0659964,
+     12.5574593
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659949,
+     12.557465
+    ],
+    "a": [
+     44.0660026,
+     12.5574689
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0660026,
+     12.5574689
+    ],
+    "a": [
+     44.0660041,
+     12.5574632
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0660041,
+     12.5574632
+    ],
+    "a": [
+     44.0660117,
+     12.5574671
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0660117,
+     12.5574671
+    ],
+    "a": [
+     44.0660102,
+     12.5574728
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.065997,
+     12.5574573
+    ],
+    "a": [
+     44.0659985,
+     12.5574517
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0659977,
+     12.5574545
+    ],
+    "a": [
+     44.0660129,
+     12.5574623
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0660142,
+     12.5574575
+    ],
+    "a": [
+     44.065999,
+     12.5574497
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.065999,
+     12.5574497
+    ],
+    "a": [
+     44.0660005,
+     12.5574441
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0660005,
+     12.5574441
+    ],
+    "a": [
+     44.0660157,
+     12.5574519
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0660157,
+     12.5574519
+    ],
+    "a": [
+     44.0660142,
+     12.5574575
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0660163,
+     12.5574499
+    ],
+    "a": [
+     44.066001,
+     12.5574421
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.066001,
+     12.5574421
+    ],
+    "a": [
+     44.0660025,
+     12.5574365
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0660025,
+     12.5574365
+    ],
+    "a": [
+     44.0660101,
+     12.5574404
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0660101,
+     12.5574404
+    ],
+    "a": [
+     44.0660086,
+     12.557446
+    ],
+    "larga": 0.13,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0668621,
+     12.5578888
+    ],
+    "a": [
+     44.0668873,
+     12.5579024
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.066859,
+     12.5579003
+    ],
+    "a": [
+     44.0668843,
+     12.5579139
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.066856,
+     12.5579118
+    ],
+    "a": [
+     44.0668812,
+     12.5579254
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0668529,
+     12.5579233
+    ],
+    "a": [
+     44.0668781,
+     12.5579369
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0668499,
+     12.5579348
+    ],
+    "a": [
+     44.0668751,
+     12.5579484
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0668468,
+     12.5579463
+    ],
+    "a": [
+     44.066872,
+     12.5579599
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   },
+   {
+    "da": [
+     44.0668437,
+     12.5579578
+    ],
+    "a": [
+     44.066869,
+     12.5579714
+    ],
+    "larga": 0.5,
+    "pietra": "vernice"
+   }
+  ]
+ },
+ "borgo-san-giuliano": {
+  "_cosa": "Il selciato delle vie del Borgo San Giuliano: mattonelle scure a lisca, una guida di pietra, le stesse mattonelle di traverso fino ai muri.",
+  "_fonte": "MISURATO su due fotografie dell'autore di via Marecchia stese in pianta (macchina ricavata dai confini del catasto): file larghe 12 cm a 45 gradi con le punte a ponente, mattonelle lunghe da 12 a 35 cm, guida di 10 cm, fasce di 40-45 cm nel tratto stretto e di 1,5 m davanti a via Monviso. Nelle altre vie e' una STIMA: la mappa dice «sett». DA FOTOGRAFARE. Caditoie: posto ±0,2 m.",
+  "strade": [
+   {
+    "vie": [
+     "way/198942785",
+     "way/198942786",
+     "way/198942787",
+     "way/198942789",
+     "way/198942792",
+     "way/198942793",
+     "way/230577329",
+     "way/230577331",
+     "way/230577332",
+     "way/230577335",
+     "way/264227880",
+     "way/264227882",
+     "way/264227884",
+     "way/264227885",
+     "way/264227887",
+     "way/428790191",
+     "way/428790193",
+     "way/1120326871",
+     "way/1220223193",
+     "way/1463461350",
+     "way/1578421838"
+    ],
+    "lati": [
+     {
+      "di": "guida bruna",
+      "larga": 0.1
+     }
+    ],
+    "fino_alle_case": "mattonelle"
+   },
+   {
+    "_nota": "Via San Giuliano: la mappa dice «sett»; sull'ortofoto lo stesso tono va da muro a muro. STIMA: gli stessi cubetti fino alle case.",
+    "vie": [
+     "way/26562024"
+    ],
+    "fino_alle_case": "selciato"
+   }
+  ],
+  "caditoie": [
+   {
+    "centro": [
+     44.0647149,
+     12.5652138
+    ],
+    "verso": 22,
+    "lunga": 0.5,
+    "larga": 0.42
+   },
+   {
+    "centro": [
+     44.0642815,
+     12.5640624
+    ],
+    "verso": 57,
+    "lunga": 0.45,
+    "larga": 0.35
+   }
+  ]
+ }
+}

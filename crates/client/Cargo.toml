@@ -1,0 +1,21 @@
+[package]
+name = "rimini-client"
+description = "Driving adapter: the game as you see and play it, built on Bevy."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[dependencies]
+rimini-domain.workspace = true
+rimini-app.workspace = true
+rimini-worldgen.workspace = true
+rimini-materials.workspace = true
+bevy.workspace = true
+
+[dev-dependencies]
+rimini-domain = { workspace = true, features = ["fixtures"] }
+
+[lints]
+workspace = true

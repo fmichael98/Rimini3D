@@ -1,0 +1,19 @@
+[package]
+name = "rimini-web"
+description = "Driving adapter: the little server that hands the web preview of the city to a browser."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "rimini-web"
+path = "src/main.rs"
+
+[dependencies]
+tiny_http.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

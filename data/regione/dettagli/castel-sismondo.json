@@ -1,0 +1,18 @@
+{
+ "fonte": "Regione Emilia-Romagna, servizi cartografici (geoportale.regione.emilia-romagna.it)",
+ "prodotto": "ortofoto a colori, alla risoluzione del volo",
+ "che cosa": "Castel Sismondo e piazza Malatesta: pianta delle torri e delle cortine, tetti, mura attorno, la vasca, i prati e i vialetti, il retro del teatro Galli",
+ "servizio": "https://servizigis.regione.emilia-romagna.it/arcgis/rest/services/public/RER2023_24_RGB/ImageServer",
+ "nome": "public/RER2023_24_RGB",
+ "descrizione": "Ortoimmagini a quattro bande visualizzabili a colori in RGB, con pixel medio di 20 cm. L'acquisizione delle immagini è realizzata in condizioni con limitata fogliazione, minimi residui di neve e inclinazione dei raggi solari non inferiori a 25°; taglio cartografico: 1000x1000metri. Per maggiori info",
+ "diritti": "Regione Emilia-Romagna - DG REII - Settore Innovazione Digitale, Dati, Tecnologia e Polo Archivistico",
+ "cella_m": 0.1999999999929711,
+ "licenza": "dati aperti della Regione Emilia-Romagna: citare la fonte (CC BY 4.0, come dichiarato per i voli della Regione)",
+ "scaricato": "2026-12-31T05:15:35Z",
+ "ovest": 12.562714,
+ "sud": 44.05883354438943,
+ "est": 12.56505379269933,
+ "nord": 44.060665,
+ "colonne": 1298,
+ "righe": 1016
+}
