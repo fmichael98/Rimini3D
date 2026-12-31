@@ -43,6 +43,7 @@ pub mod loggia;
 pub mod lot;
 pub mod math;
 pub mod matter;
+pub mod old_wall;
 pub mod on_roof;
 pub mod patina;
 pub mod planter;

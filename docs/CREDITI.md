@@ -633,3 +633,17 @@ Entrate**, CC BY 4.0 (`data/catasto/borgo-san-giuliano.json.gz`, foglio 74 e
 vicini, 447 particelle, 31 dicembre 2026; `viale-tiberio.json.gz`, 223
 particelle, stesso giorno). Ortofoto a 20 cm: **Regione
 Emilia-Romagna**, CC BY 4.0 (`data/regione/dettagli/borgo-san-giuliano.jpg`).
+
+## Porta Galliana
+
+Guardata e misurata, mai copiata nel gioco: una **fotografia dell'autore** (30
+dicembre 2026; non è nella repo), messa in posa insieme all'ortofoto. Ne vengono
+il profilo del muro, i conci, le buche dei ponteggi, i toni dei mattoni. Nove
+immagini del **sito del Comune di Rimini** sono state guardate per le forme, i
+materiali e i colori della faccia verso il ponte di Tiberio, dei ruderi e del
+giardino: ciò che ne viene è detto stima nei dati, e nessuna è nella repo o nel
+gioco. La stele scritta è lasciata fuori.
+
+Ortofoto a 20 cm (`data/regione/dettagli/porta-galliana.jpg`) e quote del suolo ogni
+mezzo metro, rilevate nel 2023-24 (`data/regione/rive.json.gz`): **Regione
+Emilia-Romagna**, CC BY 4.0. La linea del muro: **OpenStreetMap**, ODbL.

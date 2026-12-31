@@ -160,6 +160,7 @@ pub(crate) fn tags_of(key: &str, value: serde_json::Value) -> Result<Tags, Impor
             crate::quays::TERRACES,
             crate::quays::LANDINGS,
             crate::drawn_bodies::LIST,
+            crate::old_walls::LIST,
         ];
         if crate::walkways::LISTS.contains(&tag.as_str()) || apart.contains(&tag.as_str()) {
             continue;

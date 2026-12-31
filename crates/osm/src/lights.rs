@@ -11,13 +11,14 @@
 //! | `light:range` | how far it reaches, in metres |
 //! | `light:colour` | the colour of its light |
 //! | `light:arm` | of a lantern: how far out of its wall it hangs on its wrought arm, if somebody saw it by day |
+//! | `light:housing` | of a small floodlight, what it is in: `tube #7f5440` (a tube on a bracket) or `block #8b8d8c` (a block on the ground), with its colour |
 //! | `light:known=estimated` | nobody saw it: it is put where one must be |
 //!
 //! A lamp on its post is `highway=street_lamp`, as on the map: it is a
 //! thing that stands in the street, and gives light because it does.
 
 use glam::Vec2;
-use rimini_domain::light::{Known, LAMP_REACH, LAMPLIGHT, Light, LightKind, LightSpec};
+use rimini_domain::light::{Housing, Known, LAMP_REACH, LAMPLIGHT, Light, LightKind, LightSpec};
 use rimini_domain::math::sin_cos;
 
 use crate::raw::{Node, Point, Tags};
@@ -68,6 +69,17 @@ fn told(tags: &Tags, at: Vec2) -> Option<LightSpec> {
     })
 }
 
+/// What a light is in: `tube #7f5440`, `block #8b8d8c`.
+fn housing(tags: &Tags) -> Option<Housing> {
+    let mut words = get(tags, "light:housing")?.split_whitespace();
+    let of: fn(_) -> _ = match words.next()? {
+        "tube" => Housing::Tube,
+        "block" => Housing::Block,
+        _ => return None,
+    };
+    Some(of(tags::colour(words.next()?)?))
+}
+
 /// The lights among the points of the map.
 pub(crate) fn read(
     nodes: &[Node],
@@ -86,7 +98,10 @@ pub(crate) fn read(
         if light.is_none() {
             report.leave_out(SENSELESS, &format!("node/{}", node.id));
         }
-        light
+        match housing(&node.tags) {
+            Some(housing) => light.map(|light| light.housed(housing)),
+            None => light,
+        }
     })
     .collect()
 }

@@ -21,6 +21,7 @@ pub mod split;
 mod sprays;
 mod stains;
 mod track;
+mod worn;
 
 pub use carving::Carving;
 pub use paint::PALE_BRICK_COURSES;
@@ -148,6 +149,9 @@ pub enum Surface {
     /// A grating, the ground dark between its bars: the steps and the paths
     /// of a park (tinted: iron gone brown with rust, or paler).
     Grating,
+    /// Fired clay, lime and stone as the weather leaves them, without a
+    /// joint: the skin of walls laid brick by brick (tinted).
+    Worn,
     /// Steel left to rust under the rain, orange and ochre: plates two
     /// metres long, one after the other.
     Corten,
@@ -171,7 +175,7 @@ pub enum Surface {
 
 impl Surface {
     /// Every surface, in a fixed order.
-    pub const ALL: [Self; 49] = [
+    pub const ALL: [Self; 50] = [
         Self::Plaster,
         Self::Brick,
         Self::PaleBrick,
@@ -216,6 +220,7 @@ impl Surface {
         Self::Paint,
         Self::Concrete,
         Self::Grating,
+        Self::Worn,
         Self::Corten,
         Self::Fronds,
         Self::Stains,
@@ -246,6 +251,7 @@ impl Surface {
                 | Self::Kerb
                 | Self::Paint
                 | Self::Concrete
+                | Self::Worn
         )
     }
 
@@ -303,6 +309,7 @@ impl Surface {
             Self::Roughcast => facings::ROUGHCAST,
             Self::Pebbles | Self::Sandstone => 1.8,
             Self::Stains => stains::SIDE,
+            Self::Worn => worn::SIDE,
             Self::Carving => carving::SIDE,
             Self::Wood
             | Self::Bark
@@ -362,6 +369,7 @@ impl Surface {
             Self::Paint => "paint",
             Self::Concrete => "concrete",
             Self::Grating => "grating",
+            Self::Worn => "worn",
             Self::Corten => "corten",
             Self::Fronds => "fronds",
             Self::Stains => "stains",
@@ -778,6 +786,7 @@ mod tests {
             Surface::Grass,
             Surface::Concrete,
             Surface::Grating,
+            Surface::Worn,
         ] {
             let texture = paint(surface, 128);
             let step = |x0: usize, x1: usize| -> f32 {

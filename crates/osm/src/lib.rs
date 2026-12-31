@@ -29,6 +29,7 @@ mod houses;
 mod lights;
 mod loggia;
 mod measures;
+mod old_walls;
 mod on_roofs;
 mod passages;
 mod patina;
@@ -246,9 +247,15 @@ pub fn read_with(extract: &[u8], known: Known) -> Result<Import, ImportError> {
         .map(shores::parse)
         .transpose()?
         .unwrap_or_default();
+    let old_walls = known
+        .corrections
+        .map(old_walls::parse)
+        .transpose()?
+        .unwrap_or_default();
     let written = convert::Written {
         corrections: &corrections,
         shores: &shores,
+        old_walls: &old_walls,
         pavings: &pavings,
         trees: &trees,
         houses: &houses,

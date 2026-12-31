@@ -3596,8 +3596,8 @@ fn the_low_quays_of_the_harbour_are_at_the_foot_of_the_walls_and_the_stairs_go_d
             .filter(|quay| (quay.outline().centroid().y > 200.0) == north)
             .count()
     };
-    assert_eq!((along(true), along(false)), (78, 4 + 3 + 29));
-    assert_eq!(import.report.quays, 114);
+    assert_eq!((along(true), along(false)), (78 + 13, 4 + 3 + 29));
+    assert_eq!(import.report.quays, 127);
     assert!(
         !import
             .report
@@ -4477,6 +4477,82 @@ fn san_giuliano_has_the_bodies_the_laser_saw_and_its_tower() {
         })
         .expect("the bell tower");
     assert!((tower.levels()[3] - 23.4).abs() < 0.1);
+}
+
+#[test]
+fn porta_galliana_stands_in_its_hollow_and_one_goes_through_it() {
+    let import = rimini();
+    let city = &import.city;
+    assert!(
+        !import
+            .report
+            .left_out
+            .contains_key("muro antico con misure che non stanno insieme")
+    );
+    // A place told from the gate: along its wall, out of its front.
+    let gate = |u: f32, v: f32| {
+        let foot = (-46.23, 438.585);
+        told(
+            city,
+            foot.0 - 0.7642 * u + 0.6449 * v,
+            foot.1 + 0.6449 * u + 0.7642 * v,
+        )
+    };
+    // And from the wall on the port: along it, away from it.
+    let port = |x: f32, d: f32| {
+        told(
+            city,
+            -45.807 + 0.6947 * x + 0.7193 * d,
+            444.901 + 0.7193 * x - 0.6947 * d,
+        )
+    };
+    let walls: Vec<_> = city
+        .monuments()
+        .iter()
+        .filter_map(|monument| match monument {
+            Monument::OldWall(wall) => Some(wall),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(walls.len(), 11);
+    let arch = walls
+        .iter()
+        .find(|wall| !wall.openings().is_empty())
+        .expect("the wall with the arch");
+    // Eleven metres long, its front to the north-east, its twelve stones.
+    let ((left, right), _) = arch.extent();
+    assert!((right - left - 11.0).abs() < 1.6, "{left} {right}");
+    assert!(arch.towards().distance(Vec2::new(0.645, 0.764)) < 0.01);
+    assert!(arch.stones().len() >= 12);
+    // The hollow is three metres under the street.
+    let (floor, street) = (
+        city.ground(gate(-1.5, -4.5)),
+        city.ground(gate(-10.5, -4.5)),
+    );
+    assert!((floor - 0.55).abs() < 0.05, "{floor}");
+    assert!((3.4..4.0).contains(&street), "{street}");
+    // From the pebbles under the arch, over the footbridge, onto the gravel.
+    let (from, to) = (gate(-1.45, -5.5), gate(-1.55, 11.5));
+    let through = walked(city, from, to - from, 16);
+    assert!(
+        through.position().distance(from) > 16.0,
+        "stopped at {}",
+        through.position()
+    );
+    // Down the steps of corten to the pebbles.
+    let (from, to) = (port(-32.2, -1.7), port(-14.0, -0.3));
+    let down = walked(city, from, to - from, 14);
+    assert!(down.position().distance(to) < 3.5, "{}", down.position());
+    assert!(down.feet() < 0.9, "{}", down.feet());
+    // Up the path of the garden.
+    let (from, to) = (port(9.0, 6.6), port(35.5, 6.2));
+    let up = walked(city, from, to - from, 24);
+    assert!(up.position().distance(from) > 24.0, "{}", up.position());
+    assert!(up.feet() > 2.1, "{}", up.feet());
+    // Beside the arch there is a wall.
+    let (from, to) = (gate(-4.5, 2.6), gate(-4.5, -2.0));
+    let against = walked(city, from, to - from, 5);
+    assert!(against.position().distance(to) > 1.8);
 }
 
 #[test]

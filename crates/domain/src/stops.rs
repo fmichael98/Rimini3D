@@ -26,6 +26,7 @@ use crate::floor::{self, Floor, Obstacle, Reach, Solid, Under, ring};
 use crate::fountain::Fountain;
 use crate::math::{TAU, right_of, sin_cos};
 use crate::matter::Matter;
+use crate::old_wall::OldWall;
 use crate::planter::PotShape;
 use crate::quay::Fall;
 use crate::railway::Platform;
@@ -103,7 +104,11 @@ pub(crate) fn of(parts: &CityParts) -> Stops {
         for floor in walkway.floors() {
             stops.floor(floor.clone().lifted(level));
         }
-        for pair in walkway.rails().iter().flat_map(|posts| posts.windows(2)) {
+        for pair in walkway
+            .rails()
+            .iter()
+            .flat_map(|rail| rail.posts.windows(2))
+        {
             let ((a, low), (b, high)) = (pair[0], pair[1]);
             let reach = Reach::between(low.min(high), low.max(high) + RAILING.0);
             let rail = Obstacle::wall(a, b, 0.0, Matter::Iron);
@@ -518,7 +523,18 @@ impl Stops {
             }
             Monument::Statue(statue) => self.statue(statue, terrain.height_at(statue.centre())),
             Monument::Bridge(bridge) => self.stone_bridge(bridge, terrain),
+            Monument::OldWall(wall) => self.old_wall(wall, terrain),
             Monument::Castle(castle) => self.castle(castle, terrain),
+        }
+    }
+
+    /// One walks under the arch of an old wall and around its bodies. Its
+    /// heights are above the sea; without a survey of the ground it stands on
+    /// the ground there is.
+    fn old_wall(&mut self, wall: &OldWall, terrain: &Terrain) {
+        let level = wall.level_over(terrain);
+        for (plan, reach, matter) in wall.stops() {
+            self.solid(plan, Some(reach), level, matter);
         }
     }
 

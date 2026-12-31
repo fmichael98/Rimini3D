@@ -140,6 +140,10 @@ senza giunti, perché ogni concio è geometria; gli strati teneri scavati dalla
 pioggia, i buchi del sale a chiazze, la sabbia, un po' di ruggine. Colore e
 croste scure li porta ogni concio (Porta Montanara).
 
+**Il laterizio consumato** (`worn`, `crates/materials/src/worn.rs`) è un foglio di 1,2 m
+senza giunti: incavi dove è caduta la crosta, buchi di pochi millimetri, qualche crepa,
+un velo di licheni. Serve ai muri posati mattone per mattone (Porta Galliana, ADR 0025):
+ogni mattone, concio o ciottolo ne prende un pezzo suo e porta il suo colore.
 Una è di **intagli** (`carving`, `crates/materials/src/carving.rs`): un foglio di
 4,88 m con ciò che uno scalpellino del Quattrocento ha scolpito sul Tempio
 Malatestiano, ridisegnato guardando le fotografie: quattro tratti di fregio

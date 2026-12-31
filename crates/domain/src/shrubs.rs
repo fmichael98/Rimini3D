@@ -38,6 +38,9 @@ pub enum ShrubHabit {
     /// Algae adrift on still water: they lie on it, in shreds, and are not
     /// on the ground.
     Algae,
+    /// Leaves flat on a wall, small and close together: ivy, Virginia
+    /// creeper. The outline is the strip they take before it.
+    Climbing,
 }
 
 impl ShrubHabit {
@@ -48,6 +51,7 @@ impl ShrubHabit {
             Self::Loose => 0.7,
             Self::Tufts => 0.45,
             Self::Algae => HEIGHTS.0,
+            Self::Climbing => 2.5,
         }
     }
 }

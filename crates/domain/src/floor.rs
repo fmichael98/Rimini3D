@@ -482,6 +482,26 @@ pub fn flight(
         .collect()
 }
 
+/// What somebody saw of a railing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct RailLook {
+    /// Its colour.
+    pub colour: Colour,
+    /// How many wires are stretched between its posts, in place of the rail
+    /// half way up.
+    pub wires: u8,
+}
+
+/// A railing on steps or on a floor.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Rail {
+    /// Where each post stands, and how high its foot is over the ground of
+    /// its floors.
+    pub posts: Vec<(Vec2, f32)>,
+    /// What it is like, where somebody looked.
+    pub look: Option<RailLook>,
+}
+
 /// Floors that stand on their own on the ground, and that nothing else
 /// draws: a flight of steps somebody saw, a platform, a podium. Their
 /// heights are measured from the ground at one point (`at`); the city puts
@@ -490,7 +510,7 @@ pub fn flight(
 pub struct Walkway {
     at: Vec2,
     floors: Vec<Floor>,
-    rails: Vec<Vec<(Vec2, f32)>>,
+    rails: Vec<Rail>,
 }
 
 /// How far apart the posts of a railing on a walkway are, at most, and the
@@ -543,6 +563,17 @@ impl Walkway {
         self
     }
 
+    /// Puts a railing along a line of the plan as somebody saw it: see
+    /// [`Self::railed`].
+    pub fn railed_as(&mut self, line: &Polyline, look: RailLook) -> bool {
+        let before = self.rails.len();
+        let railed = self.railed(line);
+        for rail in &mut self.rails[before..] {
+            rail.look = Some(look);
+        }
+        railed
+    }
+
     /// Puts a railing along a line of the plan, where that is on its floors:
     /// posts on the steps, each as high as the step it stands on. Whether
     /// any of the line was on them.
@@ -590,14 +621,14 @@ impl Walkway {
                     Some((line.point_at(along).0, height(along)?))
                 }));
             }
-            self.rails.push(posts);
+            self.rails.push(Rail { posts, look: None });
         }
         railed
     }
 
     /// Its railings, each from post to post: where a post stands, and how
     /// high its foot is above the ground at [`Self::at`].
-    pub fn rails(&self) -> &[Vec<(Vec2, f32)>] {
+    pub fn rails(&self) -> &[Rail] {
         &self.rails
     }
 

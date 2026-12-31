@@ -52,6 +52,7 @@ use crate::stone_bridge;
 mod arcs;
 mod blocks;
 mod bricks;
+mod cobbles;
 mod covers;
 mod flags;
 mod lawns;
@@ -273,6 +274,7 @@ pub(crate) fn water_drop(city: &City) -> f32 {
             | Monument::ClockTower(_)
             | Monument::Fountain(_)
             | Monument::Statue(_)
+            | Monument::OldWall(_)
             | Monument::Castle(_) => None,
         })
         .fold(None, |lowest: Option<f32>, drop| {
@@ -1780,6 +1782,7 @@ fn stone_roadways(city: &City) -> Vec<Region> {
             | Monument::ClockTower(_)
             | Monument::Fountain(_)
             | Monument::Statue(_)
+            | Monument::OldWall(_)
             | Monument::Castle(_) => None,
         })
         .collect()
@@ -1803,7 +1806,12 @@ fn films(city: &City, world: &mut World) {
             Laying {
                 height: basin.unwrap_or(0.0) + deep,
                 surface: Surface::Shallows,
-                tint: [1.0, 1.0, 1.0, 1.0],
+                // The hue somebody saw it of: green, where algae grow.
+                tint: area.tone().map_or([1.0; 4], |tone| {
+                    let seen = tint(tone.colour());
+                    let most = seen[0].max(seen[1]).max(seen[2]).max(1e-3);
+                    [seen[0] / most, seen[1] / most, seen[2] / most, 1.0]
+                }),
                 grain: Vec2::X,
                 walked: false,
             },

@@ -635,7 +635,8 @@ un muretto: ci si sale saltando. Scale e pavimenti scritti così sono
 percorrono, nel gioco e nell'anteprima: non serve altro.
 
 **Una ringhiera** su una scala o su un pavimento, anche della mappa: nella
-lista `ringhiere`, `{"linea": [[lat, lon], …]}` lungo il suo orlo. I montanti
+lista `ringhiere`, `{"linea": [[lat, lon], …]}` lungo il suo orlo; chi l'ha vista dice anche
+`"colore"` e quanti `"cavi"` d'acciaio ha al posto del corrente di mezzo. I montanti
 stanno sui gradini; dove la linea esce dai gradini la ringhiera finisce.
 
 **Un'apertura** in un edificio:
@@ -1561,6 +1562,63 @@ dell'autore e di Sailko calcolate insieme (scarto 3 cm); scala dalla luce, 3,45 
 La mappa la disegna 2,5 m fuori posto, girata di 3,5 gradi e spessa quasi il
 doppio: va corretta su OpenStreetMap.
 
+### Un muro antico, faccia per faccia
+
+Il muro di una porta rimasta senza città, un rudere, un tratto di mura con la
+cima rotta (ADR 0025) si scrive nella lista `muri_antichi`, sotto l'elemento a cui
+appartiene:
+
+```json
+"way/1105722017": { "barrier": "no", "muri_antichi": [ {
+  "_cosa": "…", "_nota": "fonte, che cosa è misurato, che cosa è stimato",
+  "piede": [44.0647527, 12.5670367], "verso": 310.15, "quota": 0.75,
+  "corpi": [ {"sagoma": [[-5.47, -0.35], [5.5, -0.35], …], "da": 0, "a": -0.37,
+              "davanti": "mattoni", "dietro": "mattoni"} ],
+  "aperture": [ [[-3.0, -0.6], [0.07, -0.6], …] ],
+  "rilievi":  [ {"sagoma": [[…]], "sporge": 0.055} ],
+  "buche":    [ {"centro": [0.25, 4.94], "lati": [0.22, 0.14], "fonda": 0.33} ],
+  "conci":    [ {"sagoma": [[…]], "da": 0.01, "a": -0.38, "tono": [0.9, 1.0]} ],
+  "toni":     [ {"letti": [[-4.5, 2.1, 2.16, 0.55], …]} ]
+} ] }
+```
+
+Si guarda il muro **da davanti**. `piede` è il punto della pianta dove `x` è zero,
+`verso` la direzione in cui `x` cresce verso destra (gradi da nord), `quota` i
+metri sul mare da cui si contano le altezze. Le profondità sono metri fuori dal
+filo davanti: negative dentro il muro.
+
+- `corpi`: una sagoma e da dove a dove va in profondità. `davanti`, `dietro` e
+  `bordi` (la cima e i capi; senza: come la faccia che si vede) dicono che cosa si vede:
+  `mattoni`, `ciottoli` (il nucleo a vista, gettati nella malta), `sassi` (di fiume,
+  a corsi, uno contro l'altro), `sacco` (malta con pochi ciottoli:
+  conglomerato, muratura rotta), `intonaco`, `lontano` (mattoni che nessuno vede da
+  vicino, come il fianco di un muro sull'acqua: un'immagine), `niente` (non si disegna). Dove un
+  corpo dello stesso muro sta contro un altro, la faccia nascosta non si disegna
+  da sé. `tono`: quanto è chiaro e quanto è caldo rispetto alla media.
+- `aperture`: contorni tagliati attraverso tutto; sotto si passa.
+- `rilievi`: parti di una faccia (`"faccia": "dietro"` per l'altra) che sporgono, o
+  rientrano se `sporge` è negativo: uno zoccolo, un archivolto caduto, una crepa.
+- `buche`: larghe quanto è scritto, alte un numero intero di corsi; senza `fonda`
+  sono passanti e ci si vede il cielo.
+- `conci`: pietre squadrate col loro contorno: ghiera, stipiti, mensole, cordoli. Con
+  `"di": "mattone"` è un mattone che sta per conto suo: di taglio attorno a un arco, in
+  piedi in una fascia; il suo `tono` è quello dei mattoni.
+- `ciuffi`: l'erba cresciuta sul muro, `{"dove": [x, y], "fuori": -0.3, "lati": [largo, alto],
+  "colore": "#c3a45f"}`: verde o secca, in cima o in una crepa.
+- `toni`: `[x, y, chiaro, caldo]` letti sulla fotografia, contro la media dei mattoni
+  rossi del muro. Fra un punto e l'altro il colore sfuma.
+
+Un muro che non sta insieme (sagome che si incrociano, un fronte dietro il suo
+retro) resta fuori e il rapporto lo dice.
+
+**Porta Galliana.** Tutto è scritto da `scripts/porta_galliana.py`, con la fonte di
+ogni numero: il muro con l'arco, i due ruderi, il muro sul porto, e l'incavo tre
+metri sotto la strada, che è fatto di `banchine` (il laser del suolo in
+`rive.json.gz` è del 2023-24, dopo lo scavo: le quote sono misurate). La
+fotografia dell'autore è stata messa in posa insieme all'ortofoto; il fronte
+raddrizzato da lì e quello di un'immagine del Comune coincidono entro 2 cm. Il
+nodo di OpenStreetMap con questo nome sta 28 m fuori posto.
+
 ### Un campanile come lo si vede
 
 Una torre `tower:type=bell_tower` di cui si sa com'è (`tower:look:*`) ha la
@@ -1606,6 +1664,9 @@ alla testa del muro sulla fotografia dell'autore; più in là è una stima, perc
 le chiome coprono la cima.
 
 ### Da correggere su OpenStreetMap (nota per l'autore)
+
+`node/6698596207`, Porta Galliana: va spostato di 28 m verso nord-est, sul muro che
+la mappa ha già (`way/1105722017`): 44,0647448 N, 12,5670503 E.
 
 `way/1576971186`, campanile di San Gaudenzo: sulla mappa sta dentro la navata;
 il suo centro è in 44,056768 N, 12,564084 E, contro il fianco nord-ovest, lato
@@ -1719,7 +1780,8 @@ mappa ne fa un prato solo.
 
 Una vasca che riflette (`water=reflection_pool`) **non è uno stagno**: è lo
 stesso lastricato della piazza con sopra un velo d'acqua (`Area::film`), se
-`depth` non supera i 12 cm; senza `depth` se ne pensano 4. Ci si cammina
+`depth` non supera i 40 cm (il ginocchio); senza `depth` se ne pensano 4. L'acqua
+prende la tinta di `surface:colour`, se qualcuno l'ha vista verde. Ci si cammina
 dentro, e sotto l'acqua si vedono i giunti. Nella vasca di piazza Malatesta
 i 5 cm sono una stima: sulle fotografie le lastre del fondo si leggono fino a
 cinque metri da chi guarda.
@@ -2128,7 +2190,7 @@ elenco con una licenza che lo permette, entrerebbe senza toccare il codice: un f
 | `barrier=hedge` lungo una linea | una siepe tosata; `width` e `height` in metri (senza: 0,7 x 1,3), `colour` il verde |
 | `barrier=hedge` con `area=yes` | una siepe che riempie il suo contorno |
 | `natural=shrubbery` su un contorno | arbusti; `height` (senza: 0,7 m), `colour` |
-| `habit` (parola nostra, su un contorno) | `clipped` tosati in piano, `loose` cespugli uno accanto all'altro, `tufts` ciuffi dritti (lavanda, graminacee), `algae` alghe a pelo d'acqua, in brandelli radi (il contorno sta nell'acqua) |
+| `habit` (parola nostra, su un contorno) | `clipped` tosati in piano, `loose` cespugli uno accanto all'altro, `tufts` ciuffi dritti (lavanda, graminacee), `climbing` foglie piatte su un muro, `algae` alghe a pelo d'acqua, in brandelli radi (il contorno sta nell'acqua) |
 
 Fermano come sono disegnati; sotto i 60 cm ci si passa in mezzo. Il prato o la
 terra sotto gli arbusti è un'area a parte.
@@ -2694,7 +2756,7 @@ dove sta (ADR 0018):
 - `ciglio`: dove un pendio, al posto del muro, arriva alla città; uguale
   all'ultima linea dove c'è il muro. Senza, è muro dappertutto;
 - `di`: che cosa c'è fra una linea e l'altra, poi sul pendio: `lastre`,
-  `lastre_segate`, `selciato`, `mattoni`, `ciottoli`, `ghiaia`, `assito`, `cemento`,
+  `lastre_segate`, `selciato`, `mattoni`, `ciottoli`, `acciottolato` (posati uno per uno nella malta), `ghiaia`, `assito`, `cemento`,
   `asfalto` col colore visto, o `prato`;
 - `verso`: da che parte corrono le file di ciò che è posato (gradi da nord),
   se non lungo la banchina;
@@ -2954,6 +3016,7 @@ Una luce vista si scrive in `correzioni.json` come un punto nuovo:
 | `light:tilt`, `light:beam` | di un faro: quanto guarda in su e quanto è largo il cono, in gradi |
 | `light:range` | fin dove arriva, in metri (senza: 20). Una luce che arriva più lontano è più forte |
 | `light:colour` | il colore (senza: quello dei lampioni, `LAMPLIGHT`) |
+| `light:housing` | di un faretto visto di giorno, in che cosa sta: `tube #7f5440` (un cilindro su una staffa) o `block #7d7f7e` (un cubo posato a terra), col colore |
 | `light:known=estimated` | nessuno l'ha vista: messa perché una lì ci deve essere |
 
 Un lampione su palo resta `highway=street_lamp`: è una cosa che sta in strada, si

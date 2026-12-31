@@ -407,6 +407,14 @@ qui (ADR 0012, contratto in `docs/PACCHETTO.md`).
       alberi come istanze, i dati di `docs/CAMMINABILITA.md`, i luoghi, le
       istruzioni e i crediti; il comando rilegge ciò che scrive e lo confronta
       col mondo generato.
+- [ ] **Porta Galliana** e il suo incavo: posto, verso e misure dalla fotografia
+      dell'autore messa in posa con l'ortofoto; quote dal laser del 2023-24. Fatti:
+      il muro con l'arco mattone per mattone e concio per concio, i due ruderi, il
+      muro sul porto, acciottolato, gradoni, passerella, giardino. Fatti
+      anche acqua, faretti, alberi, rampicante, erba sui muri, la casa gialla di fronte.
+      Restano: ringhiera a lame e gradoni di corten (appena la superficie c'è), la
+      targa della via, botole del ghiaietto, le due facce che nessuno ha fotografato
+      (sull'acqua, e dietro i ruderi).
 - [x] **Luci della notte come dati** (ADR 0020): lampioni e torri faro della
       mappa, fari letti sulle fotografie (Arco, piazza Cavour, Tre Martiri, Duomo,
       Castel Sismondo, ponte), il resto stimato coi numeri dei progetti del Comune;

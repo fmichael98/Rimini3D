@@ -162,7 +162,9 @@ fn laid(words: &str) -> Option<Laid> {
     if name == "prato" {
         return Some(Laid::Grass);
     }
+    let set_in_mortar = name == "acciottolato";
     let paving = match name {
+        "acciottolato" => Paving::Pebbles,
         "lastre" => Paving::Slabs,
         "lastre_segate" => Paving::SawnSlabs,
         "selciato" => Paving::Sett,
@@ -179,6 +181,9 @@ fn laid(words: &str) -> Option<Laid> {
         Some(colour) => Some(tags::colour(colour)?),
         None => None,
     };
+    if set_in_mortar {
+        return Some(Laid::Set(tone));
+    }
     Some(Laid::Paved(paving, tone))
 }
 
@@ -542,6 +547,10 @@ mod tests {
             first.wall(),
             (Masonry::Brick, Some(Colour([0xb1, 0x89, 0x6a])))
         );
+        // Pebbles set one by one have a word of their own.
+        let mortar = Colour([0xcd, 0xbf, 0xa6]);
+        assert_eq!(laid("acciottolato #cdbfa6"), Some(Laid::Set(Some(mortar))));
+        assert_eq!(laid("acciottolato"), Some(Laid::Set(None)));
         let stone = Laid::Paved(Paving::Sett, Some(Colour([0x93, 0x89, 0x7f])));
         assert_eq!(first.facets()[0].laid(), stone);
         assert!(ground.quays()[1].is_afloat() && !first.is_afloat());

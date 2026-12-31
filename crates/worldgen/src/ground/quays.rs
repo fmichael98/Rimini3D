@@ -15,6 +15,7 @@ use rimini_domain::rng::DetRng;
 use rimini_domain::shape::Aabb;
 use rimini_domain::terrain::Terrain;
 
+use super::cobbles;
 use super::flags::{self, Piece};
 use super::lawns::{self, Worn};
 use super::run::Run;
@@ -109,6 +110,7 @@ pub(super) fn lay(city: &City, bounds: &Region, skin: &mut Skin) {
     let pieces = let_in(city);
     for quay in city.terrain().quays() {
         one(quay, bounds, (&worn, &pieces), skin);
+        cobbles::lay(city, quay, bounds, skin);
         let whole = vec![outline_of(quay.outline().points())];
         skin.taken.take(&[whole]);
     }
@@ -161,6 +163,10 @@ fn one(quay: &Quay, bounds: &Region, (worn, pieces): (&Worn, &[LetIn]), skin: &m
             );
             spread(&rest, facet, piece.made, &piece.run, skin.world);
             free = difference(&free, &piece.whole);
+        }
+        // Pebbles laid one by one are not a picture.
+        if matches!(facet.laid(), Laid::Set(_)) {
+            continue;
         }
         let (surface, tint) = drawn_in(facet.laid());
         if surface == Surface::PaleBrick {

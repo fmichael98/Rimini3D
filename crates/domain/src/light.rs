@@ -99,9 +99,18 @@ pub enum LightError {
     Direction,
 }
 
+/// What a small floodlight is in, where somebody looked at it by day.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Housing {
+    /// A tube on a bracket, a hand wide and two long, of this colour.
+    Tube(Colour),
+    /// A block on the ground, a hand and a half high.
+    Block(Colour),
+}
+
 /// A light of the town.
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Light(LightSpec);
+pub struct Light(LightSpec, Option<Housing>);
 
 /// A direction of the plan with its length made one; nothing if it has none.
 fn direction(way: Vec2) -> Result<Vec2, LightError> {
@@ -141,7 +150,19 @@ impl Light {
                 }
             }
         };
-        Ok(Self(LightSpec { kind, ..spec }))
+        Ok(Self(LightSpec { kind, ..spec }, None))
+    }
+
+    /// The same light in what somebody saw it in.
+    #[must_use]
+    pub fn housed(mut self, housing: Housing) -> Self {
+        self.1 = Some(housing);
+        self
+    }
+
+    /// What it is in, where somebody looked.
+    pub fn housing(&self) -> Option<Housing> {
+        self.1
     }
 
     /// What it is.

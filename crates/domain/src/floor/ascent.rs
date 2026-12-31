@@ -330,6 +330,7 @@ impl Walkway {
 
 #[cfg(test)]
 mod tests {
+    use super::super::Rail;
     use super::*;
 
     const TONE: Colour = Colour([200, 196, 188]);
@@ -392,7 +393,7 @@ mod tests {
             |y: f32| Polyline::new([Vec2::new(-3.0, y), Vec2::new(14.0, y)]).expect("a line");
         assert!(!stair.railed(&line(3.0)) && stair.rails().is_empty());
         assert!(stair.railed(&line(1.1)));
-        let [posts] = stair.rails() else {
+        let [Rail { posts, look: None }] = stair.rails() else {
             panic!("one railing, not {}", stair.rails().len());
         };
         assert!(posts.len() >= 9);

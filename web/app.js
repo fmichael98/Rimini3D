@@ -895,6 +895,7 @@ const TRAME = {
     giunti: [[0.015, 0.265, 0.515, 0.765], [0.133, 0.383, 0.633, 0.883], [0.008, 0.258, 0.508, 0.758], [0.138, 0.388, 0.638, 0.888], [0.015, 0.265, 0.515, 0.765], [0.142, 0.392, 0.642, 0.892], [0.012, 0.262, 0.512, 0.762], [0.13, 0.38, 0.63, 0.88]],
   },
   sandstone: { libera: 0.5, tono: 0.06 },
+  worn: { libera: 0.55, tono: 0.03 }, // ogni mattone ha già il suo pezzo: serve alla malta e ai ciottoli
   water: { libera: 0.5, tono: 0 },
   shallows: { libera: 0.5, tono: 0 },
   metal: { libera: 0.6, tono: 0.03 },

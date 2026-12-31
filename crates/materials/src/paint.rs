@@ -67,6 +67,7 @@ pub(crate) fn recipe(surface: Surface) -> Option<(Painter, f32)> {
         Surface::Concrete => (paving::concrete, 1.0),
         Surface::Grating => (paving::grating, 5.0),
         Surface::Corten => (paving::corten, 1.0),
+        Surface::Worn => (crate::worn::worn, crate::worn::DEEP),
         Surface::Fronds | Surface::Stains => return None,
     })
 }

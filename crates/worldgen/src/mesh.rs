@@ -412,7 +412,8 @@ pub fn matter_of(surface: Surface) -> Matter {
         | Surface::Sandstone
         | Surface::Stone
         | Surface::Carving
-        | Surface::Travertine => Matter::Stone,
+        | Surface::Travertine
+        | Surface::Worn => Matter::Stone,
         Surface::Marble => Matter::Marble,
         Surface::RoofTiles => Matter::Terracotta,
         Surface::Glass | Surface::Window => Matter::Glass,

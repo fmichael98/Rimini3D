@@ -191,6 +191,7 @@ pub(crate) fn standing(
         Monument::ClockTower(tower) => tower.id(),
         Monument::Fountain(fountain) => fountain.id(),
         Monument::Statue(statue) => statue.id(),
+        Monument::OldWall(wall) => wall.id(),
         Monument::Castle(castle) => castle.id(),
     });
     of_buildings

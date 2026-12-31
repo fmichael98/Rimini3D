@@ -225,14 +225,14 @@ def city(ground: Ground) -> list[dict]:
     note = " Selciato STIMATO: dall'alto, al sole, si vedono blocchi di pietra grigio-beige (ortofoto a 20 cm)."
     # Oltre lo spigolo la riva gira di qualche grado e rientra; dietro la banchina comincia lo scavo delle mura.
     ruins, end = Bank(*RUINS), bank.length - 0.6
-    beyond = [(ruins, [ruins.of(bank.at(end, inland)) + (height,) for inland, height in ((5.6, 0.5), (9.5, 0.5), (12.0, 0.6), (14.9, 0.6))])]
+    beyond = [(ruins, [ruins.of(bank.at(end, inland)) + (height,) for inland, height in ((5.6, 0.5), (9.5, 0.5), (12.0, 0.6))])]
     for along in np.append(np.arange(5.0, 60.0, 4.0), 63.8):
         inland, heights = ruins.profile(ground, float(along))
         far = crossed(inland, heights, 3.0)
         middle = min(8.3, far - 0.7)
         level = lambda place: float(np.interp(place, inland, heights))
-        beyond.append((ruins, [(along, edge, 0.5), (along, min(6.2, middle - 0.7), 0.5), (along, middle, level(middle)),
-                               (along, far, level(far - 1.0))]))
+        # Up to the wall on the port: what is behind it is the hollow of Porta Galliana (`porta_galliana.py`).
+        beyond.append((ruins, [(along, edge, 0.5), (along, min(6.2, middle - 0.7), 0.5), (along, middle, level(middle))]))
     return [
         entry("Approdo della passerella galleggiante e moletto, riva della città",
               SOURCE + note + " STIMA: la quota del moletto (il laser non lo vede).", bank, landing, [STONES], WALL_CITY),
@@ -242,8 +242,8 @@ def city(ground: Ground) -> list[dict]:
         entry("Banchina bassa da via dei Cavalieri verso il ponte dei Mille, riva della città",
               SOURCE + note + " La terra ai piedi del muro è misurata; che sia erbosa è una STIMA.", bank, earth,
               [STONES, "prato"], WALL_CITY),
-        entry("Banchina bassa davanti alle mura, fino al ponte dei Mille", SOURCE + note + " Dietro, fra le mura e la strada, il "
-              "terreno scavato, a grandi piani (±0,3 m), chiaro sull'ortofoto (colore letto lì).", None, beyond, [STONES, "ghiaia #c3b8a2", "ghiaia #c3b8a2"], WALL_CITY),
+        entry("Banchina bassa davanti alle mura, fino al ponte dei Mille", SOURCE + note + " Dietro il muro c'è l'incavo di Porta "
+              "Galliana, scritto a parte.", None, beyond, [STONES, "ghiaia #c3b8a2"], WALL_CITY),
     ]
 
 

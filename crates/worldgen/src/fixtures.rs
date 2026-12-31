@@ -5,10 +5,10 @@
 
 use glam::{Vec2, Vec3};
 use rimini_domain::city::City;
-use rimini_domain::light::{Known, Light, LightKind};
+use rimini_domain::light::{Housing, Known, Light, LightKind};
 use rimini_domain::math::{sin_cos, to_world};
 
-use crate::mesh::{Chunk, Surface, Tint, World};
+use crate::mesh::{Chunk, Surface, Tint, World, tint};
 use crate::props::{IRON, ZINC};
 use crate::turned::bar;
 
@@ -92,10 +92,51 @@ fn floodlight(light: &Light, (towards, rise): (Vec2, f32), wall: Option<f32>, ch
     );
 }
 
+/// A small floodlight as somebody saw it by day: a tube that looks where its
+/// light goes on a bracket flat on the wall behind it, or a block on the
+/// ground.
+fn housed(light: &Light, (towards, rise): (Vec2, f32), housing: Housing, chunk: &mut Chunk) {
+    /// Half as wide as a tube, how long it is, how far its bracket is.
+    const TUBE: (f32, f32, f32) = (0.055, 0.26, 0.16);
+    const BLOCK: f32 = 0.2;
+    let out = to_world(towards, 0.0);
+    let at = to_world(light.at(), light.height());
+    let tile = Surface::Metal.tile_metres();
+    match housing {
+        Housing::Tube(colour) => {
+            let colour = tint(colour);
+            let (up, level) = sin_cos(rise.to_radians());
+            let aim = out * level + Vec3::Y * up;
+            let (back, front) = (at - aim * TUBE.1 * 0.4, at + aim * TUBE.1 * 0.6);
+            let mesh = chunk.surface(Surface::Metal);
+            bar(mesh, back - aim * 0.01, back, (0.0, TUBE.0), 8, colour);
+            bar(mesh, back, front, (TUBE.0, TUBE.0), 8, colour);
+            let foot = at - out * TUBE.2;
+            bar(mesh, at, foot, (0.018, 0.018), 5, colour);
+            let plate = Vec3::new(0.02, 0.3, 0.08);
+            mesh.slab(foot - Vec3::Y * 0.17, out, plate, tile, colour);
+            let glass = chunk.surface(Surface::Glass);
+            let (near, far) = (front - aim * 0.012, front - aim * 0.02);
+            bar(glass, near, far, (0.0, TUBE.0 * 0.92), 8, CLEAR);
+        }
+        Housing::Block(colour) => {
+            let size = Vec3::new(BLOCK, light.height() + 0.02, BLOCK);
+            let foot = to_world(light.at(), -0.02);
+            let mesh = chunk.surface(Surface::Metal);
+            mesh.slab(foot, out, size, tile, tint(colour));
+            let glass = chunk.surface(Surface::Glass);
+            let face = foot + out * (BLOCK * 0.5 + 0.004) + Vec3::Y * light.height() * 0.45;
+            let pane = Vec3::new(0.004, light.height() * 0.4, BLOCK * 0.7);
+            glass.slab(face, out, pane, 1.0, CLEAR);
+        }
+    }
+}
+
 /// Hangs what somebody saw.
 pub(crate) fn hang(city: &City, world: &mut World) {
     for light in city.lights() {
-        if light.known() == Known::Estimated || light.height() < SUNK {
+        let sunk = light.height() < SUNK && light.housing().is_none();
+        if light.known() == Known::Estimated || sunk {
             continue;
         }
         let level = city.ground(light.at());
@@ -109,6 +150,11 @@ pub(crate) fn hang(city: &City, world: &mut World) {
                 lantern(light, out, wall_behind(city, light.at(), -out), chunk);
             }
             LightKind::Flood { towards, rise, .. } => {
+                if let Some(housing) = light.housing() {
+                    housed(light, (towards, rise), housing, chunk);
+                    chunk.lift_since(&mark, &|_| level);
+                    continue;
+                }
                 let wall = wall_behind(city, light.at(), -towards);
                 floodlight(light, (towards, rise), wall, chunk);
             }
@@ -175,6 +221,13 @@ mod tests {
         assert_eq!(triangles(&bare), 0);
         assert_eq!(triangles(&lit(vec![guessed])), 0);
         assert_eq!(triangles(&lit(vec![light(flood, 0.1, Known::Seen)])), 0);
+        // One that somebody saw by day is drawn as it is, even at the foot.
+        let tube = light(flood, 2.0, Known::Seen).housed(Housing::Tube(LAMPLIGHT));
+        let block = light(flood, 0.3, Known::Seen).housed(Housing::Block(LAMPLIGHT));
+        for seen in [tube, block] {
+            let count = triangles(&lit(vec![seen]));
+            assert!((12..120).contains(&count), "{seen:?}: {count}");
+        }
         for kind in [guessed.kind(), flood] {
             let count = triangles(&lit(vec![light(kind, 5.0, Known::Seen)]));
             assert!((20..200).contains(&count), "{kind:?}: {count}");

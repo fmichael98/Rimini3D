@@ -36,6 +36,7 @@ use crate::light::Light;
 use crate::loggia::{Loggia, LoggiaError, LoggiaSpec};
 use crate::lot::Lot;
 use crate::matter::Matter;
+use crate::old_wall::OldWall;
 use crate::on_roof::{OnRoof, OnRoofError, OnRoofSpec};
 use crate::patina::{Patina, Subject};
 use crate::planter::Planter;
@@ -1495,8 +1496,9 @@ pub enum AreaKind {
 }
 
 /// The deepest water one still walks through as if it were not there, in
-/// metres: it does not cover a shoe.
-pub const DEEPEST_FILM: f32 = 0.12;
+/// metres: over a paving it does not cover a shoe, in a basin it comes to the
+/// knee.
+pub const DEEPEST_FILM: f32 = 0.4;
 
 /// An open area: a square, a garden, a stretch of water.
 #[derive(Debug, Clone, PartialEq)]
@@ -1588,7 +1590,7 @@ impl Area {
     }
 
     /// The same area under a film of water so many metres deep: a basin one
-    /// walks through. Deeper than a hand it would be a pond, and is ignored.
+    /// walks through. Over the knee it would be a pond, and is ignored.
     #[must_use]
     pub fn under_water(mut self, deep: f32) -> Self {
         if deep > 0.0 && deep <= DEEPEST_FILM {
@@ -2343,6 +2345,8 @@ pub enum Monument {
     Fountain(Fountain),
     /// A statue on its pedestal.
     Statue(Statue),
+    /// A piece of old masonry, face by face.
+    OldWall(OldWall),
     /// A castle, work by work.
     Castle(Castle),
 }
@@ -3187,6 +3191,7 @@ pub(crate) fn crossings(parts: &CityParts) -> impl Iterator<Item = Crossing> + '
             | Monument::ClockTower(_)
             | Monument::Fountain(_)
             | Monument::Statue(_)
+            | Monument::OldWall(_)
             | Monument::Castle(_) => None,
         });
     streets.chain(bridges)

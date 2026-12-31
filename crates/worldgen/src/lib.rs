@@ -36,6 +36,7 @@ mod loggia;
 mod loose;
 pub mod mesh;
 mod monuments;
+mod old_wall;
 mod on_roof;
 mod patina;
 pub mod plan;
@@ -381,6 +382,7 @@ fn on_their_own(city: &City, world: &mut World) {
             Monument::ClockTower(tower) => (tower.id(), tower.centre()),
             Monument::Fountain(fountain) => (fountain.id(), fountain.centre()),
             Monument::Statue(statue) => (statue.id(), statue.centre()),
+            Monument::OldWall(wall) => (wall.id(), wall.centre()),
             Monument::Castle(castle) => (castle.id(), castle.centre()),
             Monument::Bridge(_) => continue,
         };
@@ -392,6 +394,9 @@ fn on_their_own(city: &City, world: &mut World) {
                 (chunk.mark(), city.ground(centre) - castle.ground())
             }
             Monument::Castle(_) => (chunk.mark(), 0.0),
+            // Told with its own height: what is around it may lie lower or
+            // higher.
+            Monument::OldWall(wall) => (chunk.mark(), wall.level_over(city.terrain())),
             _ => (chunk.mark(), city.ground(centre)),
         };
         match monument {
@@ -415,12 +420,14 @@ fn on_their_own(city: &City, world: &mut World) {
             },
             Monument::Fountain(fountain) => fountain::fountain(fountain, chunk),
             Monument::Statue(statue) => statue::statue(statue, chunk),
+            Monument::OldWall(wall) => old_wall::old_wall(wall, chunk),
             Monument::Castle(castle) => castle::build(castle, chunk),
             Monument::Bridge(_) => {}
         }
         chunk.lift_since(&mark, &|_| level);
-        // The works of a castle go into the ground by themselves.
-        if !matches!(monument, Monument::Castle(_)) {
+        // The works of a castle and an old wall go into the ground by
+        // themselves.
+        if !matches!(monument, Monument::Castle(_) | Monument::OldWall(_)) {
             chunk.root_since(&mark, &|_| level, DUG_IN);
         }
         if let Some(worn) = city.patina_of(id) {

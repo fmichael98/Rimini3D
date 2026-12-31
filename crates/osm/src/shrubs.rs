@@ -3,7 +3,7 @@
 //! A hedge drawn as an area (`barrier=hedge` with `area=yes`) and
 //! `natural=shrubbery` are leaves over a piece of ground. `height` and
 //! `colour` are words of the map; how they grow (`habit`: `clipped`, `loose`,
-//! `tufts`, `algae` on the water) is a word of ours, for what somebody saw.
+//! `tufts`, `algae` on the water, `climbing` on a wall) is a word of ours, for what somebody saw.
 
 use glam::Vec2;
 use rimini_domain::city::ElementId;
@@ -26,6 +26,7 @@ pub(crate) fn habit(tags: &Tags) -> Option<ShrubHabit> {
         Some("loose") => ShrubHabit::Loose,
         Some("tufts") => ShrubHabit::Tufts,
         Some("algae") => ShrubHabit::Algae,
+        Some("climbing") => ShrubHabit::Climbing,
         _ => usual,
     })
 }
@@ -72,6 +73,10 @@ mod tests {
         assert_eq!(
             found(&[("natural", "shrubbery"), ("habit", "algae")]),
             Some(ShrubHabit::Algae)
+        );
+        assert_eq!(
+            found(&[("natural", "shrubbery"), ("habit", "climbing")]),
+            Some(ShrubHabit::Climbing)
         );
         // A hedge along a line is a barrier.
         assert_eq!(found(&[("barrier", "hedge")]), None);

@@ -60,6 +60,9 @@ const SPLINTER: f32 = 1e-4;
 pub enum Laid {
     /// A paving, and its colour if somebody saw it.
     Paved(Paving, Option<Colour>),
+    /// Pebbles of the river set one by one in mortar, and the colour of the
+    /// mortar if somebody saw it: a floor that is the only one of its kind.
+    Set(Option<Colour>),
     /// Earth with grass on it.
     Grass,
 }

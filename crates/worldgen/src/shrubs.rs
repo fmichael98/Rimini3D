@@ -18,6 +18,7 @@ use glam::{Vec2, Vec3};
 use rimini_domain::barrier::BarrierMake;
 use rimini_domain::city::{Barrier, Colour};
 use rimini_domain::math::{to_plan, to_world};
+use rimini_domain::matter::Matter;
 use rimini_domain::planter::{Growth, Planter};
 use rimini_domain::rng::DetRng;
 use rimini_domain::shrubs::{ShrubHabit, Shrubs};
@@ -26,6 +27,7 @@ use rimini_materials::{Frame, SPRAY_MEAN, Spray};
 
 use crate::Detail;
 use crate::mesh::{Chunk, Surface, Tint, World, shade, tint};
+use crate::patina::noise::noise;
 use crate::plan::{Region, Ring, area, grown, region_of, triangles, union};
 use crate::relief;
 use crate::trees::leaf_tint;
@@ -194,6 +196,12 @@ pub(crate) fn mass(shrubs: &Shrubs, terrain: &Terrain, detail: Detail, world: &m
                 tuft((place, 0.0), height, &leaves, &mut rng, world);
             }
         }
+        ShrubHabit::Climbing => climbing(
+            (&ground, height, colour.unwrap_or(HEDGE)),
+            terrain,
+            &mut rng,
+            world,
+        ),
         // They are not on the ground: see `algae`.
         ShrubHabit::Algae => {}
     }
@@ -307,6 +315,61 @@ fn clipped(
             light,
         };
         leaves.lay(&sprig, rng, world);
+    }
+}
+
+/// Leaves on a wall: small sprays flat on what is under them, closer
+/// together than those of a hedge, up to a top that is nowhere as high as
+/// beside it. The side that is against the wall has none.
+fn climbing(
+    (ground, height, colour): (&[Region], f32, Colour),
+    terrain: &Terrain,
+    rng: &mut DetRng,
+    world: &mut World,
+) {
+    /// Half the side of a spray, and how far apart they are.
+    const SMALL: (f32, f32) = (0.14, 0.18);
+    /// How much higher than its mean the top goes, and over what length.
+    const RAGGED: (f32, f32) = (0.22, 0.9);
+    /// How far out of its strip the leaves are: its body is as thin.
+    const OUT: f32 = 0.07;
+    /// How much higher the ground is behind a side that is against a wall.
+    const HELD: f32 = 0.8;
+    let leaves = Leaves::new(Spray::Broadleaf, colour, rng);
+    body(
+        ground,
+        height * (1.0 - RAGGED.0) - SMALL.0,
+        colour,
+        terrain,
+        world,
+    );
+    let seed = u64::from(rng.next_u32());
+    let (half, apart) = SMALL;
+    for (a, b) in ground.iter().flatten().flat_map(edges) {
+        let long = a.distance(b);
+        let along = (b - a) / long.max(1e-4);
+        let out = -along.perp();
+        let middle = a.midpoint(b);
+        let against = [0.15, 0.4, 0.7].iter().any(|far| {
+            terrain.height_at(middle + out * *far) > terrain.height_at(middle - out * 0.05) + HELD
+        });
+        if against {
+            continue;
+        }
+        for column in 0..(long / apart).round().max(1.0) as u32 {
+            let there = (column as f32 + rng.unit()) * apart;
+            let at = a + along * there.min(long);
+            let place = Vec3::new(at.x, at.y, 0.0);
+            let high = noise(seed, place, RAGGED.1) * 0.7 + noise(seed ^ 1, place, 0.3) * 0.3;
+            let top = height * (1.0 + (high - 0.6) * 2.0 * RAGGED.0);
+            for row in 0..(top / apart).round().max(1.0) as u32 {
+                let up = (row as f32 + rng.unit()) * apart;
+                let foot = to_world(at, up.clamp(half * 0.5, top));
+                let away = to_world(out, 0.0);
+                let sprig = on_a_side(foot + away * OUT, away, (up, top), half, rng);
+                leaves.lay(&sprig, rng, world);
+            }
+        }
     }
 }
 
@@ -542,6 +605,50 @@ fn tuft_on_a_wall(
             light: (1.0, 0.62),
         };
         leaves.lay(&sprig, &mut rng, world);
+    }
+}
+
+/// Grass that grew by itself where a wall broke: blades from one foot, some
+/// up and some hanging over, so wide and so tall.
+pub(crate) fn wild(
+    at: Vec3,
+    (wide, tall): (f32, f32),
+    colour: Colour,
+    seed: u64,
+    chunk: &mut Chunk,
+) {
+    /// How wide a blade is at its foot, in metres.
+    const BLADE: f32 = 0.011;
+    let mut rng = DetRng::new(seed ^ 0x57_49_4C_44);
+    let green = tint(colour);
+    let mesh = chunk.made_of(Surface::Plaster, Matter::Foliage);
+    for _ in 0..(wide * 110.0).clamp(12.0, 70.0) as u32 {
+        let (sin, cos) = (TAU * rng.unit()).sin_cos();
+        let away = Vec3::new(cos, 0.0, sin);
+        let foot = at + away * wide * 0.5 * rng.unit() * rng.unit() - Vec3::Y * 0.02;
+        let high = tall * rng.range(0.4, 1.0);
+        let bend = high * rng.range(0.1, 0.75);
+        let half_way = foot + Vec3::Y * high * 0.62 + away * bend * 0.35;
+        let tip = foot + Vec3::Y * high * rng.range(0.75, 1.0) + away * bend;
+        let side = Vec3::new(-sin, 0.0, cos) * BLADE * rng.range(0.6, 1.2);
+        let own = shade(green, rng.range(0.7, 1.25));
+        let normal = (Vec3::Y + away * 0.5).normalize_or(Vec3::Y);
+        let points = [
+            (foot - side, 0.55),
+            (foot + side, 0.55),
+            (half_way + side * 0.7, 0.9),
+            (half_way - side * 0.7, 0.9),
+            (tip, 1.1),
+        ];
+        let made = points.map(|(place, light)| {
+            mesh.vertex_along(place, (normal, away), Vec2::ZERO, shade(own, light))
+        });
+        let [a, b, c, d, e] = made;
+        // Seen from both sides.
+        for [a, b, c] in [[a, b, c], [a, c, d], [d, c, e]] {
+            mesh.face(a, b, c);
+            mesh.face(a, c, b);
+        }
     }
 }
 

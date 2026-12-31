@@ -16,7 +16,8 @@
 //! starts with `_` as a note for people.
 //!
 //! A list called `ringhiere` holds railings: `linea`, places along the edge
-//! of a stair or of a floor, of these or of the map.
+//! of a stair or of a floor, of these or of the map; where somebody looked, its `colore` and how many
+//! wires (`cavi`) it has in place of the lower rail.
 //!
 //! One that cannot be read, or that nobody could walk on (a step higher
 //! than a leg lifts), is left out and said in the report.
@@ -25,7 +26,7 @@ use std::collections::BTreeMap;
 
 use glam::Vec2;
 use rimini_domain::city::Colour;
-use rimini_domain::floor::{Floor, PALE_STONE, Top, Under, Walkway};
+use rimini_domain::floor::{Floor, PALE_STONE, RailLook, Top, Under, Walkway};
 use rimini_domain::geo::{LatLon, Projection};
 use rimini_domain::matter::Matter;
 use rimini_domain::shape::{Polygon, Polyline};
@@ -33,6 +34,7 @@ use serde::Deserialize;
 
 use crate::ImportError;
 use crate::report::Report;
+use crate::tags;
 
 /// The word of the corrections under which flights of steps are listed.
 pub(crate) const STEPS: &str = "scale";
@@ -137,6 +139,11 @@ impl Level {
 #[derive(Debug, Clone, Deserialize)]
 struct Rail {
     linea: Vec<[f64; 2]>,
+    /// Its colour, and how many wires it has in place of the lower rail.
+    #[serde(default)]
+    colore: Option<String>,
+    #[serde(default)]
+    cavi: Option<u8>,
 }
 
 #[derive(Debug, Clone)]
@@ -267,10 +274,18 @@ impl Walkways {
                 let place = LatLon::new(latitude, longitude).ok()?;
                 Some(projection.to_plan(place))
             });
+            let colour = rail.colore.as_deref().and_then(tags::colour);
+            let look = colour.map(|colour| RailLook {
+                colour,
+                wires: rail.cavi.unwrap_or(0),
+            });
             let mut stands = false;
             if let Ok(line) = Polyline::new(places) {
                 for walkway in &mut *walkways {
-                    stands |= walkway.railed(&line);
+                    stands |= match look {
+                        Some(look) => walkway.railed_as(&line, look),
+                        None => walkway.railed(&line),
+                    };
                 }
             }
             if !stands {

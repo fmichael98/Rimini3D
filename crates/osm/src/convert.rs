@@ -129,6 +129,8 @@ pub(crate) struct Written<'a> {
     pub(crate) on_roofs: &'a OnRoofs,
     /// The shores that are no walls.
     pub(crate) shores: &'a crate::shores::Shores,
+    /// The old walls somebody measured face by face.
+    pub(crate) old_walls: &'a crate::old_walls::OldWalls,
 }
 
 /// The elements of the map, each with those of its kind.
@@ -254,6 +256,10 @@ pub(crate) fn convert(
                 && building.outline().contains(pier.at)
         })
     }));
+    let walls = written.old_walls;
+    found
+        .monuments
+        .extend(walls.standing(&projection, window, &mut report));
     let (inlays, beds) = written.pavings.laid(&projection, window, &mut report);
     let standing = patina::standing(&buildings, &barriers, &found.monuments);
     let patinas = patinas((&outlines, &lines), written.houses, &standing, &mut report);

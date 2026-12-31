@@ -151,6 +151,15 @@ pub fn draw(city: &City) -> String {
                     radius * 2.0,
                 )
             }
+            Monument::OldWall(wall) => {
+                let ((left, right), (front, back)) = wall.extent();
+                let middle = front.midpoint(back);
+                (
+                    wall.place(left, middle),
+                    wall.place(right, middle),
+                    front - back,
+                )
+            }
             Monument::Statue(statue) => (
                 statue.centre() - statue.towards() * statue.plinth().0 * 0.5,
                 statue.centre() + statue.towards() * statue.plinth().0 * 0.5,

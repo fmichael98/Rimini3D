@@ -10,7 +10,7 @@
 
 use glam::{Vec2, Vec3};
 use rimini_domain::city::{Building, City};
-use rimini_domain::floor::{Floor, Top, Under};
+use rimini_domain::floor::{Floor, Rail, Top, Under};
 use rimini_domain::math::to_world;
 use rimini_domain::matter::Matter;
 use rimini_domain::rng::DetRng;
@@ -46,8 +46,8 @@ pub(crate) fn walkways(city: &City, world: &mut World) {
                 grating(&floor, chunk);
             }
         }
-        for posts in walkway.rails() {
-            railing(posts, level, world);
+        for rail in walkway.rails() {
+            railing(rail, level, world);
         }
     }
 }
@@ -89,24 +89,43 @@ fn grating(floor: &Floor, chunk: &mut Chunk) {
 }
 
 /// A railing on steps or on a floor: its posts, a handrail over them and a
-/// rail half way up, which climb with the steps.
-fn railing(posts: &[(Vec2, f32)], level: f32, world: &mut World) {
+/// rail half way up, which climb with the steps. One that somebody looked at
+/// has its colour, and wires in place of the lower rail.
+fn railing(rail: &Rail, level: f32, world: &mut World) {
+    /// How thick a wire is, and the lowest and the highest of them, as parts
+    /// of the height of the railing.
+    const WIRE: f32 = 0.006;
+    const WIRES: (f32, f32) = (0.16, 0.84);
+    const STEEL: Tint = [0.62, 0.63, 0.64, 1.0];
     let tile = Surface::Metal.tile_metres();
     let (height, thick) = RAILING;
-    let mut iron = |at: Vec2, base: Vec3, along: Vec3, size: Vec3| {
+    let posts = &rail.posts;
+    let colour = rail.look.map_or(IRON, |look| tint(look.colour));
+    let mut bar = |at: Vec2, base: Vec3, along: Vec3, size: Vec3, colour: Tint| {
         let mesh = world.chunk_at(at).made_of(Surface::Metal, Matter::Iron);
-        mesh.slab(base, along, size, tile, IRON);
+        mesh.slab(base, along, size, tile, colour);
     };
     for (at, foot) in posts {
         let size = Vec3::new(0.05, height, thick);
-        iron(*at, to_world(*at, level + foot), Vec3::X, size);
+        bar(*at, to_world(*at, level + foot), Vec3::X, size, colour);
     }
     for pair in posts.windows(2) {
         let [a, b] = [pair[0], pair[1]].map(|(at, foot)| to_world(at, level + foot));
         let middle = pair[0].0.midpoint(pair[1].0);
-        for (top, deep) in [(height, 0.05), (height * 0.55, 0.03)] {
-            let size = Vec3::new(a.distance(b), deep, thick);
-            iron(middle, a.midpoint(b) + Vec3::Y * (top - deep), b - a, size);
+        let mut across = |up: f32, (deep, wide): (f32, f32), colour: Tint| {
+            let size = Vec3::new(a.distance(b), deep, wide);
+            let foot = a.midpoint(b) + Vec3::Y * (up - deep);
+            bar(middle, foot, b - a, size, colour);
+        };
+        across(height, (0.05, thick), colour);
+        let Some(look) = rail.look else {
+            across(height * 0.55, (0.03, thick), colour);
+            continue;
+        };
+        for wire in 0..look.wires {
+            let share = f32::from(wire) / f32::from(look.wires.max(2) - 1);
+            let up = height * (WIRES.0 + (WIRES.1 - WIRES.0) * share);
+            across(up, (WIRE, WIRE), STEEL);
         }
     }
 }
@@ -176,6 +195,13 @@ fn draw(
         Under::Solid => None,
         Under::Open(below) => Some(below),
     };
+    // Boards run along the first side somebody told; stone lies by the compass.
+    let first = floor.outline().edges().next();
+    let run = first
+        .filter(|_| floor.matter() == Matter::Wood)
+        .and_then(|(from, to)| (to - from).try_normalize())
+        .unwrap_or(Vec2::X);
+    let turned = |point: Vec2| Vec2::new(point.dot(run), run.perp_dot(point));
     for corner in indices.as_chunks::<3>().0 {
         let corners = [0, 1, 2].map(|index| points.get(corner[index] as usize).copied());
         let [Some(a), Some(b), Some(c)] = corners else {
