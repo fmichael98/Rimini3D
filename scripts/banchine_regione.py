@@ -554,8 +554,8 @@ def upstairs() -> dict:
     return {
         "_cosa": "Il marciapiede sopra il muro dipinto di piazza sull'Acqua.",
         "_nota": "Laser 2023-24 della Regione (rive.json.gz): 4,1-4,2 m a cinque metri dal muro; più vicino, sotto i pini, i suoi punti scendono col prato "
-                 "di sotto, dove il muro c'è. STIMA: in piano fino al muro (±0,15 m), marciapiede largo 1,8 m.",
-        "linee": [{"punti": line(0.0), "quote": level}, {"punti": line(1.8), "quote": [at + 0.02 for at in level]}],
+                 "di sotto, dove il muro c'è. STIMA: in piano fino al muro (±0,15 m); marciapiede largo 4,4 m, fin dove l'ortofoto mostra il muso delle auto in sosta: ci stanno i pini.",
+        "linee": [{"punti": line(0.0), "quote": level}, {"punti": line(4.4), "quote": [at + 0.02 for at in level]}],
         "ciglio": line(6.2), "di": ["cemento #bdb8ac", "asfalto"], "muro": "plaster #ece6da"}
 
 

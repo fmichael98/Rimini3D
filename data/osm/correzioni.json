@@ -17253,7 +17253,7 @@
       },
       {
         "_cosa": "Il marciapiede sopra il muro dipinto di piazza sull'Acqua.",
-        "_nota": "Laser 2023-24 della Regione (rive.json.gz): 4,1-4,2 m a cinque metri dal muro; più vicino, sotto i pini, i suoi punti scendono col prato di sotto, dove il muro c'è. STIMA: in piano fino al muro (±0,15 m), marciapiede largo 1,8 m.",
+        "_nota": "Laser 2023-24 della Regione (rive.json.gz): 4,1-4,2 m a cinque metri dal muro; più vicino, sotto i pini, i suoi punti scendono col prato di sotto, dove il muro c'è. STIMA: in piano fino al muro (±0,15 m); marciapiede largo 4,4 m, fin dove l'ortofoto mostra il muso delle auto in sosta: ci stanno i pini.",
         "linee": [
           {
             "punti": [
@@ -17289,24 +17289,24 @@
           {
             "punti": [
               [
-                44.0641328,
-                12.5625595
+                44.0641563,
+                12.5625634
               ],
               [
-                44.0641265,
-                12.5626364
+                44.06415,
+                12.5626403
               ],
               [
-                44.0641193,
-                12.5627164
+                44.0641427,
+                12.5627203
               ],
               [
-                44.064113,
-                12.5627914
+                44.0641364,
+                12.5627953
               ],
               [
-                44.0641053,
-                12.5628845
+                44.0641288,
+                12.5628884
               ]
             ],
             "quote": [

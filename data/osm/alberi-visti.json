@@ -450,6 +450,26 @@
    "lat": 44.060007,
    "lon": 12.563069,
    "_perché": "gradoni d'erba a nord-ovest del castello: nessuna chioma sull'ortofoto 2023-24 a 20 cm"
+  },
+  {
+   "lat": 44.064104,
+   "lon": 12.562669,
+   "_perché": "fila di pini sopra il muro di piazza sull'Acqua: il modello del 2008 li metteva a filo del muro o davanti; rimessi al loro posto in 'aggiungi'"
+  },
+  {
+   "lat": 44.064095,
+   "lon": 12.562744,
+   "_perché": "fila di pini sopra il muro di piazza sull'Acqua: il modello del 2008 li metteva a filo del muro o davanti; rimessi al loro posto in 'aggiungi'"
+  },
+  {
+   "lat": 44.064095,
+   "lon": 12.562831,
+   "_perché": "fila di pini sopra il muro di piazza sull'Acqua: il modello del 2008 li metteva a filo del muro o davanti; rimessi al loro posto in 'aggiungi'"
+  },
+  {
+   "lat": 44.064095,
+   "lon": 12.562969,
+   "_perché": "fila di pini sopra il muro di piazza sull'Acqua: il modello del 2008 li metteva a filo del muro o davanti; rimessi al loro posto in 'aggiungi'"
   }
  ],
  "aggiungi": [
@@ -1515,16 +1535,6 @@
    "species": "Pinus pinea"
   },
   {
-   "lat": 44.064131,
-   "lon": 12.562564,
-   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); pini domestici dalla chioma tonda: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
-   "form": "stone_pine",
-   "diameter_crown": 9.5,
-   "leaf_cycle": "evergreen",
-   "height": 9.0,
-   "species": "Pinus pinea"
-  },
-  {
    "lat": 44.060198,
    "lon": 12.564103,
    "_perché": "albero alto e spoglio in una vasca quadrata di piazza Malatesta, accanto alla vasca d'acqua: chioma di circa 9 m sull'ortofoto 2023-24 a 20 cm (+-1 m), tronco grosso in una fotografia dell'autore (13); altezza STIMATA da quella foto",
@@ -1673,6 +1683,56 @@
    "leaf_cycle": "deciduous",
    "height": 6.0,
    "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.064132,
+   "lon": 12.562586,
+   "_perché": "fila di pini domestici sopra il muro di piazza sull'Acqua: posto dalle chiome sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; i fusti stanno circa tre metri dietro il muro: fotografie mandate dall'autore (31/12/2026). Altezza dall'ombra (sole a 34°)",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.0,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064125,
+   "lon": 12.562671,
+   "_perché": "fila di pini domestici sopra il muro di piazza sull'Acqua: posto dalle chiome sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; i fusti stanno circa tre metri dietro il muro: fotografie mandate dall'autore (31/12/2026). Altezza dall'ombra (sole a 34°)",
+   "form": "stone_pine",
+   "diameter_crown": 8.0,
+   "leaf_cycle": "evergreen",
+   "height": 8.5,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064121,
+   "lon": 12.562761,
+   "_perché": "fila di pini domestici sopra il muro di piazza sull'Acqua: posto dalle chiome sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; i fusti stanno circa tre metri dietro il muro: fotografie mandate dall'autore (31/12/2026). Altezza dall'ombra (sole a 34°)",
+   "form": "stone_pine",
+   "diameter_crown": 8.5,
+   "leaf_cycle": "evergreen",
+   "height": 8.5,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.064112,
+   "lon": 12.562847,
+   "_perché": "fila di pini domestici sopra il muro di piazza sull'Acqua: posto dalle chiome sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; i fusti stanno circa tre metri dietro il muro: fotografie mandate dall'autore (31/12/2026). Altezza dall'ombra (sole a 34°)",
+   "form": "stone_pine",
+   "diameter_crown": 8.0,
+   "leaf_cycle": "evergreen",
+   "height": 8.5,
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.06411,
+   "lon": 12.562943,
+   "_perché": "fila di pini domestici sopra il muro di piazza sull'Acqua: posto dalle chiome sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; i fusti stanno circa tre metri dietro il muro: fotografie mandate dall'autore (31/12/2026). Altezza dall'ombra (sole a 34°)",
+   "form": "stone_pine",
+   "diameter_crown": 8.0,
+   "leaf_cycle": "evergreen",
+   "height": 8.5,
+   "species": "Pinus pinea"
   }
  ],
  "zone": [
@@ -1910,46 +1970,6 @@
    "form": "broadleaf",
    "leaf_cycle": "deciduous",
    "_perché": "chioma grigia di rami spogli sull'ortofoto 2023-24: spogliante, non sempreverde"
-  },
-  {
-   "lat": 44.064104,
-   "lon": 12.562669,
-   "form": "stone_pine",
-   "leaf_cycle": "evergreen",
-   "_perché": "fila di chiome scure in foglia sull'ortofoto 2023-24; portamento tondo, specie non riconosciuta; altezza dall'ombra (12,6 m, sole a 34°: 8,5 m ±1), non quella del 2008, quando erano alberelli. È un pino domestico, come tutta la fila: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate)",
-   "height": 8.5,
-   "diameter_crown": 8.0,
-   "species": "Pinus pinea"
-  },
-  {
-   "lat": 44.064095,
-   "lon": 12.562744,
-   "form": "stone_pine",
-   "leaf_cycle": "evergreen",
-   "_perché": "fila di chiome scure in foglia sull'ortofoto 2023-24; portamento tondo, specie non riconosciuta; altezza dall'ombra (12,6 m, sole a 34°: 8,5 m ±1), non quella del 2008, quando erano alberelli. È un pino domestico, come tutta la fila: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate)",
-   "height": 8.5,
-   "diameter_crown": 8.0,
-   "species": "Pinus pinea"
-  },
-  {
-   "lat": 44.064095,
-   "lon": 12.562831,
-   "form": "stone_pine",
-   "leaf_cycle": "evergreen",
-   "_perché": "fila di chiome scure in foglia sull'ortofoto 2023-24; portamento tondo, specie non riconosciuta; altezza dall'ombra (12,6 m, sole a 34°: 8,5 m ±1), non quella del 2008, quando erano alberelli. È un pino domestico, come tutta la fila: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate)",
-   "height": 8.5,
-   "diameter_crown": 8.0,
-   "species": "Pinus pinea"
-  },
-  {
-   "lat": 44.064095,
-   "lon": 12.562969,
-   "form": "stone_pine",
-   "leaf_cycle": "evergreen",
-   "_perché": "fila di chiome scure in foglia sull'ortofoto 2023-24 (nel 2008 erano alberelli: l'altezza è di allora); portamento tondo, specie non riconosciuta. È un pino domestico, come tutta la fila: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate) Altezza come le vicine (STIMA).",
-   "species": "Pinus pinea",
-   "height": 8.5,
-   "diameter_crown": 8.0
   },
   {
    "lat": 44.06414,

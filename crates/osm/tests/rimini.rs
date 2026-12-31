@@ -4584,14 +4584,24 @@ fn no_tree_stands_against_the_foot_of_a_wall_that_hides_under_its_crown() {
         }
     }
     assert!(low < 40, "{low} trees on the quays");
-    // The three pines behind the court of piazza sull'Acqua look over its
-    // wall from the ground above.
-    for (east, north) in [(-395.6, 366.6), (-389.6, 365.6), (-382.7, 365.6)] {
+    // The five pines behind the court of piazza sull'Acqua look over its
+    // wall from the ground above, and there is room to walk between: the
+    // photographs show them some three metres back.
+    let (from, to) = (told(city, -404.5, 367.1), told(city, -378.2, 364.0));
+    for (east, north) in [
+        (-402.3, 369.7),
+        (-395.5, 368.9),
+        (-388.3, 368.5),
+        (-381.4, 367.5),
+        (-373.7, 367.3),
+    ] {
         let at = told(city, east, north);
         let pine = trees()
-            .find(|tree| tree.at.distance(at) < 1.5)
+            .find(|tree| tree.at.distance(at) < 0.5)
             .expect("a pine");
-        assert!(city.ground(pine.at) > 2.0, "{}", city.ground(pine.at));
+        assert!(city.ground(pine.at) > 3.8, "{}", city.ground(pine.at));
+        let back = rimini_domain::shape::distance_to_segment(pine.at, from, to);
+        assert!(back > 2.0, "{back} m behind the wall");
     }
 }
 
