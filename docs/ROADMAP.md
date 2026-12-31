@@ -323,8 +323,12 @@ una pull request piccola; quando è unito lo si spunta qui.
        Zona dell'Arco: fatto l'**Arco d'Augusto com'è oggi** (due facce
        diverse, colonne intere fuori e mozze dentro, trabeazione, timpano,
        clipei, cima di mattoni coi merli, monconi delle mura, resti delle
-       torri; al posto giusto, 4,4 m dal contorno della mappa). Restano: i
-       fianchi veri e la cima (mancano fotografie), i doccioni, i danni.
+       torri; al posto giusto, 4,4 m dal contorno della mappa). Secondo giro
+       (ADR 0027): **pietra per pietra**, coi danni, i mattoni nel loro
+       colore, le mura con la loro sagoma, i ruderi, panche, paracarri e
+       paletti, il selciato a due toni che attraversa largo Giulio Cesare.
+       Restano: i fianchi e la cima (mancano fotografie), le teste
+       dei clipei (rilievi generici, per scelta), l'aiuola tonda di fiori.
        Fatti i **palazzi in fondo al Corso** sui loro portici, che si
        percorrono (Poste, isolato di fronte, civici 27-13, palazzo 12-16,
        ADR 0016). Restano i lati che nessuna fotografia libera mostra (lisci),

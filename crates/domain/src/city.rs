@@ -1729,6 +1729,9 @@ pub enum PropKind {
     Fountain,
     /// A bench.
     Bench,
+    /// A bench of white stone in one piece, a slab on two feet: the bearing
+    /// it runs along, in degrees from north.
+    StoneBench(u16),
     /// A waste basket.
     Basket,
     /// A pier of a portico: it carries the floors above ([`PORTICO`] high).
@@ -1772,7 +1775,7 @@ impl PropKind {
             Self::LightTower(_) => 0.25,
             Self::TwinLamp(..) | Self::Lantern(_) | Self::Basket => 0.2,
             Self::Fountain => 2.6,
-            Self::Bench => 0.5,
+            Self::Bench | Self::StoneBench(_) => 0.5,
             Self::Bollard(bollard) => bollard.radius(),
             Self::Planter(pot) => pot.radius(),
         }
@@ -2036,6 +2039,32 @@ impl Arch {
                 .map(|outline| (outline, lowest))
             })
             .chain(low)
+            .chain(self.masses())
+            .collect()
+    }
+
+    /// The footprints of what somebody read piece by piece beside the gate,
+    /// each with how high it is there.
+    fn masses(&self) -> Vec<(Polygon, f32)> {
+        let masses = self.survey().and_then(ArchSurvey::ruin);
+        let masses = masses.map_or(&[][..], |ruin| ruin.masses());
+        let through = self.through();
+        let footprint = |depth: (f32, f32), (from, to): (f32, f32)| {
+            let out = self.depth * 0.5 + f32::midpoint(depth.0, depth.1);
+            Polygon::rectangle(
+                self.centre + self.across * f32::midpoint(from, to) - through * out,
+                self.across,
+                (to - from) * 0.5,
+                (depth.0 - depth.1) * 0.5,
+            )
+        };
+        masses
+            .iter()
+            .flat_map(|mass| {
+                let stops = mass.stops().into_iter();
+                stops.map(move |(across, high)| (mass.depth, across, high))
+            })
+            .filter_map(|(depth, across, high)| Some((footprint(depth, across).ok()?, high)))
             .collect()
     }
 
@@ -2072,7 +2101,14 @@ impl Arch {
             if let Some(podium) = self.survey().map(ArchSurvey::podium) {
                 let (near, far) = (radius - podium.reach, half + podium.reach);
                 let deep = self.depth * 0.5 + podium.reach;
-                let plan = [(near, -deep), (far, -deep), (far, deep), (near, deep)];
+                // Where a face lost its podium it does not go beyond the pier.
+                let ruin = self.survey().and_then(ArchSurvey::ruin);
+                let lost = |face: &crate::ruin::FaceRuin| face.bare[usize::from(side > 0.0)];
+                let (out, inn) = ruin.map_or((deep, deep), |ruin| {
+                    let to = |bare: bool| if bare { self.depth * 0.5 - 0.3 } else { deep };
+                    (to(lost(ruin.outer())), to(lost(ruin.inner())))
+                });
+                let plan = [(near, -out), (far, -out), (far, inn), (near, inn)];
                 let plan = plan.map(|(along, out)| at(side * along, out));
                 dressing.push((plan.to_vec(), podium.height));
             }

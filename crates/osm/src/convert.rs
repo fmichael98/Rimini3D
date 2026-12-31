@@ -3461,7 +3461,7 @@ fn prop_kind(tags: &Tags) -> Option<PropKind> {
     } else if is(tags, "amenity", &["fountain"]) {
         Some(PropKind::Fountain)
     } else if is(tags, "amenity", &["bench"]) {
-        Some(PropKind::Bench)
+        Some(stone_bench(tags).unwrap_or(PropKind::Bench))
     } else if is(tags, "amenity", &["waste_basket"]) {
         Some(PropKind::Basket)
     } else {
@@ -3469,6 +3469,26 @@ fn prop_kind(tags: &Tags) -> Option<PropKind> {
             .map(PropKind::Bollard)
             .or_else(|| street_things::planter(tags).map(PropKind::Planter))
     }
+}
+
+/// A bench of stone, if the map says that it is one and which way who sits on
+/// it looks: it runs across that.
+fn stone_bench(tags: &Tags) -> Option<PropKind> {
+    if !is(tags, "material", &["stone", "concrete"]) {
+        return None;
+    }
+    let looks: f32 = get(tags, "direction")?.parse().ok()?;
+    if !looks.is_finite() {
+        return None;
+    }
+    let looks = looks.rem_euclid(180.0);
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "between 90 and 270 degrees"
+    )]
+    let runs = (looks + 90.0).round() as u16;
+    Some(PropKind::StoneBench(runs))
 }
 
 /// A bollard somebody looked at: `bollard:shape` says what it is (the map

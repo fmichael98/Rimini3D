@@ -24,11 +24,13 @@ const COURSES: i32 = 44;
 const ALONG: i32 = 11;
 
 /// A brick in its course, and where one is on it.
-struct Brick {
+pub(crate) struct Brick {
     /// Metres from the nearest upright joint and from the nearest level one.
-    joint: (f32, f32),
+    pub(crate) joint: (f32, f32),
     /// Which one it is: two numbers of its own, from 0 to 1.
-    own: (f32, f32),
+    pub(crate) own: (f32, f32),
+    /// Where on the sheet it lies, about: the same all over it.
+    pub(crate) place: (f32, f32),
 }
 
 /// The brick at a point. Courses were laid by eye, but on these sheets they
@@ -36,7 +38,7 @@ struct Brick {
 /// slide on its own, so that no brick comes back (ADR 0023), and that cut is
 /// to fall into a joint. In every third course the bricks lie with their
 /// heads out.
-fn brick_at(u: f32, v: f32, seed: u32, uneven: f32) -> Brick {
+pub(crate) fn brick_at(u: f32, v: f32, seed: u32, uneven: f32) -> Brick {
     let sag = clouds(u * 5.0, v * 3.0, (5, 3), 3, seed ^ 0x51) - 0.5;
     let v = v + sag * 0.0012 * uneven;
     let course = (v * COURSES as f32).floor() as i32;
@@ -56,6 +58,7 @@ fn brick_at(u: f32, v: f32, seed: u32, uneven: f32) -> Brick {
             hash(block, row, seed ^ 0xB10C),
             hash(block, row, seed ^ 0x5EED),
         ),
+        place: (block as f32 / count as f32, row as f32 / COURSES as f32),
     }
 }
 

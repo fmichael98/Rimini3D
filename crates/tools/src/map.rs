@@ -181,6 +181,7 @@ pub fn draw(city: &City) -> String {
             | PropKind::Lantern(_) => ("#222222", 0.3),
             PropKind::Fountain => ("#6fa8c8", 2.5),
             PropKind::Bench => ("#7a5230", 0.6),
+            PropKind::StoneBench(_) => ("#cfc8b8", 0.6),
             PropKind::Basket => ("#222222", 0.25),
             PropKind::Pillar(_) => ("#8a8378", 0.6),
             PropKind::Planter(pot) => ("#8a5a3c", pot.radius()),

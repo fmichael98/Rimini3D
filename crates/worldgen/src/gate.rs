@@ -7,6 +7,12 @@
 //! right, `y` up, and the wall at `z = -depth / 2` looking towards `-z`.
 //! The inner face is the outer one built from the other side.
 
+mod bust;
+mod carved;
+pub(crate) mod ruin;
+mod stones;
+mod walls;
+
 use core::f32::consts::PI;
 
 use glam::Vec3;
@@ -70,7 +76,19 @@ struct Site<'a> {
     springing: f32,
 }
 
-impl Site<'_> {
+impl<'a> Site<'a> {
+    fn of(arch: &Arch, survey: &'a ArchSurvey) -> Self {
+        let radius = arch.opening_width() * 0.5;
+        Self {
+            survey,
+            half: arch.width() * 0.5,
+            deep: arch.depth() * 0.5,
+            top: arch.height(),
+            radius,
+            springing: arch.opening_height() - radius,
+        }
+    }
+
     /// Half the width of the gate at a height: its sides lean in above a
     /// level.
     fn half_at(&self, height: f32) -> f32 {
@@ -341,19 +359,19 @@ fn surround(site: &Site, frame: &Frame, stone: &mut MeshBuffer) {
         shade(ISTRIAN, 0.97),
         0.85,
     );
-    let (top, thick) = surround.impost;
+    imposts(site, frame, stone, ISTRIAN);
+}
+
+/// The mouldings the arch springs from, one at each side of the opening.
+fn imposts(site: &Site, frame: &Frame, stone: &mut MeshBuffer, tint: Tint) {
+    let wall = -site.deep;
+    let (top, thick) = site.survey.surround().impost;
     for side in [-1.0, 1.0] {
         let jamb = side * site.radius;
         let inside = jamb - side * 0.12;
         let x = (jamb.min(inside), jamb.max(inside));
         let z = (wall - 0.1, wall + IMPOST_RETURN);
-        block(
-            stone,
-            frame,
-            [x, (top - thick, top), z],
-            STONE_TILE,
-            ISTRIAN,
-        );
+        block(stone, frame, [x, (top - thick, top), z], STONE_TILE, tint);
     }
 }
 
@@ -627,7 +645,7 @@ fn pediment(site: &Site, frame: &Frame, stone: &mut MeshBuffer) {
 }
 
 /// The shields in the spandrels: a rim around a sunk disc, and a boss.
-fn shields(site: &Site, frame: &Frame, stone: &mut MeshBuffer) {
+fn shields(site: &Site, frame: &Frame, stone: &mut MeshBuffer, tint: Tint) {
     /// The rim, from the wall inwards: how far from the middle (in parts
     /// of the radius), how far out of the wall.
     const RIM: [(f32, f32); 5] = [
@@ -664,18 +682,13 @@ fn shields(site: &Site, frame: &Frame, stone: &mut MeshBuffer) {
                 // A face of the rim looks out of the wall, or away from the
                 // middle, or towards it: whichever way it slopes.
                 let out = radial * (pair[1].1 - pair[0].1) - frame.z * (pair[0].0 - pair[1].0);
-                quad(stone, corners, out, STONE_TILE, ISTRIAN);
+                quad(stone, corners, out, STONE_TILE, tint);
             }
         }
-        // Nobody's portrait: a head that is a lump.
-        let radius = shields.radius * 0.3;
-        stone.blob(
-            middle(0.1),
-            Vec3::new(radius, radius * 1.25, radius),
-            STONE_TILE,
-            shade(ISTRIAN, 0.97),
-            0.85,
-        );
+        // On the left of who looks at it a man with a beard, on the right one
+        // without: whose heads they are is nobody's business here.
+        let shield = (middle(0.05), shields.radius);
+        bust::head(stone, frame, shield, side < 0.0, (STONE_TILE, tint));
     }
 }
 
@@ -917,15 +930,7 @@ fn stump(site: &Site, frame: &Frame, stump: &Stump, parts: &mut Parts) {
 /// Builds a gate as it was measured, on level ground around the middle of
 /// its opening.
 pub(crate) fn gate(arch: &Arch, survey: &ArchSurvey, chunk: &mut Chunk) {
-    let radius = arch.opening_width() * 0.5;
-    let site = Site {
-        survey,
-        half: arch.width() * 0.5,
-        deep: arch.depth() * 0.5,
-        top: arch.height(),
-        radius,
-        springing: arch.opening_height() - radius,
-    };
+    let site = Site::of(arch, survey);
     // Seen from outside the town, and from inside it: the same wall from
     // its two sides. What is told from outside reads the other way round
     // from inside.
@@ -953,9 +958,9 @@ pub(crate) fn gate(arch: &Arch, survey: &ArchSurvey, chunk: &mut Chunk) {
         columns(&site, frame, face, &mut parts.stone);
         entablature(&site, frame, face, &mut parts.stone);
         pediment(&site, frame, &mut parts.stone);
-        shields(&site, frame, &mut parts.stone);
+        shields(&site, frame, &mut parts.stone, ISTRIAN);
     }
-    let arc = curve(0.0, radius, site.springing, radius);
+    let arc = curve(0.0, site.radius, site.springing, site.radius);
     intrados(&outside, &mut parts.stone, &arc, 0.0, site.deep, ISTRIAN);
     podium(&site, &outside, &mut parts.stone);
     let across = ends(&site, &outside, &mut parts);

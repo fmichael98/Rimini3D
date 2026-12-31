@@ -618,14 +618,14 @@ fn the_corso_towards_the_arch_has_its_palace_its_post_office_and_its_sanctuary()
         "{} m",
         palace.eaves()
     );
-    // The post office across via Castracane: a public building in ochre
-    // plaster, a portico and two floors.
+    // The post office across via Castracane: a public building in plaster of
+    // a pale straw yellow, a portico and two floors.
     let post = city
         .building_at(Vec2::new(235.7, -389.5))
         .expect("the post office");
     assert_eq!(post.kind(), BuildingKind::Civic);
     assert_eq!(post.finish(), WallFinish::Plaster);
-    assert_eq!(post.wall_colour(), Colour([0xd9, 0xa8, 0x60]));
+    assert_eq!(post.wall_colour(), Colour([0xef, 0xd6, 0xae]));
     assert_eq!(post.levels(), 3);
     // The sanctuary on the square: pale faces under a tent of green metal.
     let sanctuary = city
@@ -1339,6 +1339,7 @@ fn the_parcels_of_the_cadastre_tell_the_houses_of_the_blocks_by_the_bridge() {
 #[test]
 fn the_arch_of_augustus_stands_as_it_is_today_where_the_picture_from_the_air_shows_it() {
     use rimini_domain::gate::Order;
+    use rimini_domain::ruin::{FaceRuin, Make, Piece};
 
     let import = rimini();
     let city = &import.city;
@@ -1351,24 +1352,42 @@ fn the_arch_of_augustus_stands_as_it_is_today_where_the_picture_from_the_air_sho
         })
         .expect("the arch of Augustus");
     let survey = arch.survey().expect("measured on the photographs");
-    // 15.2 m wide at its foot and 4.1 m thick, the wall 17.2 m high and the
-    // merlons 18.6 m; an opening of 8.84 m with its crown 10 m up.
+    // 15.2 m wide at its foot and 4.1 m thick, the sill of the merlons 17.5 m
+    // high and their tops 19 m; an opening of 8.84 m with its crown 10.15 m
+    // up: four photographs worked out together, with the width of the opening
+    // the town publishes as their scale.
     assert!((arch.width() - 15.2).abs() < 1e-3 && (arch.depth() - 4.1).abs() < 1e-3);
-    assert!((arch.height() - 17.2).abs() < 1e-3 && (survey.crown().top - 18.63).abs() < 1e-3);
+    assert!((arch.height() - 17.5).abs() < 1e-3 && (survey.crown().top - 19.0).abs() < 1e-3);
     assert!((arch.opening_width() - 8.84).abs() < 1e-3);
-    assert!((arch.opening_height() - 10.0).abs() < 1e-3);
+    assert!((arch.opening_height() - 10.15).abs() < 1e-3);
     // The face towards Rome has its columns whole, the one towards the town
-    // has broken shafts and brick from 9.7 m up; seven merlons; the stumps
-    // of the walls at both ends and the remains of the towers in front.
+    // has broken shafts and brick from 9.6 m up; seven merlons.
     assert_eq!(survey.outer().order, Order::Whole);
-    assert_eq!(survey.inner().order, Order::Broken(8.2));
+    assert_eq!(survey.inner().order, Order::Broken(8.3));
     assert!(survey.outer().stone > 15.0 && survey.inner().stone < 10.0);
-    assert_eq!(
-        (survey.outer().slabs.len(), survey.inner().slabs.len()),
-        (3, 7)
-    );
     assert_eq!(survey.crown().merlons, 7);
-    assert_eq!((survey.stumps().len(), survey.remains().len()), (2, 6));
+    // Stone by stone: more than a hundred on each face, some broken, some
+    // missing; the architrave in pieces outside, and no podium where the
+    // brick core shows at the foot of the north-east pier, towards the town.
+    let ruin = survey.ruin().expect("read stone by stone");
+    let count = |pieces: &[Piece], make: Make| pieces.iter().filter(|p| p.make == make).count();
+    let (outer, inner) = (ruin.outer(), ruin.inner());
+    assert!(count(&outer.pieces, Make::Stone) > 120 && count(&inner.pieces, Make::Stone) > 90);
+    assert!(count(&outer.pieces, Make::Broken) > 15 && count(&inner.pieces, Make::Hole) > 8);
+    let runs = |face: &FaceRuin| {
+        let along = face.architrave.iter().map(|s| s.along.1 - s.along.0);
+        along.sum::<f32>()
+    };
+    assert!(runs(outer) < 7.0 && runs(inner) > 9.5);
+    assert_eq!((outer.bare, inner.bare), ([false, true], [false, true]));
+    let last = |face: &FaceRuin, side: usize| face.drums[side].last().map(|drum| drum.0);
+    assert!(last(outer, 0) > Some(11.0) && last(inner, 0) < Some(8.4));
+    // Two rows of seven merlons on top, each a shaft and its grey cap; walls of brick at both ends and the
+    // core of one that lost its bricks beyond, to the south-west.
+    let over = |mass: &&Piece| mass.outline.iter().all(|point| point.y > 17.0);
+    assert_eq!(ruin.masses().iter().filter(over).count(), 28);
+    let core = ruin.masses().iter().filter(|m| m.make == Make::Rubble);
+    assert!(core.map(|m| m.bounds().0.x).fold(0.0, f32::min) < -16.5);
     // Its outer face looks south-east, down the road to Rome; the wall runs
     // north-east, and the way through goes into town.
     let (across, through) = (arch.across(), arch.through());
@@ -1403,9 +1422,10 @@ fn the_arch_of_augustus_stands_as_it_is_today_where_the_picture_from_the_air_sho
         !city.is_free(at(-14.0, -0.9), BODY_RADIUS),
         "the ruin to the south-west"
     );
+    // The big blocks of sandstone beyond the walls, in front of them.
     assert!(
-        !city.is_free(at(7.8, -4.5), BODY_RADIUS),
-        "what is left of a tower"
+        !city.is_free(at(19.0, -2.3), BODY_RADIUS),
+        "the blocks to the north-east"
     );
     // What the map calls town walls beside it are low remains, not walls
     // seven metres high with merlons.
@@ -1730,7 +1750,9 @@ fn the_arcs_of_piazza_cavour_face_the_theatre_and_go_round_the_fountain() {
         .beds()
         .iter()
         .find_map(|bed| match bed {
-            Bed::Turned { outline, towards } => Some((outline, *towards)),
+            Bed::Turned { outline, towards } if outline.contains(fountain.centre()) => {
+                Some((outline, *towards))
+            }
             _ => None,
         })
         .expect("the way the square is laid");
@@ -2458,13 +2480,14 @@ fn the_head_of_the_bridge_is_paved_as_it_was_seen_from_the_street() {
     );
     // The irons somebody measured: the grates of the Corso, a round lid by
     // the fountain, those here and at the next crossing, ten grates and a
-    // lid in piazza Tre Martiri, two grates in the Borgo.
+    // lid in piazza Tre Martiri, two grates in the Borgo, one of each by the
+    // posts before the Arch of Augustus.
     let grates = city
         .covers()
         .iter()
         .filter(|cover| matches!(cover, Cover::Grate { .. }))
         .count();
-    assert_eq!((grates, city.covers().len() - grates), (40, 11));
+    assert_eq!((grates, city.covers().len() - grates), (41, 12));
     let fountain = city
         .monuments()
         .iter()
@@ -3511,7 +3534,7 @@ fn the_cubes_at_the_arch_have_the_colour_somebody_saw_standing_on_them() {
             .and_then(Area::tone)
     };
     // Before the Arch of Augustus and behind it: the same stone.
-    let stone = Some(Tone::FromTheGround(Colour([0x9d, 0x87, 0x72])));
+    let stone = Some(Tone::FromTheGround(Colour([0x7f, 0x7c, 0x76])));
     assert_eq!([tone(1_104_962_090), tone(1_104_962_089)], [stone, stone]);
     // The other squares keep the hint of the picture from the air, but for
     // the parts of piazza Tre Martiri, seen in the sun by somebody there, and
@@ -3533,7 +3556,8 @@ fn the_cubes_at_the_arch_have_the_colour_somebody_saw_standing_on_them() {
         .filter(|area| matches!(area.tone(), Some(Tone::FromTheGround(_))));
     let (castle, others): (Vec<&Area>, Vec<&Area>) =
         from_the_ground.partition(|area| by_the_castle(&import.city, area.outline().centroid()));
-    assert_eq!((castle.len(), others.len()), (8, 2));
+    // Two under and before the arch, one between them, one across the street.
+    assert_eq!((castle.len(), others.len()), (8, 4));
 }
 
 /// Whether a place is in piazza Malatesta: the castle, its garden, the basin.

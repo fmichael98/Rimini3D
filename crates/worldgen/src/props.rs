@@ -5,7 +5,7 @@ use rimini_domain::city::{Barrier, BarrierKind, Mast, PORTICO, Prop, PropKind, T
 use rimini_domain::math::{sin_cos, to_world};
 use rimini_domain::matter::Matter;
 use rimini_domain::rng::DetRng;
-use rimini_domain::stops::{BASIN, PIER, bench_along};
+use rimini_domain::stops::{BASIN, PIER, STONE_BENCH, bench_along};
 
 use crate::bollards;
 use crate::mesh::{Chunk, Surface, Tint, World, shade};
@@ -187,6 +187,25 @@ pub(crate) fn prop(prop: &Prop, chunk: &mut Chunk) {
                 let up = foot + Vec3::Y * (plinth + slab * course as f32);
                 let tone = shade(PIER_STONE, rng.range(0.93, 1.05));
                 mesh.block(up, along, Vec3::new(PIER, slab, PIER), tile, tone);
+            }
+        }
+        PropKind::StoneBench(_) => {
+            let along = to_world(bench_along(prop), 0.0);
+            let (long, deep, high) = STONE_BENCH;
+            let stone = chunk.made_of(Surface::Marble, Matter::Stone);
+            let tile = Surface::Marble.tile_metres();
+            let white = [0.86, 0.79, 0.69, 1.0];
+            let slab = 0.11;
+            let top = Vec3::Y * (high - slab);
+            stone.slab(foot + top, along, Vec3::new(long, slab, deep), tile, white);
+            for side in [-1.0, 1.0] {
+                stone.block(
+                    foot + along * (side * (long * 0.5 - 0.15)),
+                    along,
+                    Vec3::new(0.26, high - slab, deep * 0.94),
+                    tile,
+                    white,
+                );
             }
         }
         PropKind::Basket => {
@@ -488,6 +507,7 @@ mod tests {
             PropKind::LightTower(150),
             PropKind::Fountain,
             PropKind::Bench,
+            PropKind::StoneBench(54),
             PropKind::Basket,
             PropKind::Pillar(35),
         ]
@@ -534,12 +554,12 @@ mod tests {
                 PropKind::Pole(_) => (6.55, 0.2),
                 PropKind::LightTower(_) => (15.1, 1.2),
                 PropKind::Fountain => (3.0, 2.6),
-                PropKind::Bench => (1.0, 1.0),
+                PropKind::Bench | PropKind::StoneBench(_) => (1.0, 1.05),
                 PropKind::Basket => (0.93, 0.21),
                 PropKind::Pillar(_) => (4.0, 0.5),
             };
             assert!(
-                low.abs() < 1e-4 && high <= tallest && high > 0.5 && reach <= widest,
+                low.abs() < 1e-4 && high <= tallest && high > 0.4 && reach <= widest,
                 "{kind:?}: {low}..{high}, {reach} m wide"
             );
         }

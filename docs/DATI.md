@@ -1398,23 +1398,59 @@ dice («porta con misure che non stanno insieme»). Clipei e blocco in chiave
 sono rilievi generici, mai ritratti; le lastre non portano testo. Monconi e
 resti fermano chi cammina; sotto il fornice si passa.
 
-L'**Arco d'Augusto** (`way/1081796634`). Scala dalla luce pubblicata dal
-Comune (8,84 m); tutto il resto è misurato su due fotografie libere (vedi
-`docs/CREDITI.md`): quella della faccia verso la città, presa da 58 m, fa da
-prospetto; quella della faccia verso Roma dà lo stato di quella faccia, con le
-quote interpolate fra altezze note. Risultano: 15,2 m al piede (i libri dicono
-14,90), chiave a 10,0 m dal selciato di oggi (il Comune: 10,40), cima del muro
-a 17,2 m e dei merli a 18,6 m (Fiorini: «circa 19 m»). Le due facce sono
-diverse e sono modellate come sono: verso Roma colonne intere, pietra fino a
-15,1 m e le lastre dell'iscrizione; verso la città fusti mozzi a 8,2 m e
-mattoni sopra i 9,7 m. Posizione e verso vengono dall'ortofoto regionale a
-20 cm: **il contorno della mappa è sbagliato** (copre le basi delle torri e il
-selciato fra loro; l'arco sta 4,4 m più a nord-ovest) e va corretto su
-OpenStreetMap. Stime, dette nella nota accanto ai dati: sporti delle
-modanature, podio, numero delle scanalature, arretramento dei mattoni in cima e
-spessore dei monconi (ortofoto, ± 0,3 m), contorni dei resti delle torri
-(± 0,5 m). I tratti di «mura» e i due recinti che la mappa disegna accanto
-all'arco sono resti bassi: nelle correzioni hanno la loro altezza (stimata).
+### Una porta pietra per pietra
+
+Se nelle correzioni c'è anche `arch:outer:pieces`, ciò che si costruisce sono i
+**pezzi** letti sulle fotografie (`domain/src/ruin.rs`, `worldgen/src/gate/`,
+ADR 0027); le misure di sopra restano per ciò che i pezzi non dicono (assi e
+quote delle modanature, podio, clipei). Tutto si legge **da fuori città**, anche
+la faccia di dentro: `x` dall'asse, positivo verso destra, quote dal selciato.
+
+| Chiave | Che cosa dice |
+| --- | --- |
+| `arch:outer:pieces`, `arch:inner:pieces` | i pezzi di una faccia, separati da `;`: `che cosa:davanti:dietro:tono:calore@x:y,x:y,…`. *Davanti* e *dietro* sono metri fuori dalla faccia (negativi: dentro). Il tono è quanto è chiaro rispetto alla media di ciò di cui è fatto, il calore quanto è più rosso |
+| che cosa | `stone` (concio squadrato), `broken` (ha perso la faccia), `mortar` (la malta scura dietro ai conci), `brick`, `core` (il nucleo di mattoni che ha perso la faccia), `ring` (spicchio di un arco di mattoni di coltello: quattro spigoli), `rubble` (nucleo a sacco), `sandstone` (grandi blocchi gialli), `turf` (terra con l'erba sopra), `hole` (un foro, una pietra che manca) |
+| `arch:masses` | ciò che sta in piedi da solo, con le stesse parole: mura, merli, contrafforti, massi a terra. *Davanti* e *dietro* si misurano dalla faccia esterna |
+| `arch:outer:ring`, `arch:inner:ring` | i conci della ghiera: `fino a:carved|worn:tono:calore`, in gradi dal piede sinistro (visto da fuori) a 180 |
+| `arch:outer:architrave`, `…:cornice`, `…:raking` | i tratti in cui la modanatura corre ancora: `da:a`, o `da:a:sporto` dove avanza sopra una colonna. `raking` è la cornice del timpano |
+| `arch:outer:column:left`, `…:right` | i rocchi della colonna, dal podio in su: `fin dove:stato`, con stato `base`, `stump` (base ridotta a un moncone), `fluted`, `worn`, `rough`, `capital`, `worn_capital` |
+| `arch:outer:bricks`, `arch:inner:bricks` | il colore dei mattoni letto in un punto: `x:y:tono:calore`; fra un punto e l'altro scorre. Vale per la faccia e per le mura accanto, dal loro lato |
+| `arch:outer:tufts`, `arch:inner:tufts` | ciò che cresce nei giunti: `x:y:sporgenza:larghezza`, con `:dry` se è secco |
+| `arch:outer:bare`, `arch:inner:bare` | dove il podio non c'è più: `left`, `right`, `both` |
+
+Un pezzo che non si legge, o un contorno che si incrocia, lasciano il muro col
+fornice, e il rapporto lo dice. Ogni massa ferma chi cammina alla sua altezza,
+tratto per tratto; ciò che comincia sopra i due metri o finisce sotto i 35 cm no.
+
+L'**Arco d'Augusto** (`way/1081796634`). Le misure vengono da quattro fotografie
+dell'autore, dei suoi familiari e amici (non sono nella repo), due per faccia,
+risolte insieme con 70 punti: scarto un punto dell'immagine, 2-4 cm sulle facce,
+± 10 cm in profondità; scala dalla luce pubblicata dal Comune (8,84 m) e dallo
+spessore (4,10). Risultano il davanzale dei merli a 17,5 m (come i libri; il
+primo giro diceva 17,2), le punte a 19,0, la chiave a 10,15, la larghezza al
+piede 15,2. Il primo giro sbagliava due cose lette dall'ortofoto: l'attico **non**
+sta 0,9 m dietro la pietra ma 0,24 fuori e 0,12 dentro, e i merli sono **due
+file**, una per faccia, spesse circa 40 cm, non blocchi pieni. Le due facce sono
+diverse e sono come sono oggi:
+
+- **verso Roma** (guarda a 143,7°): colonne intere, quella di sinistra
+  consumata e col capitello senza foglie, quella di destra buona; architrave
+  spezzato (restano sette tratti su dodici metri), chiave mutila, cornice di
+  destra rotta, podio di destra ridotto a massi;
+- **verso la città**: fusti mozzi a 8,1 e 8,3 m, mattoni sopra i 9,6-9,9, pietre
+  dell'attico murate a caso, spalla di nord-est senza pietra e senza podio al
+  piede (si vede il nucleo di mattoni).
+
+Le **mura**: a sud-ovest un muro di 0,95 m alto 9,4, con la tacca e l'arco cieco su
+tutte e due le facce, e oltre il nucleo a sacco sopra una base di mattoni nuova;
+a nord-est due fogli affiancati (quello di dentro alto 10), un vano buio di mezzo
+metro e un altro corpo che scende a scarpa. ± 0,15 m in lungo, ± 0,3 in
+profondità. **Stime**, dette nella nota: spessore dei merli (± 0,1), piano fra le
+due file, pietre dell'intradosso e dei fianchi, spessore dei fogli delle mura dove
+non si vede, massi a terra (± 0,3), sporti delle modanature. Il rampicante di una
+delle fotografie non c'è: in quella più recente è stato tolto. Il contorno della
+mappa resta sbagliato (l'arco sta 4,4 m più a nord-ovest) e va corretto su
+OpenStreetMap.
 
 ### Un arco di soli conci
 
@@ -1500,6 +1536,13 @@ il suo centro è in 44,056768 N, 12,564084 E, contro il fianco nord-ovest, lato
 7,7 × 2,15 m col centro del fornice in 44,0573153 N, 12,5651819 E e il lato
 lungo a 38 gradi a ovest del nord. Sulla mappa sta 2,5 m più a sud-est, girato
 di 3,5 gradi e spesso 3,7 m. Il nodo `6566601685`, stesso nome, è un doppione.
+
+### Panche di pietra
+
+Una panchina (`amenity=bench`) con `material=stone` (o `concrete`) e `direction` (dove
+guarda chi ci siede, gradi da nord) è una lastra bianca su due piedi, lunga 1,9 m e
+alta 46 cm: così sono quelle attorno all'Arco d'Augusto (viste sulle fotografie
+dell'autore; misure ± 5 cm). Senza `direction` resta la panchina di legno, girata a caso.
 
 ### Paletti, sfere e catene
 
@@ -1687,11 +1730,12 @@ sposta la pietra della texture circa a metà strada: è così da sempre e la cit
 è stata giudicata a occhio così. Chi l'ha visto stando lì, in piena luce, ha
 visto il colore della pietra (`Tone::FromTheGround`,
 `surface:colour:seen=ground`): la tinta si calcola sulla luce e non sui numeri
-dell'immagine, e il selciato esce di quel colore. Oggi vale per le due aree di
-selciato dell'Arco d'Augusto (`way/1104962090` davanti, `way/1104962089`
-dietro): `#9d8772`, grigio-beige, letto su una fotografia al sole e una col
-cielo coperto indicate dall'autore (sito del Comune). L'ortofoto da sola dava un
-grigio appena azzurro.
+dell'immagine, e il selciato esce di quel colore. Vale per esempio per il
+selciato dell'Arco d'Augusto (`way/1104962090` davanti, `way/1104962089` dietro e
+le aree `nuovo/arco-selciato-*`): `#7f7c76`, grigio neutro, un terzo più scuro
+della pietra dell'Arco in tutte le fotografie dell'autore. Il `#9d8772` di prima
+veniva da una fotografia calda tutta quanta: un tono si legge sempre accanto a
+qualcosa che si conosce.
 
 Una strada di pietra (principale, locale o pedonale) è lastricata **da muro a
 muro**: oltre il bordo della carreggiata (`width`) continua per 3,5 m con la
@@ -2093,8 +2137,8 @@ credito è in `docs/CREDITI.md`.
 `scripts/laser_nazionale.py` porta in `altezze.json.gz` il laser a 1 m del
 Ministero dell'Ambiente (PST-A, voli 13 febbraio – 10 giugno 2008, CC BY 4.0;
 fonte e condizioni in `docs/FONTI.md`, dicitura in `docs/CREDITI.md`, perché
-così in `docs/adr/0019-il-laser-nazionale-dove-c-e.md`). Lo ha scaricato a mano
-l'autore il 30 dicembre 2026; le tavolette non stanno nella repo.
+così in `docs/adr/0019-il-laser-nazionale-dove-c-e.md`). Scaricato a mano
+il 30 dicembre 2026; le tavolette non stanno nella repo.
 
 **Dove c'è**: il 55% della griglia, il 59% del riquadro della mappa. Fiume e
 parco Marecchia, ponte di Tiberio, piazza Cavour, stazione, quasi tutta piazza

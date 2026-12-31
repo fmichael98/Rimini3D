@@ -237,6 +237,7 @@ dell'immagine (0-1, anche `tratto` e `sfuma`), da U = 0 e da V = 0; con
 "pale_brick": {"righe":24,"fase":-0.0008,"tratto":1.3,"sfuma":0.02,"salta":true},
 "old_brick": {"righe":44,"fase":0,"tratto":1.3,"sfuma":0.012,"salta":true},
 "worn_brick": {"righe":44,"fase":0,"tratto":1.3,"sfuma":0.012,"salta":true},
+"patched_brick": {"righe":44,"fase":0,"tratto":1.3,"sfuma":0.012,"salta":true},
 "cubes": {"dritti":true,"righe":40,"fase":0,"tratto":1.3,"sfuma":0.012,"salta":true},
 "two_tone_cubes": {"righe":30,"fase":0,"tratto":1.3,"sfuma":0.012,"salta":true},
 "sett": {"linee":[0.0166,0.1221,0.2041,0.3066,0.4102,0.5137,0.6074,0.708,0.8086,0.917],"salta":true,"tratto":1,"giunti":[[0.113,0.237,0.349,0.471,0.619],[0.04,0.188,0.322,0.73,0.908],[0.22,0.343,0.44,0.664,0.88],[0.301,0.434,0.528,0.641,0.776],[0.201,0.341,0.536,0.771,0.931],[0.074,0.569,0.655,0.857,0.946],[0.154,0.252,0.464,0.8,0.92],[0.041,0.156,0.372,0.609,0.812],[0.486,0.583,0.722,0.842,0.939],[0.077,0.215,0.479,0.877,0.971]]},

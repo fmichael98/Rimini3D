@@ -573,6 +573,24 @@ Emilia-Romagna (CC BY 4.0). Confini delle case: Agenzia delle Entrate,
 cartografia catastale (CC BY 4.0). Misure e storia del rimontaggio del
 2003-04: relazione pubblicata dal Comune di Rimini (solo i fatti).
 
+## Arco d'Augusto, pietra per pietra
+
+Il secondo giro (ADR 0027) legge tutto su **fotografie dell'autore, dei suoi
+familiari e amici** (30 dicembre 2026; non sono nella repo): due della faccia
+verso Roma (una di fronte al sole, una all'alba da lontano), due di quella verso
+la città (una al sole basso, una in ombra, la più recente) e una dal Corso. Ne
+vengono i contorni di trecento pietre, i toni di pietra e mattoni, le sagome delle
+mura, i ciuffi. Per la forma del rudere di sud-ovest e dei massi ai suoi piedi è
+stata guardata anche un'immagine che l'autore dice presa dal **sito del Comune di
+Rimini**: solo le forme, dichiarate stima; niente colori né misure. Il selciato
+(cubetti a due toni in file a 45°) è misurato sulle stesse fotografie stese sul
+piano del suolo, e dalle stesse vengono i colori dei palazzi davanti all'Arco (le
+Poste, l'isolato sui pilastri, la casa coi lunghi balconi); per la luce della
+notte è stata guardata un'altra immagine del Comune. Il posto di
+paracarri e panche viene dall'ortofoto 2023-24 della Regione Emilia-Romagna
+(CC BY 4.0). Nessuna immagine, nemmeno un ritaglio, entra nella repo o nel gioco;
+le lastre dell'iscrizione restano lisce.
+
 ## Il Borgo San Giuliano
 
 Guardate e misurate, mai copiate nel gioco: due fotografie di via Marecchia e

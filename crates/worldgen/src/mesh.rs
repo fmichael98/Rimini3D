@@ -403,9 +403,11 @@ pub struct Chunk {
 pub fn matter_of(surface: Surface) -> Matter {
     match surface {
         Surface::Plaster => Matter::Plaster,
-        Surface::Brick | Surface::PaleBrick | Surface::OldBrick | Surface::WornBrick => {
-            Matter::Brick
-        }
+        Surface::Brick
+        | Surface::PaleBrick
+        | Surface::OldBrick
+        | Surface::WornBrick
+        | Surface::PatchedBrick => Matter::Brick,
         Surface::Ashlar | Surface::Sandstone | Surface::Stone => Matter::Stone,
         Surface::Marble => Matter::Marble,
         Surface::RoofTiles => Matter::Terracotta,

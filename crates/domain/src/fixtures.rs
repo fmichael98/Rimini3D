@@ -1060,6 +1060,139 @@ pub fn roman_gate() -> crate::gate::ArchSurveySpec {
             front: (0.5, 5.0),
             height: 0.7,
         }],
+        ruin: None,
+    }
+}
+
+/// A piece of the ruined gate.
+fn part(
+    make: crate::ruin::Make,
+    corners: &[(f32, f32)],
+    depth: (f32, f32),
+    tone: f32,
+) -> crate::ruin::Piece {
+    crate::ruin::Piece {
+        make,
+        outline: corners.iter().map(|&(x, y)| Vec2::new(x, y)).collect(),
+        depth,
+        shade: crate::ruin::Shade { tone, warm: 1.0 },
+    }
+}
+
+/// A piece with four square corners.
+fn block(
+    make: crate::ruin::Make,
+    x: (f32, f32),
+    y: (f32, f32),
+    depth: (f32, f32),
+    tone: f32,
+) -> crate::ruin::Piece {
+    let corners = [(x.0, y.0), (x.1, y.0), (x.1, y.1), (x.0, y.1)];
+    part(make, &corners, depth, tone)
+}
+
+/// The ring of the ruined gate, one of its stones worn.
+fn ring_but(lost: usize) -> Vec<crate::ruin::Voussoir> {
+    let ends = [20.0, 45.0, 70.0, 95.0, 120.0, 150.0, 180.0];
+    let stone = |(at, until): (usize, f32)| crate::ruin::Voussoir {
+        until,
+        carved: at != lost,
+        shade: crate::ruin::Shade::PLAIN,
+    };
+    ends.into_iter().enumerate().map(stone).collect()
+}
+
+/// The colours of its bricks where somebody read them.
+fn brick_samples() -> Vec<crate::ruin::Sample> {
+    [(-7.0, 16.0, 1.0), (0.0, 17.0, 0.8), (7.0, 12.0, 1.1)]
+        .into_iter()
+        .map(|(x, y, tone)| crate::ruin::Sample {
+            at: Vec2::new(x, y),
+            shade: crate::ruin::Shade { tone, warm: 1.0 },
+        })
+        .collect()
+}
+
+/// What is left of the gate of [`roman_gate`], piece by piece: a few stones
+/// of each face, one broken and one missing, half an architrave, a wall of
+/// brick with a buttress and a lump of rubble beside it, a merlon.
+pub fn ruined_gate() -> crate::ruin::RuinSpec {
+    use crate::ruin::{Drum, FaceRuin, Make, RuinSpec, Stretch, Tuft};
+    let stretch = |from: f32, to: f32, proud: f32| Stretch {
+        along: (from, to),
+        proud,
+    };
+    let whole = || {
+        vec![
+            (2.1, Drum::Base),
+            (6.0, Drum::Fluted),
+            (8.0, Drum::Worn),
+            (10.4, Drum::Rough),
+            (11.6, Drum::Capital),
+        ]
+    };
+    let outer = FaceRuin {
+        pieces: vec![
+            block(Make::Brick, (-7.3, 7.3), (15.1, 17.2), (-0.25, -0.9), 1.0),
+            block(Make::Mortar, (-7.6, -4.42), (0.0, 15.1), (-0.05, -0.1), 1.0),
+            block(Make::Mortar, (4.42, 7.6), (0.0, 15.1), (-0.05, -0.1), 1.0),
+            block(Make::Stone, (-7.6, -6.4), (1.7, 2.3), (0.0, -0.7), 0.9),
+            block(Make::Broken, (-7.6, -6.4), (2.32, 2.9), (0.0, -0.7), 1.1),
+            block(Make::Hole, (4.8, 5.1), (6.2, 6.5), (0.0, -0.4), 0.5),
+        ],
+        ring: ring_but(3),
+        architrave: vec![stretch(-6.5, -5.5, 0.46), stretch(1.0, 3.0, 0.0)],
+        cornice: vec![stretch(-4.9, 4.9, 0.0)],
+        raking: vec![stretch(-4.5, 0.0, 0.0), stretch(0.0, 3.4, 0.0)],
+        drums: [whole(), whole()],
+        bricks: brick_samples(),
+        tufts: vec![Tuft {
+            at: Vec2::new(-5.0, 13.4),
+            out: 0.2,
+            wide: 0.5,
+            dry: true,
+        }],
+        bare: [false; 2],
+    };
+    let inner = FaceRuin {
+        pieces: vec![
+            block(Make::Brick, (4.42, 7.6), (0.0, 9.0), (-0.35, -0.6), 1.0),
+            block(Make::Stone, (5.3, 6.6), (0.6, 1.9), (0.3, -0.4), 1.0),
+        ],
+        ring: ring_but(9),
+        drums: [
+            vec![(2.0, Drum::Stump), (7.6, Drum::Fluted)],
+            vec![(2.4, Drum::Base), (7.8, Drum::Fluted), (8.3, Drum::Rough)],
+        ],
+        bricks: brick_samples(),
+        bare: [false, true],
+        ..FaceRuin::default()
+    };
+    let slope = [
+        (7.6, 0.0),
+        (12.0, 0.0),
+        (10.0, 8.0),
+        (9.0, 8.1),
+        (9.0, 9.7),
+        (7.6, 9.8),
+    ];
+    let ruin = [(-15.0, 0.0), (-7.6, 0.0), (-7.6, 6.0), (-12.0, 5.0)];
+    let merlon = [
+        (0.0, 17.2),
+        (1.2, 17.2),
+        (1.2, 18.6),
+        (0.6, 18.2),
+        (0.0, 18.6),
+    ];
+    RuinSpec {
+        outer,
+        inner,
+        masses: vec![
+            part(Make::Brick, &slope, (-0.2, -2.1), 1.0),
+            part(Make::Rubble, &ruin, (-0.2, -1.2), 1.0),
+            part(Make::Brick, &merlon, (-0.25, -0.7), 0.9),
+            block(Make::Sandstone, (12.5, 14.0), (0.0, 0.9), (0.8, 0.0), 1.0),
+        ],
     }
 }
 

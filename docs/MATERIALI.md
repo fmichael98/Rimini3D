@@ -115,6 +115,24 @@ fotografie dell'autore (piazza Malatesta), i corsi contati lì.
 I corsi sono dritti apposta: chi disegna li fa scorrere uno per uno (ADR 0023,
 `TRAME`), e il taglio deve cadere in un giunto.
 
+**I mattoni messi insieme con quel che c'era** (`patched_brick`,
+`crates/materials/src/patchwork.rs`): le mura accanto all'Arco d'Augusto e
+l'attico coi merli, rappezzati per mille anni. Stessi corsi e stesso foglio dei
+mattoni della rocca (14 corsi al metro, contati sulle foto raddrizzate), ma
+mattoni rossi, bruciati, arancio, sbiaditi, paglia e quasi bianchi, i chiari a
+gruppi, in una calce chiara che riempie i giunti. Tarato sulle fotografie
+dell'autore: a 25 m la luce di un punto si scosta dalla media di 25 su 255
+(`old_brick`: 18), e un quinto del muro è molto più rosso, un quinto quasi
+bianco. Il colore medio lo porta il muro, campione per campione. Il nucleo
+scoperto e il rudere sono `worn_brick`; i conci sono di `marble`, senza giunti:
+i giunti sono geometria, come a Porta Montanara.
+
+Una superficie la cui immagine è più scura di ciò che mostra può avere una tinta
+più chiara di 1, fino a `Surface::lightest()`: 1/`MIXED` per i mattoni di queste
+due famiglie, 1,25 per il marmo (la pietra d'Istria lavata dalla pioggia, al
+sole). Senza questo margine il rosso si taglia da solo e il muro diventa
+verdastro.
+
 La quarta è l'**arenaria** (`sandstone`, `crates/materials/src/paint.rs`):
 senza giunti, perché ogni concio è geometria; gli strati teneri scavati dalla
 pioggia, i buchi del sale a chiazze, la sabbia, un po' di ruggine. Colore e

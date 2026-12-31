@@ -58,6 +58,8 @@ pub const BASIN: (f32, f32, f32) = (2.55, 2.2, 0.62);
 pub const STEM: (f32, f32, (f32, f32)) = (0.42, 1.05, (1.5, 2.85));
 /// A bench: how long, how deep, how high its back is.
 pub const BENCH: (f32, f32, f32) = (1.7, 0.5, 0.93);
+/// A bench of stone in one piece: how long, how deep, how high.
+pub const STONE_BENCH: (f32, f32, f32) = (1.9, 0.5, 0.46);
 /// A barrier thicker than this stops at its faces; a thinner one at its
 /// line, which the body, wider than half of it, never reaches.
 const THIN: f32 = 0.4;
@@ -151,8 +153,12 @@ pub fn on_a_monument(monuments: &[Monument], street: &Street) -> bool {
     })
 }
 
-/// The way a bench lies: nobody says, so its id does.
+/// The way a bench lies: if nobody says, its id does.
 pub fn bench_along(prop: &Prop) -> Vec2 {
+    if let PropKind::StoneBench(bearing) = prop.kind {
+        let (east, north) = sin_cos(f32::from(bearing).to_radians());
+        return Vec2::new(east, north);
+    }
     let turn = DetRng::new(prop.id.0 ^ 0x50_52_4F_50).range(0.0, TAU);
     let (sin, cos) = sin_cos(turn);
     // On the plan north is up; in the world it is backwards.
@@ -725,6 +731,11 @@ impl Stops {
                 let seat = block(at, bench_along(prop), (long * 0.5, deep * 0.5));
                 self.solid(seat, up(high), level, Matter::Wood);
             }
+            PropKind::StoneBench(_) => {
+                let (long, deep, high) = STONE_BENCH;
+                let seat = block(at, bench_along(prop), (long * 0.5, deep * 0.5));
+                self.solid(seat, up(high), level, Matter::Stone);
+            }
         }
     }
 }
@@ -1093,5 +1104,16 @@ mod tests {
         assert!(!city.is_free(along * 1.1, BODY_RADIUS));
         assert!(city.is_free(along * 1.2, BODY_RADIUS));
         assert!(city.is_free(across * 0.6, BODY_RADIUS));
+        // One of stone lies the way it was told: here it runs east.
+        let bench = Prop {
+            kind: PropKind::StoneBench(90),
+            ..bench
+        };
+        assert!(bench_along(&bench).distance(Vec2::X) < 1e-4);
+        let mut parts = empty();
+        parts.props = vec![bench];
+        let city = City::new(parts).expect("a place");
+        assert!(!city.is_free(Vec2::X * 1.2, BODY_RADIUS));
+        assert!(city.is_free(Vec2::Y * 0.6, BODY_RADIUS));
     }
 }

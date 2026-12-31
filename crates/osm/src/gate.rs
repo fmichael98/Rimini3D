@@ -14,6 +14,7 @@ use rimini_domain::math::sin_cos;
 
 use crate::blocks;
 use crate::raw::Tags;
+use crate::ruin::ruin_of;
 use crate::tags::{get, has};
 
 /// Where a gate stands and which way its wall runs, if somebody measured
@@ -210,6 +211,7 @@ pub(crate) fn survey_of(tags: &Tags) -> Option<ArchSurveySpec> {
         inner: face_of(tags, "arch:inner")?,
         stumps,
         remains,
+        ruin: ruin_of(tags)?.map(Box::new),
     })
 }
 

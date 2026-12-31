@@ -40,6 +40,7 @@ mod railway;
 mod raw;
 mod report;
 mod roofs;
+mod ruin;
 mod sections;
 mod seen;
 mod seen_roofs;

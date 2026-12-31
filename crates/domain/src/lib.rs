@@ -49,6 +49,7 @@ pub mod quay;
 pub mod railway;
 pub mod rng;
 pub mod roof;
+pub mod ruin;
 pub mod seen;
 pub mod shape;
 pub mod shrubs;

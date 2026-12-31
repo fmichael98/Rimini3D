@@ -803,6 +803,8 @@ function cielo(versoSole, colori, disco, nubi) {
 
 function materiale(nome, fatti, figure) {
   const comune = { map: figure.colori, vertexColors: true };
+  // Un'immagine più scura del muro che mostra: i colori dei vertici valgono di più.
+  if (fatti.schiarita) comune.color = new THREE.Color().setScalar(fatti.schiarita);
   if (FINITURE.has(nome)) Object.assign(comune, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -6 });
   // Le fronde: foglie col contorno ritagliato, viste da tutte e due le facce. Dove la scheda smussa gli spigoli,
   // l'opacità dice quanta parte di un punto è foglia; non deve però restare scritta nell'immagine, o lì si vedrebbe
@@ -895,6 +897,7 @@ const TRAME = {
   pale_brick: { righe: 24, fase: -0.0008, tratto: 1.3, sfuma: 0.02, salta: true, tono: 0.06 },
   old_brick: { righe: 44, fase: 0, tratto: 1.3, sfuma: 0.012, salta: true, tono: 0.08 },
   worn_brick: { righe: 44, fase: 0, tratto: 1.3, sfuma: 0.012, salta: true, tono: 0.08 },
+  patched_brick: { righe: 44, fase: 0, tratto: 1.3, sfuma: 0.012, salta: true, tono: 0.08 },
   cubes: { dritti: true, righe: 40, fase: 0, tratto: 1.3, sfuma: 0.012, salta: true, tono: 0.05 },
   two_tone_cubes: { righe: 30, fase: 0, tratto: 1.3, sfuma: 0.012, salta: true, tono: 0.05 },
   sett: {

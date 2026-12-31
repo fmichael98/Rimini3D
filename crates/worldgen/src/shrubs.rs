@@ -503,17 +503,39 @@ fn bush(at: Vec2, (wide, tall): (f32, f32), leaves: &Leaves, rng: &mut DetRng, w
 /// The green of what grows out of old walls: pellitory, capers, ivy.
 const ON_WALLS: Colour = Colour([74, 92, 44]);
 
+/// The straw colour of a plant that died where it grew.
+const DRY: Colour = Colour([128, 104, 72]);
+
+/// A tuft that grows out of a joint of an old wall, green or dry: see
+/// [`on_a_wall`].
+pub(crate) fn out_of_a_joint(
+    at: Vec3,
+    out: Vec3,
+    size: (f32, f32),
+    dry: bool,
+    seed: u64,
+    world: &mut World,
+) {
+    let colour = if dry { DRY } else { ON_WALLS };
+    tuft_on_a_wall(at, out, size, colour, seed, world);
+}
+
 /// A tuft that grows out of a wall and hangs from it: `at` is its middle on
 /// the wall, `out` the way the wall looks, then how wide and tall it is.
-pub(crate) fn on_a_wall(
+pub(crate) fn on_a_wall(at: Vec3, out: Vec3, size: (f32, f32), seed: u64, world: &mut World) {
+    tuft_on_a_wall(at, out, size, ON_WALLS, seed, world);
+}
+
+fn tuft_on_a_wall(
     at: Vec3,
     out: Vec3,
     (wide, tall): (f32, f32),
+    colour: Colour,
     seed: u64,
     world: &mut World,
 ) {
     let mut rng = DetRng::new(seed ^ 0x57_41_4C_4C_53);
-    let leaves = Leaves::new(Spray::Broadleaf, ON_WALLS, &mut rng);
+    let leaves = Leaves::new(Spray::Broadleaf, colour, &mut rng);
     let along = Vec3::Y.cross(out).normalize_or(Vec3::X);
     // As large as the smaller side takes, as many as cover the tuft.
     let half = (wide.min(tall) * 0.42).clamp(0.16, 0.4);

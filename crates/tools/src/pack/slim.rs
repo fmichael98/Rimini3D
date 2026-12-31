@@ -93,12 +93,13 @@ fn unit_on_grid(direction: Vec3) -> [i16; 3] {
         .map(|part| on_grid(part, UNIT_STEPS) as i16)
 }
 
-/// A tint as four bytes. A tint above one is brought down to it.
+/// A tint as four bytes. One lighter than white is brought down to it all
+/// together: cut channel by channel, a light red would turn green.
 fn tint_bytes(tint: [f32; 4]) -> [u8; 4] {
-    tint.map(|part| {
-        let part = if part.is_finite() { part } else { 1.0 };
-        (part.clamp(0.0, 1.0) * 255.0 + 0.5) as u8
-    })
+    let [red, green, blue, there] =
+        tint.map(|part| if part.is_finite() { part.max(0.0) } else { 1.0 });
+    let over = red.max(green).max(blue).max(1.0);
+    [red / over, green / over, blue / over, there.min(1.0)].map(|part| (part * 255.0 + 0.5) as u8)
 }
 
 /// How the corners of a mesh are read.
@@ -323,6 +324,13 @@ mod tests {
         let slim = super::slim(&striped, 1.0, Tangents::LeftOut, false);
         assert_eq!(slim.positions.len(), 40);
         assert!(slim.tints.contains(&[128, 51, 26, 255]));
+    }
+
+    #[test]
+    fn a_tint_lighter_than_white_keeps_its_hue() {
+        assert_eq!(tint_bytes([1.5, 0.75, 0.3, 1.0]), [255, 128, 51, 255]);
+        assert_eq!(tint_bytes([0.5, 0.2, 0.1, 2.0]), [128, 51, 26, 255]);
+        assert_eq!(tint_bytes([f32::NAN, -1.0, 0.0, 1.0]), [255, 0, 0, 255]);
     }
 
     #[test]

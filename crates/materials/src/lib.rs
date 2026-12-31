@@ -12,6 +12,7 @@ mod cubes;
 pub mod limestone;
 pub mod noise;
 mod paint;
+mod patchwork;
 mod paving;
 mod ramparts;
 pub mod split;
@@ -42,6 +43,9 @@ pub enum Surface {
     OldBrick,
     /// The same where it was eaten away: the scarps.
     WornBrick,
+    /// Bricks of every colour, red to nearly white, in pale mortar: walls
+    /// patched for a thousand years. The geometry brings the colour here too.
+    PatchedBrick,
     /// Smooth pale ashlar with fine joints: the Istrian stone of the Roman
     /// bridge and of the arches (tinted per monument).
     Ashlar,
@@ -150,12 +154,13 @@ pub enum Surface {
 
 impl Surface {
     /// Every surface, in a fixed order.
-    pub const ALL: [Self; 44] = [
+    pub const ALL: [Self; 45] = [
         Self::Plaster,
         Self::Brick,
         Self::PaleBrick,
         Self::OldBrick,
         Self::WornBrick,
+        Self::PatchedBrick,
         Self::Ashlar,
         Self::Sandstone,
         Self::Marble,
@@ -207,6 +212,7 @@ impl Surface {
                 | Self::PaleBrick
                 | Self::OldBrick
                 | Self::WornBrick
+                | Self::PatchedBrick
                 | Self::Ashlar
                 | Self::Sandstone
                 | Self::Marble
@@ -233,6 +239,21 @@ impl Surface {
         matches!(self, Self::Stains | Self::Shallows)
     }
 
+    /// The lightest colour the geometry may give it. White is 1, but a picture
+    /// that is darker than what it shows ([`MIXED`]) is tinted lighter than
+    /// white, or no wall of it would ever be as light as in the sun.
+    pub fn lightest(self) -> f32 {
+        if matches!(self, Self::OldBrick | Self::WornBrick | Self::PatchedBrick) {
+            1.0 / MIXED
+        } else if self == Self::Marble {
+            // Istrian stone washed by the rain, in the sun, is whiter than the
+            // average of its picture.
+            1.25
+        } else {
+            1.0
+        }
+    }
+
     /// How many metres one repetition of the texture covers. Textures are
     /// painted for this size (24 courses of brick in 1.56 m, and so on) and
     /// geometry is mapped with it.
@@ -241,7 +262,7 @@ impl Surface {
             Self::Plaster | Self::Slabs | Self::Grass | Self::Gravel => 3.0,
             Self::Track => track::SIDE,
             Self::Brick | Self::PaleBrick => 1.56,
-            Self::OldBrick | Self::WornBrick => ramparts::SIDE,
+            Self::OldBrick | Self::WornBrick | Self::PatchedBrick => ramparts::SIDE,
             Self::Stone | Self::Ashlar | Self::Marble => 2.4,
             Self::RoofTiles | Self::Sett | Self::Foliage | Self::Paint => 2.0,
             Self::Asphalt | Self::Water | Self::Shallows | Self::Kerb | Self::Concrete => 4.0,
@@ -276,6 +297,7 @@ impl Surface {
             Self::PaleBrick => "pale_brick",
             Self::OldBrick => "old_brick",
             Self::WornBrick => "worn_brick",
+            Self::PatchedBrick => "patched_brick",
             Self::Ashlar => "ashlar",
             Self::Sandstone => "sandstone",
             Self::Marble => "marble",
@@ -473,7 +495,9 @@ pub fn paint(surface: Surface, size: u32) -> Texture {
     // photograph is: each roof brings its own colour. So does road paint.
     match surface {
         Surface::RoofTiles | Surface::Paint => made_pale(&mut texels, PALE),
-        Surface::OldBrick | Surface::WornBrick => made_pale(&mut texels, MIXED),
+        Surface::OldBrick | Surface::WornBrick | Surface::PatchedBrick => {
+            made_pale(&mut texels, MIXED);
+        }
         _ => {}
     }
 

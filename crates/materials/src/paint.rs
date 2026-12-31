@@ -10,7 +10,7 @@
 //! texture adds the life: stains, grain, wear.
 
 use crate::noise::{cells, clouds, hash, smoothstep, value};
-use crate::{Surface, Texel, paving, ramparts, split};
+use crate::{Surface, Texel, patchwork, paving, ramparts, split};
 
 type Painter = fn(f32, f32) -> Texel;
 
@@ -25,6 +25,7 @@ pub(crate) fn recipe(surface: Surface) -> Option<(Painter, f32)> {
         Surface::PaleBrick => (pale_brick, 3.0),
         Surface::OldBrick => (ramparts::old_brick, 9.0),
         Surface::WornBrick => (ramparts::worn_brick, 28.0),
+        Surface::PatchedBrick => (patchwork::patched_brick, 11.0),
         Surface::Ashlar => (ashlar, 1.6),
         Surface::Sandstone => (sandstone, 9.0),
         Surface::Marble => (marble, 0.8),

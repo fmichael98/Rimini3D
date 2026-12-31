@@ -195,10 +195,16 @@ fn pack(surface: Surface, mesh: &MeshBuffer, file: &mut Vec<u8>) -> Value {
         .collect();
     // Only a film says corner by corner how opaque it is.
     let parts = if surface.is_film() { 4 } else { 3 };
+    let lightest = surface.lightest();
     let colours: Vec<u8> = mesh
         .colours
         .iter()
-        .flat_map(|tint| tint.iter().take(parts))
+        .flat_map(|[red, green, blue, there]| {
+            // The page multiplies by the same number (`schiarita`).
+            [red / lightest, green / lightest, blue / lightest, *there]
+                .into_iter()
+                .take(parts)
+        })
         .map(|part| (part.clamp(0.0, 1.0) * 255.0 + 0.5) as u8)
         .collect();
     let count = mesh.positions.len();
@@ -689,6 +695,10 @@ fn pictures(
                 "ruvidezza": (roughness * 100.0).round() / 100.0,
                 "rilievo": relief,
             });
+            if surface.lightest() > 1.0 {
+                // The colours of the corners are to be taken so many times.
+                entry["schiarita"] = json!(surface.lightest());
+            }
             if surface.cut_out() {
                 let path = pictures.join(format!("{}_a.png", surface.slug()));
                 save_holes(&path, texture.size, &texture.albedo)?;
@@ -846,6 +856,29 @@ mod tests {
             [names(&other), vec!["notte-1.bin".to_owned()]].concat()
         );
         std::fs::remove_dir_all(&folder).expect("removed");
+    }
+
+    #[test]
+    fn a_wall_lighter_than_its_picture_keeps_its_colour() {
+        let colour = |surface: Surface, tint: [f32; 4]| -> Vec<f32> {
+            let mut mesh = MeshBuffer::default();
+            let corners = [Vec3::ZERO, Vec3::X, Vec3::Y];
+            mesh.triangle(corners, [glam::Vec2::ZERO; 3], tint);
+            let mut block = Vec::new();
+            let entry = pack(surface, &mesh, &mut block);
+            let at = entry["colori"].as_u64().expect("where they are") as usize;
+            let bytes = &block[at..at + 3];
+            bytes
+                .iter()
+                .map(|byte| f32::from(*byte) / 255.0 * surface.lightest())
+                .collect()
+        };
+        // Lighter than white, and as red as it was told.
+        let told = [1.2, 0.8, 0.5, 1.0];
+        for (seen, told) in colour(Surface::OldBrick, told).iter().zip(told) {
+            assert!((seen - told).abs() < 0.005, "{seen} for {told}");
+        }
+        assert!((colour(Surface::Plaster, told)[0] - 1.0).abs() < 1e-6);
     }
 
     /// The district exported into a folder of its own: the city, the index,

@@ -13,6 +13,7 @@
 use glam::Vec2;
 
 use crate::city::{ElementError, ElementId};
+use crate::ruin::{Ruin, RuinSpec};
 
 /// The most flutes half a shaft shows, and the fewest.
 pub const FLUTES: (u8, u8) = (4, 24);
@@ -221,6 +222,9 @@ pub struct ArchSurveySpec {
     pub stumps: Vec<Stump>,
     /// What is left on the ground in front of it.
     pub remains: Vec<Remain>,
+    /// What is left of it piece by piece, if somebody read it stone by stone:
+    /// then this is what is built, on the measures above.
+    pub ruin: Option<Box<RuinSpec>>,
 }
 
 /// A gate as it was measured: the measures fit each other and the arch
@@ -228,6 +232,7 @@ pub struct ArchSurveySpec {
 #[derive(Debug, Clone, PartialEq)]
 pub struct ArchSurvey {
     spec: ArchSurveySpec,
+    ruin: Option<Box<Ruin>>,
 }
 
 /// The measures of the arch a survey must fit.
@@ -335,7 +340,21 @@ impl ArchSurvey {
         if spec.remains.len() > MOST_PIECES || !spec.remains.iter().all(low) {
             return problem("the remains in front of the gate are low, and near it");
         }
-        Ok(Self { spec: spec.clone() })
+        let ruin = spec
+            .ruin
+            .clone()
+            .map(|ruin| Ruin::new(id, *ruin, body).map(Box::new))
+            .transpose()?;
+        let spec = ArchSurveySpec {
+            ruin: None,
+            ..spec.clone()
+        };
+        Ok(Self { spec, ruin })
+    }
+
+    /// What is left of it piece by piece, if somebody read it stone by stone.
+    pub fn ruin(&self) -> Option<&Ruin> {
+        self.ruin.as_deref()
     }
 
     /// The podium.

@@ -54,6 +54,7 @@ use glam::Vec2;
 use rimini_domain::city::{
     Barrier, BarrierKind, Building, BuildingKind, City, KERB, Monument, PropKind,
 };
+use rimini_domain::gate::ArchSurvey;
 
 use rimini_domain::shrubs::{ShrubHabit, Shrubs};
 
@@ -294,7 +295,10 @@ fn on_their_own(city: &City, world: &mut World) {
         match monument {
             // One that somebody measured is built as it stands, piece by piece.
             Monument::Arch(arch) => match (arch.survey(), arch.blocks()) {
-                (Some(survey), _) => gate::gate(arch, survey, chunk),
+                (Some(survey), _) => match survey.ruin() {
+                    Some(ruin) => gate::ruin::gate(arch, survey, ruin, chunk),
+                    None => gate::gate(arch, survey, chunk),
+                },
                 (None, Some(blocks)) => blockwork::gate(arch, blocks, chunk),
                 (None, None) => monuments::arch(arch, chunk),
             },
@@ -328,6 +332,11 @@ fn on_their_own(city: &City, world: &mut World) {
             blockwork::street(arch, blocks, &|at| city.ground(at), chunk);
         }
         // Leaves last: no stain is on them.
+        if let Monument::Arch(arch) = monument
+            && let Some(ruin) = arch.survey().and_then(ArchSurvey::ruin)
+        {
+            gate::ruin::plants(arch, ruin, level, world);
+        }
         if let Monument::Castle(castle) = monument {
             castle::weeds(castle, level, world);
         }
@@ -686,6 +695,18 @@ mod tests {
         assert!((fell - 3.5).abs() < 0.05, "{fell}");
     }
 
+    /// What is left of a Roman gate, patched in bricks of every colour.
+    fn ruin(at: Vec2) -> Option<Monument> {
+        let mut gate = fixtures::roman_gate();
+        (gate.stumps, gate.remains) = (Vec::new(), Vec::new());
+        gate.ruin = Some(Box::new(fixtures::ruined_gate()));
+        let id = rimini_domain::city::ElementId(82);
+        let arch =
+            rimini_domain::city::Arch::new(id, None, at, Vec2::X, 15.2, 4.1, 17.2, 8.84, 10.0)
+                .ok()?;
+        arch.surveyed(&gate).ok().map(Monument::Arch)
+    }
+
     #[test]
     fn the_district_becomes_a_world_and_always_the_same_one() {
         use rimini_domain::city::{Area, AreaKind, ElementId, Paving, Street, StreetKind};
@@ -723,6 +744,8 @@ mod tests {
         let line = vec![beside(52.0), beside(58.0)];
         let wall = Barrier::new(ElementId(81), BarrierKind::Wall, line, Some(1.1));
         parts.barriers.extend(wall.map(|wall| wall.made(old)));
+        // Beyond it what is left of a gate.
+        parts.monuments.extend(ruin(beside(85.0) + Vec2::Y * 20.0));
         for (id, low, high, paving) in [
             (78, 10.0, 24.0, Paving::TwoToneCubes),
             (79, 13.0, 21.0, Paving::SplitSlabs),

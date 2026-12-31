@@ -6800,5 +6800,157 @@
     "larga": 0.35
    }
   ]
+ },
+ "arco-d-augusto": {
+  "_cosa": "Il selciato attorno all'Arco d'Augusto: file a 45°, la guida per chi non vede davanti ai paletti, un chiusino e una caditoia.",
+  "_fonte": "Fotografie dell'autore, dei suoi familiari e amici (30/12/2026; non sono nella repo), stese sul piano del suolo con le fotocamere risolte per l'Arco: cubetti di 14-15 cm a due toni (grigio scuro freddo e chiaro crema, qualcuno rosato), mescolati, in file a 45° sull'asse della strada (misurato in quattro punti, ±5°). Guida, chiusino e caditoia: dalla fotografia più recente, posti riferiti ai paletti (±0,3 m).",
+  "posa": [
+   {
+    "_cosa": "davanti all'Arco, verso il Borgo San Giovanni",
+    "contorno": [
+     [
+      44.0568581,
+      12.5710935
+     ],
+     [
+      44.0567787,
+      12.5711828
+     ],
+     [
+      44.0567096,
+      12.5712583
+     ],
+     [
+      44.0567546,
+      12.5713408
+     ],
+     [
+      44.0567954,
+      12.5714167
+     ],
+     [
+      44.056863,
+      12.5713416
+     ],
+     [
+      44.0569423,
+      12.5712528
+     ],
+     [
+      44.0569001,
+      12.5711729
+     ]
+    ],
+    "verso": 188.7
+   },
+   {
+    "_cosa": "dietro l'Arco, verso il Corso",
+    "contorno": [
+     [
+      44.0571292,
+      12.571057
+     ],
+     [
+      44.0570822,
+      12.5709723
+     ],
+     [
+      44.0570409,
+      12.5708979
+     ],
+     [
+      44.0568859,
+      12.5710613
+     ],
+     [
+      44.056928,
+      12.571141
+     ],
+     [
+      44.0569779,
+      12.5712353
+     ]
+    ],
+    "verso": 188.7
+   },
+   {
+    "_cosa": "attraverso largo Giulio Cesare",
+    "contorno": [
+     [
+      44.0571381,
+      12.5710761
+     ],
+     [
+      44.0572448,
+      12.5709673
+     ],
+     [
+      44.0571322,
+      12.5707547
+     ],
+     [
+      44.0570302,
+      12.5708587
+     ]
+    ],
+    "verso": 188.7
+   },
+   {
+    "_cosa": "sotto e davanti al fornice",
+    "contorno": [
+     [
+      44.0569694,
+      12.5712169
+     ],
+     [
+      44.0569382,
+      12.5712487
+     ],
+     [
+      44.0568539,
+      12.5710895
+     ],
+     [
+      44.0568851,
+      12.5710577
+     ]
+    ],
+    "verso": 188.7
+   }
+  ],
+  "fasce": [
+   {
+    "da": [
+     44.0570448,
+     12.5708779
+    ],
+    "a": [
+     44.0571542,
+     12.5710844
+    ],
+    "larga": 0.7,
+    "pietra": "scura"
+   }
+  ],
+  "chiusini": [
+   {
+    "centro": [
+     44.0571233,
+     12.5709934
+    ],
+    "largo": 0.6
+   }
+  ],
+  "caditoie": [
+   {
+    "centro": [
+     44.0571251,
+     12.5710031
+    ],
+    "lunga": 0.55,
+    "larga": 0.4,
+    "verso": 143.7
+   }
+  ]
  }
 }
