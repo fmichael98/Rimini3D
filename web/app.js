@@ -51,8 +51,12 @@ document.body.classList.toggle('tocco', tocco);
 // muri (vincono sul muro quando sono alla stessa profondità), cose minute e
 // verde (da lontano non si disegnano).
 const FONDI = new Set(['asphalt', 'sett', 'slabs', 'cubes', 'porphyry', 'porphyry_pointed', 'flagstone', 'sawn_slabs', 'split_slabs', 'two_tone_cubes', 'limestone', 'granite', 'concrete', 'grating', 'pebbles', 'gravel', 'track', 'grass', 'water', 'shallows']);
-const FINITURE = new Set(['window', 'shutter', 'door', 'glass', 'stains']);
-const MINUTE = new Set(['window', 'shutter', 'door', 'glass', 'metal', 'wood']);
+const FINITURE = new Set(['window', 'shutter', 'door', 'glass', 'stains', 'lettering', 'lit_lettering']);
+const MINUTE = new Set(['window', 'shutter', 'door', 'glass', 'metal', 'wood', 'lettering', 'lit_lettering', 'board', 'lit_board']);
+// Veli stesi su altro: non fanno ombra e non fermano lo sguardo.
+const VELI = new Set(['stains', 'shallows', 'lettering', 'lit_lettering']);
+// Le insegne con una lampada dentro: di notte fanno luce col colore che hanno di giorno.
+const LUMINOSE = new Set(['lit_lettering', 'lit_board']);
 // La luce di giorno, tarata sulle fotografie (docs/STRUMENTI.md, «La luce dell'anteprima»): sole, e nell'ombra ciò che
 // scende dal cielo (`volta`) e ciò che rimandano muri e lastricati al sole (`rimando`). La qualità leggera non ha
 // riflessi: il loro velo chiaro, che schiarisce e rinfresca soprattutto le ombre, glielo dà `velo`.
@@ -191,6 +195,7 @@ const NOTTE = {
   bagliore: 0.34, // ciò che ne resta in giro, a decine di metri
   rimbalzo: 0.022, // la parte di un faro che i muri rimandano attorno
   finestre: [0.16, 0.45], // quante sono accese: nelle case, nei vetri di negozi e portici
+  insegne: 0.95, // quanto è forte la luce di un'insegna, per il suo colore
 };
 
 const LUCE_NOTTURNA = {
@@ -270,6 +275,9 @@ const LUCE_NOTTURNA = {
       vec3 qui = cameraPosition - ( vec4( vViewPosition, 0.0 ) * viewMatrix ).xyz;
       vec3 girata = inverseTransformDirection( normal, viewMatrix );
       reflectedLight.indirectDiffuse += diffuseColor.rgb * ( lampioni( qui, girata ) + fari( qui, girata ) );
+      #ifdef LUMINOSA
+        totalEmissiveRadiance += diffuseColor.rgb * ${NOTTE.insegne.toFixed(2)};
+      #endif
       #ifdef FINESTRE
         // Accesi sono i vetri, non il telaio: nell'immagine di una finestra i vetri sono la parte scura.
         float vetro = FINESTRE > 1 ? 1.0 : 1.0 - smoothstep( 0.05, 0.3, dot( texture2D( map, vMapUv ).rgb, vec3( 0.333 ) ) );
@@ -292,6 +300,7 @@ function allaNotte(fatto, nome, uniformi) {
   fatto.defines = { ...fatto.defines };
   if (nome === 'window') fatto.defines.FINESTRE = 1;
   if (nome === 'glass') fatto.defines.FINESTRE = 2;
+  if (LUMINOSE.has(nome)) fatto.defines.LUMINOSA = 1;
   fatto.onBeforeCompile = (programma, pittore) => {
     prima.call(fatto, programma, pittore);
     Object.assign(programma.uniforms, uniformi);
@@ -1195,7 +1204,7 @@ function costruisci(indice, dati, materiali, scena) {
     }
     pezzo.matrixAutoUpdate = false;
     pezzo.updateMatrix();
-    pezzo.castShadow = !FONDI.has(m.superficie) && m.superficie !== 'glass' && m.superficie !== 'stains';
+    pezzo.castShadow = !FONDI.has(m.superficie) && m.superficie !== 'glass' && !VELI.has(m.superficie);
     pezzo.receiveShadow = true;
     scena.add(pezzo);
     const limite = MINUTE.has(m.superficie) ? VISTA.minute : VERDE.has(m.superficie) ? VISTA.verde : Infinity;
@@ -1210,7 +1219,7 @@ function costruisci(indice, dati, materiali, scena) {
 function primoColpo(pezzi, dati, o, d) {
   let [vicino, colpo] = [Infinity, null];
   for (const { pezzo, m } of pezzi) {
-    if (!pezzo.visible || m.superficie === 'stains' || m.superficie === 'shallows') continue;
+    if (!pezzo.visible || VELI.has(m.superficie)) continue;
     // L'ingombro del pezzo, con un filo di margine per ciò che è piatto.
     let [entra, esce] = [0, vicino];
     for (let asse = 0; asse < 3 && entra <= esce; asse++) {
@@ -1920,18 +1929,23 @@ async function avvia() {
   // Le immagini intanto che arriva la città.
   const finezza = Math.min(leggera ? 4 : 8, pittore.capabilities.getMaxAnisotropy());
   const cartella = leggera ? 'dati/tex512' : 'dati/tex';
-  const figure = Promise.all(
-    Object.entries(indice.superfici).map(async ([nome, fatti]) => {
-      const [colori, rilievo, fori, velo] = await Promise.all([
-        immagine(`${cartella}/${nome}_c.jpg`, true, finezza),
-        fatti.rilievo && !leggera ? immagine(`${cartella}/${nome}_n.jpg`, false, finezza) : null,
-        fatti.soglia ? ritaglio(`${cartella}/${nome}_a.png`, finezza) : null,
-        fatti.velo ? immagine(`${cartella}/${nome}_v.jpg`, false, finezza) : null,
-      ]);
-      for (const figura of [colori, rilievo, fori, velo]) figura?.repeat.set(fatti.ripetizioni, fatti.ripetizioni);
-      return [nome, { colori, rilievo, fori, velo }];
-    }),
-  );
+  const chieste = new Map();
+  const chiedi = (nome) => {
+    if (!chieste.has(nome)) chieste.set(nome, scaricaFigure(nome, indice.superfici[nome]));
+    return chieste.get(nome);
+  };
+  const scaricaFigure = async (nome, fatti) => {
+    const [colori, rilievo, fori, velo] = await Promise.all([
+      immagine(`${cartella}/${nome}_c.jpg`, true, finezza),
+      fatti.rilievo && !leggera ? immagine(`${cartella}/${nome}_n.jpg`, false, finezza) : null,
+      fatti.soglia ? ritaglio(`${cartella}/${nome}_a.png`, finezza) : null,
+      fatti.velo ? immagine(`${cartella}/${nome}_v.jpg`, false, finezza) : null,
+    ]);
+    for (const figura of [colori, rilievo, fori, velo]) figura?.repeat.set(fatti.ripetizioni, fatti.ripetizioni);
+    return { colori, rilievo, fori, velo };
+  };
+  // `figura`: la superficie si disegna con le immagini di un'altra (un'insegna luminosa con quelle di una spenta).
+  const figure = Promise.all(Object.entries(indice.superfici).map(async ([nome, fatti]) => [nome, await chiedi(fatti.figura ?? nome)]));
   const dati = await scarica('dati', indice.blocco, (parte) => stato('Scarico la città…', 0.05 + parte * 0.75));
   stato('Preparo la città…', 0.86);
   // Ciò che gli shader chiedono di notte: riempito la prima volta che qualcuno l'accende.
@@ -2015,14 +2029,15 @@ async function avvia() {
       uniformi.uRiquadro.value.set(p.x, p.y, p.colonne * p.lato, p.righe * p.lato);
       uniformi.uQuote.value.set(p.basso, p.alto - p.basso);
     }
-    const lampione = luci.find((l) => l.tipo !== 'faro');
+    const lampione = luci.find((l) => l.tipo === 'lampione' || l.tipo === 'lanterna');
     if (lampione) uniformi.uLampada.value.copy(lampione.colore).multiplyScalar(NOTTE.lampioni);
     for (const { pezzo, m } of pezzi) {
       const quante = { window: NOTTE.finestre[0], glass: NOTTE.finestre[1] }[m.superficie];
       if (quante) pezzo.geometry.setAttribute('accesa', finestreAccese(m, dati, quante));
     }
     const soloDiNotte = new THREE.Group();
-    soloDiNotte.add(aloni(luci, uniformi), paliDiNotte(luci));
+    // Un'insegna è già grande e accesa: un alone tondo in mezzo la coprirebbe.
+    soloDiNotte.add(aloni(luci.filter((l) => l.tipo !== 'insegna'), uniformi), paliDiNotte(luci));
     scena.add(soloDiNotte);
     const tinte = { zenit: new THREE.Color(NOTTE.zenit), orizzonte: new THREE.Color(NOTTE.orizzonte), terra: new THREE.Color(NOTTE.terra) };
     return { soloDiNotte, tinte, riflesso: leggera ? null : riflesso(tinte), fari: luci.filter((l) => l.tipo === 'faro'), scelti: null };

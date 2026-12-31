@@ -1,0 +1,120 @@
+{
+  "_": "Insegne dei negozi, targhe delle vie, numeri civici, letti sulle fotografie: vedi docs/DATI.md, «Insegne, targhe e civici». Solo nomi scritti coi nostri caratteri: niente marchi disegnati, persone, telefoni, indirizzi web.",
+  "fronti": [
+    {
+      "_nota": "Palazzo dei portici, lato sul corso d'Augusto: le insegne stanno sulla parete di fondo del portico, a 5 m dal filo. Fonte: rimini3dproject2027, zona_arco_augusto, foto 8, 10, 12, 14. MISURATE sulla foto 10 (posa dai pilastri, passo 4,44 m; quote riferite al soffitto del portico): altezze ± 0,1 m. Il posto lungo il muro è il mezzo delle vetrine come sono scritte oggi nella mappa: dal vero stanno fino a 0,9 m più a destra. Senza il disegno della mela e il simbolo dell'insegna verde. Manca il civico 5, che dal vero sta su un pilastrino che la mappa non ha.",
+      "edificio": "relation/2970624",
+      "da": [44.0574918, 12.5705881],
+      "a": [44.0572754, 12.5708517],
+      "insegne": [
+        {"dove": "cassonetto@3.1:3.18-4.7x3.6x0.05 dietro=5", "testo": [{"testo": "mela", "carattere": "grassetto", "colore": "#9aa62a", "alta": 0.36, "larga": 1.14, "posto": [-0.72, 0.66]}, {"testo": "boss", "carattere": "lineare", "colore": "#45464a", "alta": 0.36, "larga": 1.04, "posto": [0.4, 0.66]}, {"testo": "gli esperti della mela", "carattere": "lineare", "colore": "#8d9192", "alta": 0.075, "larga": 1.15, "posto": [-0.12, 0.45]}], "fondo": "#69a62c", "campi": [{"posto": [-0.16, 0.79], "largo": 2.5, "alto": 0.87, "colore": "#e4e6e4"}]},
+        {"dove": "dipinta@5.22:2.7-2.82x0.07 dietro=5", "testo": "7", "lettere": "#3b3632"},
+        {"dove": "cassonetto@8.3:3.25-3.85x1.9x0.05 dietro=5", "fondo": "#a01f30"},
+        {"dove": "cassonetto@11.88:3.25-3.85x3.7x0.05 dietro=5", "testo": [{"testo": "la", "carattere": "grazie corsivo", "colore": "#f2e9e2", "alta": 0.34, "larga": 0.42, "posto": [-0.93, 0.14]}, {"testo": "Feltrinelli", "carattere": "grazie", "colore": "#f2e9e2", "alta": 0.33, "larga": 1.95, "posto": [0.38, 0.14]}], "fondo": "#a01f30"},
+        {"dove": "dipinta@14.1:2.7-2.82x0.17 dietro=5", "testo": "3F", "lettere": "#3b3632"},
+        {"dove": "cassonetto@16.32:3.25-3.85x3.7x0.05 dietro=5", "testo": [{"testo": "la", "carattere": "grazie corsivo", "colore": "#f2e9e2", "alta": 0.34, "larga": 0.42, "posto": [-0.93, 0.14]}, {"testo": "Feltrinelli", "carattere": "grazie", "colore": "#f2e9e2", "alta": 0.33, "larga": 1.95, "posto": [0.38, 0.14]}], "fondo": "#a01f30"}
+      ]
+    },
+    {
+      "_nota": "Palazzo dei portici, lato su largo Giulio Cesare, parete di fondo del portico. Fonte: rimini3dproject2027, zona_arco_augusto, foto 5, 6, 7, 17. Quale nome sta in quale campata è letto sulle foto; altezze come sul corso; posto lungo il muro: le campate della mappa (± 0,5 m). Le fasce rosse senza scritta dal vero non ne hanno (quella a 12,6 m è coperta dal chiosco: si vede che c'è, non se è scritta).",
+      "edificio": "relation/2970624",
+      "da": [44.0572754, 12.5708517],
+      "a": [44.0574986, 12.5712316],
+      "insegne": [
+        {"dove": "cassonetto@7.75:3.2-4.7x4.1x0.02 dietro=5", "fondo": "#8d9193"},
+        {"dove": "cassonetto@6.75:3.45-4.6x1.6x0.02 dietro=4.97", "testo": ["Caffè", "Gelateria"], "carattere": "grazie corsivo", "lettere": "#1d1e20", "fondo": "#d5d9d9"},
+        {"dove": "cassonetto@12.57:3.25-3.85x3.9x0.05 dietro=5", "fondo": "#a01f30"},
+        {"dove": "cassonetto@17.39:3.25-3.85x4.0x0.05 dietro=5", "testo": [{"testo": "la", "carattere": "grazie corsivo", "colore": "#f2e9e2", "alta": 0.34, "larga": 0.42, "posto": [-0.93, 0.14]}, {"testo": "Feltrinelli", "carattere": "grazie", "colore": "#f2e9e2", "alta": 0.33, "larga": 1.95, "posto": [0.38, 0.14]}], "fondo": "#a01f30"},
+        {"dove": "cassonetto@22.21:3.25-3.85x4.0x0.05 dietro=5", "fondo": "#a01f30"},
+        {"dove": "cassonetto@27.03:3.25-3.85x4.0x0.05 dietro=5", "fondo": "#a01f30"},
+        {"dove": "cassonetto@31.85:3.25-3.85x4.0x0.05 dietro=5", "testo": [{"testo": "la", "carattere": "grazie corsivo", "colore": "#f2e9e2", "alta": 0.34, "larga": 0.42, "posto": [-0.93, 0.14]}, {"testo": "Feltrinelli", "carattere": "grazie", "colore": "#f2e9e2", "alta": 0.33, "larga": 1.95, "posto": [0.38, 0.14]}], "fondo": "#a01f30"}
+      ]
+    },
+    {
+      "_nota": "L'ala su largo Giulio Cesare, parete di fondo del portico. Fonte: rimini3dproject2027, zona_arco_augusto, foto 5 e 6. Nomi letti; posto e misure STIMATI dal passo dei pilastri (± 0,5 m). Senza il disegnino dell'arco e il cibo disegnato. L'insegna rossa sul fianco, col disegno di un kebab, ha una scritta che non si legge: non c'è.",
+      "edificio": "relation/2970624",
+      "da": [44.0574625, 12.5711701],
+      "a": [44.0573773, 12.5712635],
+      "insegne": [
+        {"dove": "cassonetto@2.6:3.2-3.85x3.3x0.05 dietro=5", "testo": {"testo": "Arco d’Augusto", "alta": 0.27, "larga": 2.3, "posto": [-0.3, 0.19]}, "carattere": "grazie corsivo", "lettere": "#f2e9e2", "fondo": "#5b1620"},
+        {"dove": "cassonetto@6.4:3.2-3.85x3.3x0.05 dietro=5", "testo": {"testo": "TACOS", "alta": 0.34, "larga": 1.75, "posto": [-0.45, 0.16]}, "lettere": "#f4f2ee", "fondo": "#5b1620"},
+        {"dove": "cassonetto@9.9:3.2-3.85x2.6x0.05 dietro=5", "testo": {"testo": "KEBAB", "alta": 0.36, "larga": 1.95, "posto": [-0.1, 0.15]}, "lettere": "#f4f2ee", "fondo": "#5b1620"}
+      ]
+    },
+    {
+      "_nota": "Poste, lato sul corso d'Augusto. Fonte: rimini3dproject2027, zona_arco_augusto, foto 9, 13, 15, 16. L'ingresso (prima campata chiusa dopo l'angolo) ha la fascia gialla; le tre finestre dopo hanno un adesivo giallo sul vetro in alto; la bandiera gialla è sul secondo pilastro. MISURATE in proporzione al passo dei pilastri (4,49 m) e al soffitto: ± 0,15 m. Il simbolo dell'azienda non c'è: solo il nome. Targa del corso sul pilastro d'angolo: larga quasi quanto il pilastro, letta sulla foto 16.",
+      "edificio": "way/223827931",
+      "da": [44.0571963, 12.5707287],
+      "a": [44.0574283, 12.5704738],
+      "insegne": [
+        {"dove": "cassonetto@7.1:2.45-2.95x2.15x0.04 dietro=5", "testo": [{"testo": "Poste", "carattere": "grassetto", "colore": "#1c2c50", "alta": 0.24, "larga": 0.714, "posto": [-0.493, 0.14]}, {"testo": "italiane", "carattere": "lineare", "colore": "#1c2c50", "alta": 0.24, "larga": 0.9520000000000001, "posto": [0.374, 0.14]}], "fondo": "#ece01c"},
+        {"dove": "cassonetto@11.75:3.0-3.28x1.45x0.01 dietro=5.2", "testo": [{"testo": "Poste", "carattere": "grassetto", "colore": "#1c2c50", "alta": 0.14, "larga": 0.504, "posto": [-0.348, 0.075]}, {"testo": "italiane", "carattere": "lineare", "colore": "#1c2c50", "alta": 0.14, "larga": 0.672, "posto": [0.264, 0.075]}], "fondo": "#ece01c"},
+        {"dove": "cassonetto@16.17:3.0-3.28x1.45x0.01 dietro=5.2", "testo": [{"testo": "Poste", "carattere": "grassetto", "colore": "#1c2c50", "alta": 0.14, "larga": 0.504, "posto": [-0.348, 0.075]}, {"testo": "italiane", "carattere": "lineare", "colore": "#1c2c50", "alta": 0.14, "larga": 0.672, "posto": [0.264, 0.075]}], "fondo": "#ece01c"},
+        {"dove": "cassonetto@20.59:3.0-3.28x1.45x0.01 dietro=5.2", "testo": [{"testo": "Poste", "carattere": "grassetto", "colore": "#1c2c50", "alta": 0.14, "larga": 0.504, "posto": [-0.348, 0.075]}, {"testo": "italiane", "carattere": "lineare", "colore": "#1c2c50", "alta": 0.14, "larga": 0.672, "posto": [0.264, 0.075]}], "fondo": "#ece01c"},
+        {"dove": "bandiera@4.45:3.65-4.05x0.95x0.1 fuori=-0.15 braccio=0.03", "testo": [{"testo": "Poste", "carattere": "grassetto", "colore": "#1c2c50", "alta": 0.15, "larga": 0.336, "posto": [-0.232, 0.13]}, {"testo": "italiane", "carattere": "lineare", "colore": "#1c2c50", "alta": 0.15, "larga": 0.44800000000000006, "posto": [0.176, 0.13]}], "fondo": "#ece01c"},
+        {"dove": "targa@0.37:3.05-3.45x0.6 dietro=0.15", "testo": ["CORSO", "D’AUGUSTO"]}
+      ]
+    },
+    {
+      "_nota": "La banca allo slargo di Porta Montanara, lato verso la porta. Fonte: rimini3dproject2027, foto 08 e 09, e una fotografia dell'autore. MISURATE in proporzione alla fascia chiara (3,35-4,25 m) e alle vetrate già misurate: ± 0,1 m. Il simbolo e il bollino rotondo non ci sono: solo il nome.",
+      "edificio": "way/223832878",
+      "da": [44.0573523, 12.5650682],
+      "a": [44.0574154, 12.5652082],
+      "insegne": [
+        {"dove": "cassonetto@2.2:3.3-4.35x4.4x0.12 fuori=0.05", "testo": [{"testo": "RIVIERABANCA", "carattere": "lineare", "alta": 0.4, "larga": 3.39, "posto": [0.33, 0.36]}, {"testo": "credito cooperativo", "carattere": "grassetto", "alta": 0.11, "larga": 1.28, "posto": [1.1, 0.14]}], "lettere": "#54565b", "fondo": "#eceeed", "rilievo": 0.03},
+        {"dove": "civico@2.05:2.55-2.75x0.28", "testo": "147", "lettere": "#2f3335", "fondo": "#a3a9ab"},
+        {"dove": "vetrofania@6.35:0.97-1.4x2.7", "testo": {"testo": "RIVIERABANCA", "carattere": "lineare", "alta": 0.075, "larga": 0.78, "posto": [0.72, 0.2]}, "lettere": "#f2f4f2", "fondo": "#93a19b"},
+        {"dove": "vetrofania@10.45:0.97-1.4x2.7", "testo": {"testo": "RIVIERABANCA", "carattere": "lineare", "alta": 0.075, "larga": 0.78, "posto": [0.72, 0.2]}, "lettere": "#f2f4f2", "fondo": "#93a19b"}
+      ]
+    },
+    {
+      "_nota": "La stessa insegna gira sull'altro lato, verso via Bastioni Occidentali. Fonte: rimini3dproject2027, foto 08 (di taglio). STIMATE la larghezza (3 m) e il posto: attaccata allo spigolo.",
+      "edificio": "way/223832878",
+      "da": [44.0575459, 12.5648891],
+      "a": [44.0573523, 12.5650682],
+      "insegne": [
+        {"dove": "cassonetto@24.1:3.3-4.35x3.2x0.12 fuori=0.05", "testo": [{"testo": "RIVIERABANCA", "carattere": "lineare", "alta": 0.4, "larga": 2.46, "posto": [0.24, 0.36]}, {"testo": "credito cooperativo", "carattere": "grassetto", "alta": 0.11, "larga": 0.93, "posto": [0.8, 0.14]}], "lettere": "#54565b", "fondo": "#eceeed", "rilievo": 0.03}
+      ]
+    },
+    {
+      "_nota": "Piazza Tre Martiri, casa gialla d'angolo con via IV Novembre: il negozio sotto il portico (parete di fondo, a 4,2 m dal filo). Fonte: galleria del 30/12/2026, foto 13; nome letto su quella verso via IV Novembre (foto 16 della terza serie). I pannelli scuri stanno in cima alle vetrine. MISURATE in proporzione alle finestre di sopra: ± 0,2 m.",
+      "edificio": "relation/2970652",
+      "da": [44.0592793, 12.5688072],
+      "a": [44.059154, 12.5689409],
+      "insegne": [
+        {"dove": "cassonetto@2.6:2.95-3.85x2.75x0.04 dietro=4.2", "testo": {"testo": "MaxMara", "alta": 0.3, "larga": 1.45, "posto": [0, 0.3]}, "carattere": "grazie", "lettere": "#efece4", "fondo": "#23241f"},
+        {"dove": "cassonetto@6.2:2.95-3.85x2.75x0.04 dietro=4.2", "testo": {"testo": "MaxMara", "alta": 0.3, "larga": 1.45, "posto": [0, 0.3]}, "carattere": "grazie", "lettere": "#efece4", "fondo": "#23241f"}
+      ]
+    },
+    {
+      "_nota": "La stessa casa su via IV Novembre: due vetrine. Fonte: come sopra, foto 16 della terza serie (di scorcio). MISURATE in proporzione alla vetrina già misurata: ± 0,2 m.",
+      "edificio": "relation/2970652",
+      "da": [44.0594184, 12.5690577],
+      "a": [44.0592793, 12.5688072],
+      "insegne": [
+        {"dove": "cassonetto@16.7:2.95-4.18x4.15x0.04", "testo": {"testo": "MaxMara", "alta": 0.32, "larga": 1.6, "posto": [0, 0.34]}, "carattere": "grazie", "lettere": "#efece4", "fondo": "#23241f"},
+        {"dove": "cassonetto@13.0:2.95-4.18x1.65x0.04", "testo": {"testo": "MaxMara", "alta": 0.26, "larga": 1.05, "posto": [0, 0.32]}, "carattere": "grazie", "lettere": "#efece4", "fondo": "#23241f"}
+      ]
+    },
+    {
+      "_nota": "Piazza Tre Martiri, casa rosata a destra della torre: la targa della piazza vicino allo spigolo con via IV Novembre, fra la fascia rossa e il davanzale. Fonte: foto 16 della terza serie e 19 della seconda. MISURATA in proporzione alla finestra accanto: ± 0,1 m. Una terza riga piccola non si legge.",
+      "edificio": "nuovo/tre-martiri-casa-a-destra-della-torre",
+      "da": [44.0594935, 12.5685697],
+      "a": [44.0594021, 12.5686578],
+      "insegne": [
+        {"dove": "targa@11.2:3.58-3.96x0.62", "testo": ["PIAZZA", "TRE MARTIRI"]}
+      ]
+    },
+    {
+      "_nota": "Piazza Cavour, casa crema d'angolo accanto alla Vecchia Pescheria, lato sulla piazza: la gelateria al civico 11. Fonte: galleria del 30/12/2026, terza serie foto 08, seconda serie foto 07. MISURATE sulla foto 08 in proporzione al rivestimento di pietra (3,92 m) e alla vetrina (3,2 m): ± 0,1 m. Una fotografia più vecchia (terza serie, 13) mostra al suo posto un'altra gelateria: vale la più recente. Senza il disegno del cono; la scritta sul volant aspetta la tenda.",
+      "edificio": "relation/2970653",
+      "da": [44.0605853, 12.566097],
+      "a": [44.0605333, 12.5660037],
+      "insegne": [
+        {"dove": "lettere@6.6:3.44-3.62x1.1", "testo": "Mastro Cono", "carattere": "grazie corsivo", "lettere": "#8fd0b8"},
+        {"dove": "dipinta@3.35:2.75-2.89x0.17", "testo": "10", "lettere": "#5b5a56"},
+        {"dove": "dipinta@8.35:2.8-2.93x0.13", "testo": "11", "lettere": "#5b5a56"}
+      ]
+    }
+  ]
+}

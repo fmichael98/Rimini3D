@@ -34,7 +34,9 @@ fonte libera.
 - **Google Maps e Street View**: si possono guardare come chiunque guarda
   una mappa prima di un viaggio. Non entrano nella repo, né come immagini né
   come misure ricalcate.
-- Niente marchi, insegne o persone veri nel gioco.
+- Niente marchi disegnati, persone vere o targhe d'auto nel gioco. **Dal 31
+  dicembre 2026 i nomi dei negozi e le insegne ci sono**, per scelta dell'autore:
+  solo il nome, scritto coi nostri caratteri liberi (ADR 0031).
 
 ## Conseguenze
 

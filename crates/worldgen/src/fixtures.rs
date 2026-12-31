@@ -104,7 +104,7 @@ pub(crate) fn hang(city: &City, world: &mut World) {
         match light.kind() {
             // A post is a prop; a lantern whose arm somebody saw by day is
             // hung by `street_things`.
-            LightKind::Post | LightKind::Wall { arm: Some(_), .. } => {}
+            LightKind::Post | LightKind::Sign { .. } | LightKind::Wall { arm: Some(_), .. } => {}
             LightKind::Wall { out, arm: None } => {
                 lantern(light, out, wall_behind(city, light.at(), -out), chunk);
             }

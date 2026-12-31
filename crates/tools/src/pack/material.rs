@@ -99,13 +99,20 @@ impl Builder {
     /// Writes the material of a surface. Returns its number.
     fn material(&mut self, surface: Surface, texture: &Texture) -> Result<usize, String> {
         let slug = surface.slug();
-        let colours = if surface.cut_out() || surface.is_film() {
+        // What is lit shows the picture of the same thing unlit: it travels once.
+        let name = format!("{}_colore", surface.pictured_as().slug());
+        let there = (self.textures.iter()).position(|texture| texture["name"] == name);
+        let colour = match there {
+            Some(there) => there,
             // Holes and films are opacity, and a JPEG has none.
-            png(texture.size, &texture.albedo)?
-        } else {
-            jpeg(texture.size, &texture.albedo, Picture::Colours)?
+            None if surface.cut_out() || surface.is_film() => {
+                self.picture(&name, png(texture.size, &texture.albedo)?)
+            }
+            None => {
+                let colours = jpeg(texture.size, &texture.albedo, Picture::Colours)?;
+                self.picture(&name, colours)
+            }
         };
-        let colour = self.picture(&format!("{slug}_colore"), colours);
         let mut pbr = Map::new();
         pbr.insert("baseColorTexture".to_owned(), json!({ "index": colour }));
         // As in the game: no surface is a metal, whatever its picture says.
@@ -139,6 +146,7 @@ impl Builder {
                 "superficie": slug,
                 "lato_metri": texture.tile_metres,
                 "tinta_dai_vertici": surface.coloured_by_geometry(),
+                "luminosa": surface.is_lit(),
             }),
         );
         self.materials.push(Value::Object(material));
@@ -239,6 +247,24 @@ mod tests {
         // It has no relief, and one roughness.
         assert!(material.get("normalTexture").is_none());
         assert!(builder.files[0].0.ends_with("stains_colore.png"));
+    }
+
+    #[test]
+    fn signs_lit_and_unlit_share_their_picture_and_say_which_they_are() {
+        let small = |surface: Surface, _: u32| rimini_materials::paint(surface, 64);
+        let mut builder = Builder::new(Layout::Separate);
+        for surface in [
+            Surface::LitLettering,
+            Surface::Lettering,
+            Surface::Board,
+            Surface::LitBoard,
+        ] {
+            let skin = builder.skin(surface, &small, Shape::default());
+            let material = &builder.materials[skin.expect("a material").material];
+            assert_eq!(material["extras"]["luminosa"], surface.is_lit());
+            assert_eq!(material["alphaMode"] == "BLEND", surface.is_film());
+        }
+        assert_eq!((builder.materials.len(), builder.images.len()), (4, 2));
     }
 
     #[test]

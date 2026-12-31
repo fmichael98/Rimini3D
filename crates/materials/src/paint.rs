@@ -67,8 +67,20 @@ pub(crate) fn recipe(surface: Surface) -> Option<(Painter, f32)> {
         Surface::Concrete => (paving::concrete, 1.0),
         Surface::Grating => (paving::grating, 5.0),
         Surface::Corten => (paving::corten, 1.0),
-        Surface::Fronds | Surface::Stains => return None,
+        Surface::Board | Surface::LitBoard => (board, 0.0),
+        Surface::Fronds | Surface::Stains | Surface::Lettering | Surface::LitLettering => {
+            return None;
+        }
     })
+}
+
+/// The face of a sign: one colour, smooth, a little shiny.
+fn board(_: f32, _: f32) -> Texel {
+    Texel {
+        height: 0.5,
+        colour: [crate::PALE; 3],
+        roughness: 0.4,
+    }
 }
 
 /// A colour picked on screen (sRGB bytes) as linear light.

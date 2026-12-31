@@ -127,6 +127,8 @@ pub(crate) struct Written<'a> {
     pub(crate) roofs: &'a SeenRoofs,
     /// What somebody saw standing on the roofs.
     pub(crate) on_roofs: &'a OnRoofs,
+    /// The signs of the shops and the plates of the streets.
+    pub(crate) signs: &'a crate::signs::Signs,
     /// The shores that are no walls.
     pub(crate) shores: &'a crate::shores::Shores,
 }
@@ -257,7 +259,9 @@ pub(crate) fn convert(
     let (inlays, beds) = written.pavings.laid(&projection, window, &mut report);
     let standing = patina::standing(&buildings, &barriers, &found.monuments);
     let patinas = patinas((&outlines, &lines), written.houses, &standing, &mut report);
+    let signs = written.signs.hang(&buildings, &projection, &mut report);
     let parts = CityParts {
+        signs,
         walkways: walkways((&lines, &streets), &survey, written, &terrain, &mut report),
         inlays: [inlays, grates(&lines, &streets, &terrain)].concat(),
         name: town_name(&nodes),

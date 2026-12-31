@@ -315,8 +315,10 @@ una pull request piccola; quando è unito lo si spunta qui.
 10. [ ] **Intonaci vissuti**: macchie di umido in basso, colature sotto i
         davanzali, zoccolature scrostate (oggi il colore è uniforme).
 11. [ ] **Dettagli di strada**: grondaie e pluviali fra una casa e l'altra,
-        insegne (inventate), tende, lampioni a braccio sui muri, dehors,
-        biciclette, cassonetti.
+        tende, lampioni a braccio sui muri, dehors, biciclette, cassonetti.
+        Le **insegne** sì (ADR 0031): si scrivono in `data/osm/insegne.json`,
+        coi nomi letti sulle fotografie; restano le vie che nessuno ha
+        fotografato, un corsivo da insegna e un carattere stretto.
 11a. [ ] **La città per centri** (richiesta dell'autore, dicembre 2026): si lavora
        da quattro centri (piazza Cavour, Arco d'Augusto, Ponte di Tiberio,
        Stazione) e ci si allarga solo dopo aver chiuso lì palazzi e strade.

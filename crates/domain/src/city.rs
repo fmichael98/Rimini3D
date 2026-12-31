@@ -49,6 +49,7 @@ use crate::shape::{
     Aabb, Polygon, Polyline, ShapeError, closest_on_segment, distance_to_segment, ray_to_segment,
 };
 use crate::shrubs::Shrubs;
+use crate::sign::Sign;
 use crate::statue::Statue;
 use crate::stops::{self, Stops};
 use crate::strip::Beside;
@@ -2385,6 +2386,8 @@ pub struct CityParts {
     pub lights: Vec<Light>,
     /// The cables that hang across the streets.
     pub cables: Vec<Cable>,
+    /// The signs of the shops and the plates of the streets.
+    pub signs: Vec<Sign>,
     /// Steps and platforms that stand on their own.
     pub walkways: Vec<Walkway>,
     /// Railway tracks.
@@ -2643,6 +2646,11 @@ impl City {
     /// The cables that hang across the streets.
     pub fn cables(&self) -> &[Cable] {
         &self.parts.cables
+    }
+
+    /// The signs of the shops and the plates of the streets.
+    pub fn signs(&self) -> &[Sign] {
+        &self.parts.signs
     }
 
     /// The lights somebody wrote down. Every light of the town, with the
@@ -3575,6 +3583,7 @@ mod tests {
             covers: Vec::new(),
             lights: Vec::new(),
             cables: Vec::new(),
+            signs: Vec::new(),
             walkways: Vec::new(),
             tracks: Vec::new(),
             platforms: Vec::new(),
@@ -3783,6 +3792,7 @@ mod tests {
             covers: Vec::new(),
             lights: Vec::new(),
             cables: Vec::new(),
+            signs: Vec::new(),
             walkways: Vec::new(),
             tracks: Vec::new(),
             platforms: Vec::new(),

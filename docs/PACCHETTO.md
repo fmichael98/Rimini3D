@@ -196,6 +196,16 @@ ombra; chi non vuole trasparenze può non caricarla (le mesh si chiamano
 `…_stains_…`) e la città resta intera, solo più pulita. Un motore con una
 profondità poco precisa le dia un piccolo spostamento verso chi guarda.
 
+**`lettering`** e **`lit_lettering`** sono le scritte delle insegne, delle targhe e
+dei civici: `alphaMode: BLEND`, un'immagine sola per tutte e due (un foglio di
+lettere, bianco, PNG con l'opacità), il colore in `COLOR_0`. Ogni lettera è un
+quadretto pochi millimetri davanti alla faccia dell'insegna (`board`, `lit_board`) o
+al muro. Niente ombra. Chi non le carica ha la città senza scritte.
+
+**`lit_…`** (`extras.luminosa: true`) è acceso di notte: il motore gli dia come luce
+propria il colore che ha di giorno (`COLOR_0` × colore di base). La stessa insegna è
+anche una riga di `luci.json`.
+
 Nessun'altra trasparenza: vetri e acqua sono opachi. Riflessi di vetri e
 acqua, sole, cielo e nebbia sono affare del motore.
 
@@ -223,7 +233,7 @@ più. L'anteprima web lo fa così (ADR 0023), sulle UV già scritte nel file:
    dell'immagine; ogni tegola del tetto ne prende una intera;
 5. **niente spostamenti** per `porphyry`, `porphyry_pointed`, `flagstone`, `chevron`,
    `split_slabs`, `grating`, `track`, né per ciò che è un pezzo solo (`window`,
-   `door`, `shutter`, `fronds`, `stains`);
+   `door`, `shutter`, `fronds`, `stains`, `lettering`, `board` e i loro `lit_`);
 6. su tutto una variazione lenta di tono, su 3-10 metri, dal 5 al 10%.
 
 Dove il posto salta fra un pixel e il vicino servono i gradienti delle UV di prima
@@ -309,7 +319,7 @@ Chi ha un motore le accende come sa.
 | `formato` | la versione |
 | `dalla_mappa`, `viste`, `stimate` | quante di ciascun tipo |
 | `campi` | i nomi dei valori di ogni riga, nell'ordine: `tipo, x, y, alto, quota, bussola, alzo, apertura, colore, portata, da` |
-| `valori` | una riga per luce. `tipo`: `lampione` (su palo), `lanterna` (sul muro di una casa, o appesa sotto un portico), `faro` (illumina un monumento, o una piazza dall'alto); `x`, `y`: in pianta; `alto`: metri dal suolo; `quota`: metri sul mare; `bussola`: da che parte guarda, in gradi (una lanterna: da che parte guarda il suo muro; `null` per un lampione); `alzo`: di un faro, gradi sopra l'orizzonte (negativi: guarda in giù); `apertura`: di un faro, l'angolo del cono da un lato all'altro; `colore`: `#rrggbb`, sRGB; `portata`: metri oltre i quali non si vede più: dice anche quanto è forte (va col quadrato: due lampade sullo stesso palo arrivano a 14,1 m invece di 20, insieme fanno la luce di una); `da`: `mappa`, `visto` o `stimato` |
+| `valori` | una riga per luce. `tipo`: `lampione` (su palo), `lanterna` (sul muro di una casa, o appesa sotto un portico), `faro` (illumina un monumento, o una piazza dall'alto), `insegna` (un'insegna luminosa: la sua luce sul marciapiede; di suo è la mesh `lit_…`); `x`, `y`: in pianta; `alto`: metri dal suolo; `quota`: metri sul mare; `bussola`: da che parte guarda, in gradi (una lanterna: da che parte guarda il suo muro; `null` per un lampione); `alzo`: di un faro, gradi sopra l'orizzonte (negativi: guarda in giù); `apertura`: di un faro, l'angolo del cono da un lato all'altro; `colore`: `#rrggbb`, sRGB; `portata`: metri oltre i quali non si vede più: dice anche quanto è forte (va col quadrato: due lampade sullo stesso palo arrivano a 14,1 m invece di 20, insieme fanno la luce di una); `da`: `mappa`, `visto` o `stimato` |
 
 ## `luoghi.json`
 
@@ -409,4 +419,6 @@ scriviamo. Chi ha scelto il motore può farsele dal `.glb` (per esempio con
 ## Storia delle versioni
 
 - **1** (30/12/2026): la prima consegnata.
-  Senza cambio di versione: `sui_tetti.json`, `luci.json` (30/12/2026).
+  Senza cambio di versione: `sui_tetti.json`, `luci.json` (30/12/2026); superfici
+  `lettering`, `lit_lettering`, `board`, `lit_board`, `extras.luminosa` nei materiali e
+  tipo `insegna` in `luci.json` (31/12/2026).

@@ -46,6 +46,7 @@ mod relief;
 mod roof;
 mod rough;
 mod shrubs;
+mod signs;
 pub mod skylight;
 mod statue;
 mod stone_bridge;
@@ -511,6 +512,7 @@ fn raised<'a>(city: &'a City, detail: Detail, mut loose: Option<&mut Vec<Loose<'
     railway::railway(city, &mut world);
     furniture(city, detail, &mut world, loose.as_deref_mut());
     fixtures::hang(city, &mut world);
+    signs::hang(city, &mut world);
     algae(city, &waters, &mut world);
     street_things::overhead(city, &mut world);
     // Walls, fences and hedges follow the ground, and so do bridges: every

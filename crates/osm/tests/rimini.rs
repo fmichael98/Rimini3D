@@ -4700,6 +4700,47 @@ fn the_roman_street_under_porta_montanara_is_nine_stones_one_walks_on() {
 }
 
 #[test]
+fn every_sign_of_rimini_hangs_on_its_wall_and_none_says_what_stays_out() {
+    use rimini_domain::sign::{OVER_THE_HEADS, SignKind};
+
+    let import = rimini();
+    let (city, report) = (&import.city, &import.report);
+    let reasons: Vec<_> = (report.left_out.iter())
+        .filter(|(reason, _)| reason.starts_with("insegna"))
+        .collect();
+    assert_eq!(reasons, [], "every sign somebody read is there");
+    let signs = city.signs();
+    assert_eq!(signs.len(), report.signs.hung);
+    assert!(signs.len() >= 30, "{}", signs.len());
+    let says = |sign: &rimini_domain::sign::Sign| -> String {
+        let lines = sign.lines().iter().map(rimini_domain::sign::Line::text);
+        lines.collect::<Vec<_>>().join(" ")
+    };
+    // The post office on the Corso, by its name on the door, on the glass and
+    // on its flag; the plate of the street at its corner.
+    let post_office = signs.iter().filter(|sign| says(sign) == "Poste italiane");
+    assert_eq!(post_office.count(), 5);
+    let plate = signs.iter().find(|sign| says(sign) == "CORSO D’AUGUSTO");
+    let plate = plate.expect("the plate of the Corso");
+    assert_eq!(plate.kind(), SignKind::Plate { stone: true });
+    for sign in signs {
+        // Each is on a wall of a building, or behind it in a portico, and
+        // looks out into the open.
+        let near = sign.at() - sign.out() * 0.3;
+        assert!(
+            city.building_at(near).is_some(),
+            "{} is on nothing",
+            says(sign)
+        );
+        assert!(
+            sign.heights().0 >= OVER_THE_HEADS || sign.off() <= 0.2,
+            "{} is in the way",
+            says(sign)
+        );
+    }
+}
+
+#[test]
 fn the_temple_stands_unfinished_behind_its_sunken_court() {
     use rimini_domain::basilica::{SIDE_DOOR, SIDE_STEPS, STEPS};
     let import = rimini();

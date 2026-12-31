@@ -57,6 +57,13 @@ fn image_of(pixels: &[u8], size: u32, channel: Channel) -> Image {
         Channel::Colour | Channel::CutOut => TextureFormat::Rgba8UnormSrgb,
         Channel::Normal | Channel::Data => TextureFormat::Rgba8Unorm,
     };
+    // A picture all of one colour is as good a point wide.
+    let points = pixels.as_chunks::<4>().0;
+    let even = points.windows(2).all(|pair| pair[0] == pair[1]);
+    let (pixels, size) = match points.first() {
+        Some(point) if even => (point.as_slice(), 1),
+        _ => (pixels, size),
+    };
     let extent = Extent3d {
         width: size,
         height: size,
@@ -165,6 +172,12 @@ pub fn material_of(
             reflectance: 0.2,
             ..base
         },
+        // Letters of our fonts over a board or a wall.
+        Surface::Lettering | Surface::LitLettering => StandardMaterial {
+            alpha_mode: AlphaMode::Blend,
+            reflectance: 0.3,
+            ..base
+        },
         _ => base,
     }
 }
@@ -190,6 +203,18 @@ mod tests {
                 .map(|level| (64_usize >> level) * (64 >> level))
                 .sum();
             assert_eq!(image.data.as_ref().map(Vec::len), Some(pixels * 4));
+        }
+    }
+
+    #[test]
+    fn a_picture_all_of_one_colour_takes_no_room() {
+        let sheet = rimini_materials::paint(Surface::Lettering, 256);
+        let [letters, relief, numbers] = images_of(Surface::Lettering, &sheet);
+        assert_eq!(letters.texture_descriptor.size.width, 256);
+        for even in [&relief, &numbers] {
+            assert_eq!(even.texture_descriptor.size.width, 1);
+            assert_eq!(even.texture_descriptor.mip_level_count, 1);
+            assert_eq!(even.data.as_ref().map(Vec::len), Some(4));
         }
     }
 

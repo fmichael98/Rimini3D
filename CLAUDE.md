@@ -55,8 +55,11 @@ toccato `crates/client` o `src/`, anche `cargo xtask check`.
    anelli, soli) in `data/osm/pavimentazioni.json`.
 9. **Solo dati e materiali liberi, con la fonte scritta.** Mappa da
    OpenStreetMap (ODbL), texture CC0 o fatte da noi. Niente di Google Maps o
-   Street View, niente foto prese in giro senza licenza chiara, niente marchi
-   o insegne veri (vedi `docs/adr/0002-dati-aperti.md` e `docs/CREDITI.md`).
+   Street View, niente foto prese in giro senza licenza chiara. I **nomi dei
+   negozi e le insegne** sì, scritti coi nostri caratteri (`data/osm/insegne.json`,
+   ADR 0031); mai marchi disegnati, caratteri di un'azienda, nomi di persone,
+   telefoni, indirizzi web, targhe d'auto (vedi `docs/adr/0002-dati-aperti.md` e
+   `docs/CREDITI.md`).
 10. **Non spegnere i controlli.** Niente `#[allow]`; `#[expect(…, reason =
     "…")]` solo con un motivo vero. Niente test cancellati o indeboliti.
 

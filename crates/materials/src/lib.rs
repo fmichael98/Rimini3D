@@ -11,6 +11,7 @@ mod carving;
 pub mod chevron;
 mod cubes;
 mod facings;
+pub mod letters;
 pub mod limestone;
 pub mod noise;
 mod paint;
@@ -167,11 +168,22 @@ pub enum Surface {
     /// A few centimetres of still water over a paving: one sees the stones
     /// through it, and the sky on it ([`Self::is_film`]).
     Shallows,
+    /// The letters of the signs, each to be cut out of one sheet
+    /// ([`letters`]) and laid as a film on whatever carries it, in the
+    /// colour the geometry gives it.
+    Lettering,
+    /// The same letters where they shine by night.
+    LitLettering,
+    /// The smooth face of a sign: enamelled sheet, plastic, lacquer (tinted
+    /// per sign). One piece, without grain or joints.
+    Board,
+    /// The same with a lamp behind it: it shines by night.
+    LitBoard,
 }
 
 impl Surface {
     /// Every surface, in a fixed order.
-    pub const ALL: [Self; 49] = [
+    pub const ALL: [Self; 53] = [
         Self::Plaster,
         Self::Brick,
         Self::PaleBrick,
@@ -221,6 +233,10 @@ impl Surface {
         Self::Stains,
         Self::Carving,
         Self::Shallows,
+        Self::Lettering,
+        Self::LitLettering,
+        Self::Board,
+        Self::LitBoard,
     ];
 
     /// Whether the colour comes with each wall, roof, door or post: the
@@ -246,6 +262,10 @@ impl Surface {
                 | Self::Kerb
                 | Self::Paint
                 | Self::Concrete
+                | Self::Lettering
+                | Self::LitLettering
+                | Self::Board
+                | Self::LitBoard
         )
     }
 
@@ -259,7 +279,37 @@ impl Surface {
     /// what is behind by its opacity (that of the picture times that of the
     /// geometry), after everything solid, and it casts no shadow.
     pub fn is_film(self) -> bool {
-        matches!(self, Self::Stains | Self::Shallows)
+        matches!(
+            self,
+            Self::Stains | Self::Shallows | Self::Lettering | Self::LitLettering
+        )
+    }
+
+    /// Whether it is one piece and nothing of it comes twice: a letter, the
+    /// face of a sign. A renderer that shifts pictures about, so that a wall
+    /// does not repeat itself, leaves these alone.
+    pub fn is_a_sign(self) -> bool {
+        matches!(
+            self,
+            Self::Lettering | Self::LitLettering | Self::Board | Self::LitBoard
+        )
+    }
+
+    /// Whether it shines by night with the colour it has by day.
+    pub fn is_lit(self) -> bool {
+        matches!(self, Self::LitLettering | Self::LitBoard)
+    }
+
+    /// The surface whose pictures it is drawn with: its own, but for what is
+    /// lit, which looks by day like the same thing without a lamp. Nobody
+    /// needs to carry the same pictures twice.
+    #[must_use]
+    pub fn pictured_as(self) -> Self {
+        match self {
+            Self::LitLettering => Self::Lettering,
+            Self::LitBoard => Self::Board,
+            _ => self,
+        }
     }
 
     /// The lightest colour the geometry may give it. White is 1, but a picture
@@ -310,8 +360,15 @@ impl Surface {
             | Self::Metal
             | Self::Glass
             | Self::Grating => 1.2,
-            // One leaf (or one whole window, or the sheet of sprays), corner to corner.
-            Self::Window | Self::Shutter | Self::Door | Self::Fronds => 1.0,
+            // One leaf (or one whole window, or a whole sheet), corner to corner.
+            Self::Window
+            | Self::Shutter
+            | Self::Door
+            | Self::Fronds
+            | Self::Lettering
+            | Self::LitLettering
+            | Self::Board
+            | Self::LitBoard => 1.0,
         }
     }
 
@@ -367,6 +424,10 @@ impl Surface {
             Self::Stains => "stains",
             Self::Carving => "carving",
             Self::Shallows => "shallows",
+            Self::Lettering => "lettering",
+            Self::LitLettering => "lit_lettering",
+            Self::Board => "board",
+            Self::LitBoard => "lit_board",
         }
     }
 }
@@ -504,10 +565,10 @@ pub fn paint(surface: Surface, size: u32) -> Texture {
     let size = size.clamp(16, 4096).next_power_of_two();
     let side = size as usize;
     let Some((painter, relief_mm)) = paint::recipe(surface) else {
-        return if surface.is_film() {
-            stains::paint(size)
-        } else {
-            sprays::paint(size)
+        return match surface {
+            Surface::Stains => stains::paint(size),
+            Surface::Lettering | Surface::LitLettering => letters::paint(size),
+            _ => sprays::paint(size),
         };
     };
 
@@ -717,6 +778,10 @@ mod tests {
         let mut seen: Vec<Vec<u8>> = Vec::new();
         for surface in Surface::ALL {
             let texture = paint(surface, 64);
+            if surface.is_lit() {
+                assert_eq!(texture, paint(surface.pictured_as(), 64), "{surface:?}");
+                continue;
+            }
             assert_eq!(texture.size, 64);
             for image in [&texture.albedo, &texture.normal, &texture.orm] {
                 assert_eq!(image.len(), 64 * 64 * 4, "{surface:?}");
@@ -741,6 +806,7 @@ mod tests {
                 !seen.contains(&texture.albedo),
                 "{surface:?} looks like another material"
             );
+            assert_eq!(surface.pictured_as(), surface);
             seen.push(texture.albedo);
         }
     }

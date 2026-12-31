@@ -1,7 +1,11 @@
 //! At which height a building stands: one level for the whole of it, while
 //! the ground under its walls goes up and down.
 
-use crate::city::Building;
+use glam::Vec2;
+
+use crate::city::{Building, City};
+use crate::shape::Aabb;
+use crate::sign::{Sign, SignKind};
 use crate::terrain::Terrain;
 
 /// The level a building stands at, in metres above the sea.
@@ -56,10 +60,33 @@ pub fn level(terrain: &Terrain, building: &Building) -> f32 {
     heights.get(heights.len() / 2).copied().unwrap_or(0.0)
 }
 
+/// How far behind its wall the building of a sign is looked for, in metres.
+const BEHIND: f32 = 0.3;
+
+/// The level the heights of a sign are measured from, in metres above the
+/// sea: that of the building it is on, so that it stays over its shop window
+/// whatever the ground before it does; that of the ground, for a post that
+/// stands on it.
+pub fn of_a_sign(city: &City, sign: &Sign) -> f32 {
+    if matches!(sign.kind(), SignKind::Totem { .. }) {
+        return city.ground(sign.at() + sign.out() * sign.off());
+    }
+    let behind = sign.at() - sign.out() * BEHIND;
+    let around = Aabb::around([behind - Vec2::splat(0.1), behind + Vec2::splat(0.1)]);
+    around
+        .map(|around| city.buildings_in(around))
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|building| building.base() <= sign.heights().1 && building.covers(behind))
+        .max_by(|one, other| one.eaves().total_cmp(&other.eaves()))
+        .map_or_else(
+            || city.ground(sign.at() + sign.out() * BEHIND),
+            |building| level(city.terrain(), building),
+        )
+}
+
 #[cfg(test)]
 mod tests {
-    use glam::Vec2;
-
     use super::*;
     use crate::city::{BuildingKind, BuildingSpec, Colour, ElementId};
     use crate::front::{ArcadeFrontSpec, ArchShape, Order, Relief, Stair};
@@ -152,5 +179,47 @@ mod tests {
         // On a map with no survey of the ground there is no sea to count from.
         let flat = Terrain::default();
         assert!(level(&flat, &house(Some(4.2))).abs() < 1e-6);
+    }
+
+    #[test]
+    fn a_sign_is_as_high_as_its_house_and_a_post_as_the_ground_under_it() {
+        use crate::fixtures;
+        use crate::sign::SignSpec;
+        use crate::sign::fixtures::over_a_door;
+
+        let mut parts = fixtures::hilly_district_parts();
+        // A house on a slope: the ground before its wall is not its level.
+        let on_a_slope = parts.buildings.iter().find_map(|building| {
+            let (a, b) = building.outline().edges().next()?;
+            let own = level(&parts.terrain, building);
+            let ground = parts.terrain.height_at(a.midpoint(b));
+            ((ground - own).abs() > 0.2 && building.base() == 0.0).then_some((a, b, own))
+        });
+        let (a, b, own) = on_a_slope.expect("a house on a slope");
+        let along = (b - a).normalize();
+        let out = Vec2::new(along.y, -along.x);
+        let sign = |kind: SignKind, off: f32| {
+            let spec = SignSpec {
+                kind,
+                at: a.midpoint(b),
+                out,
+                off,
+                heights: (3.0, 3.5),
+                width: 0.5,
+                ..over_a_door("BAR")
+            };
+            Sign::new(spec).expect("a sign")
+        };
+        let post = sign(SignKind::Totem { deep: 0.2 }, 1.5);
+        let ground = parts.terrain.height_at(a.midpoint(b) + out * 1.5);
+        parts.signs = vec![post.clone()];
+        let city = City::new(parts).expect("a city");
+        let over_the_door = sign(SignKind::Box { deep: 0.15 }, 0.0);
+        assert!((of_a_sign(&city, &over_the_door) - own).abs() < 1e-4);
+        assert!((of_a_sign(&city, &post) - ground).abs() < 1e-4);
+        // The post is in the way, the box is not.
+        let foot = a.midpoint(b) + out * 1.5;
+        let stopped = city.push_out(foot + out * 0.2, 0.25, 0.0);
+        assert!(stopped.distance(foot) > 0.3, "{stopped}");
     }
 }

@@ -54,7 +54,12 @@ impl Tops {
                 if matches!(matter, Matter::Foliage | Matter::Water)
                     || matches!(
                         surface,
-                        Surface::Bark | Surface::PaleBark | Surface::Stains | Surface::Shallows
+                        Surface::Bark
+                            | Surface::PaleBark
+                            | Surface::Stains
+                            | Surface::Shallows
+                            | Surface::Lettering
+                            | Surface::LitLettering
                     )
                 {
                     continue;
