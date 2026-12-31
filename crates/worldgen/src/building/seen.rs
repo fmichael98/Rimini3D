@@ -9,14 +9,18 @@
 use glam::{Vec2, Vec3};
 use rimini_domain::city::{Building, Colour};
 use rimini_domain::colonnade::Colonnade;
-use rimini_domain::lot::Lot;
+use rimini_domain::hung::{BlindArch, Hung};
+use rimini_domain::lot::{Feature, Lot};
 use rimini_domain::seen::{
     Frame, Grate, Head, Leaves, OpeningKind, OpeningSpec, Quoins, SeenWalls, Side,
 };
 
 use super::balcony::balcony;
-use super::dressing;
+use super::blind_arch::{deep_arch, hollow};
+use super::great_cornice::{cross, great_cornice};
+use super::relief::relief;
 use super::{DOOR_DEPTH, Painter, Run, Style, WINDOW_DEPTH, WallPlane, hung};
+use super::{closed, dressing};
 use crate::mesh::{Surface, Tint, shade, tint};
 
 /// How far a flat frame and a band stand out of the wall.
@@ -25,16 +29,33 @@ const FLAT: f32 = 0.018;
 const CORNICE: f32 = 0.1;
 /// How wide a flat frame around an opening is, in metres.
 const FRAME: f32 = 0.13;
+/// How far out of the wall a frame that somebody measured stands: it is of
+/// blocks, not of paint.
+const BLOCKS: f32 = 0.05;
 /// The band over a window: how far from its head it starts and ends, and
 /// how far past its sides it goes, in metres.
 const BAND: (f32, f32, f32) = (0.02, 0.47, 0.04);
 /// The hood over a window: how high it is, how far past the sides of the
 /// window and out of the wall it goes, in metres.
 const HOOD: (f32, f32, f32) = (0.17, 0.32, 0.22);
+/// The same of painted plaster, over a frame somebody measured: how high, how
+/// far past the frame, how far out; and the plain wall between the two.
+const PAINTED_HOOD: (f32, f32, f32) = (0.16, 0.12, 0.2);
+/// See [`PAINTED_HOOD`].
+const FRIEZE: f32 = 0.12;
 /// The bars of a grate: how thick, how far apart, how far out of the wall.
 const BARS: (f32, f32, f32) = (0.016, 0.12, 0.05);
 /// How far apart the flat bars that hold a grate together are.
 const TIES: f32 = 0.55;
+/// How deep a recess with nothing in it is, one with a relief at its back,
+/// and a roller shutter of metal in its opening, in metres.
+const NICHE: f32 = 0.2;
+/// See [`NICHE`].
+const RELIEF: f32 = 0.24;
+/// See [`NICHE`].
+const ROLLER: f32 = 0.16;
+/// A pane with nothing lit behind it.
+const DARK_GLASS: Tint = [0.05, 0.055, 0.06, 1.0];
 /// How deep the little door of a meter sits in the wall, in metres.
 const FLUSH: f32 = 0.035;
 /// A ring of bricks over a door: how wide, how far out of the wall.
@@ -97,6 +118,10 @@ impl Stretch {
             Vec2::new(point.x, -point.z)
         };
         let (from, to) = (point(run.from), point(run.to));
+        // A front that goes round is built whole, in its place.
+        if side == Side::Front && lot.look().curved {
+            return None;
+        }
         let corners = building.outline().points();
         lot.is_on(side, from.midpoint(to), corners).then(|| Self {
             side,
@@ -205,6 +230,29 @@ pub(super) fn wall(
     seen: &SeenWalls,
 ) {
     let stretch = Stretch::of(run, building, lot);
+    wall_of(painter, run, above, building, seen, stretch);
+}
+
+/// The whole of a front that goes round, laid out flat: `run` is as long as
+/// the front, from its left end.
+pub(super) fn flat_front(painter: &mut Painter, run: &Run, building: &Building, seen: &SeenWalls) {
+    let stretch = Stretch {
+        side: Side::Front,
+        start: run.from,
+        end: run.to,
+    };
+    wall_of(painter, run, None, building, seen, Some(stretch));
+}
+
+/// See [`wall`]: `stretch` is the part of a side of the house the run is.
+fn wall_of(
+    painter: &mut Painter,
+    run: &Run,
+    above: Option<f32>,
+    building: &Building,
+    seen: &SeenWalls,
+    stretch: Option<Stretch>,
+) {
     let side = stretch.as_ref().map(|stretch| stretch.side);
     let style = as_seen(painter.style, seen, side);
     let (base, eaves) = (building.base(), building.eaves());
@@ -226,12 +274,36 @@ pub(super) fn wall(
     let bottom = above.map_or(base, |top| top.max(base));
     // What the neighbour hides, even in part, is not there.
     openings.retain(|opening| above.is_none() || opening.y.0 >= bottom);
+    let arches = stretch
+        .as_ref()
+        .map_or_else(Vec::new, |stretch| deep_arches(run, stretch, seen));
+    // What is in a deep arch is in the stone at its back.
+    let mut recessed: Vec<Vec<Placed>> = Vec::new();
+    for (x, arch) in &arches {
+        let (across, upright) = hollow(*x, base, arch);
+        let (mut within, without): (Vec<_>, Vec<_>) =
+            openings.into_iter().partition(|opening: &Placed| {
+                let middle = f32::midpoint(opening.x.0, opening.x.1);
+                (across.0..across.1).contains(&middle) && opening.y.1 <= upright.1
+            });
+        within.sort_by(|a, b| a.y.0.total_cmp(&b.y.0));
+        recessed.push(within);
+        openings = without;
+        openings.push(Placed {
+            x: across,
+            y: upright,
+            seen: None,
+        });
+    }
     openings.sort_by(|a, b| a.y.0.total_cmp(&b.y.0));
     let shows = |from: f32| above.is_none() || base + from >= bottom;
     let whole = (run.from, run.to);
     hand.body(whole, (bottom, eaves), &openings);
     for opening in &openings {
         hand.opening(opening);
+    }
+    for ((x, arch), within) in arches.iter().zip(&recessed) {
+        deep_arch(&mut hand.painter, &run.plane, *x, base, arch, within);
     }
     if let Some(stretch) = &stretch {
         // What hangs on the wall, clear of what the neighbour hides.
@@ -257,35 +329,51 @@ pub(super) fn wall(
         hand.ledge(whole, (eaves - height, eaves), CORNICE);
     }
     let trim = hand.painter.style.trim_tint;
+    hand.crowned(run, building, seen, side);
     if let Some(brackets) = seen.brackets() {
         dressing::brackets(&run.plane, whole, eaves, brackets, trim, hand.painter.chunk);
     }
-    let Some(stretch) = stretch else { return };
-    for strip in seen.lesenes(stretch.side) {
-        if stretch.holds(strip.axis) && shows(strip.heights.0) {
-            let x = stretch.place(run, strip.axis, strip.width * 0.5);
-            let y = (base + strip.heights.0, base + strip.heights.1);
-            dressing::lesene(&run.plane, x, y, trim, hand.painter.chunk);
-        }
+    if let Some(stretch) = stretch {
+        hand.standing_out(run, base, seen, &stretch, &shows);
     }
-    for hung in seen.balconies(stretch.side) {
-        if stretch.holds(hung.axis) && shows(hung.floor) {
-            let x = stretch.place(run, hung.axis, hung.width * 0.5);
-            balcony(
-                &run.plane,
-                x,
-                base + hung.floor,
-                hung,
-                trim,
-                hand.painter.chunk,
-            );
-        }
-    }
-    if let Some(quoins) = seen
-        .quoins()
-        .filter(|quoins| seen.saw(stretch.side) && shows(quoins.heights.0))
-    {
-        hand.quoins(whole, base, quoins);
+}
+
+/// The deep arches of a side that fall on a run, with where they are on it.
+fn deep_arches<'a>(
+    run: &Run,
+    stretch: &Stretch,
+    seen: &'a SeenWalls,
+) -> Vec<((f32, f32), &'a BlindArch)> {
+    seen.hung(stretch.side)
+        .filter_map(|thing| match thing {
+            Hung::Arch(arch) if arch.deep.is_some() && stretch.holds(arch.axis) => {
+                Some((stretch.place(run, arch.axis, arch.width * 0.5), arch))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+/// The stone at the back of a deep arch: a wall like any other, `x` along
+/// `plane` and `y` up, with the openings that are in it.
+pub(super) fn stone_wall(
+    painter: &mut Painter,
+    plane: WallPlane,
+    (x, y): ((f32, f32), (f32, f32)),
+    openings: &[Placed],
+) {
+    let mut hand = Hand {
+        painter: Painter {
+            style: painter.style,
+            chunk: &mut *painter.chunk,
+            rng: painter.rng.clone(),
+            plinth_top: None,
+        },
+        plane,
+    };
+    hand.body(x, y, openings);
+    for opening in openings {
+        hand.opening(opening);
     }
 }
 
@@ -335,6 +423,75 @@ struct Hand<'a> {
 }
 
 impl Hand<'_> {
+    /// The great cornice over a stretch of wall and, on the front gable, its
+    /// cross.
+    fn crowned(&mut self, run: &Run, building: &Building, seen: &SeenWalls, side: Option<Side>) {
+        let at_an_end = matches!(side, Some(Side::Front | Side::Back));
+        let shows = |lot: &Lot| lot.look().gable == Feature::Present;
+        let gable = at_an_end && building.lot().is_some_and(shows);
+        let rise = building.roof_height().filter(|_| gable);
+        let trim = self.painter.style.trim_tint;
+        let chunk = &mut *self.painter.chunk;
+        if let Some(crown) = seen.crown() {
+            great_cornice(building, run, crown, rise, trim, chunk);
+        }
+        if let Some((sign, rise)) = seen.cross().zip(rise)
+            && side == Some(Side::Front)
+        {
+            let tip = (f32::midpoint(run.from, run.to), building.eaves() + rise);
+            cross(&run.plane, tip, sign, chunk);
+        }
+    }
+
+    /// What stands out of a stretch of wall once it is there: its pilasters,
+    /// its balconies, the blocks at its corners. `shows` tells what the
+    /// neighbour leaves in sight, from how high it starts.
+    fn standing_out(
+        &mut self,
+        run: &Run,
+        base: f32,
+        seen: &SeenWalls,
+        stretch: &Stretch,
+        shows: &dyn Fn(f32) -> bool,
+    ) {
+        let style = self.painter.style;
+        let trim = style.trim_tint;
+        for strip in seen.lesenes(stretch.side) {
+            if stretch.holds(strip.axis) && shows(strip.heights.0) {
+                let x = stretch.place(run, strip.axis, strip.width * 0.5);
+                let y = (base + strip.heights.0, base + strip.heights.1);
+                let chunk = &mut *self.painter.chunk;
+                match strip.plain {
+                    Some(out) => {
+                        let of = (style.wall, style.wall_tint);
+                        let x = (x.0.max(run.from), x.1.min(run.to));
+                        dressing::strip_of_wall(&run.plane, of, x, y, out, chunk);
+                    }
+                    None => dressing::lesene(&run.plane, x, y, trim, chunk),
+                }
+            }
+        }
+        for hung in seen.balconies(stretch.side) {
+            if stretch.holds(hung.axis) && shows(hung.floor) {
+                let x = stretch.place(run, hung.axis, hung.width * 0.5);
+                balcony(
+                    &run.plane,
+                    x,
+                    base + hung.floor,
+                    hung,
+                    trim,
+                    self.painter.chunk,
+                );
+            }
+        }
+        if let Some(quoins) = seen
+            .quoins()
+            .filter(|quoins| seen.saw(stretch.side) && shows(quoins.heights.0))
+        {
+            self.quoins((run.from, run.to), base, quoins);
+        }
+    }
+
     /// A flat rectangle in front of the wall (or behind its face).
     fn flat(&mut self, surface: Surface, x: (f32, f32), y: (f32, f32), out: f32, colour: Tint) {
         let mesh = self.painter.chunk.surface(surface);
@@ -378,23 +535,48 @@ impl Hand<'_> {
     fn opening(&mut self, opening: &Placed) {
         let (x, y) = (opening.x, opening.y);
         let Some(seen) = opening.seen else { return };
-        let depth = match seen.kind {
+        let usual = match seen.kind {
             // A little door of metal, over the meters: flush with the wall.
             OpeningKind::Hatch if seen.colour.is_some() => FLUSH,
             OpeningKind::Window => WINDOW_DEPTH,
             OpeningKind::Door | OpeningKind::Shop | OpeningKind::Hatch => DOOR_DEPTH,
             OpeningKind::Glazed => GLAZED.0,
             OpeningKind::Loggia => LOGGIA.0,
+            OpeningKind::Niche => NICHE,
+            OpeningKind::Relief => RELIEF,
+            OpeningKind::Roller => ROLLER,
         };
-        let (surface, colour) = (self.painter.style.wall, self.painter.style.wall_tint);
-        let mesh = self.painter.chunk.surface(surface);
-        let shaded = shade(colour, 0.9);
-        self.plane
-            .reveals(mesh, surface.tile_metres(), x, y, depth, shaded);
+        let depth = seen.depth.unwrap_or(usual);
+        self.jambs(x, y, depth, seen.head);
         match seen.kind {
-            OpeningKind::Window => self.window(x, y, seen),
-            OpeningKind::Door => self.door(x, y, seen.colour),
-            OpeningKind::Shop => self.shop(x, y),
+            OpeningKind::Window => self.window(x, y, depth, seen),
+            OpeningKind::Door => {
+                let y = self.under_the_rays(x, y, depth, seen);
+                self.door(x, y, depth, seen);
+            }
+            OpeningKind::Shop => {
+                let y = self.under_the_rays(x, y, depth, seen);
+                self.shop(x, y, depth, seen.colour);
+            }
+            OpeningKind::Roller => {
+                let mut hand = closed::Shop::new(&self.plane, self.painter.chunk);
+                hand.roller(x, y, depth, seen);
+            }
+            OpeningKind::Niche => {
+                let style = self.painter.style;
+                let (back, shown) = match seen.colour {
+                    // A panel plastered in a wall of brick.
+                    Some(colour) => (Surface::Plaster, tint(colour)),
+                    None => (style.wall, shade(style.wall_tint, 0.97)),
+                };
+                self.flat(back, x, y, -depth, shown);
+            }
+            OpeningKind::Relief => {
+                let ground = seen.colour.map_or(self.painter.style.wall_tint, tint);
+                self.flat(Surface::Marble, x, y, -depth, shade(ground, 0.94));
+                let (foot, half) = (Vec2::new(f32::midpoint(x.0, x.1), y.0), (x.1 - x.0) * 0.5);
+                relief(&self.plane, foot, half, -depth, ground, self.painter.chunk);
+            }
             OpeningKind::Hatch => match seen.colour {
                 Some(colour) => self.flat(Surface::Metal, x, y, -depth, tint(colour)),
                 None => self.flat(Surface::Glass, x, y, -depth, [0.03, 0.03, 0.03, 1.0]),
@@ -421,6 +603,8 @@ impl Hand<'_> {
         self.around(x, y, seen);
         match seen.grate {
             Grate::Absent => {}
+            // One sees through the shutter itself: nothing stands before it.
+            _ if seen.kind == OpeningKind::Roller => {}
             Grate::Bars => self.grate(x, y, seen.head),
             Grate::Crested => {
                 self.grate(x, y, seen.head);
@@ -430,8 +614,68 @@ impl Hand<'_> {
         }
     }
 
+    /// The inner sides of an opening: straight, or round where its head is.
+    fn jambs(&mut self, x: (f32, f32), y: (f32, f32), depth: f32, head: Head) {
+        let (surface, colour) = (self.painter.style.wall, self.painter.style.wall_tint);
+        let (tile, shaded) = (surface.tile_metres(), shade(colour, 0.9));
+        let mesh = self.painter.chunk.surface(surface);
+        match head {
+            Head::Flat | Head::LowArch => self.plane.reveals(mesh, tile, x, y, depth, shaded),
+            Head::Round | Head::Circle => {
+                let whole = head == Head::Circle;
+                dressing::arched_reveals(&self.plane, mesh, (x, y), depth, whole, tile, shaded);
+            }
+        }
+    }
+
+    /// The glass in the round head of an opening, with its rays of iron; what
+    /// is left under it for the door or the shop. The whole of it where there
+    /// are no rays.
+    fn under_the_rays(
+        &mut self,
+        x: (f32, f32),
+        y: (f32, f32),
+        depth: f32,
+        seen: &OpeningSpec,
+    ) -> (f32, f32) {
+        if !seen.rayed || seen.head != Head::Round {
+            return y;
+        }
+        let half = (x.1 - x.0) * 0.5;
+        let spring = (y.1 - half).max(y.0);
+        self.flat(Surface::Glass, x, (spring, y.1), -depth, DARK_GLASS);
+        let mesh = self.painter.chunk.surface(Surface::Metal);
+        let middle = Vec2::new(f32::midpoint(x.0, x.1), spring);
+        dressing::rays(&self.plane, mesh, middle, half, (false, 0.05 - depth), IRON);
+        // The bar the door ends at.
+        self.flat(
+            Surface::Metal,
+            x,
+            (spring - 0.05, spring),
+            0.03 - depth,
+            IRON,
+        );
+        (y.0, spring - 0.05)
+    }
+
     /// What closes a window, and the sill it stands on.
-    fn window(&mut self, x: (f32, f32), y: (f32, f32), seen: &OpeningSpec) {
+    fn window(&mut self, x: (f32, f32), y: (f32, f32), depth: f32, seen: &OpeningSpec) {
+        if seen.rayed {
+            let half = (x.1 - x.0) * 0.5;
+            let whole = seen.head == Head::Circle;
+            // Stained glass from the street is dull: a dark sheet of many
+            // little panes that mirrors nothing.
+            let (sheet, glass) = match seen.colour {
+                Some(colour) if whole => (Surface::Plaster, tint(colour)),
+                Some(colour) => (Surface::Glass, tint(colour)),
+                None => (Surface::Glass, DARK_GLASS),
+            };
+            self.flat(sheet, x, y, -depth, glass);
+            let mesh = self.painter.chunk.surface(Surface::Metal);
+            let middle = Vec2::new(f32::midpoint(x.0, x.1), y.1 - half);
+            dressing::rays(&self.plane, mesh, middle, half, (whole, 0.03 - depth), IRON);
+            return;
+        }
         let (style, leaves) = (self.painter.style, seen.leaves);
         let own = seen.colour.map(tint);
         let shutters = own.or(style.shutters).unwrap_or(style.door_tint);
@@ -449,8 +693,10 @@ impl Hand<'_> {
                 self.plane
                     .panel(mesh, (middle, x.1), y, -0.05, shutters, true);
             }
-            Leaves::Blind => self.flat(Surface::Shutter, x, y, -0.1, own.unwrap_or(style.blinds)),
-            Leaves::Absent | Leaves::Open => {
+            Leaves::Blind if seen.lowered > 0.99 => {
+                self.flat(Surface::Shutter, x, y, -0.1, own.unwrap_or(style.blinds));
+            }
+            Leaves::Absent | Leaves::Open | Leaves::Ajar | Leaves::Awning | Leaves::Blind => {
                 // A strip of glass is several casements side by side.
                 let wide = x.1 - x.0;
                 let casements = if wide < STRIP { 1.0 } else { wide.round() };
@@ -458,9 +704,18 @@ impl Hand<'_> {
                 for casement in 0..casements as usize {
                     let at = |edge: usize| x.0 + wide * edge as f32 / casements;
                     let pane = (at(casement), at(casement + 1));
-                    self.plane.panel(mesh, pane, y, -WINDOW_DEPTH, frame, false);
+                    self.plane.panel(mesh, pane, y, -depth, frame, false);
                 }
             }
+        }
+        let mut before = closed::Shop::new(&self.plane, self.painter.chunk);
+        match leaves {
+            Leaves::Blind if seen.lowered <= 0.99 => {
+                before.blind(x, y, seen.lowered, own.unwrap_or(style.blinds));
+            }
+            Leaves::Awning => before.pushed_out(x, y, own.unwrap_or(style.blinds)),
+            Leaves::Ajar => before.ajar(x, y, shutters),
+            _ => {}
         }
         if leaves == Leaves::Open {
             let mesh = self.painter.chunk.surface(Surface::Shutter);
@@ -475,36 +730,37 @@ impl Hand<'_> {
     }
 
     /// A door: one leaf if it is narrow, two if it is wide.
-    fn door(&mut self, x: (f32, f32), y: (f32, f32), own: Option<Colour>) {
+    fn door(&mut self, x: (f32, f32), y: (f32, f32), depth: f32, seen: &OpeningSpec) {
         let style = self.painter.style;
-        let own = own.map(tint).or(style.own_door);
+        let own = seen.colour.map(tint).or(style.own_door);
         let colour = own.or(style.shutters).unwrap_or(style.door_tint);
         let mesh = self.painter.chunk.surface(Surface::Door);
         if x.1 - x.0 < 1.15 {
-            self.plane.panel(mesh, x, y, -DOOR_DEPTH, colour, false);
+            self.plane.panel(mesh, x, y, -depth, colour, false);
         } else {
             let middle = f32::midpoint(x.0, x.1);
             self.plane
-                .panel(mesh, (x.0, middle), y, -DOOR_DEPTH, colour, false);
+                .panel(mesh, (x.0, middle), y, -depth, colour, false);
             self.plane
-                .panel(mesh, (middle, x.1), y, -DOOR_DEPTH, colour, true);
+                .panel(mesh, (middle, x.1), y, -depth, colour, true);
         }
     }
 
     /// A shop: panes in a dark frame, as many as its width asks, with a
     /// panel at the foot; one of them is the door.
-    fn shop(&mut self, x: (f32, f32), y: (f32, f32)) {
+    fn shop(&mut self, x: (f32, f32), y: (f32, f32), depth: f32, own: Option<Colour>) {
         let glass = [0.1, 0.105, 0.11, 1.0];
-        self.flat(Surface::Glass, x, y, -DOOR_DEPTH, glass);
-        let (out, bar) = (-DOOR_DEPTH + 0.03, 0.08);
+        let frame = own.map_or(IRON, tint);
+        self.flat(Surface::Glass, x, y, -depth, glass);
+        let (out, bar) = (-depth + 0.03, 0.08);
         let panes = ((x.1 - x.0) / 1.15).round().max(1.0) as usize;
         for index in 0..=panes {
             let at = x.0 + (x.1 - x.0) * index as f32 / panes as f32;
             let post = ((at - bar * 0.5).max(x.0), (at + bar * 0.5).min(x.1));
-            self.flat(Surface::Metal, post, y, out, IRON);
+            self.flat(Surface::Metal, post, y, out, frame);
         }
         for (from, to) in [(y.0, y.0 + 0.24), (y.1 - bar, y.1)] {
-            self.flat(Surface::Metal, x, (from, to), out, IRON);
+            self.flat(Surface::Metal, x, (from, to), out, frame);
         }
     }
 
@@ -663,9 +919,10 @@ impl Hand<'_> {
         if seen.panel > 0.0 {
             self.flat(Surface::Plaster, x, (y.0 - seen.panel, y.0), FLAT, trim);
         }
-        let round = seen.head == Head::Round;
-        if seen.frame == Frame::Moulded {
-            let outer = (x.0 - FRAME, x.1 + FRAME);
+        let round = matches!(seen.head, Head::Round | Head::Circle);
+        let (frame, out) = seen.border.map_or((FRAME, FLAT), |wide| (wide, BLOCKS));
+        if seen.frame == Frame::Moulded && seen.head != Head::Circle {
+            let outer = (x.0 - frame, x.1 + frame);
             // A round head has its frame going round it.
             let sides = if round {
                 (y.0, y.1 - (x.1 - x.0) * 0.5)
@@ -673,32 +930,26 @@ impl Hand<'_> {
                 y
             };
             for x in [(outer.0, x.0), (x.1, outer.1)] {
-                self.flat(Surface::Plaster, x, sides, FLAT, trim);
+                self.flat(Surface::Plaster, x, sides, out, trim);
             }
             if !round {
-                self.flat(Surface::Plaster, outer, (y.1, y.1 + FRAME), FLAT, trim);
+                self.flat(Surface::Plaster, outer, (y.1, y.1 + frame), out, trim);
             }
         }
         if round && seen.frame != Frame::Plain && seen.frame != Frame::Rusticated {
             let (surface, size, colour) = if seen.frame == Frame::Bricks {
                 (Surface::PaleBrick, RING, BRICKS)
             } else {
-                (Surface::Plaster, (FRAME, FLAT), trim)
+                (Surface::Plaster, (frame, out), trim)
             };
             let mesh = self.painter.chunk.surface(surface);
-            dressing::ring(
-                &self.plane,
-                mesh,
-                x,
-                y.1,
-                size,
-                surface.tile_metres(),
-                colour,
-            );
+            let whole = seen.head == Head::Circle;
+            let tile = surface.tile_metres();
+            dressing::ring(&self.plane, mesh, (x, y.1), size, whole, tile, colour);
         }
         let mut top = y.1
             + if seen.frame == Frame::Moulded && !round {
-                FRAME
+                frame
             } else {
                 0.0
             };
@@ -708,7 +959,22 @@ impl Hand<'_> {
             self.flat(Surface::Plaster, across, (top + from, top + to), FLAT, trim);
             top += to;
         }
-        if seen.hooded {
+        if let Some(wide) = seen.border.filter(|_| seen.hooded) {
+            // Of the same plaster as the frame somebody measured: it goes a
+            // hand past it.
+            let (height, more, out) = PAINTED_HOOD;
+            let mesh = self.painter.chunk.surface(Surface::Plaster);
+            let tile = Surface::Plaster.tile_metres();
+            let middle = f32::midpoint(x.0, x.1);
+            let across = x.1 - x.0 + wide * 2.0;
+            let top = top + FRIEZE;
+            for (low, high, past, out) in [(0.0, 0.5, more * 0.5, out * 0.6), (0.5, 1.0, more, out)]
+            {
+                let foot = self.plane.at(middle, top + height * low, out * 0.5);
+                let size = Vec3::new(across + past * 2.0, height * (high - low), out);
+                mesh.slab(foot, self.plane.along, size, tile, trim);
+            }
+        } else if seen.hooded {
             let (height, past, out) = HOOD;
             let across = (x.0 - past, x.1 + past);
             // Grey stone, weathered: a slab on a narrower moulding.
@@ -909,6 +1175,7 @@ mod tests {
                     axis: 2.0,
                     heights: (0.0, 7.0),
                     width: 0.6,
+                    plain: None,
                 },
             )],
             brackets: Some(Brackets {
@@ -1193,6 +1460,18 @@ mod tests {
         });
         assert!(of(&hooded, Surface::Stone) > 0.2);
         assert!(of(&hooded, Surface::Plaster) > of(&plain, Surface::Plaster) + 0.4);
+        // Over a frame somebody measured the hood is painted like it.
+        let framed = with(&|window| {
+            window.frame = Frame::Moulded;
+            window.border = Some(0.2);
+        });
+        let painted = with(&|window| {
+            window.frame = Frame::Moulded;
+            window.border = Some(0.2);
+            window.hooded = true;
+        });
+        assert!(of(&painted, Surface::Stone) < 1e-6);
+        assert!(of(&painted, Surface::Plaster) > of(&framed, Surface::Plaster) + 0.2);
     }
 
     #[test]

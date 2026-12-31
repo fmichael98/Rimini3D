@@ -77,6 +77,7 @@ pub fn draw(city: &City) -> String {
             Paving::TwoToneCubes => "#cbc5ba",
             Paving::Planks => "#c4ab86",
             Paving::Concrete => "#d4d0c6",
+            Paving::Bricks => "#c78a6c",
             Paving::Grating => "#a08472",
             Paving::Pebbles => "#d2c7ae",
             Paving::Gravel => "#d8c9a0",
@@ -178,7 +179,8 @@ pub fn draw(city: &City) -> String {
             | PropKind::Pole(_)
             | PropKind::LightTower(_)
             | PropKind::TwinLamp(..)
-            | PropKind::Lantern(_) => ("#222222", 0.3),
+            | PropKind::Lantern(_)
+            | PropKind::CarriageLamp(_) => ("#222222", 0.3),
             PropKind::Fountain => ("#6fa8c8", 2.5),
             PropKind::Bench => ("#7a5230", 0.6),
             PropKind::StoneBench(_) => ("#cfc8b8", 0.6),

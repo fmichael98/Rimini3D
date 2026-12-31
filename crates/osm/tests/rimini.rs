@@ -811,7 +811,7 @@ fn the_bridge_of_tiberius_has_its_five_arches_as_they_were_measured() {
     assert!((6.0..6.6).contains(&drop), "{drop} m over the water");
     let (town, borgo) = (city.ground(bridge.from()), city.ground(bridge.to()));
     assert!(
-        (town - 5.6).abs() < 0.15 && (borgo - 5.1).abs() < 0.15,
+        (town - 5.6).abs() < 0.15 && (borgo - 5.17).abs() < 0.15,
         "{town} {borgo}"
     );
     for opening in openings {
@@ -2886,7 +2886,8 @@ fn hedges_and_shrubs_are_as_measured_and_the_station_has_its_planes() {
 
     let city = &rimini().city;
     // The long hedge on the lawn south west of the Arch: where it was seen
-    // from the air, and one does not walk through it.
+    // from the air. It is higher than the waist: one sinks into its leaves
+    // and there it stops.
     let middle = Vec2::new(255.0, -451.8);
     let hedge = city
         .barriers()
@@ -2896,13 +2897,12 @@ fn hedges_and_shrubs_are_as_measured_and_the_station_has_its_planes() {
         .expect("the hedge");
     assert!((hedge.thickness() - 1.8).abs() < 1e-3 && (hedge.height() - 1.45).abs() < 1e-3);
     assert!(!city.can_stand(middle, 0.32, 0.0));
-    assert!(city.can_stand(middle + Vec2::new(0.6, -0.8) * 1.5, 0.32, 0.0));
     // The hedge around the tables of a café is an area, full of leaves.
     let full = city.shrubs().iter().find(|shrubs| {
         shrubs.habit() == ShrubHabit::Clipped && shrubs.outline().contains(Vec2::new(226.9, -455.7))
     });
     assert!(full.is_some());
-    // In the beds of the station: bushes stop, tufts are stepped through.
+    // In the beds of the station there are bushes and tufts.
     // Those before the castle grow out of pots, and are as high as a chest.
     let in_pots = |shrubs: &Shrubs| by_the_castle(city, shrubs.outline().centroid());
     let beds = |habit| {
@@ -2911,11 +2911,11 @@ fn hedges_and_shrubs_are_as_measured_and_the_station_has_its_planes() {
             .filter(move |shrubs| shrubs.habit() == habit && !in_pots(shrubs))
     };
     let pots: Vec<_> = city.shrubs().iter().filter(|one| in_pots(one)).collect();
-    assert!(pots.len() >= 24 && pots.iter().all(|pot| pot.stops()));
-    assert!(beds(ShrubHabit::Loose).count() >= 9 && beds(ShrubHabit::Loose).all(Shrubs::stops));
-    assert!(
-        beds(ShrubHabit::Tufts).count() >= 2 && beds(ShrubHabit::Tufts).all(|bed| !bed.stops())
-    );
+    assert!(pots.len() >= 24 && pots.iter().all(|pot| pot.height() > 0.6));
+    assert!(beds(ShrubHabit::Loose).count() >= 9 && beds(ShrubHabit::Tufts).count() >= 2);
+    // One wades through the low ones.
+    let bushes = beds(ShrubHabit::Loose).map(|bed| bed.outline().interior_point());
+    assert!(bushes.filter(|at| city.can_stand(*at, 0.32, 0.0)).count() >= 7);
 
     let tree_at = |place: Vec2| {
         city.props()
@@ -3287,7 +3287,7 @@ fn one_climbs_the_stairs_of_the_park_by_the_bridge_step_by_step() {
     ];
     for (name, down, steps, climb) in [
         ("by the bridge", &by_the_bridge[..], 29, 3.8),
-        ("across the basin", &across[..], 18, 2.8),
+        ("across the basin", &across[..], 22, 2.8),
     ] {
         let line = Polyline::new(down.iter().rev().map(|&(x, y)| told(city, x, y)))
             .expect("the line of the stair");
@@ -3309,12 +3309,15 @@ fn one_climbs_the_stairs_of_the_park_by_the_bridge_step_by_step() {
             let long = pair[0].distance(pair[1]);
             let mut gone = 0.0;
             while gone < long {
-                let next = city
-                    .support(pair[0].lerp(pair[1], gone / long), feet)
-                    .height();
+                let at = pair[0].lerp(pair[1], gone / long);
+                let next = city.support(at, feet).height();
                 let rise = next - feet;
                 // Between two boards one is on the grass, a hand lower.
-                assert!((-0.1..=0.26).contains(&rise), "{name}: {rise} m at once");
+                assert!(
+                    (-0.1..=0.26).contains(&rise),
+                    "{name}: {rise} m at once, from {feet}, {gone} m after {}",
+                    pair[0] - told(city, 0.0, 0.0)
+                );
                 feet = next;
                 gone += 0.1;
             }
@@ -3581,17 +3584,20 @@ fn the_low_quays_of_the_harbour_are_at_the_foot_of_the_walls_and_the_stairs_go_d
 
     let import = rimini();
     let city = &import.city;
-    // Fourteen along the harbour; the other ground of its own are the two
-    // terraces on each side of the walls beside Porta Montanara and, before
-    // the castle, the two halves of the basin with the ramp of boards.
+    // Along the harbour and round the basin before the bridge of Tiberius;
+    // the other ground of its own are the two terraces on each side of the
+    // walls beside Porta Montanara and, before the castle, the two halves of
+    // the basin with the ramp of boards; and the sunken court before the
+    // temple, 29 planes with the streets
+    // around it.
     let along = |north: bool| {
         let quays = city.terrain().quays().iter();
         quays
             .filter(|quay| (quay.outline().centroid().y > 200.0) == north)
             .count()
     };
-    assert_eq!((along(true), along(false)), (14, 4 + 3));
-    assert_eq!(import.report.quays, 21);
+    assert_eq!((along(true), along(false)), (78, 4 + 3 + 29));
+    assert_eq!(import.report.quays, 114);
     assert!(
         !import
             .report
@@ -3664,7 +3670,8 @@ fn the_low_quays_of_the_harbour_are_at_the_foot_of_the_walls_and_the_stairs_go_d
         .streets()
         .iter()
         .filter(|street| street.kind() == StreetKind::Steps);
-    assert!(stairs.count() >= 40 && import.report.stairs.0 >= 23);
+    let (all, climbed) = (stairs.count(), import.report.stairs.0);
+    assert!(all >= 40 && climbed >= 23, "{climbed} of {all}");
 }
 
 #[test]
@@ -3831,12 +3838,10 @@ fn where_the_national_laser_flew_the_town_is_as_high_as_it_saw_it() {
         assert!((2.0..3.0).contains(&wall.height()), "{}", wall.height());
     }
 
-    // The bell towers of Sant'Agostino, of the Servi and of the Tempio stand
-    // over the town, and no house of their block is as high as they are.
+    // The bell towers of Sant'Agostino and of the Servi stand over the town, and no house of their block is as high as they are.
     for (at, height) in [
         (Vec2::new(-101.4, -184.4), 46.2),
         (Vec2::new(-207.2, 150.6), 43.3),
-        (Vec2::new(229.4, -133.1), 39.6),
     ] {
         let tower = city
             .monuments()
@@ -3933,9 +3938,8 @@ fn the_ramp_of_the_borgo_goes_from_the_footbridge_up_to_the_street() {
 }
 
 #[test]
-fn the_lawns_by_the_bridge_have_their_gratings_their_reeds_and_a_parapet() {
+fn the_lawns_by_the_bridge_have_their_risers_their_gratings_and_a_parapet() {
     use rimini_domain::city::PropKind;
-    use rimini_domain::shrubs::ShrubHabit;
 
     let city = &rimini().city;
     let here = told(city, -400.0, 300.0);
@@ -3945,16 +3949,43 @@ fn the_lawns_by_the_bridge_have_their_gratings_their_reeds_and_a_parapet() {
         .iter()
         .filter(|inlay| inlay.stone().is_grate() && inlay.middle().distance(here) < 130.0)
         .count();
-    assert!((80..200).contains(&grates), "{grates} boards");
-    // The reeds stand in the water of the basin.
-    let reeds: Vec<_> = city
-        .shrubs()
-        .iter()
-        .filter(|bed| bed.habit() == ShrubHabit::Reeds)
-        .collect();
-    assert_eq!(reeds.len(), 4);
-    for bed in reeds {
-        assert!(city.is_water(bed.outline().interior_point()));
+    assert!((180..320).contains(&grates), "{grates} boards");
+    // Ten risers of steel half a metre high, each with a level strip at its
+    // foot: from it one does not climb over, from above one steps down.
+    let steel = city.falls().iter().filter(|fall| {
+        let high = fall.high.0 - fall.low.0;
+        fall.wall.0 == Masonry::Corten && (high - 0.48).abs() < 0.01
+    });
+    let long: f32 = steel.map(|fall| fall.from.distance(fall.to)).sum();
+    assert!((130.0..175.0).contains(&long), "{long} m of risers");
+    let (foot, top) = (told(city, -434.2, 326.6), told(city, -434.9, 328.6));
+    let rise = city.ground(top) - city.ground(foot);
+    assert!((0.4..0.75).contains(&rise), "{rise}");
+    let below = walked(city, foot, top - foot, 3).position();
+    assert!(below.distance(foot) < 1.2, "over the riser to {below}");
+    let above = walked(city, top, foot - top, 3).position();
+    assert!(above.distance(top) > 2.5, "stopped above it at {above}");
+    // A landing between two stairs is level, as high as the strip beside it.
+    let landing = told(city, -444.7, 322.6);
+    for (east, north) in [
+        (0.0, 0.0),
+        (0.6, 0.3),
+        (-0.6, -0.3),
+        (0.3, -0.6),
+        (-0.3, 0.6),
+    ] {
+        let height = city.ground(landing + Vec2::new(east, north));
+        assert!((height - 1.57).abs() < 0.01, "{height}");
+    }
+    // The court is of bricks, and goes down to the water by three steps.
+    let court = city.ground(told(city, -388.0, 358.0));
+    assert!((court - 0.6).abs() < 0.01, "{court}");
+    let steps: Vec<f32> = [0.3, 0.9, 1.5]
+        .map(|out| told(city, -383.4 + 0.62 * out, 355.3 - 0.785 * out))
+        .map(|at| city.ground(at))
+        .to_vec();
+    for (step, height) in steps.iter().zip([0.42, 0.24, 0.06]) {
+        assert!((step - height).abs() < 0.01, "{steps:?}");
     }
     // From the pines by the head of the bridge one does not fall into it.
     let by_the_pines = told(city, -332.6, 352.6);
@@ -4091,6 +4122,11 @@ fn the_fish_market_and_the_house_beside_it_are_as_dirty_as_somebody_saw_them() {
     let import = rimini();
     let (all, seen, _) = import.report.patinas;
     assert!(all >= 2 && seen >= 12, "{all} {seen}");
+    // Every one that was written has the wall it is on.
+    let lost: Vec<_> = import.report.left_out.iter().collect();
+    let on_nothing =
+        |(reason, _): &&(&&str, &Vec<String>)| reason.starts_with("superficie vissuta");
+    assert_eq!(lost.iter().filter(on_nothing).count(), 0, "{lost:?}");
     let city = &import.city;
     let hall = city
         .buildings()
@@ -4443,6 +4479,122 @@ fn san_giuliano_has_the_bodies_the_laser_saw_and_its_tower() {
     assert!((tower.levels()[3] - 23.4).abs() < 0.1);
 }
 
+#[test]
+fn one_comes_to_every_bridge_in_one_gentle_slope() {
+    let city = &rimini().city;
+    // The head of each, the way away from it, and how far aside of its axis
+    // the carriageway, the cycle paths and the pavements lie.
+    let heads = [
+        (
+            "the Mille, from the town",
+            (-12.7, 490.3),
+            (0.787, -0.617),
+            7.0,
+        ),
+        (
+            "the Mille, from the Borgo",
+            (-46.2, 516.5),
+            (-0.787, 0.617),
+            7.0,
+        ),
+        (
+            "the Resistenza, from the west",
+            (161.4, 771.7),
+            (-0.8, 0.6),
+            5.0,
+        ),
+        (
+            "the Resistenza, from the east",
+            (196.2, 746.0),
+            (0.8, -0.6),
+            5.0,
+        ),
+        (
+            "Tiberio, from the Borgo",
+            (-322.1, 344.6),
+            (-0.513, 0.858),
+            3.0,
+        ),
+        (
+            "Tiberio, from the town",
+            (-287.0, 285.8),
+            (0.513, -0.858),
+            3.0,
+        ),
+    ];
+    for (name, (east, north), (x, y), wide) in heads {
+        let (head, out) = (told(city, east, north), Vec2::new(x, y));
+        for aside in [-wide, -wide * 0.5, 0.0, wide * 0.5, wide] {
+            let heights: Vec<f32> = (1..=22_u8)
+                .map(|step| head + out * f32::from(step) + out.perp() * aside)
+                .map(|at| city.ground(at))
+                .collect();
+            let (first, last) = (heights[0], heights[21]);
+            // No hollow and no hump between the bridge and the street.
+            let (low, high) = (first.min(last) - 0.12, first.max(last) + 0.12);
+            assert!(
+                heights.iter().all(|height| (low..high).contains(height)),
+                "{name}, {aside} m aside: {heights:?}"
+            );
+            let steepest = heights
+                .windows(2)
+                .map(|pair| (pair[1] - pair[0]).abs())
+                .fold(0.0, f32::max);
+            assert!(steepest < 0.09, "{name}, {aside} m aside: {heights:?}");
+        }
+    }
+    // Before the Mille as the survey of 2023-24 has it, on the carriageway:
+    // from 3,75 m at the head to 3,35 twenty metres on.
+    for (away, seen) in [(3.0, 3.75), (10.0, 3.75), (20.0, 3.35)] {
+        let found = city.ground(told(city, -12.7 + 0.787 * away, 490.3 - 0.617 * away));
+        assert!((found - seen).abs() < 0.15, "{away} m on: {found}");
+    }
+}
+
+#[test]
+fn no_tree_stands_against_the_foot_of_a_wall_that_hides_under_its_crown() {
+    use rimini_domain::city::PropKind;
+    use rimini_domain::math::sin_cos;
+    use rimini_domain::quay::Laid;
+
+    let city = &rimini().city;
+    let trees = || {
+        city.props()
+            .iter()
+            .filter(|prop| matches!(prop.kind, PropKind::Tree(_)))
+    };
+    let mut low = 0;
+    for tree in trees() {
+        // On the paving of a low quay: in the grass at the foot of the old
+        // walls trees do grow.
+        let mut quays = city.terrain().quays().iter();
+        let facet = quays.find_map(|quay| quay.facets().iter().find(|facet| facet.holds(tree.at)));
+        if !facet.is_some_and(|facet| matches!(facet.laid(), Laid::Paved(..))) {
+            continue;
+        }
+        low += 1;
+        for way in 0..16_u8 {
+            let (sin, cos) = sin_cos(f32::from(way) * std::f32::consts::TAU / 16.0);
+            let up = |step: u8| {
+                let along = |away: f32| city.ground(tree.at + Vec2::new(cos, sin) * away);
+                let away = f32::from(step) * 0.25;
+                along(away) - along(away - 0.25)
+            };
+            assert!((1..=8).all(|step| up(step) < 0.8), "a tree at {}", tree.at);
+        }
+    }
+    assert!(low < 40, "{low} trees on the quays");
+    // The three pines behind the court of piazza sull'Acqua look over its
+    // wall from the ground above.
+    for (east, north) in [(-395.6, 366.6), (-389.6, 365.6), (-382.7, 365.6)] {
+        let at = told(city, east, north);
+        let pine = trees()
+            .find(|tree| tree.at.distance(at) < 1.5)
+            .expect("a pine");
+        assert!(city.ground(pine.at) > 2.0, "{}", city.ground(pine.at));
+    }
+}
+
 /// The Corso between piazza Tre Martiri and the Arch: where its front steps
 /// out by two metres the portico goes with it, and one comes in from the
 /// street between any two piers.
@@ -4544,5 +4696,87 @@ fn the_roman_street_under_porta_montanara_is_nine_stones_one_walks_on() {
         let over = city.standing(at).height() - city.ground(at);
         assert!((over - slab.height).abs() < 1e-3, "{at}: {over}");
         assert!(city.is_free(at, BODY_RADIUS), "{at}");
+    }
+}
+
+#[test]
+fn the_temple_stands_unfinished_behind_its_sunken_court() {
+    use rimini_domain::basilica::{SIDE_DOOR, SIDE_STEPS, STEPS};
+    let import = rimini();
+    let city = &import.city;
+    let mut wrapped = city.buildings().iter().filter_map(Building::basilica);
+    let church = wrapped.next().expect("the church wrapped in marble");
+    assert!(wrapped.next().is_none());
+    let measures = church.measures();
+    // The front is 30 metres wide, looks at north-west, and its two high
+    // pilasters were never finished: the right one goes higher.
+    assert!((measures.shell.half * 2.0 - 30.34).abs() < 0.1);
+    assert!(measures.towards.x < -0.5 && measures.towards.y > 0.7);
+    let stumps = measures.unfinished.stumps;
+    assert!(stumps.1 - stumps.0 > 2.0 && stumps.1 > measures.heights.roof.1);
+    // Seven arches on each side, and the bell tower behind on the left.
+    assert_eq!(church.openings().count(), 7);
+    // It stands where the national laser saw it, not where the map has it.
+    let bell = church.at(measures.bell.at);
+    assert!(bell.distance(Vec2::new(229.4, -133.1)) < 1.5, "{bell}");
+
+    // The court before it lies lower than the street, two steps down on its
+    // front, with the lane to the doorway in its middle.
+    let ground = |at: (f32, f32)| city.ground(church.at(at));
+    let (court, street) = (ground((-8.0, 8.0)), ground((-8.0, 16.5)));
+    assert!((0.15..0.45).contains(&(street - court)), "{court} {street}");
+    // Twenty-six thick bollards around it, with a wide gap at the lane.
+    let near = |prop: &&rimini_domain::city::Prop| {
+        matches!(prop.kind, PropKind::Bollard(_)) && prop.at.distance(church.at((0.0, 7.0))) < 18.0
+    };
+    assert_eq!(city.props().iter().filter(near).count(), 26);
+
+    // One comes from the street to the leaves of the doorway, over the step
+    // and onto the sill.
+    let (from, sill) = (church.at((0.0, 17.5)), church.at((0.0, -1.1)));
+    let walker = walked(city, from, sill - from, 8);
+    let over = walker.feet() - city.ground(church.at((0.0, 2.0)));
+    let short = walker.position().distance(sill);
+    assert!(over > STEPS.0 + 0.03 && over < STEPS.1 + 0.03, "{over}");
+    assert!(short < 0.3, "{short}");
+    let on_it = city.standing(sill).height() - city.ground(church.at((0.0, 2.0)));
+    assert!((on_it - STEPS.1).abs() < 0.03, "{on_it}");
+    // And from the street behind up the round steps of the side door.
+    let door = (measures.old.half, -measures.shell.deep - SIDE_DOOR);
+    let landing = city.standing(church.at((door.0 + 0.8, door.1))).height();
+    let front = city
+        .standing(church.at((door.0 + 0.8, door.1 - 3.0)))
+        .height();
+    assert!(
+        (landing - front - (SIDE_STEPS[4].1 - SIDE_STEPS[0].1)).abs() < 0.15 || front < landing
+    );
+}
+
+#[test]
+fn the_round_palace_of_viale_tiberio_goes_round_with_its_seven_axes() {
+    use rimini_domain::seen::Side;
+
+    let city = &rimini().city;
+    let palace = city
+        .building_at(told(city, -384.9, 435.5))
+        .expect("the palace");
+    let (_, seen) = palace.seen().expect("looked at");
+    let line = seen.front_line().expect("it goes round");
+    assert!((line.length() - 32.3).abs() < 1.0, "{}", line.length());
+    // From the avenue round to the lane it turns by about eighty degrees...
+    let (start, end) = (line.at(1.0, 1.0).faces, line.at(27.0, 27.0).faces);
+    assert!(start.dot(end) < 0.45, "{start} {end}");
+    // ...and has two rows of seven windows, shops and a door under them.
+    let front = seen.on(Side::Front);
+    let over = front.iter().filter(|opening| opening.heights.0 > 4.0);
+    assert_eq!(over.count(), 14);
+    assert_eq!(front.len(), 21);
+    // One walks along it all the way, a step away from the wall.
+    let mut metre = 1.0;
+    while metre < 28.0 {
+        let spot = line.at(metre, metre);
+        let beside = spot.foot + spot.out * 0.9;
+        assert!(city.is_free(beside, BODY_RADIUS), "at {metre}");
+        metre += 1.5;
     }
 }

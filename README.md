@@ -8,7 +8,9 @@ porto canale, le mura.
 Questa repo costruisce **solo la mappa**: si gira tutta, nel browser o col
 programma, e si esporta per altri giochi (`docs/PACCHETTO.md`).
 
-**Vuoi dare una mano?** Comincia dal [piano di lavoro](docs/PIANO.md) e da
+**Vuoi dare una mano, o portare avanti il lavoro?** Comincia dal
+[manuale](docs/MANUALE.md): si riparte da qualunque posto. Poi il
+[piano di lavoro](docs/PIANO.md) e
 [come si contribuisce](CONTRIBUTING.md). Le cose da fare sono nelle
 [issue](https://github.com/fmichael98/Rimini3D/issues): quelle `libera`
 aspettano qualcuno, persona o modello.
@@ -64,8 +66,8 @@ cargo xtask check                # tutti i controlli, come la CI
 cargo run -p rimini-tools -- map --file data/osm/centro-storico.osm.json.gz   # la pianta in SVG
 ```
 
-Chi continua il lavoro legga prima `CLAUDE.md`, poi `docs/PIANO.md` e
-`docs/ARCHITECTURE.md`.
+Chi continua il lavoro legga prima `docs/MANUALE.md`, poi `CLAUDE.md`,
+`docs/PIANO.md` e `docs/RIPRESA.md` (a che punto è ogni zona).
 
 ## Di chi è cosa
 

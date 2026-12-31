@@ -1,0 +1,14 @@
+{
+  "elemento": "way/223828285",
+  "asse_centrale_m": 145.3,
+  "direzione_fronte_gradi": 212.3,
+  "scala_foto": {"file": "Stazione FS di Rimini (maggio 2011).jpg", "px_per_m_corpo_centrale": 67.2, "px_per_m_collegamenti": 63.0, "distanza_ripresa_m": 48.6, "scarto_px": 2.7},
+  "corpo_centrale": {"larghezza_ortofoto_m": 19.8, "larghezza_mappa_m": 19.0, "arcate": {"luce": 2.47, "interasse": 3.18, "imposta": 5.27, "chiave": 6.50},
+    "porte": {"larghezza": 1.38, "altezza": 2.68, "dall_asse": 7.04}, "finestre": {"larghezza": 1.24, "da": 5.88, "a": 7.07},
+    "lesene": {"larghezza": 1.26, "dall_asse": 5.06}, "zoccolo": 1.12, "fascia_nome": [8.48, 9.08], "cornice": 9.78, "attico": 11.76,
+    "orologio": {"larghezza": 3.87, "cima": 12.5, "quadrante": 1.55}},
+  "collegamenti": {"archi": 5, "luce": 1.51, "interasse": 3.50, "primo_dall_asse": 11.57, "chiave": 4.17, "cornice": 5.41, "parapetto": 6.31},
+  "padiglioni": {"campate": 3, "interasse": 4.4, "cornice": 9.27, "cima": 10.27, "finestra": {"larghezza": 1.15, "da": 5.96, "a": 7.12}},
+  "rilievo_aereo_m": {"ala_bologna": 10.6, "ali_basse": 6.5, "padiglioni": 10.3, "collegamenti": 6.5, "centrale": 11.5, "basso_ancona": 7.6, "due_piani_ancona": [9.6, 10.2], "pensilina_1": 6.0, "pensilina_isola": 5.6},
+  "stime": ["finestre ali (a 0-104, 186-280)", "lato binari", "testate", "campate esterne dei padiglioni", "zoccolo dei collegamenti", "colori"]
+}

@@ -1,0 +1,193 @@
+{
+ "_aggiornata": "29/12/2026, prova-opus: vince su ciò che segue dove è diverso; spiegazioni in teatro-galli.md",
+ "nel_gioco": {
+  "_cosa": "Teatro Amintore Galli, piazza Cavour (L. Poletti, 1843-1857; sala e palcoscenico ricostruiti e riaperti nel 2018)",
+  "_nota": "Quote in metri dal pavimento del portico, 0,9 m sopra la piazza; profondità dal fronte. FONTI. (1) Foto Sailko, CC BY-SA 3.0, raddrizzata: fronte, attico, timpano (±1,5%). (2) Foto Gheeeeeet, luglio 2022, CC0, raddrizzata sul piano del muro: fianco verso piazza Malatesta fino alla seconda campata della sala (±0,3 m). (3) Foto Zairon, 30/4/2022, CC BY 4.0: colonne libere davanti al muro degli archi, portico aperto ai due capi, porte e lunette in fondo; e la sua «Rimini Piazza Malatesta»: aperture delle campate 3-5 della sala, viste di scorcio. (4) Ortofoto regionale 20 cm 2023-24, CC BY 4.0 (dettagli/verde-cavour): posizione, verso, lunghezza 84,3 m, corpi, navata, passo delle campate (±0,5 m). (5) G. Morandi in L. Petriccione, tesi, Univ. di Udine: 85,50 m in tutto (coi gradini torna), 32 m ai capi, 35 m al centro, portico largo 6 m. (6) Modello delle superfici 2008: attico e colmo dell'avancorpo; dietro i primi 37 m vede le rovine di prima della ricostruzione, e non vale. Il contorno della mappa è girato di 2,3° e lungo 2 m di troppo: qui è sostituito.",
+  "_stime": "STIME: colmo e gronde della navata di sala e palcoscenico (30,5 e 25,9: stesso colmo e stessa pendenza dell'avancorpo, l'ortofoto torna entro 1 m); campate del palcoscenico (passo dall'ortofoto, aperture non viste); spessore del muro degli archi, altezza della porta centrale, ribassi e sporti; fronte in squadra (dall'ortofoto è girato di 2° rispetto all'asse). FIANCO VERSO VIA POLETTI (left): nessuna foto libera; dall'ortofoto si contano le campate, le finestre in alto e quattro in basso, con le misure del fianco opposto; dove non si vede niente l'arco è cieco. RETRO: nessuna foto libera, muro cieco. Tutti e due da fotografare. Sulla fascia sopra il portico c'è un'iscrizione: qui una tabella senza testo.",
+  "building:material": "brick",
+  "building:colour": "#c69a80",
+  "building:levels": 2,
+  "playhouse:position": "44.0604123;12.5653027",
+  "playhouse:direction": "50.9",
+  "playhouse:floor": "0.9:5:0.35",
+  "playhouse:bodies": "33x32;63x35.4:#c27b60;84.3x32:#c27b60",
+  "playhouse:naves": "7.85-33x17.1:27.2:30.5;33-80.1x24:25.9:30.5",
+  "playhouse:front": "5:0.74:1.85:0.95:7.85",
+  "playhouse:arches": "3.95:0:5.45",
+  "playhouse:windows": "3.95:11.85:16.7",
+  "playhouse:doors": "1.85x3.75:2.9x4.2:1.43x5.1",
+  "playhouse:lower": "0.85:0:7.5:8.05:8.5:9.65:9.95",
+  "playhouse:upper": "0.8:11.85:19.05:20.25:20.65:21.35:21.65",
+  "playhouse:attic": "0.65:22.05:23.4",
+  "playhouse:gable": "3:5.2:1.28:26:2.05:28.4:2.2",
+  "playhouse:flanks": "3.8:5.35:11.55:17.05",
+  "playhouse:right": "5.4:open:window;10.95:window:window;16.55:window:window;22.15:window:window;28.95:door:window;36.8:door:walled;42.35:small:window;47.9:door+small:window;53.45:door+small:window;59:window:window;65.9:blank:blank;71.1:blank:blank;76.3:blank:blank;81.5:blank:blank",
+  "playhouse:left": "5.4:open:window;10.95:blank:window;16.55:blank:window;22.15:blank:window;28.95:blank:window;36.8:blank:window;42.35:blank:window;47.9:window:window;53.45:window:window;59:window:window;65.9:window:blank;71.1:blank:blank;76.3:blank:blank;81.5:blank:blank",
+  "playhouse:stone": "#dcd3bf",
+  "playhouse:columns": "#cf9a76"
+ },
+ "_nota": "Teatro Amintore Galli, facciata su piazza Cavour. Metri. x lungo la facciata dallo spigolo sud (a sinistra guardando) verso il Podestà; z dal pavimento del portico. Misure prese su una foto raddrizzata (Sailko, CC BY-SA 3.0); scala dalla lunghezza della mappa (32,23 m), controllata in altezza col modello delle superfici della Regione. Precisione ±1,5%. Il corpo del frontone è arretrato: le sue misure sono corrette per la distanza e sono stime (±0,4 m).",
+ "osm": {
+  "edificio": "way/223836609",
+  "lunghezza_fronte_sulla_mappa": 32.23,
+  "lunghezza_edificio": 87.0
+ },
+ "facciata": {
+  "lunghezza": 32.23,
+  "campate": 5,
+  "interasse": 6.155,
+  "assi_colonne": [
+   0.74,
+   6.9,
+   13.05,
+   19.2,
+   25.36,
+   31.52
+  ],
+  "livelli": [
+   "portico ionico ad arcate",
+   "loggia corinzia a finestroni",
+   "attico",
+   "frontone arretrato"
+  ]
+ },
+ "quote": {
+  "piazza": -0.9,
+  "pavimento_portico": 0.0,
+  "base_colonne_ioniche": [
+   0.0,
+   0.4
+  ],
+  "capitello_ionico": [
+   7.5,
+   8.05
+  ],
+  "dado_sopra_il_capitello": [
+   8.05,
+   8.4
+  ],
+  "imposta_archi_terreno": 5.5,
+  "chiave_archi_terreno": 7.3,
+  "trabeazione_inferiore": [
+   8.4,
+   9.65
+  ],
+  "cornice_inferiore": [
+   9.65,
+   9.95
+  ],
+  "fascia_con_iscrizione": [
+   9.95,
+   11.7
+  ],
+  "lettere": [
+   10.65,
+   11.2
+  ],
+  "soglia_loggia": [
+   11.7,
+   11.85
+  ],
+  "base_colonne_corinzie": [
+   11.85,
+   12.25
+  ],
+  "capitello_corinzio": [
+   19.05,
+   20.25
+  ],
+  "imposta_finestroni": 16.7,
+  "chiave_finestroni": 18.75,
+  "trabeazione_superiore": [
+   20.25,
+   21.35
+  ],
+  "cornice_superiore": [
+   21.35,
+   21.65
+  ],
+  "gronda": 21.65,
+  "attico": [
+   22.05,
+   23.4
+  ]
+ },
+ "ordine_ionico": {
+  "colonne": 6,
+  "altezza_con_base_e_capitello": 8.05,
+  "diametro": 0.85,
+  "plinti_sui_gradini": [
+   0.95,
+   0.9
+  ]
+ },
+ "ordine_corinzio": {
+  "colonne": 6,
+  "altezza_con_base_e_capitello": 8.4,
+  "diametro": 0.8
+ },
+ "arcate_terreno": {
+  "numero": 5,
+  "forma": "tutto sesto",
+  "luce": 3.5,
+  "raggio": 1.75,
+  "piedritti": 0.6
+ },
+ "finestroni": {
+  "numero": 5,
+  "forma": "tutto sesto con lunetta a raggiera",
+  "luce": 3.95,
+  "raggio": 1.97,
+  "piedritti": 0.7,
+  "dalla_soglia_alla_chiave": 6.9
+ },
+ "altezze_regione": {
+  "suolo_slm": 5.86,
+  "attico_dalla_griglia": 24.2,
+  "colmo_dalla_griglia": 31.4,
+  "p97": 30.9,
+  "nota": "la cima dell’attico misurata sulla foto (24,3 m dalla piazza) coincide col modello delle superfici entro 0,3 m"
+ },
+ "stime": {
+  "gradini": {
+   "alzate": 5,
+   "dislivello": 0.9
+  },
+  "sporto_gronda": 0.7,
+  "arretramento_attico": 0.65,
+  "profondita_portico": null,
+  "corpo_del_frontone": {
+   "arretramento_dal_filo_di_facciata": 7.3,
+   "larghezza_muro": 17.9,
+   "larghezza_cornice": 20.2,
+   "cornice_orizzontale": [
+    27.0,
+    27.3
+   ],
+   "vertice": 30.5,
+   "pendenza_gradi": 17.5,
+   "lunette": {
+    "numero": 3,
+    "raggio": 1.28,
+    "interasse": 5.2,
+    "chiave": 25.9
+   },
+   "orologio": {
+    "diametro": 2.0,
+    "centro": 28.5
+   },
+   "acroteri": "lira al vertice (circa 2,2 m), due grifi agli estremi (circa 1,5 m)"
+  },
+  "tetto_sala": {
+   "forma": "due falde, colmo perpendicolare alla facciata",
+   "colmo_dalla_piazza": 31.4,
+   "gronde_dalla_piazza": 26.5
+  }
+ },
+ "colori_al_sole": {
+  "mattone_colonne": "#e2b284",
+  "mattone_parete": "#b68e6a",
+  "pietra_capitelli": "#a5a090",
+  "attico": "#ae8a6c"
+ }
+}

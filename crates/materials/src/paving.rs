@@ -374,32 +374,49 @@ pub(crate) fn concrete(u: f32, v: f32) -> Texel {
     }
 }
 
-/// Grating, pale so as to take its colour from what is made with it: bars
-/// ten centimetres apart both ways, and between them the earth and a little
-/// grass, in the shade.
+/// Expanded metal, pale so as to take its colour from what is made with it:
+/// a mesh of lozenges six centimetres by two and a half, and the shade
+/// between them.
 pub(crate) fn grating(u: f32, v: f32) -> Texel {
-    const CELLS: f32 = 12.0;
-    /// Half a bar, as a part of a cell.
-    const HALF: f32 = 0.1;
+    const ACROSS: f32 = 20.0;
+    const DOWN: f32 = 48.0;
+    // Every other row of holes is half a hole aside: the sum and the
+    // difference of the two places tell the strands.
+    let (x, y) = (u * ACROSS, v * DOWN);
     let off = |at: f32| {
-        let part = (at * CELLS).rem_euclid(1.0);
+        let part = at.rem_euclid(1.0);
         part.min(1.0 - part)
     };
-    let (one, two) = (off(u), off(v));
-    let bar = 1.0 - smoothstep(HALF, HALF + 0.045, one.min(two));
+    let strand = off(x + y).min(off(x - y));
+    let mesh = 1.0 - smoothstep(0.13, 0.21, strand);
     let rust = clouds(u * 6.0, v * 6.0, (6, 6), 4, 271);
     let grain = value(u * 300.0, v * 300.0, (300, 300), 272);
-    let grass = smoothstep(0.45, 0.7, clouds(u * 9.0, v * 9.0, (9, 9), 3, 273));
-    let iron = mix(srgb(188, 180, 172), srgb(222, 214, 206), rust);
-    let below = mix(srgb(74, 66, 56), srgb(96, 108, 62), grass);
+    let iron = mix(srgb(186, 176, 170), srgb(232, 222, 210), rust);
     Texel {
-        height: blend(0.05, 0.92 + 0.06 * (grain - 0.5), bar),
+        height: blend(0.1, 0.9 + 0.06 * (grain - 0.5), mesh),
         colour: mix(
-            scaled(below, 0.75 + 0.5 * grain),
-            scaled(iron, 0.88 + 0.24 * grain),
-            bar,
+            scaled(srgb(92, 82, 76), 0.8 + 0.4 * grain),
+            scaled(iron, 0.9 + 0.2 * grain),
+            mesh,
         ),
-        roughness: blend(0.95, 0.78, bar),
+        roughness: blend(0.95, 0.82, mesh),
+    }
+}
+
+/// Steel that rusted under the rain and then stopped: ochre and orange in
+/// clouds, a little darker where the water runs down. A picture is one plate,
+/// two metres, with the joint at its edge.
+pub(crate) fn corten(u: f32, v: f32) -> Texel {
+    let patches = clouds(u * 3.0, v * 3.0, (3, 3), 4, 281);
+    let runs = clouds(u * 26.0, v * 2.0, (26, 2), 3, 282);
+    let grain = value(u * 260.0, v * 260.0, (260, 260), 283);
+    let warm = mix(srgb(168, 96, 40), srgb(204, 134, 54), patches);
+    let worn = 1.0 - 0.2 * smoothstep(0.55, 0.85, runs);
+    let joint = 1.0 - smoothstep(0.0015, 0.004, u.min(1.0 - u));
+    Texel {
+        height: 0.6 + 0.05 * (grain - 0.5) - 0.4 * joint,
+        colour: scaled(warm, worn * (0.95 + 0.1 * grain) * (1.0 - 0.55 * joint)),
+        roughness: 0.82 + 0.08 * (grain - 0.5),
     }
 }
 

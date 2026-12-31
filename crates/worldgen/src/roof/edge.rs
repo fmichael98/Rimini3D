@@ -6,6 +6,7 @@
 //! lane four metres wide one walks under these edges.
 
 use glam::{Vec2, Vec3};
+use rimini_domain::bent::FrontLine;
 use rimini_domain::city::Building;
 use rimini_domain::hung::{RoofEdge, Soffit};
 use rimini_domain::lot::Lot;
@@ -50,6 +51,11 @@ pub(super) fn surface(building: &Building) -> Surface {
 /// the edge, past each side by its own.
 pub(super) fn outer(building: &Building, footprint: &Region) -> Option<Vec<Region>> {
     let (lot, edge) = of(building)?;
+    if lot.look().curved {
+        // A house that goes round looks onto open air all along.
+        let whole = overhung(core::slice::from_ref(footprint), edge.reach());
+        return (!whole.is_empty()).then_some(whole);
+    }
     let (along, inwards) = (lot.along(), lot.inwards());
     let depth = building
         .outline()
@@ -89,6 +95,10 @@ pub(super) fn dress(building: &Building, height: &dyn Fn(Vec2) -> f32, chunk: &m
     let Some((lot, edge)) = of(building) else {
         return;
     };
+    if let Some(line) = building.seen().and_then(|(_, seen)| seen.front_line()) {
+        round_gutter(line, edge, height, chunk);
+        return;
+    }
     let (along, inwards) = (lot.along(), lot.inwards());
     let deepest = building
         .outline()
@@ -122,6 +132,28 @@ pub(super) fn dress(building: &Building, height: &dyn Fn(Vec2) -> f32, chunk: &m
                 chunk,
             );
         }
+    }
+}
+
+/// The gutter along the edge of a roof that goes round with its front.
+fn round_gutter(line: &FrontLine, edge: RoofEdge, height: &dyn Fn(Vec2) -> f32, chunk: &mut Chunk) {
+    let Some(colour) = edge.gutter() else { return };
+    let breaks: Vec<f32> = line.breaks().collect();
+    for pair in breaks.windows(2) {
+        let middle = f32::midpoint(pair[0], pair[1]);
+        let [from, to] = [pair[0], pair[1]].map(|along| {
+            let spot = line.at(along, middle);
+            spot.foot + spot.out * edge.reach()
+        });
+        let out = line.at(middle, middle).faces;
+        let top = height(from.midpoint(to));
+        gutter(
+            (from, to),
+            out.normalize_or(Vec2::X),
+            top,
+            tint(colour),
+            chunk,
+        );
     }
 }
 

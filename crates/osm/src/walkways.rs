@@ -9,9 +9,10 @@
 //! says how many steps, `pedata` how deep each is and `alzata` how high,
 //! in metres. A list called `pavimenti` holds level floors: `contorno` is
 //! a list of `[latitude, longitude]`, `quota` the height above the ground
-//! in metres, `sotto` (only for a floor with air below: a footbridge, a
+//! in metres (or `mare`, the height above the sea, for floors that have to
+//! meet each other whatever the ground does under them), `sotto` (only for a floor with air below: a footbridge, a
 //! gallery) the height of its underside. Both take a `colore` (`#d8d2c4`),
-//! what they are of when it is not stone (`"di": "metallo"`, `"mattone"`, `"legno"`, `"marmo"`), and whatever
+//! what they are of when it is not stone (`"di": "metallo"`, `"mattone"`, `"legno"`, `"marmo"`, `"corten"`), and whatever
 //! starts with `_` as a note for people.
 //!
 //! A list called `ringhiere` holds railings: `linea`, places along the edge
@@ -23,10 +24,11 @@
 use std::collections::BTreeMap;
 
 use glam::Vec2;
-use rimini_domain::floor::{Floor, PALE_STONE, Under, Walkway};
+use rimini_domain::city::Colour;
+use rimini_domain::floor::{Floor, PALE_STONE, Top, Under, Walkway};
 use rimini_domain::geo::{LatLon, Projection};
 use rimini_domain::matter::Matter;
-use rimini_domain::shape::Polyline;
+use rimini_domain::shape::{Polygon, Polyline};
 use serde::Deserialize;
 
 use crate::ImportError;
@@ -42,6 +44,9 @@ pub(crate) const RAILS: &str = "ringhiere";
 pub(crate) const LISTS: [&str; 3] = [STEPS, FLOORS, RAILS];
 const NOWHERE: &str = "ringhiera che non sta su una scala o su un pavimento";
 
+/// How high a floor is of which only the height above the sea is known, on
+/// ground nobody surveyed.
+const A_STEP: f32 = 0.15;
 const UNREADABLE: &str = "scala o pavimento scritto in un modo che non si legge";
 const UNWALKABLE: &str =
     "scala o pavimento su cui non si cammina (misure senza senso, gradini troppo alti)";
@@ -56,16 +61,27 @@ enum Made {
     Mattone,
     Legno,
     Marmo,
+    Corten,
 }
 
 impl Made {
     fn matter(self) -> Matter {
         match self {
             Self::Pietra => Matter::Paving,
-            Self::Metallo => Matter::Iron,
+            Self::Metallo | Self::Corten => Matter::Iron,
             Self::Mattone => Matter::Brick,
             Self::Legno => Matter::Wood,
             Self::Marmo => Matter::Marble,
+        }
+    }
+
+    /// The same floors, with the look of steel left to rust if that is what
+    /// they are of.
+    fn dress(self, floors: Walkway, tone: Colour) -> Walkway {
+        if matches!(self, Self::Corten) {
+            floors.looking(tone, Top::Rusted)
+        } else {
+            floors
         }
     }
 }
@@ -86,13 +102,35 @@ struct Flight {
 #[derive(Debug, Clone, Deserialize)]
 struct Level {
     contorno: Vec<[f64; 2]>,
-    quota: f32,
+    #[serde(default)]
+    quota: Option<f32>,
+    #[serde(default)]
+    mare: Option<f32>,
     #[serde(default)]
     sotto: Option<f32>,
     #[serde(default)]
     colore: Option<String>,
     #[serde(default)]
     di: Made,
+}
+
+impl Level {
+    /// How high it is above the ground under it: as somebody wrote it, or
+    /// from its height above the sea. On ground nobody surveyed, where the
+    /// sea says nothing, a step.
+    fn height(&self, outline: &[Vec2], ground: Option<&dyn Fn(Vec2) -> f32>) -> Option<f32> {
+        match (self.quota, self.mare) {
+            (Some(height), None) => Some(height),
+            (None, Some(level)) => {
+                let Some(ground) = ground else {
+                    return Some(A_STEP);
+                };
+                let at = Polygon::new(outline.iter().copied()).ok()?.interior_point();
+                Some(level - ground(at))
+            }
+            _ => None,
+        }
+    }
 }
 
 /// A railing: a line on the plan, along the edge of steps and floors.
@@ -151,7 +189,14 @@ pub(crate) fn parse_walkways(bytes: &[u8]) -> Result<Walkways, ImportError> {
 impl Walkways {
     /// The steps and the floors on the plan: those one can walk on. The
     /// others are left out and said in the report.
-    pub(crate) fn on_the_plan(&self, projection: &Projection, report: &mut Report) -> Vec<Walkway> {
+    /// `ground` is how high above the sea the ground is, where somebody
+    /// surveyed it.
+    pub(crate) fn on_the_plan(
+        &self,
+        projection: &Projection,
+        ground: Option<&dyn Fn(Vec2) -> f32>,
+        report: &mut Report,
+    ) -> Vec<Walkway> {
         let plan = |[latitude, longitude]: [f64; 2]| {
             LatLon::new(latitude, longitude)
                 .ok()
@@ -186,9 +231,13 @@ impl Walkways {
                     let under = level.sotto.map_or(Under::Solid, Under::Open);
                     outline
                         .and_then(|outline| {
-                            Floor::new(outline, level.quota, under, level.di.matter()).ok()
+                            let height = level.height(&outline, ground)?;
+                            Floor::new(outline, height, under, level.di.matter()).ok()
                         })
-                        .map(|floor| Walkway::platform(floor.toned(tone(&level.colore))))
+                        .map(|floor| {
+                            let tone = tone(&level.colore);
+                            level.di.dress(Walkway::platform(floor.toned(tone)), tone)
+                        })
                 }
             };
             if let Some(walkway) = built {
@@ -249,7 +298,7 @@ mod tests {
         let walkways = parse_walkways(text.as_bytes()).expect("corrections");
         let mut report = Report::default();
         let projection = Projection::around(LatLon::RIMINI);
-        (walkways.on_the_plan(&projection, &mut report), report)
+        (walkways.on_the_plan(&projection, None, &mut report), report)
     }
 
     #[test]
@@ -291,6 +340,37 @@ mod tests {
         assert_eq!(landing.tone(), PALE_STONE);
         assert_eq!(walkways[2].floors()[0].under(), Under::Open(3.7));
         assert_eq!(walkways[2].floors()[0].matter(), Matter::Iron);
+    }
+
+    #[test]
+    fn floors_written_above_the_sea_meet_whatever_the_ground_does() {
+        let square = |east: f64| {
+            let corners =
+                [(0.0, 0.0), (3.0, 0.0), (3.0, 3.0), (0.0, 3.0)].map(|(x, y)| place(east + x, y));
+            format!("[{}]", corners.join(","))
+        };
+        let text = format!(
+            r#"{{"way/7": {{"pavimenti": [{{"contorno": {}, "mare": 8.0}},
+                {{"contorno": {}, "mare": 8.0}}, {{"contorno": {}, "mare": 8.0, "quota": 1}},
+                {{"contorno": {}}}]}}}}"#,
+            square(0.0),
+            square(20.0),
+            square(40.0),
+            square(60.0),
+        );
+        let written = parse_walkways(text.as_bytes()).expect("corrections");
+        let mut report = Report::default();
+        let projection = Projection::around(LatLon::RIMINI);
+        // The ground goes down a metre in twenty to the east.
+        let ground = |at: Vec2| 7.5 - at.x * 0.05;
+        let floors = written.on_the_plan(&projection, Some(&ground), &mut report);
+        assert_eq!(floors.len(), 2);
+        for floor in &floors {
+            let top = floor.floors()[0].height() + ground(floor.at());
+            assert!((top - 8.0).abs() < 1e-3, "{top}");
+        }
+        // Two heights, or none, are no height.
+        assert_eq!(report.left_out[UNWALKABLE].len(), 2);
     }
 
     #[test]
@@ -340,7 +420,7 @@ mod tests {
         let written = parse_walkways(text.as_bytes()).expect("corrections");
         let mut report = Report::default();
         let projection = Projection::around(LatLon::RIMINI);
-        let mut walkways = written.on_the_plan(&projection, &mut report);
+        let mut walkways = written.on_the_plan(&projection, None, &mut report);
         written.rail(&mut walkways, &projection, &mut report);
         assert_eq!(walkways.len(), 1);
         assert_eq!(walkways[0].rails().len(), 1);

@@ -277,3 +277,57 @@ fn from_above_one_falls_onto_the_quay_and_does_not_climb_back() {
     }
     assert!((walker.feet() - QUAY).abs() < 1e-4 && walker.position().y > -5.7);
 }
+
+#[test]
+fn a_wall_ends_where_another_quay_begins_and_none_stands_inside_one_told_before() {
+    // A platform a metre and a half higher than the town, and a strip as
+    // high as the platform that runs into it and comes out on the other side.
+    let ground = town();
+    let level = |name: u64, corners: [(f32, f32); 4]| QuaySpec {
+        id: ElementId(name),
+        lines: [[0, 1], [3, 2]]
+            .map(|line| QuayLine {
+                places: line.map(|index| Vec2::from(corners[index])).to_vec(),
+                heights: vec![STREET + 1.5; 2],
+            })
+            .to_vec(),
+        front: None,
+        brink: None,
+        strips: vec![Laid::Grass],
+        along: None,
+        wall: (Masonry::Corten, None),
+        ends: None,
+        growth: 0.0,
+        afloat: false,
+    };
+    // Askew, so that no side runs along another.
+    let platform = level(1, [(12.0, 2.0), (12.4, -2.0), (8.4, -2.4), (8.0, 1.6)]);
+    let strip = level(2, [(20.0, 0.5), (20.0, -0.5), (9.0, -0.5), (9.0, 0.5)]);
+    let quays =
+        [&platform, &strip].map(|spec| Quay::new(spec, &ground).expect("a quay").all_around());
+    let ground = ground.with_quays(quays.to_vec());
+    let falls: Vec<Fall> = quays
+        .iter()
+        .flat_map(|quay| quay.falls(&ground, &|_, _| Vec::new()))
+        .collect();
+    let mut long = 0.0;
+    for fall in &falls {
+        // Every wall is as high at one end as at the other: none is a blade
+        // that comes to nothing where the other quay begins.
+        for (low, high) in [(fall.low.0, fall.high.0), (fall.low.1, fall.high.1)] {
+            assert!((high - low - 1.5).abs() < 0.01, "{fall:?}");
+        }
+        // The two are one level place: no wall between them.
+        let middle = fall.from.midpoint(fall.to);
+        let around = [Vec2::X, Vec2::Y, Vec2::NEG_X, Vec2::NEG_Y];
+        let low = around.map(|step| ground.height_at(middle + step * 0.1) < STREET + 1.0);
+        assert!(low.contains(&true), "a wall inside, at {middle}");
+        long += fall.from.distance(fall.to);
+    }
+    // All the way around both, once: four sides of four metres and what the
+    // strip has outside, less the metre it is wide where they meet.
+    assert!(
+        (long - (16.16 - 1.0 + 7.75 * 2.0 + 1.0)).abs() < 0.3,
+        "{long}"
+    );
+}

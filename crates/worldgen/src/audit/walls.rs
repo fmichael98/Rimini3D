@@ -148,6 +148,26 @@ fn is_among_columns(building: &Building, at: Vec2, out: Vec2) -> bool {
     })
 }
 
+/// How high one looks at a front wrapped in marble where it is not a wall as
+/// high as the church: the ends of the plinth before it have only air over
+/// them, and what is set back is under the great arch, inside the wall above
+/// it.
+fn before_or_under_its_arch(building: &Building, at: Vec2, out: Vec2) -> Option<f32> {
+    let church = building.basilica()?;
+    let measures = church.measures();
+    let from_it = at - measures.foot;
+    let before = from_it.dot(measures.towards);
+    if before > -0.1 {
+        let sideways = out.dot(measures.towards).abs() < 0.5;
+        return sideways.then_some(measures.heights.plinth);
+    }
+    let arch = &measures.front.arches[1];
+    let aside = from_it.dot(church.along()) - arch.axis;
+    let set_back = before > -measures.shell.recess - 0.1 && aside.abs() < arch.radius + 0.2;
+    let round = (arch.radius * arch.radius - aside * aside).max(0.0).sqrt();
+    set_back.then_some(arch.springing + round)
+}
+
 /// The looks at every wall of a building.
 fn columns_of(city: &City, building: &Building, window: Option<Aabb>, columns: &mut Vec<Column>) {
     // An open hall has no walls, and a roof on posts neither.
@@ -155,6 +175,12 @@ fn columns_of(city: &City, building: &Building, window: Option<Aabb>, columns: &
         return;
     }
     let level = rimini_domain::standing::level(city.terrain(), building);
+    // Under the arches of a church wrapped in marble the wall is that of the
+    // old church inside it, as far back as was measured.
+    let set_back = building.basilica().map_or(0.0, |church| {
+        let measures = church.measures();
+        measures.shell.half - measures.old.half
+    });
     let gaps = access_of(building, building.eaves(), city.terrain())
         .map_or_else(Vec::new, |(access, _)| access.gaps);
     let yards = building
@@ -180,7 +206,9 @@ fn columns_of(city: &City, building: &Building, window: Option<Aabb>, columns: &
             }
             let ground = city.ground(from);
             let low = (level + building.base()).max(ground) + MARGIN.0;
-            let top = level + building.wall_top_near(from) - MARGIN.1;
+            let wall = before_or_under_its_arch(building, at, out)
+                .unwrap_or_else(|| building.wall_top_near(from));
+            let top = level + wall - MARGIN.1;
             let mut asked = 0_u64;
             for place in 0..MOST {
                 let height = low + place as f32 * EVERY.1;
@@ -201,7 +229,7 @@ fn columns_of(city: &City, building: &Building, window: Option<Aabb>, columns: &
                     gaze: Gaze {
                         from,
                         ahead: -out,
-                        reach: REACH,
+                        reach: REACH + set_back,
                         low,
                         every: EVERY.1,
                         asked,
@@ -308,6 +336,30 @@ mod tests {
                 told(&found)
             );
         }
+    }
+
+    #[test]
+    fn a_church_wrapped_in_marble_is_closed_behind_its_arches_and_over_its_plinth() {
+        use rimini_domain::basilica::example;
+        use rimini_domain::city::BuildingSpec;
+
+        let spec = example();
+        let foot = spec.foot;
+        let plan = [(-20.0, 0.0), (20.0, 0.0), (20.0, 60.0), (-20.0, 60.0)];
+        let plan = plan.map(|(x, y)| foot + Vec2::new(x, y)).to_vec();
+        let mut church = BuildingSpec::new(ElementId(9003), plan, BuildingKind::Church);
+        church.basilica = Some(spec);
+        let mut parts = square_parts();
+        parts.buildings = vec![Building::new(church).expect("a church")];
+        let city = City::new(parts).expect("a city");
+        let found = check(&city, &build(&city), None);
+        assert!(found.looked > 1000, "{}", found.looked);
+        assert!(
+            found.holes.is_empty(),
+            "{}: {:#?}",
+            found.holes.len(),
+            told(&found)
+        );
     }
 
     #[test]

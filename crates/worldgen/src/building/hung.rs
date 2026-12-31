@@ -9,7 +9,7 @@ use rimini_domain::matter::Matter;
 
 use super::blind_arch::blind_arch;
 use super::seen::Placed;
-use super::{Run, WallPlane};
+use super::{Run, WallPlane, fittings};
 use crate::mesh::{Chunk, Surface, Tint, shade, tint};
 use crate::roof::edge::MOUTH;
 use crate::shrubs;
@@ -193,7 +193,13 @@ pub(super) fn hang(
         }
         Hung::Patch(seen) => patch(plane, x, base, seen, openings, chunk),
         Hung::Flowers(seen) => flowers(plane, x, base, seen, chunk),
+        // A deep one opens the wall: whoever builds the wall builds it.
+        Hung::Arch(seen) if seen.deep.is_some() => {}
         Hung::Arch(seen) => blind_arch(plane, x, base, seen, openings, chunk),
+        Hung::Block(seen) => fittings::block(plane, x, base, seen, chunk),
+        Hung::Awning(seen) => fittings::awning(plane, x, base, seen, chunk),
+        Hung::Wire(seen) => fittings::wire(plane, x, base, seen, chunk),
+        Hung::Rustic(seen) => fittings::rustic(plane, x, base, seen, openings, chunk),
     }
 }
 

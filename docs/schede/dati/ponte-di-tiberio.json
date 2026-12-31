@@ -1,0 +1,260 @@
+{
+ "che_cosa": "Ponte di Tiberio (Rimini): scheda tecnica per il modello 3D",
+ "elemento": "way/490341668 (strada sopra: way/23196795)",
+ "come_leggere": "lungo il ponte dalla città verso il Borgo San Giuliano (329° da nord), metri dal primo capo della strada sulla mappa; in altezza dal piano stradale in giù. valle = nord-est, monte = sud-ovest",
+ "stato": {
+  "misurato": "misura presa su fotografia, ortofoto o rilievo",
+  "pubblicato": "da un testo citato",
+  "stima": "valore ragionevole non misurato"
+ },
+ "fonti_pubblicate": {
+  "lunghezza_tra_le_spalle_m": {
+   "valore": 62.6,
+   "fonte": "en.wikipedia.org/wiki/Ponte_di_Tiberio_(Rimini)"
+  },
+  "lunghezza_con_spalla_e_rampa_m": {
+   "valore": [
+    74,
+    "oltre 70"
+   ],
+   "fonte": "it.wikipedia.org/wiki/Ponte_di_Tiberio (da Art Bonus); bbcc.regione.emilia-romagna.it scheda 261732",
+   "adottato": false
+  },
+  "larghezza_m": {
+   "valore": 8.6,
+   "fonte": "en.wikipedia"
+  },
+  "arcata_centrale_m": {
+   "valore": [
+    10.6,
+    10.7
+   ],
+   "fonte": "en.wikipedia; it.wikipedia (da Art Bonus)",
+   "adottato": 10.6
+  },
+  "luci_7_14_8_17_m": {
+   "fonte": "structurae.net",
+   "adottato": false,
+   "perche": "non torna con l'arcata centrale di 10,6 m"
+  },
+  "carreggiata_m": {
+   "valore": 4.8,
+   "fonte": "it.wikipedia (da Art Bonus)"
+  },
+  "marciapiedi_m": {
+   "larghezza": 0.6,
+   "altezza": 0.3,
+   "fonte": "it.wikipedia, en.wikipedia"
+  },
+  "pile_angolo_con_l_asse_gradi": {
+   "valore": 102,
+   "fonte": "ancient-history-sites.com (senza fonte); confermato dalla fotografia: 12° ± 3°"
+  },
+  "edicole_profondita_m": {
+   "valore": 0.2,
+   "fonte": "en.wikipedia (da Rimondini 2014)"
+  },
+  "materiale": "pietra d'Istria (Aurisina); carreggiata in lastre di granito di Alzo dal 1883"
+ },
+ "rilievi_aperti": {
+  "strada_sulla_mappa_m": 68.44,
+  "larghezza_fuori_tutto_ortofoto_m": {
+   "valore": 8.7,
+   "precisione": 0.3
+  },
+  "quota_rive_m_slm": {
+   "citta": 5.6,
+   "borgo": 5.1,
+   "fonte": "DTM 2023-24 Regione Emilia-Romagna"
+  },
+  "livello_acqua_m_slm": -0.23,
+  "piano_sopra_l_acqua_dsm_2008_m": [
+   6.1,
+   6.3
+  ],
+  "scostamento_mappa_ortofoto_m": {
+   "valore": 1.9,
+   "verso": "la mappa è più a monte"
+  }
+ },
+ "misurato_sulla_fotografia": {
+  "file": "Rimini Ponte di Tiberio Lato Est 1.jpg",
+  "autore": "Zairon",
+  "licenza": "CC BY 4.0",
+  "scala": "passo delle mensole 0,92 m; 38 px/m in altezza",
+  "precisione_m": {
+   "in_lungo": 0.2,
+   "in_alto": 0.3,
+   "ultima_arcata": 0.5
+  },
+  "prima_arcata_da_m": 1.9,
+  "arcate": [
+   {
+    "n": 1,
+    "luce": 8.3,
+    "chiave_sotto_il_piano": 3.0,
+    "freccia": 3.4,
+    "forma": "ribassata"
+   },
+   {
+    "n": 2,
+    "luce": 8.7,
+    "chiave_sotto_il_piano": 2.1,
+    "freccia": 4.3,
+    "forma": "tutto sesto"
+   },
+   {
+    "n": 3,
+    "luce": 10.6,
+    "chiave_sotto_il_piano": 2.2,
+    "freccia": 4.2,
+    "forma": "a tre centri"
+   },
+   {
+    "n": 4,
+    "luce": 8.7,
+    "chiave_sotto_il_piano": 2.0,
+    "freccia": 4.3,
+    "forma": "tutto sesto"
+   },
+   {
+    "n": 5,
+    "luce": 7.9,
+    "chiave_sotto_il_piano": 2.3,
+    "freccia": 3.6,
+    "forma": "appena acuta (rifatta nel 1680)"
+   }
+  ],
+  "pile": [
+   4.7,
+   4.5,
+   4.7,
+   4.4
+  ],
+  "obliquita_gradi_orari": {
+   "valore": 12,
+   "precisione": 3
+  },
+  "piano_sopra_l_acqua_m": 6.36,
+  "parapetto": {
+   "altezza": 1.05,
+   "tratto_alto": {
+    "da": 26.5,
+    "a": 36.1,
+    "altezza": 1.45
+   }
+  },
+  "cornice": {
+   "altezza": 1.05,
+   "passo_mensole": 0.92,
+   "larghezza_mensole": 0.3
+  },
+  "edicole": {
+   "larghezza": 2.2,
+   "altezza": 3.75,
+   "punta_sotto_il_piano": 1.45,
+   "campo_cieco": [
+    1.5,
+    2.5
+   ]
+  },
+  "larghezza_tra_i_parapetti": 6.0
+ },
+ "stime": {
+  "spessore_parapetto": 0.65,
+  "sporgenza_cornice": 0.65,
+  "sporgenza_mensole": 0.3,
+  "ghiera": 0.9,
+  "sporgenza_ghiera": 0.06,
+  "sporgenza_edicole": [
+   0.2,
+   0.3
+  ],
+  "zoccolo_pile": 0.45,
+  "speroni": {
+   "lunghezza": 2.5,
+   "cima_sotto_il_piano": 5.2,
+   "lato": "monte"
+  },
+  "altezza_marciapiedi": 0.25,
+  "quota_piano_sulle_arcate_m_slm": {
+   "valore": 6.1,
+   "precisione": 0.3
+  }
+ },
+ "non_ricostruibile": [
+  "testo delle iscrizioni e rilievi delle chiavi",
+  "profilo delle modanature e giunti dei conci",
+  "forma esatta degli archi 1, 3 e 5",
+  "speroni antichi",
+  "fondazioni e intradosso",
+  "misure del prospetto a monte (specchiate da valle)",
+  "spalla di blocchi verso la città e rampa di mattoni verso il Borgo"
+ ],
+ "fotografie_aperte": [
+  {
+   "file": "Rimini Ponte di Tiberio Lato Est 1.jpg",
+   "autore": "Zairon",
+   "licenza": "CC BY 4.0"
+  },
+  {
+   "file": "Rimini Ponte di Tiberio Lato Est 3.jpg",
+   "autore": "Zairon",
+   "licenza": "CC BY 4.0"
+  },
+  {
+   "file": "Rimini Ponte di Tiberio Lato Ovest 01.jpg",
+   "autore": "Zairon",
+   "licenza": "CC BY 4.0"
+  },
+  {
+   "file": "Rimini Ponte di Tiberio Lato Ovest 09.jpg",
+   "autore": "Zairon",
+   "licenza": "CC BY 4.0"
+  },
+  {
+   "file": "PONTE di TIBERIO vista aerea.JPG",
+   "autore": "Claudio Casadei (ClaCas)",
+   "licenza": "CC BY-SA 4.0"
+  },
+  {
+   "file": "Vista frontale ponte di Tiberio.JPG",
+   "autore": "Irene Giovannini",
+   "licenza": "CC BY-SA 4.0"
+  },
+  {
+   "file": "Ponte di tiberio, rimini, 06 spalletta.JPG",
+   "autore": "Sailko",
+   "licenza": "CC BY-SA 3.0"
+  },
+  {
+   "file": "Ponte di tiberio, rimini, 07 carreggiata.JPG",
+   "autore": "Sailko",
+   "licenza": "CC BY-SA 3.0"
+  }
+ ],
+ "nel_gioco": {
+  "_cosa": "Ponte di Tiberio",
+  "_nota": "Pietra d'Istria, cinque arcate. Lungo 62,6 m tra le spalle, largo 8,6 m, arcata centrale di 10,6 m, carreggiata di 4,80 m tra marciapiedi di 0,60 m, pile oblique di circa 12° (misure pubblicate: vedi docs/DATI.md e la scheda). Luci, pile, altezze, parapetto, cornice ed edicole sono MISURATI sulla fotografia libera «Rimini Ponte di Tiberio Lato Est 1» (Zairon, CC BY 4.0), messa in scala con le misure pubblicate e controllata con l'ortofoto regionale a 20 cm (±0,2 m in lungo, ±0,3 m in alto; l'ultima arcata verso il Borgo ±0,5 m). STIME: spessore del parapetto, sporgenza della cornice e delle edicole, ghiera degli archi, speroni (lunghezza e altezza). Quota del piano stradale (bridge:roadway:ele, sei punti a distanze uguali): 5,6 m e 5,1 m sul mare ai due capi dal rilievo laser 2023-24 della Regione, 6,1 m sulle arcate (cornice 6,36 m sopra l'acqua nella fotografia, acqua a -0,23 m; il modello delle superfici del 2008 dà 6,1-6,3 m): ±0,3 m. Le misure si leggono dalla città verso il Borgo San Giuliano (bridge:direction) e dal piano stradale in giù. Sulla mappa la carreggiata è lunga 68,4 m e sta circa 1,9 m più a monte di dove l'ortofoto mostra il ponte: da correggere su OpenStreetMap.",
+  "bridge:spans": 5,
+  "width": 6.0,
+  "bridge:direction": 329,
+  "bridge:abutment": 1.9,
+  "bridge:roadway:ele": "5.6;6.1;6.1;6.1;6.1;5.1",
+  "bridge:spans:width": "8.3;8.7;10.6;8.7;7.9",
+  "bridge:piers:width": "4.7;4.5;4.7;4.4",
+  "bridge:spans:crown": "3.0;2.1;2.2;2.0;2.3",
+  "bridge:spans:rise": "3.4;4.3;4.2;4.3;3.6",
+  "bridge:skew": 12,
+  "bridge:parapet": "1.05x0.65",
+  "bridge:parapet:raised": "26.5-36.1x1.45",
+  "bridge:sidewalk": "0.6x0.25",
+  "bridge:cornice": "0.65x1.05",
+  "bridge:cornice:pitch": 0.92,
+  "bridge:aedicules": "2.2x3.75",
+  "bridge:aedicules:top": 1.45,
+  "bridge:archivolt": 0.9,
+  "bridge:cutwaters": "2.5x5.2",
+  "bridge:cutwaters:side": "left"
+ }
+}

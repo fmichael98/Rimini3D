@@ -41,6 +41,9 @@ pub enum Masonry {
     Plaster,
     /// Sheets of metal: the fence of a yard.
     Sheet,
+    /// Plates of steel left to rust, two metres long: the risers of a
+    /// terraced lawn.
+    Corten,
 }
 
 /// What a fence is made of.
@@ -55,6 +58,10 @@ pub enum Railing {
     /// Short posts of white stone this far apart, and between them panels of
     /// iron with a cross in each: the side of a street over a river.
     Crossed(f32),
+    /// Upright blades of steel this far apart, thin rods between them and
+    /// two handrails of bright steel, the lower one on the left of the line:
+    /// a terrace over the water.
+    Bladed(f32),
 }
 
 /// What lies on top of a wall.
@@ -116,7 +123,7 @@ impl BarrierMake {
             Coping::Usual | Coping::None => None,
         };
         let posts = match spec.railing {
-            Railing::Posts(apart) | Railing::Crossed(apart) => Some(apart),
+            Railing::Posts(apart) | Railing::Crossed(apart) | Railing::Bladed(apart) => Some(apart),
             Railing::Bars => None,
         };
         let sound = within(spec.thickness, THICKNESS)

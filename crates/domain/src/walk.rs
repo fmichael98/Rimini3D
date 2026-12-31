@@ -44,8 +44,9 @@ pub const SETTLE: f32 = 18.0;
 
 /// How quickly the body reaches the wanted speed, in m/s².
 pub const ACCELERATION: f32 = 28.0;
-/// Upward speed of a jump, in m/s (about 80 cm high).
-pub const JUMP_SPEED: f32 = 4.4;
+/// Upward speed of a jump, in m/s: a little over a metre high, so that with
+/// the leg that steps up one gets over a railing or a low wall.
+pub const JUMP_SPEED: f32 = 5.2;
 /// Pull of gravity, in m/s² (stronger than the real one: jumps feel crisper).
 pub const GRAVITY: f32 = 12.5;
 
@@ -450,7 +451,7 @@ mod tests {
             walker.step(&city, &WalkInput::default());
             highest = highest.max(walker.height());
         }
-        assert!(highest > 0.6 && highest < 1.0, "{highest}");
+        assert!(highest > 1.0 && highest < 1.2, "{highest}");
         assert!(walker.is_grounded() && walker.height() == 0.0);
     }
 

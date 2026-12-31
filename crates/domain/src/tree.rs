@@ -47,11 +47,19 @@ pub enum TreeForm {
     Broadleaf,
     /// Any other conifer (a cedar, a fir): a dark cone, wide at the foot.
     Conifer,
+    /// A hornbeam of the upright kind planted along streets: a broad flame,
+    /// all its branches upwards, in leaf almost from the ground.
+    Hornbeam,
+    /// An olive: a short stout trunk, a low wide crown, grey-green and
+    /// light.
+    Olive,
+    /// An oleander grown as a small tree, in flower.
+    Oleander,
 }
 
 impl TreeForm {
     /// Every form, in a fixed order.
-    pub const ALL: [Self; 9] = [
+    pub const ALL: [Self; 12] = [
         Self::Plane,
         Self::Linden,
         Self::HolmOak,
@@ -61,13 +69,22 @@ impl TreeForm {
         Self::Palm,
         Self::Broadleaf,
         Self::Conifer,
+        Self::Hornbeam,
+        Self::Olive,
+        Self::Oleander,
     ];
 
     /// Whether a tree of this form usually keeps its leaves in winter.
     pub fn evergreen(self) -> bool {
         matches!(
             self,
-            Self::HolmOak | Self::StonePine | Self::Cypress | Self::Palm | Self::Conifer
+            Self::HolmOak
+                | Self::StonePine
+                | Self::Cypress
+                | Self::Palm
+                | Self::Conifer
+                | Self::Olive
+                | Self::Oleander
         )
     }
 
@@ -83,6 +100,9 @@ impl TreeForm {
             Self::Palm => "palm",
             Self::Broadleaf => "broadleaf",
             Self::Conifer => "conifer",
+            Self::Hornbeam => "hornbeam",
+            Self::Olive => "olive",
+            Self::Oleander => "oleander",
         }
     }
 
@@ -111,6 +131,9 @@ impl TreeForm {
             Self::Palm => usual((5.0, 9.0), (0.5, 0.75), 0.06),
             Self::Broadleaf => usual((6.0, 11.0), (0.6, 0.85), 0.03),
             Self::Conifer => usual((10.0, 17.0), (0.38, 0.55), 0.034),
+            Self::Hornbeam => usual((7.0, 12.0), (0.42, 0.62), 0.022),
+            Self::Olive => usual((3.5, 6.0), (0.9, 1.25), 0.06),
+            Self::Oleander => usual((2.5, 4.5), (0.8, 1.1), 0.035),
         }
     }
 }

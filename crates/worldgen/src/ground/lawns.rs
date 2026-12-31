@@ -31,6 +31,8 @@ const FIELD: (f32, f32) = (1.7, 3.5);
 /// nearly that. By eye, on a photograph of the lawns by the bridge of
 /// Tiberius, and on the picture of them from the air.
 const STRAW: [f32; 3] = [0.84, 0.94, 0.85];
+/// How far towards it a tended lawn goes in the driest of its patches.
+const STRAW_MOST: f32 = 0.4;
 /// Earth with some of that straw on it, as there.
 const EARTH: [f32; 3] = [1.0, 0.97, 1.0];
 
@@ -44,7 +46,7 @@ fn towards(from: Tint, to: [f32; 3], part: f32) -> Tint {
 /// The tint of a lawn at a place, with its patches of straw.
 fn patched(at: Vec2) -> Tint {
     let dry = 0.55 * wave(at, 9.0, 11) + 0.45 * wave(at, 19.0, 12);
-    towards(lawn(at), STRAW, (dry - 0.52) / 0.3 * 0.75)
+    towards(lawn(at), STRAW, (dry - 0.52) / 0.3 * STRAW_MOST)
 }
 
 /// The tint of a strip walked bare, at a part of the way from its middle

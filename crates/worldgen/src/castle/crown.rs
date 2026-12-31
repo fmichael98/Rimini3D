@@ -22,8 +22,10 @@ pub(super) const TIMBER: Tint = [0.13, 0.085, 0.06, 1.0];
 const DEEP: f32 = 1.0;
 /// How thick its parapet is.
 const PARAPET: f32 = 0.55;
-/// The beam on the piers: how high, how thick.
-const BEAM: (f32, f32) = (0.22, 0.2);
+/// The beam under the roof and the posts that carry it: how high, how thick.
+const BEAM: (f32, f32) = (0.24, 0.2);
+/// The rail from one pier to the next: how far under their tops, how thick.
+const RAIL: (f32, f32) = (0.3, 0.07);
 /// The wall behind the corbels is darker the higher it is: how far it stands
 /// before the wall below it, and from which share of the way up it is how
 /// dark.
@@ -183,6 +185,8 @@ fn loggia(site: &Site, work: &Work, made: &Loggia, chunk: &mut Chunk) {
     parapet(site, (&outer, &inner), &|_| made.sill, low, colour, mesh);
     floor(&inner, low, BRICK, shade(colour, 0.5), chunk);
     piers(site, &outer, made, colour, chunk);
+    let under = roof::underside(work, made, made.over + made.back + BEAM.1 + 0.1);
+    timber(&outer, made, under, chunk);
     roof::hipped(work, made, chunk);
 }
 
@@ -210,7 +214,7 @@ fn worn(site: &Site, (from, to): (Vec2, Vec2), made: &Loggia, colour: Tint, mesh
     }
 }
 
-/// The piers at the corners and the beams from one to the next.
+/// The piers at the corners.
 fn piers(site: &Site, outer: &[Vec2], made: &Loggia, colour: Tint, chunk: &mut Chunk) {
     let count = outer.len();
     for index in 0..count {
@@ -226,16 +230,49 @@ fn piers(site: &Site, outer: &[Vec2], made: &Loggia, colour: Tint, chunk: &mut C
         chunk
             .surface(BRICK)
             .block(base, level(along), size, BRICK.tile_metres(), tone);
-        let long = here.distance(next);
-        let middle = here.midpoint(next) + along.perp() * (BEAM.1 * 0.5 + 0.1);
-        let wood = chunk.surface(Surface::Wood);
+    }
+}
+
+/// What carries the roof: a post on each pier up to the beam right under it,
+/// ties from side to side, a rail between the piers. `under` is how high the
+/// underside of the roof is over the beam: it lies on it, without a gap.
+fn timber(outer: &[Vec2], made: &Loggia, under: f32, chunk: &mut Chunk) {
+    let (count, tile) = (outer.len(), Surface::Wood.tile_metres());
+    let wood = chunk.surface(Surface::Wood);
+    let foot = (under - BEAM.0).max(made.beam);
+    for index in 0..count {
+        let (here, next) = (outer[index], outer[(index + 1) % count]);
+        let before = outer[(index + count - 1) % count];
+        let along = (next - here).normalize_or(Vec2::X);
+        let back = (before - here).normalize_or(Vec2::Y);
+        let inside = BEAM.1 * 0.5 + 0.1;
+        let post = here + (along + back) * inside;
+        let size = Vec3::new(BEAM.1, foot - made.beam + 0.04, BEAM.1);
         wood.slab(
-            to_world(middle, made.beam),
+            to_world(post, made.beam - 0.02),
             level(along),
-            Vec3::new(long, BEAM.0, BEAM.1),
-            Surface::Wood.tile_metres(),
+            size,
+            tile,
             TIMBER,
         );
+        let middle = here.midpoint(next) + along.perp() * inside;
+        let long = here.distance(next) - 0.2;
+        let beam = Vec3::new(long, under - foot, BEAM.1);
+        wood.slab(to_world(middle, foot), level(along), beam, tile, TIMBER);
+        let rail = Vec3::new(long - made.pier * 2.0, RAIL.1, RAIL.1);
+        let at = to_world(middle, made.beam - RAIL.0);
+        wood.slab(at, level(along), rail, tile, shade(TIMBER, 1.5));
+    }
+    let [a, b, c, d] = outer[..] else { return };
+    for share in [0.3, 0.7] {
+        for (from, to) in [
+            (a.lerp(b, share), d.lerp(c, share)),
+            (b.lerp(c, share), a.lerp(d, share)),
+        ] {
+            let size = Vec3::new(from.distance(to) - 0.3, BEAM.0 * 0.8, BEAM.1 * 0.8);
+            let at = to_world(from.midpoint(to), foot + 0.02);
+            wood.slab(at, level(to - from), size, tile, shade(TIMBER, 0.8));
+        }
     }
 }
 

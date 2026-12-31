@@ -3,7 +3,8 @@
 //! A hedge along a path is a [`Barrier`](crate::city::Barrier): a line with
 //! a thickness. Where leaves fill a piece of ground (a hedge the map draws
 //! as an area, the low plants around a square) it is its outline that says
-//! where they are, and how high they grow that says whether one gets through.
+//! where they are. One wades through low ones; high ones give way a little
+//! and then stop ([`sinks`]).
 
 use glam::Vec2;
 
@@ -14,8 +15,16 @@ use crate::shape::Polygon;
 /// tree.
 pub const HEIGHTS: (f32, f32) = (0.1, 6.0);
 
-/// Shrubs up to here, in metres, are stepped through: they reach the knee.
-pub const KNEE: f32 = 0.6;
+/// Leaves up to here, in metres, are waded through: they reach the waist.
+pub const WAIST: f32 = 1.15;
+/// How far one sinks into higher ones before their branches stop, in metres.
+pub const SINKS: f32 = 0.22;
+
+/// How deep one sinks into leaves of a height before they stop: `None` if
+/// they are low and one goes through.
+pub fn sinks(height: f32) -> Option<f32> {
+    (height > WAIST).then_some(SINKS)
+}
 
 /// How the shrubs of a mass grow, all together.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -26,8 +35,9 @@ pub enum ShrubHabit {
     Loose,
     /// Upright tufts with a little ground between them: grasses, lavender.
     Tufts,
-    /// Reeds along a bank: they stand in the water, not on the ground.
-    Reeds,
+    /// Algae adrift on still water: they lie on it, in shreds, and are not
+    /// on the ground.
+    Algae,
 }
 
 impl ShrubHabit {
@@ -37,7 +47,7 @@ impl ShrubHabit {
             Self::Clipped => 1.3,
             Self::Loose => 0.7,
             Self::Tufts => 0.45,
-            Self::Reeds => 1.4,
+            Self::Algae => HEIGHTS.0,
         }
     }
 }
@@ -123,10 +133,13 @@ impl Shrubs {
         self.colour
     }
 
-    /// Whether they stop who walks: above the knee they do. (Where reeds
-    /// stand it is the water that stops.)
-    pub fn stops(&self) -> bool {
-        self.height > KNEE && self.habit != ShrubHabit::Reeds
+    /// How deep one sinks into them before their branches stop whoever
+    /// walks: `None` if one goes through. (Where algae are it is the water
+    /// that stops.)
+    pub fn sinks(&self) -> Option<f32> {
+        (self.habit != ShrubHabit::Algae)
+            .then(|| sinks(self.height))
+            .flatten()
     }
 }
 
@@ -158,13 +171,6 @@ mod tests {
             assert!((measured.height() - 0.9).abs() < 1e-6);
             assert!((measured.outline().area() - 8.0).abs() < 1e-3);
         }
-    }
-
-    #[test]
-    fn what_reaches_the_knee_is_stepped_through_and_a_hedge_is_not() {
-        let stops = |habit, height| Shrubs::new(bed(habit, height)).expect("a bed").stops();
-        assert!(stops(ShrubHabit::Clipped, None) && stops(ShrubHabit::Loose, None));
-        assert!(!stops(ShrubHabit::Tufts, None) && !stops(ShrubHabit::Clipped, Some(0.4)));
     }
 
     #[test]

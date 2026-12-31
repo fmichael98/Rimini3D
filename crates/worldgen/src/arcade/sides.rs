@@ -572,7 +572,7 @@ mod tests {
         // and reaches the end of the flight; the parapet stands a metre over it.
         let steps: Vec<Vec3> = east
             .surfaces()
-            .filter(|(found, _)| *found == Surface::Slabs)
+            .filter(|(found, _)| *found == Surface::Kerb)
             .flat_map(|(_, mesh)| mesh.positions.iter().map(|p| Vec3::from_array(*p)))
             .collect();
         let highest = steps.iter().fold(0.0_f32, |high, p| high.max(p.y));

@@ -8,15 +8,18 @@
 //! Pure like the domain: no engine, no files. The same city always gives the
 //! same world, down to which shutters are closed.
 
+mod algae;
 mod arcade;
 pub mod audit;
 mod barriers;
+mod basilica;
 mod bell_tower;
 mod blockwork;
 mod bollards;
 mod bridges;
 mod building;
 mod canopy;
+mod carriage_lamp;
 mod carved;
 mod castle;
 mod church;
@@ -30,6 +33,7 @@ mod ground;
 mod grove;
 pub mod lamplight;
 mod loggia;
+mod loose;
 pub mod mesh;
 mod monuments;
 mod on_roof;
@@ -40,6 +44,7 @@ mod props;
 mod railway;
 mod relief;
 mod roof;
+mod rough;
 mod shrubs;
 pub mod skylight;
 mod statue;
@@ -52,14 +57,16 @@ mod turned;
 
 use glam::Vec2;
 use rimini_domain::city::{
-    Barrier, BarrierKind, Building, BuildingKind, City, KERB, Monument, PropKind,
+    Barrier, BarrierKind, Building, BuildingKind, City, KERB, Monument, Prop, PropKind,
 };
+use rimini_domain::floor::ON_THE_WALL;
 use rimini_domain::gate::ArchSurvey;
 
 use rimini_domain::shrubs::{ShrubHabit, Shrubs};
 
 use crate::building::WallPlane;
 pub use grove::{Crown, Grove, Kind, Planted};
+pub use loose::{Loose, LooseKind, Origin};
 pub use mesh::{CHUNK_METRES, Chunk, MeshBuffer, Surface, Tint, World};
 
 /// How much geometry to spend on what is seen from close by.
@@ -93,6 +100,48 @@ fn standing(city: &City, building: &Building) -> f32 {
     rimini_domain::standing::level(city.terrain(), building)
 }
 
+/// What is left of a stretch of wall without the pieces of it that are open,
+/// up to their edges.
+fn closed((start, end): (f32, f32), (open, wide): (&dyn Fn(f32) -> bool, f32)) -> Vec<(f32, f32)> {
+    /// How finely one asks, in metres.
+    const HAND: f32 = 0.1;
+    let count = ((end - start) / HAND).ceil().clamp(1.0, 2000.0) as usize;
+    let at = |step: usize| start + (end - start) * step as f32 / count as f32;
+    let mut left: Vec<(f32, f32)> = Vec::new();
+    for step in 0..count {
+        let (a, b) = (at(step), at(step + 1));
+        if open(f32::midpoint(a, b)) {
+            continue;
+        }
+        match left.last_mut() {
+            Some(last) if (last.1 - a).abs() < HAND * 0.1 => last.1 = b,
+            _ => left.push((a, b)),
+        }
+    }
+    // Up to the very edge of an opening, which is asked a little too wide:
+    // what stands beside it has its foot there.
+    let edge = |mut shut: f32, mut free: f32| {
+        for _ in 0..10 {
+            let middle = f32::midpoint(shut, free);
+            if open(middle) {
+                free = middle;
+            } else {
+                shut = middle;
+            }
+        }
+        shut
+    };
+    for (a, b) in &mut left {
+        if *a > start + HAND * 0.1 {
+            *a = (edge(*a + HAND * 0.5, *a - HAND * 0.5) - wide).max(start);
+        }
+        if *b < end - HAND * 0.1 {
+            *b = (edge(*b - HAND * 0.5, *b + HAND * 0.5) + wide).min(end);
+        }
+    }
+    left
+}
+
 /// The footing of a building: where the ground lies below the level the
 /// building stands at, its walls go on down to it in stone.
 fn footing(city: &City, building: &Building, level: f32, chunk: &mut Chunk) {
@@ -103,7 +152,7 @@ fn footing(city: &City, building: &Building, level: f32, chunk: &mut Chunk) {
         return;
     }
     // A measured theatre goes down to the ground by itself.
-    if building.playhouse().is_some() {
+    if building.playhouse().is_some() || building.basilica().is_some() {
         return;
     }
     // Under a portico on piers there are its floor and its piers.
@@ -140,17 +189,29 @@ fn footing(city: &City, building: &Building, level: f32, chunk: &mut Chunk) {
             };
             let hidden = level + kerb;
             let covered = ground.0 >= hidden && ground.1 >= hidden;
-            if covered || open(pair[0].midpoint(pair[1])) {
+            if covered {
                 continue;
             }
-            wall.sloped(
-                mesh,
-                tile,
-                (from.distance(pair[0]), from.distance(pair[1])),
-                (ground.0.min(level) - DUG_IN, ground.1.min(level) - DUG_IN),
-                (level, level),
-                FOOTING,
-            );
+            let (start, end) = (from.distance(pair[0]), from.distance(pair[1]));
+            let foot = |at: f32| {
+                let share = (at - start) / (end - start).max(1e-3);
+                (ground.0 + (ground.1 - ground.0) * share).min(level) - DUG_IN
+            };
+            // It stops where the portico opens, not at the next line of the
+            // terrain: it would lie across the way in like a low wall.
+            for (a, b) in closed(
+                (start, end),
+                (&|at| open(from + direction * at), ON_THE_WALL),
+            ) {
+                wall.sloped(
+                    mesh,
+                    tile,
+                    (a, b),
+                    (foot(a), foot(b)),
+                    (level, level),
+                    FOOTING,
+                );
+            }
         }
     }
 }
@@ -232,38 +293,79 @@ fn of_habit(city: &City, wanted: fn(ShrubHabit) -> bool) -> impl Iterator<Item =
     masses.filter(move |mass| wanted(mass.habit()))
 }
 
-/// The reeds of the banks, each out of the water where it stands.
-fn reeds(city: &City, waters: &ground::Waters, world: &mut World) {
-    for bed in of_habit(city, |habit| habit == ShrubHabit::Reeds) {
-        shrubs::reeds(bed, &|at| waters.level_at(at), world);
+/// The algae adrift on the water, wherever there is some.
+fn algae(city: &City, waters: &ground::Waters, world: &mut World) {
+    for bed in of_habit(city, |habit| habit == ShrubHabit::Algae) {
+        algae::adrift(bed, &|at| waters.level_at(at), world);
     }
 }
 
-/// Lamps, benches, trees: each on the ground under its foot, and rooted there.
-fn furniture(city: &City, detail: Detail, world: &mut World) {
-    for prop in city.props() {
-        let level = city.ground(prop.at);
-        if let PropKind::Tree(tree) = prop.kind {
-            let foot = rimini_domain::math::to_world(prop.at, level);
-            let mark = world.chunk_at(prop.at).mark();
-            trees::tree(&tree, prop.id.0, detail, foot, world);
-            let chunk = world.chunk_at(prop.at);
-            chunk.root_since(&mark, &|_| level, DUG_IN);
-            continue;
+/// Something built on level ground, that the city lifts onto its own with
+/// the rest: in the world, or whole beside it, already where it stands,
+/// where the small things are wanted one by one.
+fn beside<'a>(
+    (city, build): (&City, &dyn Fn(&mut World)),
+    what: (LooseKind, Origin<'a>),
+    at: Vec2,
+    world: &mut World,
+    loose: Option<&mut Vec<Loose<'a>>>,
+) {
+    if let Some(loose) = loose {
+        let ground = |point: Vec2| city.ground(point);
+        let foot = rimini_domain::math::to_world(at, ground(at));
+        let whole = loose::apart(what, foot, |own| {
+            let mark = own.mark();
+            build(own);
+            own.lift_since(&mark, &ground);
+            own.root_since(&mark, &ground, DUG_IN);
+        });
+        if let Some(thing) = whole {
+            loose.push(thing);
+            return;
         }
-        if let PropKind::Planter(pot) = prop.kind {
-            let mark = world.chunk_at(prop.at).mark();
-            street_things::planter(prop.at, pot, prop.id.0, level, world);
-            let chunk = world.chunk_at(prop.at);
-            chunk.root_since(&mark, &|_| level, DUG_IN);
-            continue;
-        }
-        let chunk = world.chunk_at(prop.at);
-        let mark = chunk.mark();
-        props::prop(prop, chunk);
-        chunk.lift_since(&mark, &|_| level);
-        chunk.root_since(&mark, &|_| level, DUG_IN);
     }
+    build(world);
+}
+
+/// Lamps, benches, trees: each on the ground under its foot, and rooted there.
+fn furniture<'a>(
+    city: &'a City,
+    detail: Detail,
+    world: &mut World,
+    mut loose: Option<&mut Vec<Loose<'a>>>,
+) {
+    for prop in city.props() {
+        let stand = |world: &mut World| standing_prop(city, prop, detail, world);
+        if let (Some(loose), Some(kind)) = (loose.as_deref_mut(), LooseKind::of(prop)) {
+            let foot = rimini_domain::math::to_world(prop.at, city.ground(prop.at));
+            if let Some(thing) = loose::apart((kind, Origin::Prop(prop)), foot, stand) {
+                loose.push(thing);
+                continue;
+            }
+        }
+        stand(world);
+    }
+}
+
+/// A lamp, a bench, a tree on the ground under its foot.
+fn standing_prop(city: &City, prop: &Prop, detail: Detail, world: &mut World) {
+    let level = city.ground(prop.at);
+    let mark = world.chunk_at(prop.at).mark();
+    match prop.kind {
+        PropKind::Tree(tree) => {
+            let foot = rimini_domain::math::to_world(prop.at, level);
+            trees::tree(&tree, prop.id.0, detail, foot, world);
+        }
+        PropKind::Planter(pot) => street_things::planter(prop.at, pot, prop.id.0, level, world),
+        _ => {
+            let chunk = world.chunk_at(prop.at);
+            props::prop(prop, chunk);
+            chunk.lift_since(&mark, &|_| level);
+        }
+    }
+    world
+        .chunk_at(prop.at)
+        .root_since(&mark, &|_| level, DUG_IN);
 }
 
 /// The monuments that stand on their own (not the bridges), each built on
@@ -345,10 +447,19 @@ fn on_their_own(city: &City, world: &mut World) {
 
 /// Builds the whole city with the detail asked for.
 pub fn build_with(city: &City, detail: Detail) -> World {
-    let mut world = World::default();
-    let waters = ground::ground(city, &mut world);
-    bridges::road_bridges(city, &waters, &mut world);
-    let ground = |point: Vec2| city.ground(point);
+    raised(city, detail, None)
+}
+
+/// Builds the city without its small things, and these one by one beside it:
+/// for whoever wants to push them or break them.
+pub fn build_apart(city: &City, detail: Detail) -> (World, Vec<Loose<'_>>) {
+    let mut things = Vec::new();
+    let world = raised(city, detail, Some(&mut things));
+    (world, things)
+}
+
+/// Every building, each on level ground and lifted whole to where it stands.
+fn houses(city: &City, detail: Detail, world: &mut World) {
     for building in city.buildings() {
         let chunk = world.chunk_at(building.outline().centroid());
         let style = building::Style::of(building);
@@ -363,7 +474,10 @@ pub fn build_with(city: &City, detail: Detail) -> World {
         let fronts = building::walls_with(city, building, &style, chunk, detail);
         // The roof of an open hall is built with it (one sees it from below),
         // and so are those of a church with a lantern.
-        if building.loggia().is_none() && building.church().is_none() {
+        let roofed = building.loggia().is_some()
+            || building.church().is_some()
+            || building.basilica().is_some();
+        if !roofed {
             roof::roof(building, fronts, &style, chunk);
         }
         on_roof::things(building, &style, &mark, chunk);
@@ -382,12 +496,22 @@ pub fn build_with(city: &City, detail: Detail) -> World {
             patina::on(worn, building.look_id().0, (&mark, &built), city, chunk);
         }
     }
+}
+
+/// Builds the city. Its small things are part of it, or are put beside it
+/// one by one where somebody wants them.
+fn raised<'a>(city: &'a City, detail: Detail, mut loose: Option<&mut Vec<Loose<'a>>>) -> World {
+    let mut world = World::default();
+    let waters = ground::ground(city, &mut world);
+    bridges::road_bridges(city, &waters, &mut world);
+    let ground = |point: Vec2| city.ground(point);
+    houses(city, detail, &mut world);
     // Steps and floors are drawn from what the walker stands on, where it is.
     floors::walkways(city, &mut world);
     railway::railway(city, &mut world);
-    furniture(city, detail, &mut world);
+    furniture(city, detail, &mut world, loose.as_deref_mut());
     fixtures::hang(city, &mut world);
-    reeds(city, &waters, &mut world);
+    algae(city, &waters, &mut world);
     street_things::overhead(city, &mut world);
     // Walls, fences and hedges follow the ground, and so do bridges: every
     // corner goes up by the height of the ground under it.
@@ -398,12 +522,28 @@ pub fn build_with(city: &City, detail: Detail) -> World {
             .patina_of(barrier.id())
             .map(|patina| (patina, world.mark()));
         if barrier.kind() == BarrierKind::Hedge {
-            shrubs::hedge(barrier, city.terrain(), detail, &mut world);
+            let what = (LooseKind::Hedge, Origin::Barrier(barrier));
+            let grow = |world: &mut World| shrubs::hedge(barrier, city.terrain(), detail, world);
+            beside(
+                (city, &grow),
+                what,
+                barrier.line().point_at(barrier.line().length() * 0.5).0,
+                &mut world,
+                loose.as_deref_mut(),
+            );
             continue;
         }
         // One span is one chain, however the ground bends under it.
         if barrier.kind() == BarrierKind::Chain {
-            bollards::chain(barrier, &mut world);
+            let what = (LooseKind::Chain, Origin::Barrier(barrier));
+            let hang = |world: &mut World| bollards::chain(barrier, world);
+            beside(
+                (city, &hang),
+                what,
+                barrier.line().point_at(barrier.line().length() * 0.5).0,
+                &mut world,
+                loose.as_deref_mut(),
+            );
             continue;
         }
         let bent = bent_to_the_ground(city, barrier);
@@ -415,8 +555,15 @@ pub fn build_with(city: &City, detail: Detail) -> World {
             worn.push((barrier.id(), patina, from, world.mark()));
         }
     }
-    for mass in of_habit(city, |habit| habit != ShrubHabit::Reeds) {
-        shrubs::mass(mass, city.terrain(), detail, &mut world);
+    for mass in of_habit(city, |habit| habit != ShrubHabit::Algae) {
+        let grow = |world: &mut World| shrubs::mass(mass, city.terrain(), detail, world);
+        beside(
+            (city, &grow),
+            (LooseKind::Bushes, Origin::Shrubs(mass)),
+            mass.outline().interior_point(),
+            &mut world,
+            loose.as_deref_mut(),
+        );
     }
     for monument in city.monuments() {
         if let Monument::Bridge(bridge) = monument {
@@ -492,6 +639,18 @@ mod tests {
 
     fn hilly() -> City {
         City::new(fixtures::hilly_district_parts()).expect("a city")
+    }
+
+    #[test]
+    fn a_footing_stops_where_the_wall_opens() {
+        // A wall of 5 m, open from 2 to 3.5: what is left ends there, though
+        // the ground bends nowhere between its ends.
+        let left = closed((0.0, 5.0), (&|at| (1.95..3.55).contains(&at), 0.05));
+        assert_eq!(left.len(), 2, "{left:?}");
+        assert!((left[0].1 - 2.0).abs() < 1e-3 && (left[1].0 - 3.5).abs() < 1e-3);
+        assert!(left[0].0.abs() < 1e-3 && (left[1].1 - 5.0).abs() < 1e-3);
+        assert_eq!(closed((1.0, 2.0), (&|_| true, 0.0)), []);
+        assert_eq!(closed((1.0, 2.0), (&|_| false, 0.0)).len(), 1);
     }
 
     #[test]
@@ -801,6 +960,11 @@ mod tests {
         assert!(world.grove().trees().len() > 10);
         // Hedges and shrubs are leaves in the chunks.
         assert!(surfaces.contains(&Surface::Fronds));
+        // The temple is the only thing carved, and the district has none.
+        let temple = rimini_domain::basilica::Basilica::new(rimini_domain::basilica::example());
+        let mut chunk = Chunk::default();
+        basilica::build(&temple.expect("a church"), 7, &mut chunk);
+        surfaces.extend(chunk.surfaces().map(|(surface, _)| surface));
         assert_eq!(
             surfaces.len(),
             Surface::ALL.len(),

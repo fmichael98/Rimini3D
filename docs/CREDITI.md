@@ -507,10 +507,15 @@ numeri, nessun testo né disegno.
 
 ## I prati attorno al ponte di Tiberio
 
-Le scale e i riquadri di grigliato, le sedute, il parapetto coi pilastrini, la
-testa del ponte e l'erba consumata sono letti su tre **fotografie dell'autore,
-dei suoi familiari e amici** (31/12/2026; non sono nella repo). Posto e colori
-visti dall'alto: ortofoto RER 2023-24, Regione Emilia-Romagna, CC BY 4.0.
+Il parapetto coi pilastrini, la testa del ponte e l'erba consumata sono letti su
+tre **fotografie dell'autore, dei suoi familiari e amici** (31/12/2026; non sono
+nella repo). Alzate e scale di corten, lamiere, panche, piattaforme di ghiaietto,
+piazzale di mattoni coi gradoni, pini, siepe, pali d'ormeggio, ringhiera del
+belvedere: forme e colori guardati su **immagini indicate dall'autore come prese dal
+sito del Comune di Rimini** (31/12/2026; autore non indicato), né nella repo né
+nel gioco; il dipinto sul muro non è riprodotto. Posto e misure in pianta:
+ortofoto RER 2023-24 a 20 cm; quote: DTM 0,5 m RER 2023-24. Regione
+Emilia-Romagna, CC BY 4.0.
 
 ## Che cosa NON è stato usato
 
@@ -558,6 +563,23 @@ piazza, i gradini fra l'uno e l'altro) e la scala a due rampe del Podestà (il
 fianco chiuso di blocchi di pietra) è letto su fotografie dell'autore, che non
 sono nella repo.
 
+## Il Tempio Malatestiano e il suo sagrato
+
+Guardati e misurati, mai copiati nel gioco. Facciata: **fotografie
+dell'autore, dei suoi familiari e amici** (30 dicembre 2026; non sono nella
+repo), quattro risolte insieme. Fianco destro, fine del rivestimento, porta
+laterale, sagrato, paracarri e palazzi attorno: diciassette fotografie di
+**rimini3dproject2027** (uso libero per questo progetto, 31 dicembre 2026; non
+sono nella repo). Fianchi, coro, fregio dello zoccolo e interno: Wikimedia
+Commons, serie «Rimini Tempio Malatestiano» di **Zairon**, 30 aprile 2022,
+CC BY 4.0 (Esterno Coro; Esterno Lato Ovest 1, 2, 3, 5; Interno Navata Sud-Est
+1; Interno Navata Nord-Ovest 1, 3). Ortofoto a 20 cm, terreno e database
+topografico: **Regione Emilia-Romagna**, CC BY 4.0. Quote di tetti e campanile:
+laser nazionale, Ministero dell'Ambiente, 2008, CC BY 4.0. Il fregio dello
+zoccolo, i tondi, i festoni e i marmi della lunetta sono ridisegnati in codice
+(`crates/materials/src/carving.rs`) senza stemmi, iniziali né volti;
+l'iscrizione e le lapidi sono segni che non dicono niente.
+
 ## Porta Montanara
 
 Guardate e misurate, mai copiate nel gioco: due fotografie dell'autore, dei
@@ -600,7 +622,14 @@ colori di ventiquattro case, il selciato, i vasi, i cavi e tre lanterne. I muri
 dipinti del Borgo sono opere d'arte recenti: non sono copiati, al loro posto ci
 sono campiture lisce di colori qualunque; le targhe delle vie non ci sono.
 
+Viale Tiberio: 66 fotografie, fonte **rimini3dproject2027** (uso libero per questo
+progetto, dichiarato dall'autore il 31 dicembre 2026; non sono nella repo). Ne
+vengono misure, colori e posizioni; nessuna immagine, nemmeno un ritaglio, entra
+nel gioco, e i dipinti sui muri non sono copiati. Dalla stessa fonte vengono le
+fotografie di San Gaudenzo e di piazza Mazzini.
+
 Confini delle case e muri delle vie: **cartografia catastale dell'Agenzia delle
 Entrate**, CC BY 4.0 (`data/catasto/borgo-san-giuliano.json.gz`, foglio 74 e
-vicini, 447 particelle, 31 dicembre 2026). Ortofoto a 20 cm: **Regione
+vicini, 447 particelle, 31 dicembre 2026; `viale-tiberio.json.gz`, 223
+particelle, stesso giorno). Ortofoto a 20 cm: **Regione
 Emilia-Romagna**, CC BY 4.0 (`data/regione/dettagli/borgo-san-giuliano.jpg`).

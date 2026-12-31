@@ -162,6 +162,9 @@ Da sapere:
 
 ## 6. Guardare un posto solo, in fretta
 
+`scripts/guarda.sh` fa tutto in un colpo: esporta (con `ZONA="est nord raggio"`
+solo un ritaglio), serve la pagina e salva le immagini. Qui sotto, i passi a mano.
+
 Rimini intera nel browser, senza scheda video, impiega minuti a comparire.
 Per lavorare a una piazza basta un ritaglio:
 

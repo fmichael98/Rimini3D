@@ -40,5 +40,12 @@
   "sud": 44.063702,
   "est": 12.565889,
   "nord": 44.066316
+ },
+ "viale-tiberio": {
+  "che cosa": "viale Tiberio dalla chiesa di San Giuliano alla rotatoria: i confini delle case e dei giardini sui due lati",
+  "ovest": 12.559114,
+  "sud": 44.064585,
+  "est": 12.562239,
+  "nord": 44.067019
  }
 }

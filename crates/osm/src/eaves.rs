@@ -55,6 +55,7 @@ impl Standing {
             && spec.elevation.is_none()
             && spec.playhouse.is_none()
             && spec.loggia.is_none()
+            && spec.basilica.is_none()
             && spec.seen.is_none()
             && spec.base == 0.0
             && matches!(

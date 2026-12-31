@@ -93,7 +93,7 @@ blocco, a partire da `da`:
 | 4–5 | la normale unitaria in pianta, verso il lato da cui ci si può stare |
 | 6 | il **piede**: da che quota comincia. `−∞` = da terra (e da sotto terra) |
 | 7 | la **cima**: a che quota finisce. `+∞` = non si scavalca a nessuna quota (le sponde dell'acqua) |
-| 8 | tre bit: **1** = si può stare da tutti e due i lati (un muro libero, un parapetto); senza, solo dal lato della normale (il contorno di un edificio). **2** = è il fianco di un pavimento: ferma i piedi, non il corpo. **4** = piede e cima sono quote **sul mare**; senza, sono **dal suolo** nel punto in cui ci si trova (ciò che segue il terreno: recinzioni, siepi, tronchi) |
+| 8 | tre bit: **1** = si può stare da tutti e due i lati (un muro libero, un parapetto); senza, solo dal lato della normale (il contorno di un edificio). **2** = è il fianco di un pavimento: ferma i piedi, non il corpo. **4** = piede e cima sono quote **sul mare**; senza, sono **dal suolo** nel punto in cui ci si trova (ciò che segue il terreno: recinzioni, tronchi) |
 | 9 | la materia: il posto nell'elenco `materie` |
 
 Un ostacolo **occupa** le quote tra piede e cima: sotto il piede si passa (un
@@ -113,11 +113,18 @@ le pareti dentro); di una **tettoia** solo i pali, e il tetto dal suo piede in
 su; dei muri spessi più di 40 cm le due facce e le testate, degli altri e
 delle ringhiere la linea di mezzo; dei ponti i parapetti alla loro faccia; di
 fontane e statue ogni vasca, tamburo, zoccolo e fusto alla sua altezza; di un
-albero il tronco; di una siepe il suo ingombro, di un'aiuola di arbusti il
-contorno se sono più alti di 60 cm (sotto, ci si passa in mezzo). Ciò che scende o sale lungo il percorso (un muro, il
+albero il tronco. **Le foglie basse non fermano nessuno**:
+siepi, cespugli e aiuole fino a 1,15 m si attraversano, e negli ostacoli non ci
+sono; i più alti cedono 22 cm e poi fermano (l'ostacolo sta dentro le foglie,
+materia `foliage`: sopra non ci si sale, non c'è niente che regga). Ciò che scende o sale lungo il percorso (un muro, il
 parapetto di una scala) è tagliato in pezzi corti, ognuno con la sua cima. La
-cima di un edificio è la gronda **più 6 m** (il tetto, per chi vola): non è
-una misura del colmo.
+cima di un edificio è la sua **gronda**: sopra non c'è più muro, e sul tetto si
+cammina. I tetti non stanno fra i pavimenti (non sono piani): ciò che regge
+lassù sono **i triangoli disegnati**, quelli rivolti in su, più di due metri
+sopra il suolo. **Lo stesso vale per tutto ciò su cui si può salire**: muri,
+muretti, panchine, paletti, a qualunque altezza sopra un gradino (31 cm). Non
+reggono foglie, acqua, vetri e segni per terra. Chi usa il pacchetto prende le mesh della città come cose che
+reggono i piedi; l'anteprima fa lo stesso (`web/app.js`: `tetti`).
 
 ### 4. Le materie (`materie`, e `materia` di ogni mesh)
 

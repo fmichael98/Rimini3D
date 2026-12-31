@@ -126,8 +126,12 @@ stima dichiarata: quanti gradini ci sono davvero lo dirà una fotografia.
 - Fontane e statue fermano dove sono disegnate: ogni vasca e ogni tamburo
   col suo bordo alla sua altezza (un bordo alto fino a 30 cm si scavalca),
   lo zoccolo della statua basso e largo, il fusto più stretto sopra, la
-  cornice e la figura sopra le teste. Mura e siepi, che sono spesse, fermano
+  cornice e la figura sopra le teste. Le mura, che sono spesse, fermano
   alle loro facce e non lungo l'asse.
+- Dal 31 dicembre 2026 **le foglie non fermano**: siepi e cespugli si
+  attraversano. E **sui tetti si cammina**: i muri di un edificio finiscono
+  alla gronda, e lassù reggono i triangoli disegnati (vedi
+  `docs/CAMMINABILITA.md`).
 - Un muro che ha un pavimento dell'edificio subito dietro ferma dai due lati
   (non «risputa fuori» chi gli sta alle spalle).
 

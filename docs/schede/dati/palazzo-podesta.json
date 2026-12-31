@@ -1,0 +1,139 @@
+{
+ "_nota": "Palazzo del Podestà e corpo di raccordo, piazza Cavour. Metri; x lungo il fronte dallo spigolo verso il teatro; z dal piano della terrazza (+0,85 m sulla piazza a metà). Due foto sovrapposte sul piano del fronte (Salvatori CC BY-SA 4.0; Aschroet CC0): 375 punti, scarto mediano 1,2 px. Scala x dalla mappa, scala z dalla focale (4,45 mm) di Aschroet. ±0,1 m in x, ±2% in z. Sostituisce i numeri del 29/12 pomeriggio.",
+ "arcate": {
+  "assi": [
+   6.35,
+   13.1,
+   19.85
+  ],
+  "luce": 4.45,
+  "imposta": 3.1,
+  "chiave": 6.3,
+  "ghiera": 0.62,
+  "muretto_grate": 1.0,
+  "cancello": 2
+ },
+ "finestre": {
+  "assi": [
+   4.4,
+   9.15,
+   13.17,
+   17.15,
+   21.63
+  ],
+  "larghezza": 1.22,
+  "davanzale": 9.4,
+  "cima": 11.65
+ },
+ "cornice": [
+  15.05,
+  15.78
+ ],
+ "merli": {
+  "numero": 13,
+  "davanzale": 16.4,
+  "cima": 17.95,
+  "larghezza": 0.93,
+  "passo": 1.87,
+  "intaglio": 0.5,
+  "mezzo": {
+   "larghezza": 2.75,
+   "gradino": 18.5,
+   "cima": 19.05
+  }
+ },
+ "fianchi": {
+  "timpano": true,
+  "merli": 9,
+  "passo": 1.95,
+  "corni_da_spigolo_a_meta": [
+   17.8,
+   20.5
+  ],
+  "cornice": false
+ },
+ "buche": {
+  "prima": 0.5,
+  "passo": 2.01,
+  "quote": [
+   7.25,
+   8.45,
+   9.7,
+   11.2,
+   12.65,
+   14.12
+  ]
+ },
+ "retro": {
+  "finestra_asse_dallo_spigolo_est": 3.7,
+  "merli_cima": 17.8,
+  "davanzale": 16.15,
+  "cornice": [
+   14.8,
+   15.4
+  ]
+ },
+ "raccordo": {
+  "porta": {
+   "asse": 26.47,
+   "larghezza": 1.87,
+   "soglia": 2.0,
+   "imposta": 4.07,
+   "chiave": 5.52
+  },
+  "cresta": [
+   8.85,
+   9.3,
+   9.75
+  ],
+  "scala": {
+   "pianerottolo_x": [
+    24.88,
+    28.19
+   ],
+   "pianerottolo_z": 1.5,
+   "piedi_x": [
+    22.23,
+    30.83
+   ],
+   "sporgenza": 2.6,
+   "alzate_per_rampa": 8,
+   "balaustra": 0.97
+  },
+  "corpo_dietro": {
+   "cornice": [
+    11.7,
+    12.3
+   ],
+   "merli_cima": 14.5,
+   "oltre_dal_fronte": 11.4
+  }
+ },
+ "terrazza": {
+  "profondita": 4.0,
+  "pedata": 0.34,
+  "alzate": "4 davanti al Podestà, 5 dal raccordo in là",
+  "quota_slm_terrazza": [
+   5.3,
+   5.45
+  ],
+  "quota_slm_piede": {
+   "verso_teatro": 4.74,
+   "meta": 4.6,
+   "verso_garampi": 4.35
+  },
+  "angolo_ovest": "quarto di cerchio"
+ },
+ "stime": [
+  "spessori",
+  "colmo",
+  "profondità androne",
+  "profondità corpi del raccordo",
+  "alzata dei timpani dell'Arengo 2,3 m"
+ ],
+ "da_fotografare": [
+  "fianco del Podestà verso il teatro",
+  "retro del Podestà dietro gli alberi",
+  "retro del raccordo"
+ ]
+}

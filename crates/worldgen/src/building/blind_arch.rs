@@ -1,6 +1,11 @@
 //! A great blind arch on a wall: a band of stone that stands out of the
 //! bricks, up the two sides and round at the top, and within it the wall of
 //! the same stone, cut around its openings.
+//!
+//! Where somebody measured how far its band stands out and how far back the
+//! wall within it is ([`BlindArch::deep`]), the wall is open there and the
+//! stone within stands in it, with whatever is in that stone: a portal in a
+//! recess throws its own shade.
 
 use glam::Vec2;
 use rimini_domain::hung::BlindArch;
@@ -9,6 +14,7 @@ use rimini_domain::seen::Head;
 
 use super::WallPlane;
 use super::seen::Placed;
+use crate::building::{Painter, Style};
 use crate::mesh::{Chunk, MeshBuffer, Surface, Tint, shade, tint};
 use crate::plan::{Region, difference, triangles};
 
@@ -73,13 +79,16 @@ struct Mason<'a> {
     mesh: &'a mut MeshBuffer,
     tile: f32,
     tint: Tint,
+    /// From how far out of the plane its inner edge starts to how far its
+    /// face stands.
+    out: (f32, f32),
 }
 
 impl Mason<'_> {
     /// A strip of stone between two lines, the inner and the outer one, that
     /// stands out of the wall, with the two edges one sees from the side.
     fn strip(&mut self, inner: &[Vec2], outer: &[Vec2]) {
-        let (within, out) = OUT;
+        let (within, out) = self.out;
         let plane = self.plane;
         let at = |place: Vec2, out: f32| plane.at(place.x, place.y, out);
         let mut gone = 0.0;
@@ -149,27 +158,109 @@ pub(super) fn blind_arch(
         mesh: chunk.surface(surface),
         tile: surface.tile_metres(),
         tint: tint(seen.colour),
+        out: OUT,
     };
     let within = line(centre, inner, foot);
     let holes: Vec<Region> = openings.iter().map(hole).collect();
     mason.field(&difference(&[ring_of(&within)], &holes));
     mason.strip(&within, &line(centre, outer, foot));
-    if seen.ring <= 0.0 {
-        return;
-    }
-    for opening in openings {
-        let round_window = opening
-            .seen
-            .is_some_and(|seen| seen.head == Head::Circle && (x.0..x.1).contains(&opening.x.0));
-        if round_window {
-            let at = Vec2::new(
-                f32::midpoint(opening.x.0, opening.x.1),
-                f32::midpoint(opening.y.0, opening.y.1),
-            );
-            let half = (opening.x.1 - opening.x.0) * 0.5;
-            mason.strip(&round(at, half, 2.0), &round(at, half + seen.ring, 2.0));
+    mason.rings(x, seen.ring, openings);
+}
+
+impl Mason<'_> {
+    /// The rings around the round windows of the arch.
+    fn rings(&mut self, x: (f32, f32), wide: f32, openings: &[Placed]) {
+        if wide <= 0.0 {
+            return;
+        }
+        for opening in openings {
+            let round_window = opening
+                .seen
+                .is_some_and(|seen| seen.head == Head::Circle && (x.0..x.1).contains(&opening.x.0));
+            if round_window {
+                let at = Vec2::new(
+                    f32::midpoint(opening.x.0, opening.x.1),
+                    f32::midpoint(opening.y.0, opening.y.1),
+                );
+                let half = (opening.x.1 - opening.x.0) * 0.5;
+                self.strip(&round(at, half, 2.0), &round(at, half + wide, 2.0));
+            }
         }
     }
+}
+
+/// Where a deep arch opens the wall, on its plane: the whole of what is
+/// within its band, square at the top.
+pub(super) fn hollow(x: (f32, f32), base: f32, seen: &BlindArch) -> ((f32, f32), (f32, f32)) {
+    (
+        (x.0 + seen.band, x.1 - seen.band),
+        (base + seen.heights.0, base + seen.heights.1 - seen.band),
+    )
+}
+
+/// Builds a deep arch: the wall in the corners over its round top, its band,
+/// and the stone at the back of the recess with the openings in it.
+pub(super) fn deep_arch(
+    painter: &mut Painter,
+    plane: &WallPlane,
+    x: (f32, f32),
+    base: f32,
+    seen: &BlindArch,
+    openings: &[Placed],
+) {
+    let Some((out, within)) = seen.deep else {
+        return;
+    };
+    let (outer, middle) = ((x.1 - x.0) * 0.5, f32::midpoint(x.0, x.1));
+    let inner = outer - seen.band;
+    let (foot, top) = (base + seen.heights.0, base + seen.heights.1);
+    let centre = Vec2::new(middle, top - outer);
+    if inner <= 0.0 || centre.y <= foot {
+        return;
+    }
+    let (across, upright) = hollow(x, base, seen);
+    let (wall, colour) = (painter.style.wall, painter.style.wall_tint);
+    super::dressing::round_head(
+        plane,
+        painter.chunk.surface(wall),
+        across,
+        upright.1,
+        wall.tile_metres(),
+        colour,
+    );
+    let surface = Surface::Travertine;
+    let stone = tint(seen.colour);
+    let mut mason = Mason {
+        plane,
+        mesh: painter.chunk.surface(surface),
+        tile: surface.tile_metres(),
+        tint: stone,
+        out: (-within, out),
+    };
+    mason.strip(&line(centre, inner, foot), &line(centre, outer, foot));
+    // The wall at the back is a wall like any other, of stone.
+    let behind = plane.moved(-within);
+    let style = Style {
+        wall: surface,
+        wall_tint: shade(stone, WITHIN),
+        plinth: false,
+        ..painter.style.clone()
+    };
+    let mut at_the_back = Painter {
+        style: &style,
+        chunk: &mut *painter.chunk,
+        rng: painter.rng.clone(),
+        plinth_top: None,
+    };
+    super::seen::stone_wall(&mut at_the_back, behind, (across, upright), openings);
+    let mut mason = Mason {
+        plane: &behind,
+        mesh: painter.chunk.surface(surface),
+        tile: surface.tile_metres(),
+        tint: stone,
+        out: (0.0, OUT.1),
+    };
+    mason.rings(across, seen.ring, openings);
 }
 
 #[cfg(test)]
@@ -197,6 +288,7 @@ mod tests {
             width: 4.0,
             band: 0.5,
             ring,
+            deep: None,
             colour: Colour([220, 214, 202]),
         };
         let mut chunk = Chunk::default();

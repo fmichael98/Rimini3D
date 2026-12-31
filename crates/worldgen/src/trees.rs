@@ -67,6 +67,10 @@ fn stem(form: TreeForm) -> (Surface, [u8; 3], (f32, f32)) {
         TreeForm::Palm => (Surface::Bark, [222, 212, 198], (0.66, 0.74)),
         TreeForm::Broadleaf => (Surface::Bark, [230, 230, 226], (0.28, 0.36)),
         TreeForm::Conifer => (Surface::Bark, [206, 198, 190], (0.08, 0.13)),
+        TreeForm::Hornbeam => (Surface::Bark, [214, 210, 200], (0.05, 0.09)),
+        // Grey, twisted, soon in branches.
+        TreeForm::Olive => (Surface::Bark, [232, 224, 206], (0.24, 0.3)),
+        TreeForm::Oleander => (Surface::Bark, [214, 200, 178], (0.26, 0.34)),
     }
 }
 
@@ -105,8 +109,13 @@ pub(crate) fn tree(tree: &Tree, seed: u64, detail: Detail, foot: Vec3, world: &m
         clear,
         chest,
         neck,
-        // A trunk is never quite straight.
-        sway: around(rng.range(0.0, TAU), chest * rng.range(0.1, 0.5), 0.0),
+        // A trunk is never quite straight; a short thick one strays by
+        // less of what it is thick, or it would stand beside its own foot.
+        sway: around(
+            rng.range(0.0, TAU),
+            chest * rng.range(0.1, 0.5) * if form == TreeForm::Olive { 0.5 } else { 1.0 },
+            0.0,
+        ),
         roots: (rng.range(3.0, 5.99).floor(), rng.range(0.0, TAU)),
         palm: form == TreeForm::Palm,
     };
@@ -331,11 +340,14 @@ mod tests {
             (TreeForm::Linden, 1590, 442),
             (TreeForm::HolmOak, 1384, 410),
             (TreeForm::StonePine, 1342, 462),
-            (TreeForm::Cypress, 1014, 310),
+            (TreeForm::Cypress, 1796, 506),
             (TreeForm::Poplar, 1172, 394),
             (TreeForm::Palm, 680, 240),
             (TreeForm::Broadleaf, 1190, 366),
             (TreeForm::Conifer, 1408, 556),
+            (TreeForm::Hornbeam, 1646, 454),
+            (TreeForm::Olive, 1262, 366),
+            (TreeForm::Oleander, 1784, 580),
         ];
         let found = said.map(|(form, ..)| {
             let world = planted(&measured(form, 15.0, 9.0), 5, Vec3::ZERO);
@@ -456,6 +468,11 @@ mod tests {
         // A fir is widest at the foot, a pine at the top.
         assert!(width_in(TreeForm::Conifer, low) > width_in(TreeForm::Conifer, high) * 1.5);
         assert!(width_in(TreeForm::StonePine, high) > 3.0);
+        // A hornbeam is in leaf to the foot and comes to a point; an olive is
+        // wide all over its short trunk.
+        assert!(width_in(TreeForm::Hornbeam, low) > 3.3);
+        assert!(width_in(TreeForm::Hornbeam, (0.9, 1.0)) < 2.6);
+        assert!(width_in(TreeForm::Olive, (0.3, 0.6)) > 3.0);
         // A plane and a holm oak are widest in the middle.
         for form in [TreeForm::Plane, TreeForm::HolmOak, TreeForm::Linden] {
             assert!(width_in(form, (0.45, 0.75)) > 3.3, "{form:?}");

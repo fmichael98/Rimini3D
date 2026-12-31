@@ -25,6 +25,10 @@ pub fn level(terrain: &Terrain, building: &Building) -> f32 {
     if let Some(church) = building.church() {
         return terrain.height_at(church.measures().foot);
     }
+    if let Some(church) = building.basilica() {
+        // It was measured from the paving before the doorway.
+        return terrain.height_at(church.at((0.0, 4.0)));
+    }
     if let Some((lot, seen)) = building.seen() {
         // A town nobody surveyed is flat and knows nothing of the sea.
         if let Some(level) = seen.level().filter(|_| !terrain.is_flat()) {

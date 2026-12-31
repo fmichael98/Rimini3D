@@ -1,0 +1,119 @@
+{
+  "elemento": "way/1081796634",
+  "stato": "com'è oggi",
+  "scala": {
+    "luce_m": 8.84,
+    "spessore_m": 4.1,
+    "fonte": "Comune di Rimini",
+    "foto": "quattro fotografie dell'autore risolte insieme, 70 punti, scarto 2-4 cm"
+  },
+  "posizione": {
+    "lat": 44.0569454,
+    "lon": 12.5711188,
+    "faccia_esterna_gradi": 143.7,
+    "spostamento_dalla_mappa_m": 4.4
+  },
+  "corpo": {
+    "larghezza_piede": 15.2,
+    "profondita": 4.1,
+    "cima_muro": 17.5,
+    "cima_merli": 19.0,
+    "mattoni_dietro_la_pietra": {
+      "esterna": 0.24,
+      "interna": 0.12
+    }
+  },
+  "fornice": {
+    "luce": 8.84,
+    "chiave": 10.15,
+    "imposta": 5.78,
+    "ghiera": 0.65
+  },
+  "colonne": {
+    "asse": 5.95,
+    "diametro": 0.92,
+    "podio": 1.57,
+    "podio_sporto": 0.26,
+    "mozze_faccia_interna_a": [
+      8.1,
+      8.3
+    ]
+  },
+  "trabeazione": {
+    "quote": [
+      11.2,
+      11.82,
+      12.42,
+      12.9
+    ],
+    "sporto_stima": 0.55
+  },
+  "timpano": {
+    "mezza_base": 4.9,
+    "punta": 14.62
+  },
+  "clipei": {
+    "asse": 4.64,
+    "quota": 10.72,
+    "raggio": 0.6
+  },
+  "merli": {
+    "quanti_per_fila": 7,
+    "file": 2,
+    "larghezza": 1.18,
+    "spessore_stima": 0.4
+  },
+  "pietra_fino_a": {
+    "esterna": 15.2,
+    "interna": 9.6
+  },
+  "tolleranza_m": {
+    "facce": 0.04,
+    "profondita": 0.1,
+    "mura": [
+      0.15,
+      0.3
+    ]
+  },
+  "mura": {
+    "sud_ovest": {
+      "x": [
+        -7.6,
+        -14.0
+      ],
+      "w": [
+        -0.15,
+        -1.1
+      ],
+      "cima": 9.4,
+      "tacca": [
+        8.2,
+        -9.2,
+        -11.8
+      ],
+      "arco_cieco": "due facce"
+    },
+    "nord_est": {
+      "fogli_w": [
+        -0.25,
+        -2.1
+      ],
+      "cima": 10.0,
+      "vano_x": [
+        13.5,
+        14.0
+      ],
+      "corpo_x": [
+        14.0,
+        16.4
+      ],
+      "piede_x": 17.6,
+      "arco_cieco": "faccia esterna"
+    },
+    "rudere_sud_ovest_x": [
+      -14.0,
+      -18.5
+    ]
+  },
+  "corsi_mattoni_m": 0.071
+}

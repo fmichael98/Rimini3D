@@ -147,6 +147,8 @@ pub(crate) struct Roadway {
     heights: Vec<f32>,
     /// How far beyond its two ends the ground is still as high as they are.
     ashore: f32,
+    /// Half its width, in metres.
+    half: f32,
 }
 
 impl Roadway {
@@ -154,6 +156,14 @@ impl Roadway {
     /// every cell of the lattice the roadway crosses has all its corners
     /// within this.
     const REACH: f32 = STEP * 1.6;
+    /// How long the slope is from the head of a bridge to the street, in
+    /// metres; how far beside the bridge it is as high as in the middle,
+    /// and in how many metres more it becomes the ground there is.
+    const APPROACH: f32 = 20.0;
+    const BESIDE: f32 = 4.0;
+    const FADES: f32 = 10.0;
+    /// How far beside a bridge its survey is still made up, in metres.
+    const HIDDEN: f32 = 2.0;
 
     /// A roadway between two ends a way apart, with heights that are
     /// heights of this town; nothing otherwise.
@@ -165,6 +175,7 @@ impl Roadway {
                 to,
                 heights,
                 ashore: 0.0,
+                half: 0.0,
             },
         )
     }
@@ -177,6 +188,49 @@ impl Roadway {
             ashore: metres,
             ..self
         }
+    }
+
+    /// The same roadway, as wide as it is, in metres.
+    #[must_use]
+    pub(crate) fn wide(self, metres: f32) -> Self {
+        Self {
+            half: metres * 0.5,
+            ..self
+        }
+    }
+
+    /// Whether a place is under the bridge: there an aeroplane saw no
+    /// ground, and the survey goes from the bank to the water as it can.
+    fn covers(&self, at: Vec2) -> bool {
+        let span = self.to - self.from;
+        let along = (at - self.from).dot(span) / span.length_squared();
+        let aside = span.normalize_or_zero().perp_dot(at - self.from).abs();
+        (0.0..=1.0).contains(&along) && aside < self.half + Self::HIDDEN
+    }
+
+    /// How high the street is before the bridge at a place, if the place is
+    /// before one of its heads, and how much that counts there: the street
+    /// goes from the height of the head to that of the `town` farther on in
+    /// one gentle slope, with everything that lies beside it: the pavement,
+    /// the cycle path, the island in the middle.
+    fn approach(&self, at: Vec2, town: &dyn Fn(Vec2) -> Option<f32>) -> Option<(f32, f32)> {
+        let ahead = (self.to - self.from).normalize_or_zero();
+        let heads = [
+            (self.from, -ahead, self.heights.first()),
+            (self.to, ahead, self.heights.last()),
+        ];
+        heads.into_iter().find_map(|(end, out, height)| {
+            let head = end + out * self.ashore;
+            let gone = (at - head).dot(out) / Self::APPROACH;
+            let aside = out.perp_dot(at - head).abs() - self.half - Self::BESIDE;
+            let counts = 1.0 - (aside / Self::FADES).clamp(0.0, 1.0);
+            if !(0.0..1.0).contains(&gone) || counts <= 0.0 {
+                return None;
+            }
+            let (high, low) = (height?, town(head + out * Self::APPROACH)?);
+            let part = gone * gone * (3.0 - 2.0 * gone);
+            Some((high + (low - high) * part, counts))
+        })
     }
 
     /// The height of the roadway beside a place: where the place is
@@ -247,6 +301,9 @@ impl Built<'_> {
     /// How far around a corner the town is looked for, at most, and how
     /// many cells of it are enough.
     const TOWN: (f32, usize) = (16.0, 8);
+    /// A cell so much higher or lower than one beside it is on the slope of
+    /// a bank, or half a wall: it does not say how high the town is.
+    const ON_A_BANK: f32 = 0.7;
 
     /// How high the town is at a corner of the lattice near a quay: the
     /// middle one of what the survey saw around it that is neither quay nor
@@ -275,6 +332,54 @@ impl Built<'_> {
         if far(at) > Self::BY_A_QUAY {
             return None;
         }
+        let dry = |place: Vec2| !wet(place) && far(place) > Self::BY_THE_WALL;
+        self.level_around(at, &dry, seen)
+    }
+
+    /// The heights of the corners before the heads of the bridges and on
+    /// their roadways, where somebody measured them: `node` is where a corner
+    /// is.
+    fn bridge(
+        &self,
+        heights: &mut [f32],
+        node: &dyn Fn(usize) -> Vec2,
+        wet: &dyn Fn(Vec2) -> bool,
+        seen: &dyn Fn(Vec2) -> Option<f32>,
+    ) {
+        let dry = |at: Vec2| !wet(at) && !self.quays.iter().any(|quay| quay.contains(at));
+        let town = |at: Vec2| self.level_around(at, &dry, seen);
+        for (index, height) in heights.iter_mut().enumerate() {
+            let at = node(index);
+            let mut bridges = self.roadways.iter();
+            if let Some((slope, counts)) = bridges.find_map(|bridge| bridge.approach(at, &town)) {
+                *height += (slope - *height) * counts;
+            }
+            let mut bridges = self.roadways.iter();
+            if let Some(roadway) = bridges.find_map(|bridge| bridge.height_near(at)) {
+                *height = roadway;
+            }
+        }
+    }
+
+    /// The middle one of what the survey saw around a place on `dry` ground,
+    /// as near as there is enough of it: not under a bridge, and not on the
+    /// slope of a bank.
+    fn level_around(
+        &self,
+        at: Vec2,
+        dry: &dyn Fn(Vec2) -> bool,
+        seen: &dyn Fn(Vec2) -> Option<f32>,
+    ) -> Option<f32> {
+        let level = |place: Vec2| {
+            let here = seen(place)?;
+            let beside = [Vec2::X, Vec2::Y, Vec2::NEG_X, Vec2::NEG_Y];
+            let steep = beside
+                .iter()
+                .filter_map(|step| seen(place + *step * 2.0))
+                .any(|there| (there - here).abs() > Self::ON_A_BANK);
+            (!steep).then_some(here)
+        };
+        let hidden = |place: Vec2| self.roadways.iter().any(|bridge| bridge.covers(place));
         let mut reach = 4.0;
         while reach <= Self::TOWN.0 {
             let cells = (reach * 0.5) as i16;
@@ -283,8 +388,8 @@ impl Built<'_> {
                 .map(|(east, north)| Vec2::new(f32::from(east), f32::from(north)) * 2.0)
                 .filter(|offset| offset.length() <= reach)
                 .map(|offset| at + offset)
-                .filter(|place| !wet(*place) && far(*place) > Self::BY_THE_WALL);
-            let mut read: Vec<f32> = around.filter_map(seen).collect();
+                .filter(|place| dry(*place) && !hidden(*place));
+            let mut read: Vec<f32> = around.filter_map(level).collect();
             if read.len() >= Self::TOWN.1 {
                 return middle(&mut read);
             }
@@ -348,9 +453,10 @@ impl Built<'_> {
 /// 5. the whole is smoothed a little; then, beside a quay somebody measured
 ///    ([`crate::quays`]), the corners take the height of the town behind its
 ///    wall: there it is known what is bank and what is not;
-/// 6. the corners near an old bridge whose roadway was measured take its
+/// 6. the corners near a bridge whose roadway was measured take its
 ///    height: such a bridge rises above its banks, and nothing an
-///    aeroplane saw of the ground says so;
+///    aeroplane saw of the ground says so; and before its heads the ground
+///    goes from their height to that of the street in one gentle slope;
 /// 7. the corners near a railway track take the level of the track, which
 ///    the calm of the steps before had filled up to that of the platforms;
 /// 8. the corners on a shore somebody said is no wall take back what the
@@ -448,16 +554,9 @@ pub(crate) fn lattice(
             *height = town;
         }
     }
-    // 6: the roadway of an old bridge, where somebody measured it.
-    for (index, height) in heights.iter_mut().enumerate() {
-        let on_a_bridge = built
-            .roadways
-            .iter()
-            .find_map(|roadway| roadway.height_near(node(index)));
-        if let Some(roadway) = on_a_bridge {
-            *height = roadway;
-        }
-    }
+    // 6: the slopes before the heads of the bridges, then the roadways,
+    // where somebody measured them.
+    built.bridge(&mut heights, &node, wet, &seen);
     // 7: the tracks, lower than what stands beside them.
     for (index, height) in heights.iter_mut().enumerate() {
         if let Some(track) = built.track_level(node(index), &seen)
@@ -783,6 +882,12 @@ mod tests {
             Vec2::new(55.0, 20.0),
         ] {
             assert!((terrain.height_at(at) - 5.0).abs() < 0.05, "{at}");
+        }
+        // The street comes up to its western head in one slope, as wide as
+        // the bridge and more.
+        for (east, height) in [(-35.0, 5.42), (-40.0, 5.25), (-45.0, 5.08), (-50.0, 5.0)] {
+            let found = terrain.height_at(Vec2::new(east, 20.0));
+            assert!((found - height).abs() < 0.06, "{east}: {found}");
         }
         // Heights that are no heights, or two ends in one place, are no roadway.
         assert_eq!(Roadway::new(from, to, vec![]), None);

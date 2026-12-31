@@ -1,0 +1,116 @@
+{
+ "_nota": "Fontana della Pigna, piazza Cavour. Metri; z dal selciato. Raggio della vasca inferiore dall'ortofoto regionale a 20 cm e dalla mappa; quello della seconda vasca dal rapporto dei diametri su una foto (±0,15 m: l'ortofoto non è raddrizzata sugli oggetti alti e gli anelli a quote diverse non risultano concentrici). Altezze: stime da una foto (Emilio Salvatori, CC BY-SA 4.0) messa in scala coi diametri dell'ortofoto, controllate su una seconda foto (Sailko, CC BY-SA 3.0): ±0,15 m sulle vasche, ±0,25 m sulla cima. I raggi dei tamburi vengono dalla foto (±0,1 m).",
+ "osm": {
+  "fontana": "way/236511685",
+  "centro_est_nord": [
+   -132.54,
+   -18.52
+  ],
+  "raggio_del_contorno": 3.48
+ },
+ "centro_dall_ortofoto_est_nord": [
+  -133.04,
+  -18.22
+ ],
+ "corpi": [
+  {
+   "nome": "vasca inferiore",
+   "forma": "poligonale, pannelli lisci tra pilastrini",
+   "raggio_esterno": 3.45,
+   "raggio_interno": 3.05,
+   "z": [
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "nome": "seconda vasca",
+   "forma": "poligonale, formelle tra colonnine tortili, 15 cannelle",
+   "raggio_esterno": 2.55,
+   "z": [
+    0.0,
+    1.9
+   ],
+   "cannelle": 15,
+   "cannelle_z_stimata": 1.4
+  },
+  {
+   "nome": "tamburo maggiore",
+   "forma": "poligonale con stemmi, iscrizione del 1543 e cornice",
+   "raggio": 1.02,
+   "raggio_cornice": 1.05,
+   "z": [
+    1.7,
+    2.95
+   ]
+  },
+  {
+   "nome": "tamburo minore",
+   "forma": "cilindro con bassorilievi (parte romana)",
+   "raggio": 0.41,
+   "z": [
+    2.95,
+    3.45
+   ]
+  },
+  {
+   "nome": "calotta a squame",
+   "raggio": 0.41,
+   "z": [
+    3.45,
+    3.75
+   ]
+  },
+  {
+   "nome": "collo",
+   "raggio": 0.1,
+   "z": [
+    3.75,
+    4.1
+   ]
+  },
+  {
+   "nome": "pigna",
+   "raggio": 0.21,
+   "z": [
+    4.1,
+    4.65
+   ]
+  }
+ ],
+ "altezza_totale": 4.65,
+ "altezza_incertezza": 0.25,
+ "materiale": "marmo bianco (pietra d’Istria nelle vasche: non verificato)",
+ "paracarri": {
+  "forma": "colonnini di pietra a testa tonda attorno alla vasca",
+  "altezza_stimata": 0.75,
+  "diametro_stimato": 0.25,
+  "raggio_del_cerchio_stimato": 4.4
+ },
+ "monumento_a_paolo_v": {
+  "osm": "way/236511805",
+  "centro_est_nord": [
+   -129.66,
+   -5.9
+  ],
+  "lato_sulla_mappa": [
+   2.77,
+   2.94
+  ],
+  "_nota": "stime da una foto frontale del teatro (Sailko, CC BY-SA 3.0) in cui il monumento sta a 46,6 m dalla camera e la facciata a 114 m: ±5%",
+  "basamento": {
+   "forma": "ottagonale in marmo bianco, su zoccolo a gradini, con cornice sporgente",
+   "larghezza_zoccolo": 3.15,
+   "larghezza_fusto": 1.9,
+   "larghezza_cornice": 2.85,
+   "altezza": 4.7
+  },
+  "statua": {
+   "soggetto": "papa seduto benedicente, bronzo",
+   "altezza": 3.05,
+   "guarda_verso": "est-nord-est (verso il Corso d’Augusto): da verificare"
+  },
+  "altezza_totale": 7.75
+ },
+ "centro_dall_ortofoto_est_nord_nota": "centro di simmetria degli anelli sull'ortofoto: spostato di 0,6 m dal centro della mappa, in parte per l'inclinazione apparente delle parti alte; per il modello usare il centro della mappa"
+}

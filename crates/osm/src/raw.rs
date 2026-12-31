@@ -151,12 +151,14 @@ pub(crate) fn tags_of(key: &str, value: serde_json::Value) -> Result<Tags, Impor
         if tag.starts_with('_') || tag == crate::houses::LIST || tag == crate::added::PLACES {
             continue;
         }
-        // Steps, platforms, roofs and bodies seen from above, natural shores
-        // and quays are read on their own.
+        // Steps, platforms, roofs and bodies seen from above, natural shores,
+        // quays and terraces are read on their own.
         let apart = [
             crate::seen_roofs::LIST,
             crate::shores::LIST,
             crate::quays::LIST,
+            crate::quays::TERRACES,
+            crate::quays::LANDINGS,
             crate::drawn_bodies::LIST,
         ];
         if crate::walkways::LISTS.contains(&tag.as_str()) || apart.contains(&tag.as_str()) {

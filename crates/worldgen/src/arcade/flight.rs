@@ -11,7 +11,7 @@ use rimini_domain::floor::portico::{BEAST_PLINTH, PIER_CAP, beast_on};
 use rimini_domain::front::climb::{COPING, Climb, PARAPET, Slab, Stretch, Turn};
 use rimini_domain::front::{Flight, Tablet, UnderArch};
 
-use super::{Parts, Site, boxed, treads};
+use super::{Parts, Site, boxed, boxed_by, treads};
 use crate::carved::{Volume, figure, sitting_lion, upright};
 use crate::mesh::{Surface, Tint, shade};
 use crate::monuments::Frame;
@@ -97,12 +97,26 @@ fn block(site: &Site, slab: &Slab, arch: Option<UnderArch>, parts: &mut Parts) {
     let worn = treads::worn(site.stone);
     let heights = (low.min(slab.top - 0.05), slab.top);
     let step = [slab.x, heights, (near, far)];
-    boxed(&mut parts.paving, &site.frame, step, false, worn);
+    boxed_by(
+        treads::STONES,
+        &mut parts.steps,
+        &site.frame,
+        step,
+        false,
+        worn,
+    );
     if far < slab.z.1 {
         let (a, b) = slab.x;
         let edge = [(a, far), (b, far), (b, slab.z.1), (a, slab.z.1)]
             .map(|(x, z)| site.frame.at(x, slab.top, z));
-        Frame::panel(&mut parts.paving, edge, Vec3::Y, site.frame.x, worn);
+        Frame::panel_by(
+            treads::STONES,
+            &mut parts.steps,
+            edge,
+            Vec3::Y,
+            site.frame.x,
+            worn,
+        );
     }
 }
 
@@ -412,7 +426,7 @@ mod tests {
         let world = crate::build(&city);
         let slabs: Vec<Vec3> = world
             .chunks()
-            .flat_map(|(_, chunk): (_, &Chunk)| points(chunk, Surface::Slabs))
+            .flat_map(|(_, chunk): (_, &Chunk)| points(chunk, Surface::Kerb))
             .collect();
         // How high one stands at a point of the plan, on the slabs: the
         // highest corner of theirs a hand away.

@@ -52,11 +52,13 @@ pub fn quay_spec() -> QuaySpec {
     QuaySpec {
         id: ElementId(1),
         lines: vec![line(1.0, QUAY), line(-6.0, QUAY)],
+        front: None,
         brink: Some(brink.map(|(x, y)| Vec2::new(x, y)).to_vec()),
         strips: vec![
             Laid::Paved(Paving::Sett, Some(Colour([150, 140, 134]))),
             Laid::Grass,
         ],
+        along: None,
         wall: (Masonry::Brick, None),
         ends: None,
         growth: 0.0,

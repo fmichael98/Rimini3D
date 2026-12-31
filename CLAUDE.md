@@ -2,9 +2,11 @@
 
 Il centro storico di Rimini da esplorare a piedi, in Rust: nucleo puro e
 deterministico, mappa letta da OpenStreetMap, Bevy 0.20 solo come adattatore
-di presentazione. Prima di toccare il codice leggi `docs/ARCHITECTURE.md`; il
-piano, le tappe e chi fa che cosa sono in `docs/PIANO.md`; il lavoro da fare è
-nelle issue di GitHub (`docs/ROADMAP.md` è la memoria di ciò che è fatto).
+di presentazione. **Se è la prima volta, comincia da `docs/MANUALE.md`** (come
+si lavora) e `docs/RIPRESA.md` (a che punto è ogni zona). Prima di toccare il
+codice leggi `docs/ARCHITECTURE.md`; il piano, le tappe e chi fa che cosa sono
+in `docs/PIANO.md`; il lavoro da fare è nelle issue di GitHub (`docs/ROADMAP.md`
+è la memoria di ciò che è fatto).
 
 ## Comandi
 

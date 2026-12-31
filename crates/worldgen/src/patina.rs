@@ -89,6 +89,9 @@ fn takes_dirt(surface: Surface) -> bool {
             | Surface::PatchedBrick
             | Surface::Ashlar
             | Surface::Marble
+            | Surface::Carving
+            | Surface::Travertine
+            | Surface::Roughcast
             | Surface::Stone
             | Surface::Sandstone
             | Surface::Sett

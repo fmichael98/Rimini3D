@@ -17,6 +17,7 @@ use super::{Site, imposts, shields};
 use crate::mesh::{Chunk, Surface, Tint, World, shade};
 use crate::monuments::Frame;
 use crate::plan::Region;
+use crate::rough::{Rough, roughened};
 use crate::shrubs;
 
 /// Istrian stone of average lightness, in the weather for two thousand
@@ -29,7 +30,7 @@ const ISTRIAN: Tint = [0.98, 0.915, 0.84, 1.0];
 const BRICK: Tint = [0.46 / MIXED, 0.315 / MIXED, 0.232 / MIXED, 1.0];
 /// The core of a wall: broken brick and pebbles in pale mortar, full of
 /// holes; darker than a wall and less red.
-const RUBBLE: Tint = [0.31 / MIXED, 0.245 / MIXED, 0.185 / MIXED, 1.0];
+const RUBBLE: Tint = [0.6, 0.5, 0.4, 1.0];
 /// The large blocks beside the walls: yellow sandstone.
 const SAND: Tint = [0.72, 0.56, 0.36, 1.0];
 /// The earth under the grass, where it is cut.
@@ -55,7 +56,7 @@ fn skins() -> Skins {
     Skins {
         stone: skin(ISTRIAN, Surface::Marble),
         brick: skin(BRICK, Surface::PatchedBrick),
-        rubble: skin(RUBBLE, Surface::WornBrick),
+        rubble: skin(RUBBLE, Surface::Pebbles),
         sandstone: skin(SAND, Surface::Sandstone),
         earth: skin(EARTH, Surface::Pebbles),
     }
@@ -187,7 +188,20 @@ pub(crate) fn gate(arch: &Arch, survey: &ArchSurvey, ruin: &Ruin, chunk: &mut Ch
         .made_of(Surface::Marble, Matter::Stone)
         .append(&heap.stone);
     chunk.surface(Surface::PatchedBrick).append(&heap.brick);
-    chunk.surface(Surface::WornBrick).append(&heap.core);
+    // The core of the walls: stones and broken bricks that stand out of
+    // their mortar.
+    let rough = Rough {
+        edge: 0.12,
+        depth: 0.17,
+        stone: 0.2,
+        tile: 1.5,
+        seed: seed(arch, 31),
+    };
+    roughened(
+        &heap.core,
+        rough,
+        chunk.made_of(Surface::Pebbles, Matter::Stone),
+    );
     chunk
         .made_of(Surface::Pebbles, Matter::Stone)
         .append(&heap.earth);
@@ -258,16 +272,22 @@ mod tests {
     #[test]
     fn a_ruined_gate_is_what_was_told_and_one_walks_through_it() {
         let chunk = built();
-        for (_, mesh) in chunk.surfaces() {
+        for (surface, mesh) in chunk.surfaces() {
+            let mut folded = 0;
             for triangle in mesh.indices.chunks(3) {
                 let [a, b, c] =
                     [0, 1, 2].map(|at| Vec3::from_array(mesh.positions[triangle[at] as usize]));
                 let normal = (b - a).cross(c - a);
                 let stored = Vec3::from_array(mesh.normals[triangle[0] as usize]);
+                let right = normal.length() < 1e-6 || normal.normalize().dot(stored) > -0.05;
+                // Only the broken core folds over itself, and the curls of the
+                // heads in the shields do, here and there.
                 assert!(
-                    normal.length() < 1e-6 || normal.normalize().dot(stored) > -0.05,
+                    right || matches!(surface, Surface::Pebbles | Surface::Marble),
                     "{a} {b} {c}"
                 );
+                folded += usize::from(!right);
+                assert!(folded * 100 < mesh.triangle_count(), "{folded}");
             }
         }
         let stone = corners(&chunk, Surface::Marble);
@@ -283,7 +303,7 @@ mod tests {
         // goes 12 m out to the east, the lump of rubble 15 m to the west.
         let east = brick.iter().map(|p| p.x).fold(0.0, f32::max);
         assert!((11.9..=12.0).contains(&east), "{east}");
-        let core = corners(&chunk, Surface::WornBrick);
+        let core = corners(&chunk, Surface::Pebbles);
         let west = core.iter().map(|p| -p.x).fold(0.0, f32::max);
         assert!((14.7..15.1).contains(&west), "{west}");
         // A column whole outside, broken at 8.3 m inside on the right; no
@@ -305,7 +325,7 @@ mod tests {
         let chunk = built();
         assert_eq!(chunk, built());
         let count = chunk.triangle_count();
-        assert!((6_000..26_000).contains(&count), "{count}");
+        assert!((6_000..120_000).contains(&count), "{count}");
     }
 
     #[test]

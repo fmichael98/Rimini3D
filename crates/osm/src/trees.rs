@@ -15,6 +15,11 @@
 
 use std::collections::BTreeMap;
 
+use glam::Vec2;
+use rimini_domain::city::Prop;
+use rimini_domain::math::{TAU, sin_cos};
+use rimini_domain::quay::Laid;
+use rimini_domain::terrain::Terrain;
 use rimini_domain::tree::{Source, Tree, TreeError, TreeForm, TreeSpec};
 
 use crate::ImportError;
@@ -294,9 +299,16 @@ fn named(name: &str) -> Option<TreeForm> {
     } else if name.contains("quercus ilex")
         || name.contains("magnolia grandiflora")
         || begins(&["lecci", "ligustr"])
-        || whole(&["holm", "olea", "olivo", "olive", "laurus", "alloro"])
+        || whole(&["holm", "laurus", "alloro"])
     {
         TreeForm::HolmOak
+    } else if whole(&["olea", "olivo", "olive"]) {
+        TreeForm::Olive
+    } else if begins(&["nerium", "oleandr", "oleander"]) {
+        TreeForm::Oleander
+    } else if begins(&["carpin"]) && begins(&["fastigiat", "piramidal"]) {
+        // The upright kind only: a plain hornbeam is as round as any tree.
+        TreeForm::Hornbeam
     } else if begins(&["cupress", "cipress"]) || whole(&["cypress", "thuja", "tuia"]) {
         TreeForm::Cypress
     } else if whole(&["pinus", "pino", "pine"]) {
@@ -373,6 +385,53 @@ pub(crate) fn row(measured: Option<&Tags>, length: f32, usual: f32) -> Row {
     }
 }
 
+/// Trees as they were seen or drawn, each where it stands
+/// ([`above_the_wall`]).
+pub(crate) fn above_the_walls(trees: Vec<Prop>, terrain: &Terrain) -> impl Iterator<Item = Prop> {
+    trees.into_iter().map(|tree| Prop {
+        at: above_the_wall(tree.at, terrain),
+        ..tree
+    })
+}
+
+/// Where a tree stands, given where its crown was seen or drawn. A place
+/// read from above is off by a metre or two, and a crown hides the wall it
+/// hangs over: a tree that would stand on the paving of a low quay, right
+/// against the foot of its wall, is one of those of the street above it. In
+/// the grass at the foot of a wall trees do grow.
+fn above_the_wall(at: Vec2, terrain: &Terrain) -> Vec2 {
+    /// How near to the wall, in metres, looked for in steps so long, in so
+    /// many directions.
+    const NEAR: f32 = 2.0;
+    const STEP: f32 = 0.05;
+    const WAYS: u8 = 16;
+    /// How high a wall is that one does not take for a step, in metres.
+    const HIGH: f32 = 0.8;
+    /// How far behind it the tree stands, in metres.
+    const BEHIND: f32 = 0.8;
+    let low = terrain
+        .quays()
+        .iter()
+        .find_map(|quay| quay.facets().iter().find(|facet| facet.holds(at)));
+    if !low.is_some_and(|facet| matches!(facet.laid(), Laid::Paved(..))) {
+        return at;
+    }
+    let ways = (0..WAYS).map(|way| {
+        let (sin, cos) = sin_cos(TAU * f32::from(way) / f32::from(WAYS));
+        Vec2::new(cos, sin)
+    });
+    let wall = ways.filter_map(|way| {
+        let steps = (1..=(NEAR / STEP) as u8).map(|step| f32::from(step) * STEP);
+        let up = |away: &f32| {
+            let (here, there) = (at + way * (away - STEP), at + way * *away);
+            terrain.height_at(there) - terrain.height_at(here) > HIGH
+        };
+        steps.into_iter().find(up).map(|away| (away, way))
+    });
+    wall.min_by(|one, other| one.0.total_cmp(&other.0))
+        .map_or(at, |(away, way)| at + way * (away + BEHIND))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -385,6 +444,28 @@ mod tests {
     }
 
     #[test]
+    fn a_tree_against_the_foot_of_a_wall_is_one_of_the_street_above() {
+        use rimini_domain::quay::Quay;
+        use rimini_domain::quay::fixtures::{quay_spec, town};
+
+        let quay = Quay::new(&quay_spec(), &town()).expect("a quay");
+        let bank = town().with_quays(vec![quay]);
+        // A metre and a half from the wall, on the low quay.
+        let moved = above_the_wall(Vec2::new(0.0, -4.5), &bank);
+        assert!(
+            (-7.3..-6.5).contains(&moved.y) && moved.x.abs() < 0.8,
+            "{moved}"
+        );
+        assert!(bank.height_at(moved) > 3.9);
+        // Farther from it one can stand on the quay, and where behind it
+        // there is a slope there is no wall; on the street all is as it was.
+        for (x, y) in [(0.0, -3.0), (32.0, -5.5), (0.0, -7.0), (0.0, -30.0)] {
+            let at = Vec2::new(x, y);
+            assert_eq!(above_the_wall(at, &bank), at);
+        }
+    }
+
+    #[test]
     fn the_name_of_a_tree_tells_its_habit() {
         for (key, name, wanted) in [
             ("species", "Platanus orientalis", TreeForm::Plane),
@@ -392,7 +473,8 @@ mod tests {
             ("genus", "Tilia", TreeForm::Linden),
             ("species:it", "Tiglio selvatico", TreeForm::Linden),
             ("species", "Quercus ilex", TreeForm::HolmOak),
-            ("taxon", "Olea europaea", TreeForm::HolmOak),
+            ("taxon", "Olea europaea", TreeForm::Olive),
+            ("species", "Nerium oleander", TreeForm::Oleander),
             ("species", "Pinus pinea", TreeForm::StonePine),
             ("genus:it", "Pino", TreeForm::StonePine),
             ("species", "Cupressus sempervirens", TreeForm::Cypress),
@@ -404,9 +486,9 @@ mod tests {
             ("species", "Aesculus hippocastanum", TreeForm::Broadleaf),
             // Names that only look like others.
             ("species", "Carpinus betulus", TreeForm::Broadleaf),
+            ("taxon", "Carpinus betulus 'Fastigiata'", TreeForm::Hornbeam),
             ("species:it", "Carpino bianco", TreeForm::Broadleaf),
             ("species", "Firmiana simplex", TreeForm::Broadleaf),
-            ("species", "Nerium oleander", TreeForm::Broadleaf),
             ("species:it", "Olivagno", TreeForm::Broadleaf),
             ("species:en", "Stone pine", TreeForm::StonePine),
         ] {

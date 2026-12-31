@@ -13,7 +13,7 @@
 use rimini_domain::city::{Colour, Paving, Street, StreetKind};
 use rimini_domain::floor::ascent::Ascent;
 use rimini_domain::floor::{Top, Walkway};
-use rimini_domain::inlay::{Inlay, Stone};
+use rimini_domain::inlay::Inlay;
 use rimini_domain::matter::Matter;
 use rimini_domain::terrain::Terrain;
 
@@ -26,11 +26,16 @@ use crate::tags;
 const STONE: Colour = Colour([206, 201, 190]);
 /// See [`STONE`].
 const METAL: Colour = Colour([142, 146, 148]);
-/// Iron left to rust, where nobody saw its colour.
-const RUST: Colour = Colour([118, 87, 75]);
+/// The mesh of a step of iron left to rust, where nobody saw its colour:
+/// red and brown, trodden (by eye, on photographs of piazza sull'Acqua from
+/// near by). The frame around it has a surface of its own.
+const RUST: Colour = Colour([150, 92, 66]);
 /// How much of the ground shows between two steps of iron grating, in
 /// metres: by eye, on a photograph of piazza sull'Acqua.
 const BETWEEN: f32 = 0.1;
+/// Steps of grating as high as this touch one another, in metres: grass
+/// grows between lower ones.
+const CLOSED: f32 = 0.125;
 /// How deep the steps of a stair of grating nobody counted are, in metres.
 const TREAD: f32 = 0.45;
 /// How long a board of a path of grating is, and from one to the next.
@@ -75,11 +80,23 @@ fn climbing(street: &Street, tags: Option<&Tags>, terrain: &Terrain) -> Option<W
     } else {
         (Matter::Paving, street.tone().unwrap_or(STONE))
     };
+    // How high each step is, if they are as many as somebody counted: where
+    // a stair is steep one step begins where the last one ends.
+    let ends = [
+        street.line().points().first(),
+        street.line().points().last(),
+    ];
+    let [foot, top] = ends.map(|end| end.map_or(0.0, |end| terrain.height_at(*end)));
+    let rise = (top - foot).abs() / counted(tags).map_or(1.0, f32::from).max(1.0);
     let ascent = Ascent {
         line: street.line(),
         width: street.width(),
         count: counted(tags),
-        gap: if grated { BETWEEN } else { 0.0 },
+        gap: if grated && rise < CLOSED {
+            BETWEEN
+        } else {
+            0.0
+        },
         matter,
         tone,
     };
@@ -122,14 +139,7 @@ pub(crate) fn boards<'a>(
                     .and_then(read)
                     .unwrap_or(BOARDS)
             };
-            // Where somebody saw them pale they are not of rusted iron.
-            let pale = |tone: &Colour| tone.0.iter().all(|part| *part > 128);
-            let stone = match path.tone().filter(pale) {
-                Some(_) => Stone::PaleGrate,
-                None => Stone::Grate,
-            };
-            let boards = Inlay::boards(path.line(), (long, path.width()), every).ok()?;
-            Some(boards.into_iter().map(move |board| board.in_stone(stone)))
+            Inlay::boards(path.line(), (long, path.width()), every).ok()
         })
         .flatten()
         .collect()
@@ -139,6 +149,8 @@ pub(crate) fn boards<'a>(
 mod tests {
     use glam::Vec2;
     use rimini_domain::city::ElementId;
+
+    use rimini_domain::inlay::Stone;
 
     use super::*;
 

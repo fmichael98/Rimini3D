@@ -7,8 +7,10 @@
 //! Painted textures are the fallback that is always there; photographed
 //! (scanned) materials can replace them one by one, see `docs/MATERIALI.md`.
 
+mod carving;
 pub mod chevron;
 mod cubes;
+mod facings;
 pub mod limestone;
 pub mod noise;
 mod paint;
@@ -20,6 +22,8 @@ mod sprays;
 mod stains;
 mod track;
 
+pub use carving::Carving;
+pub use paint::PALE_BRICK_COURSES;
 pub use sprays::{Frame, SHEET, SPRAY_MEAN, Spray};
 pub use stains::{BRICKS_ACROSS, Stain};
 
@@ -55,6 +59,12 @@ pub enum Surface {
     /// Carved white marble in one piece, no joints: fountains, pedestals,
     /// columns (tinted per monument).
     Marble,
+    /// Slabs of travertine, their veins level and full of small holes: the
+    /// front of a church, the ground floor of a house of the last century
+    /// (tinted).
+    Travertine,
+    /// Plaster thrown on thick and scratched while it was wet (tinted).
+    Roughcast,
     /// Dressed pale stone: monuments, trims, quays.
     Stone,
     /// Terracotta roof tiles (*coppi*).
@@ -138,6 +148,9 @@ pub enum Surface {
     /// A grating, the ground dark between its bars: the steps and the paths
     /// of a park (tinted: iron gone brown with rust, or paler).
     Grating,
+    /// Steel left to rust under the rain, orange and ochre: plates two
+    /// metres long, one after the other.
+    Corten,
     /// The ends of the branches, leaf by leaf, with nothing between the
     /// leaves: one sheet with a spray for each kind of tree ([`Spray`]).
     /// The only surface with holes ([`Self::cut_out`]).
@@ -147,6 +160,10 @@ pub enum Surface {
     /// ([`Stain`]). The only surface one sees through ([`Self::is_film`]);
     /// tinted by the geometry, whose opacity says how much there is.
     Stains,
+    /// White stone carved in the fifteenth century, and the coloured stones
+    /// let into it: one sheet with a piece for each thing ([`Carving`]).
+    /// Tinted by the geometry.
+    Carving,
     /// A few centimetres of still water over a paving: one sees the stones
     /// through it, and the sky on it ([`Self::is_film`]).
     Shallows,
@@ -154,7 +171,7 @@ pub enum Surface {
 
 impl Surface {
     /// Every surface, in a fixed order.
-    pub const ALL: [Self; 45] = [
+    pub const ALL: [Self; 49] = [
         Self::Plaster,
         Self::Brick,
         Self::PaleBrick,
@@ -164,6 +181,8 @@ impl Surface {
         Self::Ashlar,
         Self::Sandstone,
         Self::Marble,
+        Self::Travertine,
+        Self::Roughcast,
         Self::Stone,
         Self::RoofTiles,
         Self::Glass,
@@ -197,8 +216,10 @@ impl Surface {
         Self::Paint,
         Self::Concrete,
         Self::Grating,
+        Self::Corten,
         Self::Fronds,
         Self::Stains,
+        Self::Carving,
         Self::Shallows,
     ];
 
@@ -216,6 +237,8 @@ impl Surface {
                 | Self::Ashlar
                 | Self::Sandstone
                 | Self::Marble
+                | Self::Travertine
+                | Self::Roughcast
                 | Self::Wood
                 | Self::Metal
                 | Self::RoofTiles
@@ -264,7 +287,7 @@ impl Surface {
             Self::Brick | Self::PaleBrick => 1.56,
             Self::OldBrick | Self::WornBrick | Self::PatchedBrick => ramparts::SIDE,
             Self::Stone | Self::Ashlar | Self::Marble => 2.4,
-            Self::RoofTiles | Self::Sett | Self::Foliage | Self::Paint => 2.0,
+            Self::RoofTiles | Self::Sett | Self::Foliage | Self::Paint | Self::Corten => 2.0,
             Self::Asphalt | Self::Water | Self::Shallows | Self::Kerb | Self::Concrete => 4.0,
             // Four arcs of porphyry; five courses of granite; a street of
             // flagstones from its axis to beyond its edge, and back.
@@ -276,8 +299,11 @@ impl Surface {
             Self::SawnSlabs | Self::Cubes | Self::TwoToneCubes => 4.2,
             Self::SplitSlabs => split::SIDE / 1000.0,
             Self::Limestone => limestone::SIDE,
+            Self::Travertine => facings::TRAVERTINE,
+            Self::Roughcast => facings::ROUGHCAST,
             Self::Pebbles | Self::Sandstone => 1.8,
             Self::Stains => stains::SIDE,
+            Self::Carving => carving::SIDE,
             Self::Wood
             | Self::Bark
             | Self::PaleBark
@@ -301,6 +327,8 @@ impl Surface {
             Self::Ashlar => "ashlar",
             Self::Sandstone => "sandstone",
             Self::Marble => "marble",
+            Self::Travertine => "travertine",
+            Self::Roughcast => "roughcast",
             Self::Stone => "stone",
             Self::RoofTiles => "roof_tiles",
             Self::Glass => "glass",
@@ -334,8 +362,10 @@ impl Surface {
             Self::Paint => "paint",
             Self::Concrete => "concrete",
             Self::Grating => "grating",
+            Self::Corten => "corten",
             Self::Fronds => "fronds",
             Self::Stains => "stains",
+            Self::Carving => "carving",
             Self::Shallows => "shallows",
         }
     }
@@ -450,6 +480,24 @@ fn veil(surface: Surface) -> u8 {
     }
 }
 
+/// What some materials still want once every point is painted.
+fn finished(surface: Surface, texels: &mut [Texel], side: usize) {
+    // Tiles are painted in their own terracotta, then left pale like their
+    // photograph is: each roof brings its own colour. So does road paint.
+    match surface {
+        Surface::RoofTiles | Surface::Paint | Surface::Travertine | Surface::Roughcast => {
+            made_pale(texels, PALE);
+        }
+        Surface::OldBrick | Surface::WornBrick | Surface::PatchedBrick => {
+            made_pale(texels, MIXED);
+        }
+        _ => {}
+    }
+    if surface == Surface::Carving {
+        carving::settle(texels, side);
+    }
+}
+
 /// Paints a material at the given size (rounded up to a power of two
 /// between 16 and 4096).
 pub fn paint(surface: Surface, size: u32) -> Texture {
@@ -491,15 +539,7 @@ pub fn paint(surface: Surface, size: u32) -> Texture {
         }
     });
 
-    // Tiles are painted in their own terracotta, then left pale like their
-    // photograph is: each roof brings its own colour. So does road paint.
-    match surface {
-        Surface::RoofTiles | Surface::Paint => made_pale(&mut texels, PALE),
-        Surface::OldBrick | Surface::WornBrick | Surface::PatchedBrick => {
-            made_pale(&mut texels, MIXED);
-        }
-        _ => {}
-    }
+    finished(surface, &mut texels, side);
 
     // Relief of one texel step: how steep a height difference of 1 is.
     let steepness = relief_mm / 1000.0 / (surface.tile_metres() / side as f32);

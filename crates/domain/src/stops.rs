@@ -36,9 +36,9 @@ use crate::temple::Temple;
 use crate::terrain::Terrain;
 use crate::walk::STEP_RISE;
 
-/// How much higher than its eaves a building stops who flies, in metres:
-/// its roof.
-pub const ROOF: f32 = 6.0;
+/// Half of what is left of a hedge where its branches stop, at least, in
+/// metres.
+const CORE: f32 = 0.06;
 /// A parapet of a road bridge: how high and how thick, in metres.
 pub const PARAPET: (f32, f32) = (1.0, 0.25);
 /// A railing at the side of a bridge: how high and how thick, in metres.
@@ -117,9 +117,13 @@ pub(crate) fn of(parts: &CityParts) -> Stops {
     for barrier in &parts.barriers {
         stops.barrier(barrier);
     }
-    for shrubs in parts.shrubs.iter().filter(|shrubs| shrubs.stops()) {
-        let plan = shrubs.outline().points().iter().copied();
-        stops.on_the_ground(plan, shrubs.height(), Matter::Foliage);
+    // Shrubs are leaves: one wades through the low ones and sinks a little
+    // into the others (and into a hedge).
+    for shrubs in &parts.shrubs {
+        if let Some(deep) = shrubs.sinks() {
+            let plan = drawn_in(shrubs.outline(), deep);
+            stops.on_the_ground(plan, shrubs.height(), Matter::Foliage);
+        }
     }
     stops.banks(parts);
     stops.quays(parts);
@@ -230,9 +234,11 @@ impl Stops {
     /// The walls of a building: its outline and its courtyards, open where
     /// it lets people in, with what stands and what carries inside.
     fn building(&mut self, building: &Building, terrain: &Terrain) {
-        // Built level, at the height the building stands at.
+        // Built level, at the height the building stands at. Its walls end at
+        // its eaves: whoever is on a roof walks on it, down to its edge and
+        // over it.
         let level = crate::standing::level(terrain, building);
-        let (base, top) = (building.base(), building.eaves() + ROOF);
+        let (base, top) = (building.base(), building.eaves());
         let matter = building.finish().matter();
         if building.kind() == BuildingKind::Canopy {
             self.canopy(building, level);
@@ -321,21 +327,30 @@ impl Stops {
         }
     }
 
-    /// What of a wall, a fence, a hedge one cannot walk through: a thin one
+    /// What of a wall or a fence one cannot walk through: a thin one
     /// is its line; a thick one is as wide as it is drawn, stretch by
     /// stretch, and stops at its faces. All of them follow the ground.
+    /// A low hedge is none of these, and a high one stops a little inside
+    /// its leaves.
     fn barrier(&mut self, barrier: &Barrier) {
+        let deep = if barrier.kind() == BarrierKind::Hedge {
+            match crate::shrubs::sinks(barrier.height()) {
+                None => return,
+                Some(deep) => deep,
+            }
+        } else {
+            0.0
+        };
         let matter = barrier_matter(barrier);
         let (start, end) = (
             barrier.height(),
             barrier.make().and_then(BarrierMake::end_height),
         );
         let half = barrier.thickness() * 0.5;
+        let half = (half - deep).max(half.min(CORE));
         // As they usually are, each stretch is drawn half its thickness
-        // longer at both ends, and a hedge always is; a wall somebody saw
-        // ends where it ends.
-        let seen = barrier.make().is_some() && barrier.kind() != BarrierKind::Hedge;
-        let beyond = if seen { 0.0 } else { half };
+        // longer at both ends; a wall somebody saw ends where it ends.
+        let beyond = if barrier.make().is_some() { 0.0 } else { half };
         let whole = barrier.line().length().max(NOTHING);
         let mut walked = 0.0;
         for (a, b) in barrier.line().segments() {
@@ -683,7 +698,9 @@ impl Stops {
             PropKind::Lamp => {
                 self.solid(round(at, radius, 6), up(4.6), level, Matter::Iron);
             }
-            PropKind::TwinLamp(high, _) | PropKind::Lantern(high) => {
+            PropKind::TwinLamp(high, _)
+            | PropKind::Lantern(high)
+            | PropKind::CarriageLamp(high) => {
                 let high = up(f32::from(high) / 10.0);
                 self.solid(round(at, radius, 8), high, level, Matter::Iron);
             }
@@ -715,6 +732,7 @@ impl Stops {
                 let top = up(bollard.foot() + bollard.height());
                 let matter = match bollard.shape() {
                     BollardShape::Stone => Matter::Stone,
+                    BollardShape::Pile | BollardShape::PileWithRing => Matter::Wood,
                     BollardShape::Post | BollardShape::Ball => Matter::Iron,
                 };
                 self.solid(round(at, radius, sides), top, level, matter);
@@ -822,6 +840,38 @@ fn over_water(parts: &CityParts, a: Vec2, b: Vec2) -> Vec<(f32, f32)> {
     over
 }
 
+/// An outline drawn in by so much all round; as it is where it is too narrow
+/// for that.
+fn drawn_in(outline: &Polygon, by: f32) -> Vec<Vec2> {
+    let points = outline.points();
+    let whole = || points.to_vec();
+    let turn = |points: &[Vec2]| -> f32 {
+        let next = points.iter().cycle().skip(1);
+        points.iter().zip(next).map(|(a, b)| a.perp_dot(*b)).sum()
+    };
+    let area = turn(points);
+    let count = points.len();
+    let inner: Vec<Vec2> = (0..count)
+        .map(|at| {
+            let (before, here) = (points[(at + count - 1) % count], points[at]);
+            let after = points[(at + 1) % count];
+            let inwards =
+                |from: Vec2, to: Vec2| (to - from).perp().normalize_or_zero() * area.signum() * by;
+            let (one, two) = (inwards(before, here), inwards(here, after));
+            // Along the line between the two sides, not past a sharp corner.
+            let both = one + two;
+            let share = (2.0 * by * by / both.length_squared().max(1e-6)).min(2.0);
+            here + both * share
+        })
+        .collect();
+    let left = turn(&inner) / area;
+    if (0.15..1.0).contains(&left) {
+        inner
+    } else {
+        whole()
+    }
+}
+
 /// What a wall, a fence, a hedge is made of.
 fn barrier_matter(barrier: &Barrier) -> Matter {
     match (barrier.kind(), barrier.make().map(BarrierMake::masonry)) {
@@ -838,7 +888,7 @@ fn masonry_matter(masonry: Masonry) -> Matter {
         Masonry::Stone | Masonry::Concrete => Matter::Stone,
         Masonry::Marble => Matter::Marble,
         Masonry::Plaster => Matter::Plaster,
-        Masonry::Sheet => Matter::Iron,
+        Masonry::Sheet | Masonry::Corten => Matter::Iron,
         Masonry::Brick | Masonry::OldBrick => Matter::Brick,
     }
 }
@@ -863,6 +913,62 @@ mod tests {
             point(x.1, y.1),
             point(x.0, y.1),
         ]
+    }
+
+    #[test]
+    fn low_leaves_are_walked_through_and_high_ones_give_way_a_little() {
+        use crate::shrubs::SINKS;
+
+        let bush = |height: f32| {
+            crate::shrubs::Shrubs::new(crate::shrubs::ShrubsSpec {
+                id: ElementId(8),
+                outline: rectangle((10.0, 14.0), (-2.0, 2.0)),
+                habit: crate::shrubs::ShrubHabit::Loose,
+                height: Some(height),
+                colour: None,
+            })
+        };
+        let mut parts = empty();
+        let line = vec![point(0.0, -5.0), point(0.0, 5.0)];
+        let hedge =
+            |height| Barrier::new(ElementId(7), BarrierKind::Hedge, line.clone(), Some(height));
+        // Up to the waist: one wades through.
+        parts.barriers = hedge(1.0).into_iter().collect();
+        parts.shrubs = bush(0.9).into_iter().collect();
+        assert_eq!((parts.barriers.len(), parts.shrubs.len()), (1, 1));
+        let city = City::new(parts.clone()).expect("a place");
+        for inside in [point(0.0, 0.0), point(12.0, 0.0)] {
+            assert_eq!(city.push_out(inside, BODY_RADIUS, 0.0), inside);
+        }
+        // Higher: one sinks into the leaves, and there the branches stop.
+        parts.barriers = hedge(1.9).into_iter().collect();
+        parts.shrubs = bush(1.6).into_iter().collect();
+        let city = City::new(parts.clone()).expect("a place");
+        let near = |a: f32, b: f32| (a - b).abs() < 1e-3;
+        let beside = city.push_out(point(0.2, 0.0), BODY_RADIUS, 0.0);
+        assert!(near(beside.x, 0.35 - SINKS + BODY_RADIUS), "{beside}");
+        let beside = city.push_out(point(10.0, 0.0), BODY_RADIUS, 0.0);
+        assert!(near(beside.x, 10.0 + SINKS - BODY_RADIUS), "{beside}");
+        // Who jumped on top of it stands there.
+        assert_eq!(city.push_out(point(12.0, 0.0), BODY_RADIUS, 1.6).x, 12.0);
+        // A wall on the same line is another thing.
+        let wall = Barrier::new(ElementId(7), BarrierKind::Wall, line, None);
+        parts.barriers = wall.into_iter().collect();
+        let city = City::new(parts).expect("a place");
+        assert_ne!(city.push_out(point(0.05, 0.0), BODY_RADIUS, 0.0).x, 0.05);
+    }
+
+    #[test]
+    fn the_walls_of_a_house_end_at_its_eaves_and_leave_its_roof_free() {
+        let city = City::new(district_parts()).expect("a town");
+        let house = &city.buildings()[0];
+        let (from, to) = house.outline().edges().next().expect("a wall");
+        let out = (to - from).perp().normalize() * -0.1;
+        let beside = from.midpoint(to) + out;
+        let level = crate::standing::level(city.terrain(), house) - city.ground(beside);
+        let moved = |feet: f32| city.push_out(beside, BODY_RADIUS, level + feet) != beside;
+        assert!(moved(0.0) && moved(house.eaves() - 1.0));
+        assert!(!moved(house.eaves()));
     }
 
     /// A flat place with nothing on it but a path far away.

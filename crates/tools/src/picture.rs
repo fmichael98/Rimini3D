@@ -15,7 +15,8 @@ const FAR_REACHING: f32 = 5.0;
 /// others have `size`.
 pub(crate) fn pixels(surface: Surface, size: u32) -> u32 {
     let far = surface.tile_metres() >= FAR_REACHING && !surface.is_film();
-    if far || surface.cut_out() {
+    // The carved stone is a sheet of small things looked at from close by.
+    if far || surface.cut_out() || surface == Surface::Carving {
         size * 2
     } else {
         size

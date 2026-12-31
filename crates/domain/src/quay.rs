@@ -28,6 +28,7 @@ use crate::terrain::Terrain;
 
 #[cfg(any(test, feature = "fixtures"))]
 pub mod fixtures;
+pub mod terrace;
 #[cfg(test)]
 mod tests;
 
@@ -45,6 +46,8 @@ pub const STEEPEST: f32 = 2.0;
 pub const LEVEL: f32 = 0.01;
 /// A fall is told in pieces no longer than this, in metres.
 const PIECE: f32 = 3.0;
+/// How near a station of a quay another one is not added, in metres.
+const THINNEST: f32 = 0.12;
 /// How far outside its rim the ground beside a quay is looked at.
 const BESIDE: f32 = 0.03;
 /// A place this near to a side of a facet, in metres, is still on it.
@@ -78,11 +81,17 @@ pub struct QuaySpec {
     pub id: ElementId,
     /// The lines along it, from the water inland.
     pub lines: Vec<QuayLine>,
+    /// Where a slope before its first line meets the ground, station by
+    /// station: a terrace in a lawn has no water before it.
+    pub front: Option<Vec<Vec2>>,
     /// Where the slope behind it meets the town, station by station: the
     /// foot again where there is a wall. Nothing: a wall all along.
     pub brink: Option<Vec<Vec2>>,
-    /// What each strip between two lines is laid in, then the slope.
+    /// What each strip is laid in: the slope before it if there is one,
+    /// those between two lines, then the slope behind.
     pub strips: Vec<Laid>,
+    /// Which way what is laid runs, where it is not along the quay.
+    pub along: Option<Vec2>,
     /// What the wall behind it is made of.
     pub wall: (Masonry, Option<Colour>),
     /// What the walls across its two ends are made of, if not the same.
@@ -194,7 +203,10 @@ impl Quay {
             rows.reverse();
         }
         if spec.brink.is_some() {
-            rows = bent_with(terrain, &rows);
+            rows = bent_with(terrain, &rows, true);
+        }
+        if spec.front.is_some() {
+            rows = bent_with(terrain, &rows, false);
         }
         let mut facets = Vec::new();
         for pair in rows.windows(2) {
@@ -229,6 +241,7 @@ impl Quay {
         let along = ends.map_or(Vec2::X, |(first, last)| {
             (last[0].0 - first[0].0).normalize_or(Vec2::X)
         });
+        let along = spec.along.and_then(Vec2::try_normalize).unwrap_or(along);
         Ok(Self {
             id: spec.id,
             facets,
@@ -267,9 +280,22 @@ impl Quay {
         self.afloat
     }
 
-    /// Unit direction it runs along, from its first station to its last.
+    /// Unit direction what it is laid in runs along: from its first station
+    /// to its last, unless somebody saw another.
     pub fn along(&self) -> Vec2 {
         self.along
+    }
+
+    /// The same place with a wall on its first side too, where the ground
+    /// beside it is higher or lower: a landing in a lawn has no water there.
+    #[must_use]
+    pub fn all_around(mut self) -> Self {
+        if let (Some(first), Some(last)) = (self.rim.first(), self.rim.last())
+            && first.0.0.0 != last.0.1.0
+        {
+            self.rim.push(((last.0.1, first.0.0), false));
+        }
+        self
     }
 
     /// The height of the quay at a point of the plan, if it is there.
@@ -325,49 +351,113 @@ impl Quay {
             return;
         };
         let (length, outwards) = (from.0.distance(to.0), Vec2::new(along.y, -along.x));
+        let mut places = Vec::new();
         for stretch in terrain.along(from.0, to.0).windows(2) {
-            let pieces = (stretch[0].distance(stretch[1]) / PIECE).ceil().max(1.0);
-            let mut piece = 0.0;
-            while piece < pieces {
-                let ends = [piece / pieces, (piece + 1.0) / pieces]
-                    .map(|share| stretch[0].lerp(stretch[1], share));
-                piece += 1.0;
-                let own = ends.map(|end| {
-                    let share = end.distance(from.0) / length;
-                    from.1 + (to.1 - from.1) * share
-                });
-                let middle = ends[0].midpoint(ends[1]);
-                let other = |end: Vec2| {
-                    let look = end.lerp(middle, 0.02) + outwards * BESIDE;
-                    let beside = terrain
-                        .quays()
+            places.extend(self.pieces(stretch[0], stretch[1], terrain));
+        }
+        for ends in places {
+            let own = ends.map(|end| {
+                let share = end.distance(from.0) / length;
+                from.1 + (to.1 - from.1) * share
+            });
+            let middle = ends[0].midpoint(ends[1]);
+            // Where a quay told before this one lies over it, the ground is
+            // that one's, and so are its walls.
+            let mut before = terrain.quays().iter().take_while(|quay| *quay != self);
+            if before.any(|quay| quay.height_at(middle - outwards * BESIDE).is_some()) {
+                continue;
+            }
+            // The same neighbour from end to end: the pieces are cut where
+            // it changes.
+            let neighbour = terrain
+                .quays()
+                .iter()
+                .filter(|quay| *quay != self)
+                .find(|quay| quay.height_at(middle + outwards * BESIDE).is_some());
+            let beside = ends.map(|end| {
+                let quay = neighbour.and_then(|quay| {
+                    let near = |share: f32| end.lerp(middle, share) + outwards * BESIDE;
+                    [0.02, 0.2, 1.0]
                         .iter()
-                        .filter(|quay| *quay != self)
-                        .find_map(|quay| quay.height_at(look));
-                    beside.map_or((terrain.lattice_at(end), false), |height| (height, true))
-                };
-                let beside = ends.map(other);
-                let over = [0, 1].map(|end| beside[end].0 - own[end]);
-                let fall = |from: usize, to: usize, low: [f32; 2], high: [f32; 2]| Fall {
-                    from: ends[from],
-                    to: ends[to],
-                    low: (low[from], low[to]),
-                    high: (high[from], high[to]),
-                    wall,
-                    growth: self.growth,
-                };
-                if over[0].max(over[1]) > LEVEL {
-                    // The quay, the lower side, on the right.
-                    let high = [0, 1].map(|end| beside[end].0.max(own[end]));
-                    falls.push(fall(1, 0, own, high));
+                        .find_map(|share| quay.height_at(near(*share)))
+                });
+                quay.unwrap_or_else(|| terrain.lattice_at(end))
+            });
+            let over = [0, 1].map(|end| beside[end] - own[end]);
+            let fall = |from: usize, to: usize, low: [f32; 2], high: [f32; 2]| Fall {
+                from: ends[from],
+                to: ends[to],
+                low: (low[from], low[to]),
+                high: (high[from], high[to]),
+                wall,
+                growth: self.growth,
+            };
+            if over[0].max(over[1]) > LEVEL {
+                // The quay, the lower side, on the right.
+                let high = [0, 1].map(|end| beside[end].max(own[end]));
+                falls.push(fall(1, 0, own, high));
+            }
+            // Lower ground that is another quay tells its own walls, unless
+            // it goes on under this one: then its rim is not here.
+            let goes_on = |quay: &Quay| quay.height_at(middle - outwards * BESIDE).is_some();
+            if over[0].min(over[1]) < -LEVEL && neighbour.is_none_or(goes_on) {
+                let low = [0, 1].map(|end| beside[end].min(own[end]));
+                falls.push(fall(0, 1, low, own));
+            }
+        }
+    }
+
+    /// A stretch of the rim in pieces no longer than [`PIECE`], cut where
+    /// another quay begins or ends beside it or over it.
+    fn pieces(&self, from: Vec2, to: Vec2, terrain: &Terrain) -> Vec<[Vec2; 2]> {
+        let ahead = to - from;
+        let length = ahead.length();
+        let reach = Aabb::around([from, to]).map(|bounds| bounds.grown(BESIDE));
+        let mut cuts = vec![0.0, 1.0];
+        for quay in terrain.quays().iter().filter(|quay| *quay != self) {
+            if !reach.is_some_and(|reach| quay.outline().bounds().overlaps(&reach)) {
+                continue;
+            }
+            for (a, b) in quay.outline().edges() {
+                let side = b - a;
+                let turn = ahead.perp_dot(side);
+                // Two sides that run together do not cross.
+                if turn.abs() < 1e-4 * length * side.length() {
+                    continue;
                 }
-                // Lower ground that is another quay tells its own walls.
-                if over[0].min(over[1]) < -LEVEL && !beside.iter().any(|(_, quay)| *quay) {
-                    let low = [0, 1].map(|end| beside[end].0.min(own[end]));
-                    falls.push(fall(0, 1, low, own));
+                let (here, there) = (
+                    (a - from).perp_dot(side) / turn,
+                    (a - from).perp_dot(ahead) / turn,
+                );
+                if (0.0..=1.0).contains(&here) && (0.0..=1.0).contains(&there) {
+                    cuts.push(here);
                 }
             }
         }
+        cuts.sort_by(f32::total_cmp);
+        let mut pieces = Vec::new();
+        let mut last = 0.0;
+        for cut in cuts {
+            let long = (cut - last) * length;
+            // A sliver goes with the piece after it, the last with the one
+            // before.
+            if long < NARROWEST * 0.5 {
+                continue;
+            }
+            let count = (long / PIECE).ceil().max(1.0);
+            let at = |part: f32| from.lerp(to, last + (cut - last) * part / count);
+            let mut piece = 0.0;
+            while piece < count {
+                pieces.push([at(piece), at(piece + 1.0)]);
+                piece += 1.0;
+            }
+            last = cut;
+        }
+        match pieces.last_mut() {
+            Some(piece) => piece[1] = to,
+            None => pieces.push([from, to]),
+        }
+        pieces
     }
 }
 
@@ -403,15 +493,16 @@ fn rows_of(spec: &QuaySpec, terrain: &Terrain) -> Result<Rows, &'static str> {
             && line.places.iter().all(|place| place.is_finite())
             && line.heights.iter().all(|height| height.abs() < 1000.0)
     };
-    let brink = spec.brink.as_ref();
+    let (front, brink) = (spec.front.as_ref(), spec.brink.as_ref());
+    let slopes = [front, brink].into_iter().flatten();
     if !spec.lines.iter().all(whole)
-        || brink.is_some_and(|brink| {
-            brink.len() != stations || brink.iter().any(|place| !place.is_finite())
-        })
+        || slopes
+            .clone()
+            .any(|edge| edge.len() != stations || edge.iter().any(|place| !place.is_finite()))
     {
         return Err("each of its lines has a place and a height at every station");
     }
-    if spec.strips.len() + 1 != spec.lines.len() + usize::from(brink.is_some()) {
+    if spec.strips.len() + 1 != spec.lines.len() + slopes.count() {
         return Err("each strip is laid in something");
     }
     if !(GROWTH.0..=GROWTH.1).contains(&spec.growth) {
@@ -430,6 +521,9 @@ fn rows_of(spec: &QuaySpec, terrain: &Terrain) -> Result<Rows, &'static str> {
         {
             return Err("a strip of it has no width");
         }
+        if let Some(front) = front {
+            row.insert(0, (front[station], terrain.lattice_at(front[station])));
+        }
         if let (Some(brink), Some(foot)) = (brink, row.last().copied()) {
             let top = brink[station];
             row.push(if top.distance(foot.0) < NO_SLOPE {
@@ -443,36 +537,51 @@ fn rows_of(spec: &QuaySpec, terrain: &Terrain) -> Result<Rows, &'static str> {
     Ok(rows)
 }
 
-/// Whether a station has a slope behind the quay, and not a wall.
-fn slopes(row: &[(Vec2, f32)]) -> bool {
-    row.windows(2)
-        .last()
-        .is_some_and(|pair| pair[0].0 != pair[1].0)
+/// Whether a station has a slope behind the quay (or before it), and not a
+/// wall.
+fn slopes(row: &[(Vec2, f32)], behind: bool) -> bool {
+    let mut pairs = row.windows(2);
+    let pair = if behind { pairs.last() } else { pairs.next() };
+    pair.is_some_and(|pair| pair[0].0 != pair[1].0)
 }
 
-/// One more station wherever the brink of a slope crosses a line of the
-/// lattice: between two of them the town is straight, and the slope meets it
-/// without a crack.
-fn bent_with(terrain: &Terrain, rows: &Rows) -> Rows {
+/// One more station wherever the edge of the slope behind (or before) the
+/// quay crosses a line of the lattice: between two of them the town is
+/// straight, and the slope meets it without a crack. One that falls beside a
+/// station there is already would make a strip too thin to be laid, and the
+/// town bends by less than a hair in so little.
+fn bent_with(terrain: &Terrain, rows: &Rows, behind: bool) -> Rows {
+    let edge = |row: &[(Vec2, f32)]| if behind { row.last() } else { row.first() }.copied();
     let mut bent = Rows::with_capacity(rows.len());
     for pair in rows.windows(2) {
         let (here, next) = (&pair[0], &pair[1]);
         bent.push(here.clone());
-        let ends = here.last().zip(next.last());
-        let Some((from, to)) = ends.filter(|_| slopes(here) && slopes(next)) else {
+        let ends = edge(here).zip(edge(next));
+        let Some((from, to)) = ends.filter(|_| slopes(here, behind) && slopes(next, behind)) else {
             continue;
         };
         let length = from.0.distance(to.0).max(f32::EPSILON);
         let crossed = terrain.along(from.0, to.0);
-        for place in crossed.iter().skip(1).take(crossed.len().saturating_sub(2)) {
+        let apart = |place: &&Vec2| {
+            [from.0, to.0]
+                .iter()
+                .all(|end| place.distance(*end) > THINNEST)
+        };
+        let between = crossed.iter().skip(1).take(crossed.len().saturating_sub(2));
+        for place in between.filter(apart) {
             let share = place.distance(from.0) / length;
             let mut row: Vec<(Vec2, f32)> = here
                 .iter()
                 .zip(next)
                 .map(|(a, b)| (a.0.lerp(b.0, share), a.1 + (b.1 - a.1) * share))
                 .collect();
-            if let Some(brink) = row.last_mut() {
-                *brink = (*place, terrain.lattice_at(*place));
+            let met = if behind {
+                row.last_mut()
+            } else {
+                row.first_mut()
+            };
+            if let Some(met) = met {
+                *met = (*place, terrain.lattice_at(*place));
             }
             bent.push(row);
         }

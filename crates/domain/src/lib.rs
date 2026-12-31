@@ -16,7 +16,9 @@
 
 pub mod bank;
 pub mod barrier;
+pub mod basilica;
 pub mod bed;
+pub mod bent;
 pub mod blockwork;
 pub mod bollard;
 pub mod bridge;

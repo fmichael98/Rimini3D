@@ -55,17 +55,24 @@ pub(super) struct Skeleton {
     /// The colour of its leaves and of its limbs, picked on screen.
     pub green: [u8; 3],
     pub bark: [u8; 3],
+    /// The colour of its flowers and how many there are for every spray,
+    /// for one that stands in flower.
+    pub blossom: Option<([u8; 3], f32)>,
 }
+
+/// From which width of its crown, for its depth, a cypress is no longer one
+/// flame.
+const STOUT: f32 = 0.14;
 
 /// The radius of the trunk where the crown begins, as a part of the depth of
 /// the crown: the limbs start from it, and so must the trunk below.
 pub(super) fn neck(form: TreeForm) -> f32 {
     match form {
-        TreeForm::Plane | TreeForm::HolmOak => 0.02,
-        TreeForm::StonePine => 0.034,
+        TreeForm::Plane | TreeForm::HolmOak | TreeForm::Oleander => 0.02,
+        TreeForm::StonePine | TreeForm::Olive => 0.034,
         TreeForm::Palm => 0.075,
         TreeForm::Linden | TreeForm::Broadleaf | TreeForm::Conifer => 0.016,
-        TreeForm::Poplar | TreeForm::Cypress => 0.012,
+        TreeForm::Poplar | TreeForm::Cypress | TreeForm::Hornbeam => 0.012,
     }
 }
 
@@ -84,8 +91,10 @@ pub(super) fn skeleton(form: TreeForm, reach: f32, deep: f32, rng: &mut DetRng) 
         TreeForm::Cypress => frame.cypress(rng),
         TreeForm::Poplar => frame.poplar(rng),
         TreeForm::Palm => Drawn::default(),
-        TreeForm::Broadleaf => frame.broadleaf(rng),
+        TreeForm::Broadleaf | TreeForm::Oleander => frame.broadleaf(rng),
         TreeForm::Conifer => frame.conifer(rng),
+        TreeForm::Hornbeam => frame.hornbeam(rng),
+        TreeForm::Olive => frame.olive(rng),
     };
     // Larger trees have larger sprays, but not in proportion: a big crown is
     // told by how many it has.
@@ -95,12 +104,16 @@ pub(super) fn skeleton(form: TreeForm, reach: f32, deep: f32, rng: &mut DetRng) 
         TreeForm::Linden => (Spray::Linden, 1.45, 0.38, [62, 96, 40], [96, 86, 74]),
         TreeForm::HolmOak => (Spray::HolmOak, 1.3, 0.3, [50, 68, 40], [84, 76, 68]),
         TreeForm::StonePine => (Spray::Pine, 1.35, 0.35, [60, 86, 40], [140, 96, 72]),
-        TreeForm::Cypress => (Spray::Cypress, 1.6, 0.35, [40, 58, 36], [92, 80, 70]),
+        TreeForm::Cypress => (Spray::Cypress, 1.6, 0.35, [70, 90, 62], [92, 80, 70]),
         TreeForm::Poplar => (Spray::Poplar, 1.4, 0.4, [92, 118, 62], [168, 168, 156]),
         TreeForm::Palm => (Spray::Palm, 1.0, 0.5, [74, 98, 48], [110, 96, 78]),
         TreeForm::Broadleaf => (Spray::Broadleaf, 1.35, 0.45, [72, 102, 44], [96, 86, 74]),
         TreeForm::Conifer => (Spray::Conifer, 1.6, 0.2, [54, 78, 60], [92, 82, 74]),
+        TreeForm::Hornbeam => (Spray::Broadleaf, 1.05, 0.35, [106, 118, 66], [96, 86, 74]),
+        TreeForm::Olive => (Spray::HolmOak, 1.2, 0.35, [158, 172, 136], [120, 108, 88]),
+        TreeForm::Oleander => (Spray::HolmOak, 1.3, 0.4, [104, 122, 88], [110, 98, 80]),
     };
+    let blossom = (form == TreeForm::Oleander).then_some(([248, 150, 172], 0.8));
     Skeleton {
         boughs: drawn.boughs,
         limbs: drawn.limbs,
@@ -109,6 +122,7 @@ pub(super) fn skeleton(form: TreeForm, reach: f32, deep: f32, rng: &mut DetRng) 
         waist,
         green,
         bark,
+        blossom,
     }
 }
 
@@ -371,6 +385,9 @@ impl Frame {
 
     /// A flame: everything goes up, close to the stem, clothed to the foot.
     fn cypress(&self, rng: &mut DetRng) -> Drawn {
+        if self.reach > self.deep * STOUT {
+            return self.stout_cypress(rng);
+        }
         let mut drawn = Drawn::default();
         self.leader(0.9, &mut drawn, rng);
         let floors = (self.deep / self.reach * 1.1).clamp(5.0, 12.0) as u32;
@@ -387,6 +404,22 @@ impl Frame {
         drawn
     }
 
+    /// One nobody clipped for years: several flames side by side, open here
+    /// and there, broadest at a third of its height.
+    fn stout_cypress(&self, rng: &mut DetRng) -> Drawn {
+        let flame = |part: f32| ((0.16 + 0.8 * part).powf(0.62) * PI).sin().max(0.12);
+        let mut drawn = self.along_a_stem(22, (0.05, 0.9), &flame, (0.46, 0.13, 0.3), rng);
+        for bough in &mut drawn.boughs {
+            bough.rise = Vec3::Y * 2.4;
+            bough.under = 0.9;
+            bough.leafy = 1.0;
+        }
+        let mut heart = self.bough(Vec3::Y * self.deep * 0.4, 0.55, 0.4);
+        heart.rise = Vec3::Y * 2.4;
+        drawn.boughs.push(heart);
+        drawn
+    }
+
     /// Tall and light: long boughs that go up along the stem.
     fn poplar(&self, rng: &mut DetRng) -> Drawn {
         let spindle = |part: f32| ((0.14 + 0.8 * part).powf(0.8) * PI).sin().max(0.15);
@@ -395,6 +428,58 @@ impl Frame {
             bough.rise = Vec3::Y * 0.9;
             bough.leafy = 0.85;
         }
+        drawn
+    }
+
+    /// A broad flame: branches from the foot, all of them upwards, so many
+    /// that one does not see the stem; the tips stand apart against the sky.
+    fn hornbeam(&self, rng: &mut DetRng) -> Drawn {
+        let flame = |part: f32| ((0.2 + 0.76 * part).powf(0.66) * PI).sin().max(0.1);
+        let mut drawn = self.along_a_stem(17, (0.05, 0.92), &flame, (0.32, 0.17, 0.34), rng);
+        for bough in &mut drawn.boughs {
+            bough.rise = Vec3::Y * 2.0;
+            bough.leafy = 1.1;
+        }
+        let mut heart = self.bough(Vec3::Y * self.deep * 0.4, 0.5, 0.36);
+        heart.rise = Vec3::Y * 1.5;
+        heart.leafy = 0.6;
+        drawn.boughs.push(heart);
+        drawn
+    }
+
+    /// Low and wide, on three or four limbs that part soon: shoots stand up
+    /// all over it, and one sees the sky through.
+    fn olive(&self, rng: &mut DetRng) -> Drawn {
+        let mut drawn = Drawn::default();
+        let start = rng.range(0.0, TAU);
+        for number in 0..13 {
+            let part = (number as f32 + rng.range(0.2, 0.8)) / 13.0;
+            let up = 0.2 + 0.6 * part;
+            let out = (1.0 - ((up - 0.42) / 0.62).powi(2)).max(0.05).sqrt() * 0.7;
+            let turn = start + number as f32 * GOLDEN;
+            let mut bough = self.bough(self.at(turn, out, up), 0.34, 0.17);
+            bough.radii *= rng.range(0.82, 1.15);
+            bough.rise = Vec3::Y * 0.8;
+            bough.leafy = rng.range(0.75, 1.0);
+            let knee = self.at(turn, out * 0.22, up * 0.4);
+            drawn.limb(
+                (Vec3::ZERO, bough.centre),
+                knee,
+                (self.neck * 0.6, self.neck * 0.14),
+                number > 5,
+            );
+            drawn.twigs(
+                knee.lerp(bough.centre, 0.5),
+                &bough,
+                self.neck * 0.16,
+                2,
+                rng,
+            );
+            drawn.boughs.push(bough);
+        }
+        let mut heart = self.bough(Vec3::Y * self.deep * 0.42, 0.5, 0.26);
+        heart.leafy = 0.4;
+        drawn.boughs.push(heart);
         drawn
     }
 

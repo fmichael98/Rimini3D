@@ -6,26 +6,41 @@
 //! ([`Quay`](rimini_domain::quay::Quay)), each at its height; the walls
 //! behind it are the falls the city says one stops at ([`City::falls`]).
 
-use glam::Vec2;
-use rimini_domain::city::City;
-use rimini_domain::math::to_world;
-use rimini_domain::quay::{Fall, Laid, Quay};
+use glam::{Vec2, Vec3};
+use rimini_domain::barrier::Masonry;
+use rimini_domain::city::{City, KERB, Paving};
+use rimini_domain::math::{TAU, sin_cos, to_plan, to_world};
+use rimini_domain::quay::{Facet, Fall, Laid, Quay};
 use rimini_domain::rng::DetRng;
+use rimini_domain::shape::Aabb;
 use rimini_domain::terrain::Terrain;
 
+use super::flags::{self, Piece};
 use super::lawns::{self, Worn};
 use super::run::Run;
-use super::{GRAVEL, MOTTLING, Skin, faced, mottle, refined, streets, toned};
+use super::{
+    FRAME, GRAVEL, MESH, MOTTLING, Skin, bounds_of, bricks, covers, drawn, drawn_with, faced,
+    mottle, refined, streets, toned,
+};
 use crate::building::WallPlane;
 use crate::mesh::{Surface, Tint, World, shade};
-use crate::plan::{Region, intersection, triangles};
+use crate::plan::{Region, difference, grown, intersection, triangles, union};
 use crate::shrubs;
 
+/// From a height to another at the two ends of something.
+type Span = (f32, f32);
+
+/// How far below the town a bank stops under a deck, in metres: a kerb, and
+/// a little so that it does not show through.
+const UNDER: f32 = KERB + 0.03;
 /// How far inland of the edge of the water a quay is looked for, in metres.
 const INLAND: f32 = 0.05;
 /// The grass of a terrace changes from place to place: no side of a piece of
 /// it is longer than this, in metres.
 const GRASS: f32 = 1.2;
+/// Where a terrace of a lawn ends beside its plates of steel, a step lower
+/// than this is a step of the grass, in metres.
+const GRASSED: f32 = 0.12;
 /// A wall lower than this at one end is a triangle, in metres.
 const NO_HEIGHT: f32 = 2e-3;
 
@@ -40,7 +55,7 @@ fn drawn_in(laid: Laid) -> (Surface, Tint) {
         return (surface, tint);
     }
     // Asphalt and packed earth: their own colours, unless somebody saw them.
-    let (surface, plain) = if paving.is_stone() || paving == rimini_domain::city::Paving::Asphalt {
+    let (surface, plain) = if paving.is_stone() || paving == Paving::Asphalt {
         (Surface::Asphalt, white)
     } else {
         (Surface::Gravel, GRAVEL)
@@ -48,11 +63,52 @@ fn drawn_in(laid: Laid) -> (Surface, Tint) {
     (surface, tone.map_or(plain, |tone| toned(surface, tone)))
 }
 
+/// What is let into the ground piece by piece, wherever it lies: what each
+/// covers, what it is made of, the mesh within its frame if it is a grating,
+/// and the way it runs.
+struct LetIn {
+    bounds: Aabb,
+    whole: Vec<Region>,
+    made: (Surface, Tint),
+    mesh: Vec<Region>,
+    run: Run,
+}
+
+fn let_in(city: &City) -> Vec<LetIn> {
+    let mut found = Vec::new();
+    for inlay in city
+        .inlays()
+        .iter()
+        .filter(|inlay| inlay.stone().is_let_in())
+    {
+        for (part, grain) in drawn(inlay) {
+            let whole = union(&[part]);
+            let Some(bounds) = bounds_of(&whole) else {
+                continue;
+            };
+            let grate = inlay.stone().is_grate();
+            found.push(LetIn {
+                bounds,
+                made: drawn_with(inlay.stone()),
+                mesh: if grate {
+                    grown(&whole, -FRAME)
+                } else {
+                    Vec::new()
+                },
+                whole,
+                run: Run::by_the_compass(grain.unwrap_or(Vec2::X)),
+            });
+        }
+    }
+    found
+}
+
 /// Lays every quay inside the bounds of the city, and takes its place.
 pub(super) fn lay(city: &City, bounds: &Region, skin: &mut Skin) {
     let worn = Worn::of(city);
+    let pieces = let_in(city);
     for quay in city.terrain().quays() {
-        one(quay, bounds, &worn, skin);
+        one(quay, bounds, (&worn, &pieces), skin);
         let whole = vec![outline_of(quay.outline().points())];
         skin.taken.take(&[whole]);
     }
@@ -63,41 +119,141 @@ fn outline_of(points: &[Vec2]) -> Vec<[f32; 2]> {
 }
 
 /// Lays the pieces of a quay that nobody has taken yet.
-fn one(quay: &Quay, bounds: &Region, worn: &Worn, skin: &mut Skin) {
+fn one(quay: &Quay, bounds: &Region, (worn, pieces): (&Worn, &[LetIn]), skin: &mut Skin) {
     let run = Run::by_the_compass(quay.along());
-    for facet in quay.facets() {
-        let plan: Region = vec![outline_of(&facet.corners().map(|(place, _)| place))];
-        let free = skin
-            .taken
-            .left(&intersection(&[plan], std::slice::from_ref(bounds)));
-        let (surface, tint) = drawn_in(facet.laid());
-        let tile = surface.tile_metres();
-        let (points, indices) = triangles(&free);
-        let corners = indices.as_chunks::<3>().0.iter().filter_map(|corner| {
-            match [0, 1, 2].map(|index| points.get(corner[index] as usize).copied()) {
-                [Some(a), Some(b), Some(c)] => Some([a, b, c]),
-                _ => None,
-            }
-        });
-        let mut pieces: Vec<[Vec2; 3]> = corners.collect();
-        if surface == Surface::Grass {
-            pieces = refined(pieces, GRASS);
+    let mut flagged = false;
+    for (index, facet) in quay.facets().iter().enumerate() {
+        let corners = facet.corners().map(|(place, _)| place);
+        let plan: Region = vec![outline_of(&corners)];
+        let within = Aabb::around(corners);
+        let broken = pieces
+            .iter()
+            .any(|piece| within.is_some_and(|near| near.overlaps(&piece.bounds)));
+        // Smooth slabs are laid one by one, two facets at a time, where
+        // nothing is let into them.
+        if core::mem::take(&mut flagged) {
+            continue;
         }
-        for [a, b, c] in pieces {
-            if surface == Surface::Grass {
-                let corners = [a, b, c].map(|point| (point, facet.height_at(point)));
-                let grass = |at: Vec2| worn.grass(at);
-                lawns::piece(corners, skin.terrain, &run, &grass, skin.world);
+        if let (Laid::Paved(Paving::SawnSlabs, _), false) = (facet.laid(), broken) {
+            let next = quay.facets().get(index + 1);
+            if let Some(piece) = next.and_then(|next| Piece::of(facet, next)) {
+                flags::lay(&piece, drawn_in(facet.laid()).1, skin.world);
+                flagged = true;
                 continue;
             }
-            let tinted = |point: Vec2| shade(tint, 1.0 - MOTTLING * mottle(point));
-            let mesh = skin.world.chunk_at((a + b + c) / 3.0).surface(surface);
-            mesh.triangle_tinted(
-                [a, b, c].map(|point| to_world(point, facet.height_at(point))),
-                [a, b, c].map(|point| run.uv(point, tile)),
-                [a, b, c].map(tinted),
-            );
         }
+        let mut free = skin
+            .taken
+            .left(&intersection(&[plan], std::slice::from_ref(bounds)));
+        let near = within;
+        for piece in pieces
+            .iter()
+            .filter(|piece| near.is_some_and(|near| near.overlaps(&piece.bounds)))
+        {
+            let mesh = intersection(&free, &piece.mesh);
+            let rest = difference(&intersection(&free, &piece.whole), &piece.mesh);
+            spread(
+                &mesh,
+                facet,
+                (Surface::Grating, MESH),
+                &piece.run,
+                skin.world,
+            );
+            spread(&rest, facet, piece.made, &piece.run, skin.world);
+            free = difference(&free, &piece.whole);
+        }
+        let (surface, tint) = drawn_in(facet.laid());
+        if surface == Surface::PaleBrick {
+            let height = |at: Vec2| facet.height_at(at);
+            bricks::lay(&free, &height, tint, &run, skin.world);
+            continue;
+        }
+        if surface != Surface::Grass {
+            spread(&free, facet, (surface, tint), &run, skin.world);
+            continue;
+        }
+        for corners in refined(pieces_of(&free), GRASS) {
+            let corners = corners.map(|point| (point, facet.height_at(point)));
+            let grass = |at: Vec2| worn.grass(at);
+            lawns::piece(corners, skin.terrain, &run, &grass, skin.world);
+        }
+    }
+}
+
+/// The triangles of some regions of the plan.
+fn pieces_of(regions: &[Region]) -> Vec<[Vec2; 3]> {
+    let (points, indices) = triangles(regions);
+    let corners = indices.as_chunks::<3>().0.iter().filter_map(|corner| {
+        match [0, 1, 2].map(|index| points.get(corner[index] as usize).copied()) {
+            [Some(a), Some(b), Some(c)] => Some([a, b, c]),
+            _ => None,
+        }
+    });
+    corners.collect()
+}
+
+/// Lays some regions of a facet in something that is not grass.
+fn spread(
+    regions: &[Region],
+    facet: &Facet,
+    (surface, tint): (Surface, Tint),
+    run: &Run,
+    world: &mut World,
+) {
+    let tile = surface.tile_metres();
+    for [a, b, c] in pieces_of(regions) {
+        let mesh = world.chunk_at((a + b + c) / 3.0).surface(surface);
+        mesh.triangle_tinted(
+            [a, b, c].map(|point| to_world(point, facet.height_at(point))),
+            [a, b, c].map(|point| run.uv(point, tile)),
+            [a, b, c].map(|point| shade(tint, 1.0 - MOTTLING * mottle(point))),
+        );
+    }
+}
+
+/// The small round lights let into a riser of steel, one every so many
+/// metres of it at a part of its height: how large the ring is, and the
+/// glass in it (radii, in metres). By eye, on photographs of piazza
+/// sull'Acqua.
+const LIGHTS: (f32, f32) = (3.2, 0.62);
+/// See [`LIGHTS`].
+const LIGHT: (f32, f32) = (0.065, 0.04);
+
+/// The lights of a piece of a riser, `length` metres long from `low` to
+/// `high` at its two ends.
+fn lights(wall: &WallPlane, length: f32, (low, high): (Span, Span), from: f32, world: &mut World) {
+    const SIDES: u8 = 10;
+    if (high.0 - low.0).min(high.1 - low.1) < 0.3 {
+        return;
+    }
+    let (every, up) = LIGHTS;
+    let mut at = ((from / every - 0.5).ceil() + 0.5) * every - from;
+    while at < length {
+        let share = at / length;
+        let ends = [low, high].map(|(here, there)| here + (there - here) * share);
+        let middle = ends[0] + (ends[1] - ends[0]) * up;
+        for (surface, radius, out, tint) in [
+            (Surface::Metal, LIGHT.0, 0.012, [0.7, 0.72, 0.74, 1.0]),
+            (Surface::Glass, LIGHT.1, 0.016, [0.9, 0.92, 0.9, 1.0]),
+        ] {
+            let rim: Vec<Vec3> = (0..SIDES)
+                .map(|side| {
+                    let (sin, cos) = sin_cos(TAU * f32::from(side) / f32::from(SIDES));
+                    wall.at(at + radius * cos, middle + radius * sin, out)
+                })
+                .collect();
+            let uvs: Vec<Vec2> = rim
+                .iter()
+                .map(|point| Vec2::new(point.x, point.y))
+                .collect();
+            let tints = vec![tint; rim.len()];
+            let place = to_plan(wall.at(at, middle, 0.0));
+            world
+                .chunk_at(place)
+                .surface(surface)
+                .fan(&rim, &uvs, &tints);
+        }
+        at += every;
     }
 }
 
@@ -146,6 +302,7 @@ fn growth(fall: &Fall, wall: &WallPlane, world: &mut World) {
 /// The walls behind the quays, where the city says the ground falls.
 pub(super) fn walls(city: &City, world: &mut World) {
     let bounds = city.bounds();
+    let worn = Worn::of(city);
     for fall in city.falls() {
         let middle = fall.from.midpoint(fall.to);
         let Some(along) = (fall.to - fall.from).try_normalize() else {
@@ -154,7 +311,12 @@ pub(super) fn walls(city: &City, world: &mut World) {
         if !bounds.contains(middle) {
             continue;
         }
-        let (surface, tint) = faced(fall.wall.0, fall.wall.1);
+        let high = (fall.high.0 - fall.low.0).max(fall.high.1 - fall.low.1);
+        let (surface, tint) = if fall.wall.0 == Masonry::Corten && high < GRASSED {
+            (Surface::Grass, worn.grass(middle))
+        } else {
+            faced(fall.wall.0, fall.wall.1)
+        };
         let tile = surface.tile_metres();
         // The bricks go on from one piece of a wall to the next.
         let wall = WallPlane::new(fall.from, along, fall.from.dot(along));
@@ -173,40 +335,65 @@ pub(super) fn walls(city: &City, world: &mut World) {
             continue;
         }
         wall.sloped(mesh, tile, (0.0, length), fall.low, fall.high, tint);
+        if fall.wall.0 == Masonry::Corten {
+            let from = fall.from.dot(along);
+            lights(&wall, length, (fall.low, fall.high), from, world);
+        }
     }
 }
 
 /// How high the top of a bank is at one end of a piece of the edge of the
 /// water, given with the middle of the piece, the land on the side of
-/// `inland`: the quay there, if there is one, or the town.
-pub(super) fn bank_top(terrain: &Terrain, (end, middle): (Vec2, Vec2), inland: Vec2) -> f32 {
+/// `inland`: the quay there, if there is one, or the town. Where the bank
+/// passes under one of the `decks` it stops below the carriageway, which is
+/// a kerb lower than the town: or its stones would come out of the asphalt.
+pub(super) fn bank_top(
+    terrain: &Terrain,
+    decks: &[Region],
+    (end, middle): (Vec2, Vec2),
+    inland: Vec2,
+) -> f32 {
     // Asked a hair from the end: another quay can begin just there.
     let look = end.lerp(middle, 1e-2) + inland * INLAND;
     let quay = terrain.quays().iter().find_map(|quay| quay.height_at(look));
-    quay.unwrap_or_else(|| terrain.lattice_at(end))
+    let covered = || decks.iter().any(|deck| covers(deck, middle));
+    quay.unwrap_or_else(|| {
+        let town = terrain.lattice_at(end);
+        if covered() { town - UNDER } else { town }
+    })
 }
 
 /// A stretch of the edge of the water, cut where a quay begins and ends
-/// beside it, and where the lattice of the ground bends.
-pub(super) fn bank_pieces(terrain: &Terrain, from: Vec2, to: Vec2) -> Vec<Vec2> {
+/// beside it, where it goes under a deck and comes out of it, and where the
+/// lattice of the ground bends.
+pub(super) fn bank_pieces(terrain: &Terrain, decks: &[Region], from: Vec2, to: Vec2) -> Vec<Vec2> {
     let ahead = to - from;
     let length = ahead.length();
     let mut cuts = Vec::new();
+    let mut cut_by = |a: Vec2, b: Vec2| {
+        let side = b - a;
+        let turn = ahead.perp_dot(side);
+        if turn.abs() < 1e-6 {
+            return;
+        }
+        let (here, there) = (
+            (a - from).perp_dot(side) / turn,
+            (a - from).perp_dot(ahead) / turn,
+        );
+        let inside = here * length > NO_HEIGHT && (1.0 - here) * length > NO_HEIGHT;
+        if inside && (0.0..=1.0).contains(&there) {
+            cuts.push(here);
+        }
+    };
     for quay in terrain.quays() {
         for (a, b) in quay.outline().edges() {
-            let side = b - a;
-            let turn = ahead.perp_dot(side);
-            if turn.abs() < 1e-6 {
-                continue;
-            }
-            let (here, there) = (
-                (a - from).perp_dot(side) / turn,
-                (a - from).perp_dot(ahead) / turn,
-            );
-            let inside = here * length > NO_HEIGHT && (1.0 - here) * length > NO_HEIGHT;
-            if inside && (0.0..=1.0).contains(&there) {
-                cuts.push(here);
-            }
+            cut_by(a, b);
+        }
+    }
+    for ring in decks.iter().flatten() {
+        for (index, corner) in ring.iter().enumerate() {
+            let next = ring[(index + 1) % ring.len()];
+            cut_by(Vec2::from_array(*corner), Vec2::from_array(next));
         }
     }
     cuts.sort_by(f32::total_cmp);

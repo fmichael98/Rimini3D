@@ -355,6 +355,37 @@ scrive ciò che c'è dentro, e lì niente resta a sorte. Sotto `muri`:
 - **`piano`**: la quota sul mare da cui sono prese le altezze. Case che
   dividono un portico scrivono la stessa, o le travi non si incontrano.
 
+- **Un fronte che gira** (ADR 0030): `"fronte": "curvo"` accanto a `da` e `a`. Il
+  fronte segue il muro della `pianta` da un capo all'altro, curva o spigolo che
+  sia (fino a 60 gradi), e tutto ciò che c'è scritto in `fronte` si conta **lungo
+  il muro**. Il primo è il palazzo tondo di viale Tiberio.
+
+#### Ciò che si mette contro un muro
+
+Nella stessa lista delle aperture, anche ripetuto lungo il muro (`2+3*4`) o in
+su (`… ogni 0.41 per 8`):
+
+| Come si scrive | Che cosa è |
+| --- | --- |
+| `blocco@asse:da-a x larghezza x sporgenza materia #colore` | un pezzo che sporge: stipite, mensola, cassa, dentello, riga di bugnato. Materie: `intonaco`, `mattoni`, `pietra`, `travertino`, `ruvido`, `metallo`, `legno`. La sporgenza può essere un intervallo (`-0.35/0.05`) dentro una rientranza |
+| `bugnato@asse:da-a x larghezza corsi=0.4 conci=0.9 materia #colore` | un pezzo di muro a conci ruvidi col solco attorno |
+| `tenda@asse:quota x larghezza x sporgenza giu=1 mantovana=0.2 #colore` | una tenda; `chiusa` se è arrotolata, `cappottina` se è bombata, `botte` se il suo arco guarda la strada. L'orlo resta sopra 1,7 m |
+| `filo@da-a:quota pende=0.05 #colore` | un cavo lungo il muro |
+| `arcone@… sporge=0.25 fondo=0.35` | un arcone che esce dal muro, col suo fondo più dentro |
+
+E fra le aperture: `serranda` (con `grata` è a maglia), `nicchia`, `rilievo`;
+`socchiuse`, `sporgere` (la tapparella aperta in fuori), `tapparella=0.4` (giù
+per quella parte), `raggiera`, `fondo=0.3` (quanto sta dentro il muro ciò che la
+chiude), `cornice=0.2` (larga quanto è stata misurata: la `cimasa` sopra è
+allora dello stesso intonaco). Attorno alla casa: `"cornicione": "0.85x1.15"`
+(sporto per altezza; `guscia` se è incavato, `gira=2.3` se sul timpano si ferma),
+`"croce": "1.8 doppia"`, `lesena@… muro=0.12` (un risalto del muro stesso).
+
+A terra, in `pavimentazioni.json`: `"pietra": "vernice rossa"` e `"bitume"` (una
+crepa sigillata, l'orlo di un rappezzo). Un'area con `sunken=yes` sta un cordolo
+più in basso di ciò che ha attorno; `kerb:colour` è il colore dei suoi cordoli.
+Un lampione può essere `lampione=lanterna a vetri`.
+
 #### Un portico su pilastri (architravato)
 
 Sotto `muri`, la voce `portico` dice che il piano terra è aperto:
@@ -516,6 +547,7 @@ su uno della mappa (senza, è il muro o la cancellata di sempre):
 | `coping` | spessore della copertina di pietra in cima, o `no` |
 | `fence_type=railing`, `post:spacing` | ringhiera a montanti, due correnti e rete; passo dei montanti (senza: 1,25 m) |
 | `post:material=stone`, `post:spacing` | pilastrini tondi di pietra bianca alti quanto `height`, e fra l'uno e l'altro pannelli di ferro con la croce (senza passo: 4 m) |
+| `post:shape=blade`, `post:spacing` | montanti d'acciaio bruno a lama, sette tondini e due corrimano lucidi, il più basso a sinistra di chi percorre la linea (senza passo: 1,5 m) |
 
 Un muro si apre ancora da solo dove una strada lo attraversa. Così sono fatti
 il lungofiume di via Bastioni Settentrionali (muretto con copertina, ringhiera
@@ -597,7 +629,7 @@ nella lista `pavimenti`:
 
 `quota` è l'altezza in metri sul suolo che ha sotto; con `"sotto": 3.7` è un
 pavimento con l'aria sotto (una passerella, un ballatoio: si passa sotto, e
-ci si sta sopra arrivandoci). `"di": "metallo"`, `"mattone"`, `"legno"` o `"marmo"` li fa di metallo, di mattoni, di legno o di marmo (liscio e chiaro). Senza scala, un pavimento più alto di 30 cm è
+ci si sta sopra arrivandoci). `"di": "metallo"`, `"mattone"`, `"legno"`, `"marmo"` o `"corten"` li fa di metallo, di mattoni, di legno, di marmo (liscio e chiaro) o di lamiera arrugginita. Senza scala, un pavimento più alto di 30 cm è
 un muretto: ci si sale saltando. Scale e pavimenti scritti così sono
 **disegnati** dal mondo come lastre di pietra del colore dato e si
 percorrono, nel gioco e nell'anteprima: non serve altro.
@@ -1275,6 +1307,43 @@ rapporto dice «chiesa con misure che non stanno insieme». Nel nucleo: `Church`
 (`domain/src/church.rs`); si disegna in `worldgen/src/church/`. Scritte,
 stemmi e figure non si disegnano: scudo liscio, mattonelle senza figura.
 
+## Una chiesa rivestita e rimasta a metà
+
+Una chiesa lunga di mattoni che qualcuno ha avvolto nella pietra senza finire
+(il Tempio Malatestiano) si scrive tutta insieme sotto il suo elemento:
+facciata a tre archi con quattro semicolonne, fianchi ad arcate, la chiesa
+vecchia dietro con abside e campanile, ciò che sopra la cornice è rimasto a
+metà. Prende il posto di ciò che la mappa disegna, contorno compreso. Ascisse
+`x` lungo la facciata, positive a destra di chi la guarda; `z` verso di lui;
+quote dal lastricato ai piedi della facciata. Più numeri si separano con `:`.
+
+| Chiave | Che cosa dice |
+| --- | --- |
+| `basilica:position`, `basilica:direction` | il mezzo del muro della facciata (`latitudine;longitudine`) e verso dove guarda, in gradi da nord |
+| `basilica:shell` | mezza larghezza, lunghezza dei fianchi, quanto sporge lo zoccolo davanti e di lato, mezzo varco fra i suoi due capi, quanto è indietro il muro della porta |
+| `basilica:columns` | i quattro assi delle semicolonne e il loro raggio |
+| `basilica:arches` | i tre archi, separati da `;`: `asse:raggio:ghiera:imposta della curva` |
+| `basilica:flank` | dove comincia il primo arco del fianco, luce, passo, quanti, profondità dei pilastri, ghiera, imposta della curva |
+| `basilica:old` | la chiesa vecchia: mezza larghezza, dove finisce il tetto alto, dove finisce tutto, raggio dell'abside |
+| `basilica:heights` | zoccolo, imposte, le quattro quote della trabeazione, gronda e colmo, gronde e colmo dei tetti bassi in fondo |
+| `basilica:unfinished` | sopra la cornice: quota bassa delle falde, dove finiscono e a che quota, i due monconi, il timpano di mattoni (quanto è indietro, cima, pendenza) |
+| `basilica:bell` | il campanile: `x:z:lato` e otto quote (marcapiano, davanzale, chiave, cornice, tamburo, cupola, punta, croce) |
+| `basilica:stone`, `basilica:brick` | i colori della pietra e del mattone vecchio |
+
+Se manca una misura, o non stanno insieme, resta l'edificio della mappa e il
+rapporto dice «chiesa rivestita con misure che non stanno insieme». Nel nucleo:
+`Basilica` (`domain/src/basilica.rs`); si disegna in `worldgen/src/basilica/`
+concio per concio (corsi letti sulle fotografie, nessun muro ripetuto) e con
+gli intagli di `Surface::Carving` (`docs/MATERIALI.md`). Il fianco destro
+finisce a scaletta contro il mattone come nel vero (`ending.rs`). Iscrizioni,
+stemmi, iniziali e volti sono segni, scudi vuoti e rose.
+
+**Un piano più basso della strada** (un sagrato con due gradini) si scrive con
+le `banchine` (sotto, «Le banchine basse»), anche lontano dall'acqua: tanti
+piani accostati, ognuno con le sue quote; dove due non sono alla stessa quota
+nasce il gradino. Le `lastre_segate` di una banchina si posano una per una
+(`worldgen/src/ground/flags.rs`); `due_toni` sono cubetti grigi e chiari. Un paracarro grosso si dice con `bollard:diameter`.
+
 ## Ponti antichi misurati
 
 Un ponte antico (`man_made=bridge` con `historic`) ha di suo tante arcate
@@ -1362,6 +1431,17 @@ Contorni dal database topografico: **ponte dei Mille** (44,6 × 17,3 m; quello
 della mappa era 52,5 e spostato di mezzo metro) e **ponte della Resistenza**
 (44,7 × 14,6). Prima erano tre solette coi vuoti in mezzo. STIME: soletta di
 0,8 m, parapetti pieni di 1 m, posto delle pile.
+
+**Davanti alla testa** di un ponte con la quota scritta (d'oggi o antico) il
+suolo va dalla quota del capo a quella della strada in **20 m, in un piano
+solo**, largo quanto il ponte più 4 m per parte e sfumato in altri 10: strada,
+marciapiedi, ciclabile, isola scendono insieme (`Roadway::approach`,
+`osm/src/terrain.rs`). La quota della strada è il laser in fondo ai 20 m. Sotto
+l'impalcato e sulla scarpata di una riva il laser non vede la città (interpola
+fra riva e acqua): quelle celle non contano, né qui né accanto a una banchina.
+Prima la testa del ponte dei Mille era una conca di due metri e mezzo. Dove una
+riva passa sotto un ponte d'oggi, il suo muro si ferma sotto la carreggiata
+(`ground/quays.rs`, `bank_top`): era una riga di pietra di traverso all'asfalto.
 
 ## Porte romane misurate
 
@@ -1549,7 +1629,8 @@ dell'autore; misure ± 5 cm). Senza `direction` resta la panchina di legno, gira
 `barrier=bollard` si disegna solo se qualcuno ha detto com'è fatto (la mappa ne
 ha 27 di cui non dice niente): `bollard:shape` = `post` (paletto di ghisa con
 la testa tonda), `ball` (sfera) o `stone` (colonnotto di pietra), `height`, e `min_height` se sta su un
-pavimento più alto del suolo. `barrier=chain` è una catena appesa fra i punti
+pavimento più alto del suolo; `bollard:diameter` se è stato misurato (oltre i
+33 cm è un colonnotto con la testa a mezza sfera). `barrier=chain` è una catena appesa fra i punti
 della sua linea, un arco per tratto; `height` è dove è attaccata. Sotto quella
 quota ferma chi cammina; si passa saltando.
 
@@ -1698,6 +1779,7 @@ un secondo tag, che sulla mappa di Rimini non c'è quasi mai e si scrive in
 | `surface=paving_stones` + `paving_stones:pattern=split_courses` | lastre di arenaria grigia a spacco, a corsi, posate una per una | `split_slabs` |
 | `surface=paving_stones` + `paving_stones:material=granite` | grandi lastre di granito a corsi trasversali | `granite` |
 | `surface=wood` | tavole messe per il lungo (assito) | `wood` |
+| `surface=bricks` | mattoni a file parallele | `pale_brick` |
 | `surface=concrete` | cemento liscio, a campi di 4 m con un giunto sottile; il colore lo dà `surface:colour` | `concrete` |
 | `surface=metal_grid` | riquadri di grigliato di ferro arrugginito a filo del prato, uno dopo l'altro lungo la linea, larghi `width`; `boards=lungo/passo` in metri (parola nostra; senza: 0,6/1,0). Con un `surface:colour` chiaro il ferro è chiaro. Su `highway=steps` sono i gradini, con 10 cm d'erba fra l'uno e l'altro dove c'è posto | `grating` |
 | `surface=ground` | prato consumato dai passi: terra e paglia in mezzo, erba ai bordi, senza un orlo che si veda | `grass` |
@@ -2027,6 +2109,11 @@ albero: lì vale la regola larga, e ogni albero porta `_guardato`), `correggi`
 riquadri di 340 m: Arco d'Augusto, ponte di Tiberio, piazza Cavour con piazza
 Malatesta, stazione.
 
+Un posto letto dall'alto sbaglia di un metro o due, e una chioma copre il muro
+su cui pende: un albero che cadrebbe **sul lastricato di una banchina, a meno di
+2 m dal piede di un muro**, è uno di quelli della strada di sopra, e lì viene messo, 0,8 m
+dietro il muro (`trees::above_the_wall`).
+
 Il censimento delle alberature del Comune (una scheda per albero, con la
 specie) chiede credenziali: **non è una fonte** per questo progetto, e le
 specie restano dedotte e dichiarate come stima. Se un giorno arrivasse un
@@ -2041,7 +2128,7 @@ elenco con una licenza che lo permette, entrerebbe senza toccare il codice: un f
 | `barrier=hedge` lungo una linea | una siepe tosata; `width` e `height` in metri (senza: 0,7 x 1,3), `colour` il verde |
 | `barrier=hedge` con `area=yes` | una siepe che riempie il suo contorno |
 | `natural=shrubbery` su un contorno | arbusti; `height` (senza: 0,7 m), `colour` |
-| `habit` (parola nostra, su un contorno) | `clipped` tosati in piano, `loose` cespugli uno accanto all'altro, `tufts` ciuffi dritti (lavanda, graminacee), `reeds` canne che escono dall'acqua (il contorno sta nell'acqua: non fermano nessuno, lo fa lei) |
+| `habit` (parola nostra, su un contorno) | `clipped` tosati in piano, `loose` cespugli uno accanto all'altro, `tufts` ciuffi dritti (lavanda, graminacee), `algae` alghe a pelo d'acqua, in brandelli radi (il contorno sta nell'acqua) |
 
 Fermano come sono disegnati; sotto i 60 cm ci si passa in mezzo. Il prato o la
 terra sotto gli arbusti è un'area a parte.
@@ -2607,10 +2694,12 @@ dove sta (ADR 0018):
 - `ciglio`: dove un pendio, al posto del muro, arriva alla città; uguale
   all'ultima linea dove c'è il muro. Senza, è muro dappertutto;
 - `di`: che cosa c'è fra una linea e l'altra, poi sul pendio: `lastre`,
-  `lastre_segate`, `selciato`, `ciottoli`, `ghiaia`, `assito`, `asfalto` col colore
-  visto, o `prato`;
+  `lastre_segate`, `selciato`, `mattoni`, `ciottoli`, `ghiaia`, `assito`, `cemento`,
+  `asfalto` col colore visto, o `prato`;
+- `verso`: da che parte corrono le file di ciò che è posato (gradi da nord),
+  se non lungo la banchina;
 - `muro`: `brick`, `stone`, `marble` (pietra lucidata), `concrete`, `plaster`, col
-  colore; `muro_capi`: quello ai due capi, se è di altro;
+  colore, o `corten`; `muro_capi`: quello ai due capi, se è di altro;
 - `galleggia`: una passerella sull'acqua, senza muri suoi. Fra due che si
   sovrappongono conta la prima.
 
@@ -2619,7 +2708,32 @@ gradino verso il giardino (piazza Malatesta: 45-50 cm di pietra rosa, letti sul
 laser). La passerella che la scavalca scendendo è una banchina scritta prima.
 Il velo d'acqua che ci sta sopra è piano, come l'acqua.
 
-La lista del porto canale non è scritta a mano: la fa `scripts/banchine_regione.py`
+**Le terrazze di un prato** (un salto di mezzo metro che il reticolo a 10 m non
+vede) stanno accanto, nella lista `terrazze`:
+
+```json
+{ "alzata": [[44.0637, 12.5621], …], "quote": [1.57, …], "alta": 0.48,
+  "fascia": 1.5, "raccordi": [1.1, 1.8], "muro": "corten" }
+```
+
+`alzata` è il piede del muretto, percorso col monte **a sinistra**, con le sue
+quote; `alta` quanto è alto; `fascia` quanto è larga la striscia in piano ai suoi
+piedi; `raccordi` in quanti metri il suolo torna quello del prato, davanti e
+dietro. Ai capi il muretto gira da solo dentro il pendio. Su una terrazza si
+posano anche i riquadri di grigliato e le piattaforme (`Inlay` «incassati»). Di
+`corten` il muro ha una lastra ogni 2 m e una lucetta tonda ogni 3,2 (stima).
+Nel nucleo: `Terrace` (`domain/src/quay/terrace.rs`), due `Quay`.
+
+**Le piattaforme in piano** fra una scala e l'altra stanno nella lista
+`piazzole`, scritte come le banchine; vengono prima delle terrazze e delle
+banchine: dove si sovrappongono, ci sono loro. Hanno il muro anche sul primo
+lato (una banchina lì ha l'acqua). Nella stessa lista, dopo di loro, **il suolo
+sotto le scale che toccano una piattaforma**: una salita sola, larga quanto la
+scala, da quota a quota (col `ciglio` finisce al prato com'è). Senza, i primi
+gradini restavano sotto l'erba: il reticolo del prato sbaglia fino a mezzo
+metro. Le fa lo script (`dug_stairs`).
+
+La lista di Rimini non è scritta a mano: la fa `scripts/banchine_regione.py`
 da `rive.json.gz`, una sezione ogni 4 m; ciò che il laser non dice (il
 moletto, la rampa, il filo delle scale) è in tabelle nello script, col perché.
 Dal ponte di Tiberio al ponte dei Mille, sulle due rive, più il piazzale di
@@ -2770,6 +2884,15 @@ mostra.
 
 **I muri dipinti** del Borgo sono opere di artisti: non si copiano. Dove una
 fotografia ne mostra uno ci sono una o due campiture lisce di colori qualunque.
+
+**Viale Tiberio**, dal ponte alla rotatoria, si misura su 66 fotografie: una
+ripresa sola che cammina lungo il viale (viste larghe 100 gradi, focale 805 punti
+su 1915, presa da 2,5 m). Le pose sono state risolte insieme: 2.241 punti legati
+fra una foto e l'altra (scarto mediano 0,2 punti), appoggiati agli spigoli del
+catasto e alle strisce dell'ortofoto (entro 0,3 m). Da lì ogni facciata si stende
+in scala, anche curva, e si legge al decimetro. Per ora ci sono il palazzo tondo
+con la sua ala bassa (`nuovo/tiberio-palazzo-tondo`) e le due case di fronte,
+all'angolo di via San Giuliano (`relation/2970118`, particelle 144 e 1995).
 
 **Orti e giardini.** Fra le case di via Marecchia e il muro sull'acqua non c'è
 una passeggiata: il catasto e l'ortofoto mostrano giardini stretti, uno per

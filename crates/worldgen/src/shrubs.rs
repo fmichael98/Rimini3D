@@ -58,23 +58,23 @@ fn sprays(detail: Detail) -> (f32, f32) {
 /// vector towards its tip, and the way it faces; the way the mass of leaves
 /// faces there, which is what the light sees; how light it is at its foot
 /// and at its tip.
-struct Sprig {
-    middle: Vec3,
-    up: Vec3,
-    face: Vec3,
-    mass: Vec3,
-    light: (f32, f32),
+pub(crate) struct Sprig {
+    pub(crate) middle: Vec3,
+    pub(crate) up: Vec3,
+    pub(crate) face: Vec3,
+    pub(crate) mass: Vec3,
+    pub(crate) light: (f32, f32),
 }
 
 /// Leaves of one kind and one green.
-struct Leaves {
+pub(crate) struct Leaves {
     spray: Spray,
     tint: Tint,
 }
 
 impl Leaves {
     /// A spray in a green picked on screen, each mass its own shade of it.
-    fn new(spray: Spray, green: Colour, rng: &mut DetRng) -> Self {
+    pub(crate) fn new(spray: Spray, green: Colour, rng: &mut DetRng) -> Self {
         let (tone, warm) = (rng.range(0.9, 1.1), rng.range(-0.05, 0.05));
         let [red, green, blue, opaque] = shade(tint(green), tone / SPRAY_MEAN);
         Self {
@@ -91,10 +91,16 @@ impl Leaves {
 
     /// The same, into a chunk one has in hand.
     fn lay_in(&self, sprig: &Sprig, rng: &mut DetRng, chunk: &mut Chunk) {
+        self.lay_slim(sprig, 1.0, rng, chunk);
+    }
+
+    /// The same, as wide as a part of its height.
+    pub(crate) fn lay_slim(&self, sprig: &Sprig, slim: f32, rng: &mut DetRng, chunk: &mut Chunk) {
         let frames = self.spray.frames();
         let frame: Frame = frames[rng.below(frames.len() as u32) as usize % frames.len()];
         let hand = if rng.unit() < 0.5 { 1.0 } else { -1.0 };
-        let right = sprig.up.cross(sprig.face).normalize_or(Vec3::X) * sprig.up.length();
+        let across = sprig.up.cross(sprig.face).normalize_or(Vec3::X);
+        let right = across * (sprig.up.length() * slim);
         // Now and then a spray of this year's leaves, paler.
         let young = if rng.unit() < 0.12 { 1.3 } else { 1.0 };
         let tone = rng.range(0.84, 1.12) * young;
@@ -188,30 +194,8 @@ pub(crate) fn mass(shrubs: &Shrubs, terrain: &Terrain, detail: Detail, world: &m
                 tuft((place, 0.0), height, &leaves, &mut rng, world);
             }
         }
-        // They do not stand on the ground: see `reeds`.
-        ShrubHabit::Reeds => {}
-    }
-}
-
-/// Reeds nobody saw the colour of: last year's stalks among the new ones.
-const REEDS: Colour = Colour([128, 116, 78]);
-
-/// Reeds along a bank, each clump out of the water where it stands: `level`
-/// is how high the water is at a place. Where there is none no reed grows,
-/// whatever their outline takes in.
-pub(crate) fn reeds(shrubs: &Shrubs, level: &dyn Fn(Vec2) -> Option<f32>, world: &mut World) {
-    /// From one clump to the next, in metres, and how high the low ones are
-    /// beside the highest.
-    const APART: f32 = 0.42;
-    const LOW: f32 = 0.6;
-    let mut rng = DetRng::new(shrubs.id().0 ^ 0x52_45_45_44_53);
-    let ground = vec![region_of(shrubs.outline(), &[])];
-    let leaves = Leaves::new(Spray::Pine, shrubs.colour().unwrap_or(REEDS), &mut rng);
-    for place in scattered(&ground, APART, APART * 0.3, &mut rng) {
-        let tall = shrubs.height() * rng.range(LOW, 1.0);
-        if let Some(water) = level(place) {
-            tuft((place, water), tall, &leaves, &mut rng, world);
-        }
+        // They are not on the ground: see `algae`.
+        ShrubHabit::Algae => {}
     }
 }
 
@@ -251,7 +235,7 @@ fn lined(ground: &[Region], apart: f32, inside: f32) -> Vec<Vec2> {
 
 /// Places on some ground, about so far apart and at least so far from its
 /// edge, none in line with the next.
-fn scattered(ground: &[Region], apart: f32, inside: f32, rng: &mut DetRng) -> Vec<Vec2> {
+pub(crate) fn scattered(ground: &[Region], apart: f32, inside: f32, rng: &mut DetRng) -> Vec<Vec2> {
     let within = grown(ground, -inside);
     let points = || within.iter().flatten().flatten();
     let least = |axis: usize| points().map(|p| p[axis]).fold(f32::INFINITY, f32::min);
@@ -884,25 +868,6 @@ mod tests {
                 assert!(over < 0.36, "{habit:?}: {over} m over the edge");
             }
         }
-    }
-
-    #[test]
-    fn reeds_come_out_of_the_water_and_no_higher_than_they_are() {
-        let bed = bed(ShrubHabit::Reeds, 1.4);
-        let mut world = World::default();
-        let water = |at: Vec2| (at.x < 4.0).then_some(-2.0 + at.x * 0.01);
-        reeds(&bed, &water, &mut world);
-        let leaves = all(&world, Surface::Fronds);
-        assert!(leaves.positions.len() > 100, "{}", leaves.positions.len());
-        let highest = leaves
-            .positions
-            .iter()
-            .map(|p| p[1])
-            .fold(f32::MIN, f32::max);
-        assert!((-1.2..-0.4).contains(&highest), "{highest}");
-        assert!(leaves.positions.iter().all(|p| p[0] < 5.0), "on dry land");
-        // Asked for like a bed on the ground they are not drawn at all.
-        assert_eq!(all(&grown_as(&bed), Surface::Fronds).positions.len(), 0);
     }
 
     #[test]

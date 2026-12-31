@@ -36,12 +36,14 @@ pub(crate) fn drawn(ring: &[Vec2], written: &Tags) -> Option<(Drawn, Option<Road
         (from, to) = (to, from);
     }
     let spans = tags::whole(written, "bridge:spans").and_then(|spans| u8::try_from(spans).ok());
-    let deck = Deck::new(from, to, around.half_width * 2.0, spans)?;
+    let wide = around.half_width * 2.0;
+    let deck = Deck::new(from, to, wide, spans)?;
     let heights: Option<Vec<f32>> = tags::get(written, "bridge:roadway:ele").and_then(|text| {
         let heights = text.split(';').map(|height| height.trim().parse().ok());
         heights.collect()
     });
     let roadway = heights.and_then(|heights| Roadway::new(from, to, heights));
+    let roadway = roadway.map(|roadway| roadway.wide(wide));
     Some((Drawn { outline, deck }, roadway))
 }
 

@@ -270,6 +270,7 @@ fn measured(building: &Building) -> bool {
         || building.playhouse().is_some()
         || building.loggia().is_some()
         || building.church().is_some()
+        || building.basilica().is_some()
         || building.seen().is_some()
 }
 

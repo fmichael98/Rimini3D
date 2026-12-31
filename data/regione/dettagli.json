@@ -1,107 +1,121 @@
 {
- "tre-martiri": {
-  "che cosa": "piazza Tre Martiri: il disegno della pavimentazione, i tetti della torre, del tempietto e della chiesa",
-  "ovest": 12.567265,
-  "sud": 44.058321,
-  "est": 12.569765,
-  "nord": 44.060394
- },
- "piazza-cavour": {
-  "che cosa": "piazza Cavour: i tetti di palazzo Garampi, dell'Arengo, del Podestà e del teatro Galli, la fontana della Pigna, il disegno della pavimentazione",
-  "ovest": 12.564927,
-  "sud": 44.060079,
-  "est": 12.566615,
-  "nord": 44.061431
- },
- "corso-sud": {
-  "che cosa": "corso d'Augusto fra via Serpieri e l'Arco d'Augusto: i tetti e i fronti dei palazzi sul corso, i portici del lato mare",
-  "ovest": 12.569365,
-  "sud": 44.056654,
-  "est": 12.571614,
-  "nord": 44.058547
- },
- "corso-servi-tiberio": {
-  "che cosa": "corso d'Augusto da via Gambalunga al ponte di Tiberio: i tetti del Fulgor, della chiesa dei Servi e delle case verso il ponte",
-  "ovest": 12.563864,
-  "sud": 44.061341,
-  "est": 12.56624,
-  "nord": 44.063459
- },
- "corso-medio": {
-  "che cosa": "corso d'Augusto tra piazza Tre Martiri e piazza Cavour: i tetti delle case sui due lati",
-  "ovest": 12.566427,
-  "sud": 44.060124,
-  "est": 12.567427,
-  "nord": 44.061115
- },
- "ponte-di-tiberio": {
-  "che cosa": "ponte di Tiberio: lunghezza, larghezza, pile e speroni, rampe e attacchi alle rive",
-  "ovest": 12.563214,
-  "sud": 44.063125,
-  "est": 12.564414,
-  "nord": 44.064171
- },
- "stazione": {
-  "che cosa": "stazione di Rimini e piazzale Cesare Battisti: i corpi e i tetti del fabbricato viaggiatori, le pensiline, i primi marciapiedi dei binari, il disegno del piazzale",
-  "ovest": 12.571927,
-  "sud": 44.062855,
-  "est": 12.575615,
-  "nord": 44.064964
- },
- "verde-cavour": {
-  "che cosa": "attorno a piazza Cavour: alberi, giardini e cortili dietro i palazzi (posizione e larghezza delle chiome, sempreverdi e spoglianti)",
-  "ovest": 12.563827,
-  "sud": 44.059186,
-  "est": 12.568077,
-  "nord": 44.062251
- },
- "verde-arco": {
-  "che cosa": "attorno all'Arco d'Augusto: il parco lungo le mura, i filari, le siepi e le aiuole (posizione e larghezza delle chiome)",
-  "ovest": 12.569015,
-  "sud": 44.055365,
-  "est": 12.573265,
-  "nord": 44.058429
- },
- "verde-tiberio": {
-  "che cosa": "attorno al ponte di Tiberio: il parco sul vecchio alveo e le rive (posizione e larghezza delle chiome)",
-  "ovest": 12.561889,
-  "sud": 44.061845,
-  "est": 12.56614,
-  "nord": 44.06491
- },
- "verde-stazione": {
-  "che cosa": "attorno alla stazione: i viali alberati e i giardini (posizione e larghezza delle chiome)",
-  "ovest": 12.571752,
-  "sud": 44.062404,
-  "est": 12.576003,
-  "nord": 44.065469
- },
- "porta-montanara": {
-  "che cosa": "Porta Montanara e la sua zona: posto e verso della porta, l'aiuola e i lastricati attorno, il capo di via Garibaldi, piazza Mazzini, i bastioni (marciapiedi, alberi, tetti)",
-  "ovest": 12.563514,
-  "sud": 44.056077,
-  "est": 12.56689,
-  "nord": 44.05851
- },
- "viale-san-gottardo": {
-  "che cosa": "viale San Gottardo, dal parco 25 Aprile verso nord: case, tetti, recinzioni, giardini, alberi, carreggiata e marciapiedi",
-  "ovest": 12.556051,
-  "sud": 44.06427,
-  "est": 12.558427,
-  "nord": 44.067109
- },
- "castel-sismondo": {
-  "che cosa": "Castel Sismondo e piazza Malatesta: pianta delle torri e delle cortine, tetti, mura attorno, la vasca, i prati e i vialetti, il retro del teatro Galli",
-  "ovest": 12.562714,
-  "sud": 44.058834,
-  "est": 12.565052,
-  "nord": 44.060665
- },
- "borgo-san-giuliano": {
-  "che cosa": "Borgo San Giuliano: i tetti delle case e della chiesa di San Giuliano Martire, i selciati delle vie, le piazzette, le terrazze e i cortili",
-  "ovest": 12.562014,
-  "sud": 44.063702,
-  "est": 12.566014,
-  "nord": 44.066316
- }
+  "tre-martiri": {
+    "che cosa": "piazza Tre Martiri: il disegno della pavimentazione, i tetti della torre, del tempietto e della chiesa",
+    "ovest": 12.567265,
+    "sud": 44.058321,
+    "est": 12.569765,
+    "nord": 44.060394
+  },
+  "piazza-cavour": {
+    "che cosa": "piazza Cavour: i tetti di palazzo Garampi, dell'Arengo, del Podestà e del teatro Galli, la fontana della Pigna, il disegno della pavimentazione",
+    "ovest": 12.564927,
+    "sud": 44.060079,
+    "est": 12.566615,
+    "nord": 44.061431
+  },
+  "corso-sud": {
+    "che cosa": "corso d'Augusto fra via Serpieri e l'Arco d'Augusto: i tetti e i fronti dei palazzi sul corso, i portici del lato mare",
+    "ovest": 12.569365,
+    "sud": 44.056654,
+    "est": 12.571614,
+    "nord": 44.058547
+  },
+  "corso-servi-tiberio": {
+    "che cosa": "corso d'Augusto da via Gambalunga al ponte di Tiberio: i tetti del Fulgor, della chiesa dei Servi e delle case verso il ponte",
+    "ovest": 12.563864,
+    "sud": 44.061341,
+    "est": 12.56624,
+    "nord": 44.063459
+  },
+  "corso-medio": {
+    "che cosa": "corso d'Augusto tra piazza Tre Martiri e piazza Cavour: i tetti delle case sui due lati",
+    "ovest": 12.566427,
+    "sud": 44.060124,
+    "est": 12.567427,
+    "nord": 44.061115
+  },
+  "ponte-di-tiberio": {
+    "che cosa": "ponte di Tiberio: lunghezza, larghezza, pile e speroni, rampe e attacchi alle rive",
+    "ovest": 12.563214,
+    "sud": 44.063125,
+    "est": 12.564414,
+    "nord": 44.064171
+  },
+  "stazione": {
+    "che cosa": "stazione di Rimini e piazzale Cesare Battisti: i corpi e i tetti del fabbricato viaggiatori, le pensiline, i primi marciapiedi dei binari, il disegno del piazzale",
+    "ovest": 12.571927,
+    "sud": 44.062855,
+    "est": 12.575615,
+    "nord": 44.064964
+  },
+  "verde-cavour": {
+    "che cosa": "attorno a piazza Cavour: alberi, giardini e cortili dietro i palazzi (posizione e larghezza delle chiome, sempreverdi e spoglianti)",
+    "ovest": 12.563827,
+    "sud": 44.059186,
+    "est": 12.568077,
+    "nord": 44.062251
+  },
+  "verde-arco": {
+    "che cosa": "attorno all'Arco d'Augusto: il parco lungo le mura, i filari, le siepi e le aiuole (posizione e larghezza delle chiome)",
+    "ovest": 12.569015,
+    "sud": 44.055365,
+    "est": 12.573265,
+    "nord": 44.058429
+  },
+  "verde-tiberio": {
+    "che cosa": "attorno al ponte di Tiberio: il parco sul vecchio alveo e le rive (posizione e larghezza delle chiome)",
+    "ovest": 12.561889,
+    "sud": 44.061845,
+    "est": 12.56614,
+    "nord": 44.06491
+  },
+  "verde-stazione": {
+    "che cosa": "attorno alla stazione: i viali alberati e i giardini (posizione e larghezza delle chiome)",
+    "ovest": 12.571752,
+    "sud": 44.062404,
+    "est": 12.576003,
+    "nord": 44.065469
+  },
+  "porta-montanara": {
+    "che cosa": "Porta Montanara e la sua zona: posto e verso della porta, l'aiuola e i lastricati attorno, il capo di via Garibaldi, piazza Mazzini, i bastioni (marciapiedi, alberi, tetti)",
+    "ovest": 12.563514,
+    "sud": 44.056077,
+    "est": 12.56689,
+    "nord": 44.05851
+  },
+  "viale-san-gottardo": {
+    "che cosa": "viale San Gottardo, dal parco 25 Aprile verso nord: case, tetti, recinzioni, giardini, alberi, carreggiata e marciapiedi",
+    "ovest": 12.556051,
+    "sud": 44.06427,
+    "est": 12.558427,
+    "nord": 44.067109
+  },
+  "castel-sismondo": {
+    "che cosa": "Castel Sismondo e piazza Malatesta: pianta delle torri e delle cortine, tetti, mura attorno, la vasca, i prati e i vialetti, il retro del teatro Galli",
+    "ovest": 12.562714,
+    "sud": 44.058834,
+    "est": 12.565052,
+    "nord": 44.060665
+  },
+  "borgo-san-giuliano": {
+    "che cosa": "Borgo San Giuliano: i tetti delle case e della chiesa di San Giuliano Martire, i selciati delle vie, le piazzette, le terrazze e i cortili",
+    "ovest": 12.562014,
+    "sud": 44.063702,
+    "est": 12.566014,
+    "nord": 44.066316
+  },
+  "duomo": {
+    "che cosa": "Tempio Malatestiano: facciata, fianchi, abside e campanile dall'alto, il sagrato, via Quattro Novembre lì davanti e il palazzo di fronte",
+    "ovest": 12.56919,
+    "sud": 44.058925,
+    "est": 12.57139,
+    "nord": 44.060511
+  },
+  "viale-tiberio": {
+    "che cosa": "viale Tiberio dalla chiesa di San Giuliano alla rotatoria: tetti, giardini, chiome dei pini, carreggiata, ciclabile, stalli e aiuole",
+    "ovest": 12.558989,
+    "sud": 44.064495,
+    "est": 12.562239,
+    "nord": 44.067109
+  }
 }

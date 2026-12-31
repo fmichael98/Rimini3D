@@ -1,0 +1,302 @@
+{
+ "che_cosa_e": "Fronte per fronte, ciò che le fotografie libere dicono del corso d'Augusto fra piazza Tre Martiri e l'Arco. Stazioni in metri lungo l'asse del corso, da 0 (centro di piazza Tre Martiri, est 74 / nord -172) a 331 (Arco d'Augusto); mare = nord-est (a sinistra andando verso l'Arco), monte = sud-ovest. I colori sono letti sulle fotografie: stime. Le stazioni dei confini fra le case vengono dai tetti dell'ortofoto regionale e sono giuste a 2-3 m.",
+ "perche_non_e_nel_gioco": "correzioni.json parla di un elemento intero della mappa, e qui un elemento è un isolato: questi dati aspettano che il lettore sappia leggere un fronte (da-a lungo una via).",
+ "fronti": [
+  {
+   "lato": "mare",
+   "da_m": 9,
+   "a_m": 27,
+   "elemento": "relation/2970652",
+   "civici": "piazza 48",
+   "che_cosa": "casa gialla neoclassica: piano terreno aperto su colonne bianche (architravato), due piani sopra con lesene e cornici bianche, cornicione",
+   "dati_per_il_fronte": {
+    "building:levels": 3,
+    "building:colour": "#e6cf6a",
+    "building:material": "plaster"
+   },
+   "fonte": "Sailko, «Rimini, piazza tre martiri, 01.JPG», CC BY-SA 3.0",
+   "certezza": "sicura"
+  },
+  {
+   "lato": "mare",
+   "da_m": 27,
+   "a_m": 44,
+   "elemento": "way/999871239",
+   "civici": "—",
+   "che_cosa": "santuario di Sant'Antonio: vedi scheda corso-sud-santuario-paolotti",
+   "dati_per_il_fronte": null,
+   "fonte": "vedi scheda",
+   "certezza": "scritto in correzioni.json"
+  },
+  {
+   "lato": "mare",
+   "da_m": 32,
+   "a_m": 36,
+   "elemento": "way/223827883",
+   "civici": "—",
+   "che_cosa": "tempietto di Sant'Antonio",
+   "dati_per_il_fronte": null,
+   "fonte": "voce già presente",
+   "certezza": "già presente"
+  },
+  {
+   "lato": "mare",
+   "da_m": 44,
+   "a_m": 59,
+   "elemento": "relation/2970652 o relation/2970649",
+   "civici": "—",
+   "che_cosa": "dietro il tempietto, arretrato: corpo di mattoni bruni a tre piani con cantonali intonacati, una finestra a lunetta, tetto di coppi",
+   "dati_per_il_fronte": {
+    "building:levels": 3,
+    "building:material": "brick"
+   },
+   "fonte": "karel291, «Sant'Antonio di Padova, Rimini…», CC BY 3.0; Szeder László, «IT-RN-Rimini049.jpg», CC BY-SA 4.0",
+   "certezza": "elemento incerto: non usata"
+  },
+  {
+   "lato": "mare",
+   "da_m": 59,
+   "a_m": 75,
+   "elemento": "relation/2970649",
+   "civici": "piazza 53, corso 89-87",
+   "che_cosa": "casa del dopoguerra a cinque piani più attico arretrato: riquadri di mattoni bruni fra fasce e lesene d'intonaco beige, balconi con ringhiera, botteghe e tende a terra",
+   "dati_per_il_fronte": {
+    "building:levels": 6,
+    "building:material": "brick",
+    "building:colour": "#b98f6e"
+   },
+   "fonte": "Sailko, «Rimini, piazza tre martiri, 01.JPG», CC BY-SA 3.0",
+   "certezza": "sicura (fronte sulla piazza)"
+  },
+  {
+   "lato": "mare",
+   "da_m": 75,
+   "a_m": 99,
+   "elemento": "relation/2970649",
+   "civici": "corso 85-79",
+   "che_cosa": "case a balconi viste di scorcio; portico sulla mappa (way/1463667749)",
+   "dati_per_il_fronte": null,
+   "fonte": "Sailko 01",
+   "certezza": "insufficiente"
+  },
+  {
+   "lato": "mare",
+   "da_m": 99,
+   "a_m": 147,
+   "elemento": "relation/2970597",
+   "civici": "corso 71-59",
+   "che_cosa": "grande magazzino col portico (way/1463669271); dall'alto: grande tetto piano grigio e, lungo il corso, una fila di tetti di coppi",
+   "dati_per_il_fronte": null,
+   "fonte": "ortofoto della Regione (dettagli/tre-martiri.jpg, dettagli/corso-sud.jpg)",
+   "certezza": "nessuna fotografia libera del fronte"
+  },
+  {
+   "lato": "mare",
+   "da_m": 148,
+   "a_m": 195,
+   "elemento": "way/223837145",
+   "civici": "corso 57-35",
+   "che_cosa": "schiera di case; portico sulla mappa nel primo tratto (way/1463686971)",
+   "dati_per_il_fronte": null,
+   "fonte": "—",
+   "certezza": "nessuna fotografia libera"
+  },
+  {
+   "lato": "mare",
+   "da_m": 195,
+   "a_m": 203,
+   "elemento": "way/223837145",
+   "civici": "corso 33-31",
+   "che_cosa": "casa intonacata gialla con persiane scure, tre piani almeno",
+   "dati_per_il_fronte": {
+    "building:colour": "#e3cf7a",
+    "building:material": "plaster"
+   },
+   "fonte": "Zairon, «Rimini Corso d'Augusto 1.jpg», CC BY 4.0",
+   "certezza": "media (civico dedotto dalla posizione)"
+  },
+  {
+   "lato": "mare",
+   "da_m": 203,
+   "a_m": 210,
+   "elemento": "way/223837145",
+   "civici": "corso 29",
+   "che_cosa": "casa rossa: a sinistra intonaco rosso, a destra mattoni rossi a vista, quattro piani; a terra pilastri rivestiti di pietra chiara",
+   "dati_per_il_fronte": {
+    "building:levels": 4,
+    "building:colour": "#a8323a",
+    "building:material": "brick"
+   },
+   "fonte": "Zairon, «Rimini Corso d'Augusto 1.jpg», CC BY 4.0 (la tabaccheria è il nodo della mappa al civico 29)",
+   "certezza": "sicura"
+  },
+  {
+   "lato": "mare",
+   "da_m": 210,
+   "a_m": 247,
+   "elemento": "way/223832819",
+   "civici": "corso 27-13",
+   "che_cosa": "casa del dopoguerra a balconi sporgenti con ringhiera, intonaco avorio, quattro o cinque piani; a terra pilastri alti rivestiti di travertino; tetti piani dall'alto",
+   "dati_per_il_fronte": {
+    "building:levels": 5,
+    "building:colour": "#e6dfcc",
+    "building:material": "plaster",
+    "roof:shape": "flat"
+   },
+   "fonte": "Zairon, «Rimini Corso d'Augusto 1.jpg» e «2.jpg», CC BY 4.0; ortofoto della Regione",
+   "certezza": "sicura (piani: stima)"
+  },
+  {
+   "lato": "mare",
+   "da_m": 251,
+   "a_m": 298,
+   "elemento": "relation/2970624",
+   "civici": "corso 7-3",
+   "che_cosa": "edificio a portico architravato: vedi scheda corso-sud-poste-e-portici-dell-arco",
+   "dati_per_il_fronte": {
+    "building:levels": 4,
+    "building:colour": "#cdb9a5",
+    "building:material": "plaster"
+   },
+   "fonte": "vedi scheda",
+   "certezza": "sicura"
+  },
+  {
+   "lato": "monte",
+   "da_m": 5,
+   "a_m": 24,
+   "elemento": "relation/2970669",
+   "civici": "piazza 11-8",
+   "che_cosa": "all'angolo di via Garibaldi; dall'alto un grande tetto di coppi a padiglione",
+   "dati_per_il_fronte": null,
+   "fonte": "Sailko 02, Paperoastro 4",
+   "certezza": "attribuzione incerta: non usata"
+  },
+  {
+   "lato": "monte",
+   "da_m": 24,
+   "a_m": 44,
+   "elemento": "relation/2970669",
+   "civici": "piazza 5-4",
+   "che_cosa": "casa a tre piani, intonaco chiaro, persiane grigioverdi, balconcini; a terra portico ad archi su colonne (due archi visti); davanti l'edicola verde",
+   "dati_per_il_fronte": {
+    "building:levels": 3,
+    "building:colour": "#d9d4c4",
+    "building:material": "plaster"
+   },
+   "fonte": "Sailko, «Rimini, piazza tre martiri, 01.JPG», CC BY-SA 3.0; Paperoastro, «Rimini Piazza 3 Martiri 4.jpg», CC BY-SA 4.0",
+   "certezza": "media"
+  },
+  {
+   "lato": "monte",
+   "da_m": 33.5,
+   "a_m": 37.4,
+   "elemento": "way/1597654330",
+   "civici": "piazza 3a",
+   "che_cosa": "edicola di metallo verde scuro col tetto a padiglione",
+   "dati_per_il_fronte": null,
+   "fonte": "Sailko 01, Paperoastro 4",
+   "certezza": "scritto in correzioni.json"
+  },
+  {
+   "lato": "monte",
+   "da_m": 44,
+   "a_m": 58,
+   "elemento": "relation/2970669",
+   "civici": "piazza 3-2",
+   "che_cosa": "casa a tre piani più bassa, intonaco crema",
+   "dati_per_il_fronte": {
+    "building:levels": 3,
+    "building:colour": "#ddd2b6",
+    "building:material": "plaster"
+   },
+   "fonte": "Sailko, «Rimini, piazza tre martiri, 01.JPG», CC BY-SA 3.0",
+   "certezza": "media"
+  },
+  {
+   "lato": "monte",
+   "da_m": 58,
+   "a_m": 93,
+   "elemento": "relation/2970669",
+   "civici": "corso 78a-70",
+   "che_cosa": "—",
+   "dati_per_il_fronte": null,
+   "fonte": "—",
+   "certezza": "nessuna fotografia utile"
+  },
+  {
+   "lato": "monte",
+   "da_m": 94,
+   "a_m": 153,
+   "elemento": "relation/2970656",
+   "civici": "corso 68-44",
+   "che_cosa": "al 62 palazzo Buonadrata (sede di una fondazione): la facciata fu rifatta dopo il terremoto del 1786 (riminiturismo.it); nessuna descrizione né fotografia libera della facciata",
+   "dati_per_il_fronte": null,
+   "fonte": "riminiturismo.it; nodo della mappa «Palazzo Buonadrata» al civico 62",
+   "certezza": "nessuna fotografia libera"
+  },
+  {
+   "lato": "monte",
+   "da_m": 153,
+   "a_m": 195,
+   "elemento": "way/223826985",
+   "civici": "corso 42-24",
+   "che_cosa": "schiera di case",
+   "dati_per_il_fronte": null,
+   "fonte": "—",
+   "certezza": "nessuna fotografia libera"
+  },
+  {
+   "lato": "monte",
+   "da_m": 195,
+   "a_m": 209,
+   "elemento": "way/223826985",
+   "civici": "corso 22-20",
+   "che_cosa": "due case a tre piani, intonaco bianco e grigio chiaro, persiane alte grigioverdi, davanzali di pietra su mensole",
+   "dati_per_il_fronte": {
+    "building:levels": 3,
+    "building:colour": "#e3e0d8",
+    "building:material": "plaster"
+   },
+   "fonte": "Zairon, «Rimini Corso d'Augusto 1.jpg», CC BY 4.0",
+   "certezza": "media (civici dedotti dalla posizione)"
+  },
+  {
+   "lato": "monte",
+   "da_m": 209,
+   "a_m": 212,
+   "elemento": "way/223826985",
+   "civici": "corso 18",
+   "che_cosa": "casa bassa a due piani, intonaco ocra chiaro con zoccolo bianco, tetto di coppi",
+   "dati_per_il_fronte": {
+    "building:levels": 2,
+    "building:colour": "#d8c08a",
+    "building:material": "plaster"
+   },
+   "fonte": "Szeder László, «IT-RN-Rimini034.jpg», CC BY-SA 4.0 (a destra del palazzo)",
+   "certezza": "media"
+  },
+  {
+   "lato": "monte",
+   "da_m": 215,
+   "a_m": 240,
+   "elemento": "relation/2970607",
+   "civici": "corso 16-12",
+   "che_cosa": "palazzo di mattoni: vedi scheda corso-sud-palazzo-civico-12",
+   "dati_per_il_fronte": null,
+   "fonte": "vedi scheda",
+   "certezza": "scritto in correzioni.json"
+  },
+  {
+   "lato": "monte",
+   "da_m": 251,
+   "a_m": 298,
+   "elemento": "way/223827931",
+   "civici": "corso 8",
+   "che_cosa": "Palazzo delle Poste: vedi scheda",
+   "dati_per_il_fronte": null,
+   "fonte": "vedi scheda",
+   "certezza": "scritto in correzioni.json"
+  }
+ ]
+}

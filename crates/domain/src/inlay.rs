@@ -72,23 +72,38 @@ pub enum Stone {
     Paint,
     /// Yellow road paint: the lanes and the stops of the buses.
     YellowPaint,
+    /// Concrete with its fine gravel washed out, pale: a small platform in a
+    /// lawn, a landing between two flights.
+    Cast,
+    /// Red road paint: the ground of a crossing, the bay of a motorcycle.
+    RedPaint,
+    /// Tar run into a crack of the asphalt, or around a patch.
+    Tar,
     /// Iron left to rust: a grating in its frame, the grass coming through.
     Grate,
-    /// The same of something paler: concrete, or iron that nobody let rust.
-    PaleGrate,
 }
 
 impl Stone {
     /// Whether it is a grating in its frame.
     #[must_use]
     pub fn is_grate(self) -> bool {
-        matches!(self, Self::Grate | Self::PaleGrate)
+        matches!(self, Self::Grate)
+    }
+
+    /// Whether it is let into the ground piece by piece, wherever that is:
+    /// in a lawn, on a terrace.
+    #[must_use]
+    pub fn is_let_in(self) -> bool {
+        self.is_grate() || self == Self::Cast
     }
 
     /// Whether it is painted, not laid.
     #[must_use]
     pub fn is_paint(self) -> bool {
-        matches!(self, Self::Paint | Self::YellowPaint)
+        matches!(
+            self,
+            Self::Paint | Self::YellowPaint | Self::RedPaint | Self::Tar
+        )
     }
 }
 

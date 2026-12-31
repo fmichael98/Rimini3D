@@ -15,6 +15,7 @@
 use glam::Vec2;
 use thiserror::Error;
 
+use crate::bent::FrontLine;
 use crate::city::Colour;
 use crate::colonnade::{Colonnade, ColonnadeError, ColonnadeSpec};
 use crate::hung::Hung;
@@ -55,6 +56,19 @@ const LONGEST_BALCONY: f32 = 40.0;
 const OUT: (f32, f32) = (0.2, 3.0);
 /// The most openings of one wall: a tower of twenty-seven floors has many.
 pub const MOST_OPENINGS: usize = 600;
+/// How deep in its wall what closes an opening may stand, in metres: no
+/// deeper than whoever walks along the wall may be from it without meeting
+/// it.
+pub const DEPTHS: (f32, f32) = (0.02, 1.2);
+/// The narrowest and the widest measured frame of an opening, in metres.
+pub const BORDERS: (f32, f32) = (0.05, 0.8);
+/// How far an edging of stone under the eaves may stand out of the wall, and
+/// how high it may be, in metres.
+const CROWN: ((f32, f32), (f32, f32)) = ((0.05, 1.5), (0.1, 2.0));
+/// How far a pilaster may stand out of its wall, in metres.
+const PROUD: (f32, f32) = (0.02, 0.6);
+/// The highest cross on the tip of a gable, in metres.
+const HIGHEST_CROSS: f32 = 6.0;
 /// The highest panel under a window, in metres.
 const HIGHEST_PANEL: f32 = 2.0;
 
@@ -87,6 +101,13 @@ pub enum OpeningKind {
     Glazed,
     /// A deep recess closed at the back: a covered terrace under the roof.
     Loggia,
+    /// A recess with nothing in it, its back of the same stuff as the wall:
+    /// a blind arch, a blind window.
+    Niche,
+    /// A recess with figures carved at its back: over the door of a church.
+    Relief,
+    /// A roller shutter of metal, down.
+    Roller,
 }
 
 /// How a window is closed.
@@ -101,6 +122,10 @@ pub enum Leaves {
     Closed,
     /// Its roller blind is down.
     Blind,
+    /// Its shutters are ajar: each leaf a hand out of the wall.
+    Ajar,
+    /// Its roller blind is pushed out at the foot, for the air.
+    Awning,
 }
 
 /// The iron in front of an opening.
@@ -172,6 +197,18 @@ pub struct OpeningSpec {
     pub panel: f32,
     /// The colour of what closes it, where it is not that of the others.
     pub colour: Option<Colour>,
+    /// How far into the wall what closes it stands, in metres, where
+    /// somebody measured it.
+    pub depth: Option<f32>,
+    /// Which share of the window its roller blind covers, from the top: all
+    /// of it unless somebody saw it stopped half way.
+    pub lowered: f32,
+    /// Whether thin irons go out like rays in its round head (or in the
+    /// whole of a round window), in front of the glass.
+    pub rayed: bool,
+    /// How wide its flat frame is, in metres, where somebody measured it:
+    /// one that wide is of blocks and stands out of the wall more.
+    pub border: Option<f32>,
 }
 
 impl OpeningSpec {
@@ -190,6 +227,10 @@ impl OpeningSpec {
             head: Head::Flat,
             panel: 0.0,
             colour: None,
+            depth: None,
+            lowered: 1.0,
+            rayed: false,
+            border: None,
         }
     }
 
@@ -215,6 +256,15 @@ impl OpeningSpec {
             && bottom >= -BELOW
             && top - bottom >= LEAST_HEIGHT
             && (0.0..=HIGHEST_PANEL).contains(&self.panel)
+            && self
+                .depth
+                .is_none_or(|depth| (DEPTHS.0..=DEPTHS.1).contains(&depth))
+            && (0.05..=1.0).contains(&self.lowered)
+            // Rays start from the middle of something round.
+            && self.border.is_none_or(|wide| {
+                self.frame == Frame::Moulded && (BORDERS.0..=BORDERS.1).contains(&wide)
+            })
+            && (!self.rayed || matches!(self.head, Head::Round | Head::Circle))
     }
 
     fn overlaps(&self, other: &Self) -> bool {
@@ -308,6 +358,43 @@ pub struct Lesene {
     pub heights: (f32, f32),
     /// How wide it is, in metres.
     pub width: f32,
+    /// How far out of the wall it stands, where it is a plain strip of the
+    /// wall itself; else it is one of plaster, with its foot and its head.
+    pub plain: Option<f32>,
+}
+
+/// The great cornice that goes round under the eaves of a church or of a
+/// palace: a bed of stone with a broader face over it. On a gable end it
+/// turns the corner, stops, and goes up along the two slopes.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Crown {
+    /// How far out of the wall it goes, in metres.
+    pub reach: f32,
+    /// How high it is.
+    pub height: f32,
+    /// Whether it is a cove, a hollow quarter round under a narrow edge.
+    pub cove: bool,
+    /// How far it comes back along a gable end from each corner; from one
+    /// to the other where nobody saw it stop.
+    pub returns: Option<f32>,
+}
+
+/// The cross on the tip of a gable.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Cross {
+    /// How high it is, in metres.
+    pub height: f32,
+    /// Whether a second pair of arms, shorter, is over the first: the cross
+    /// of an archbishop.
+    pub double: bool,
+}
+
+impl Crown {
+    fn is_sound(&self) -> bool {
+        (CROWN.0.0..=CROWN.0.1).contains(&self.reach)
+            && (CROWN.1.0..=CROWN.1.1).contains(&self.height)
+            && self.returns.is_none_or(|long| (0.2..=30.0).contains(&long))
+    }
 }
 
 impl Lesene {
@@ -357,6 +444,10 @@ pub struct SeenWallsSpec {
     pub courses: Vec<Course>,
     /// How high the band under the eaves is, in metres.
     pub cornice: Option<f32>,
+    /// The great cornice that goes round under the eaves.
+    pub crown: Option<Crown>,
+    /// The cross on the tip of the front gable.
+    pub cross: Option<Cross>,
     /// The brackets under the eaves.
     pub brackets: Option<Brackets>,
     /// The colour of courses, bands and frames.
@@ -392,6 +483,9 @@ pub enum SeenError {
     /// An opening is where the portico leaves no wall.
     #[error("an opening is where the portico leaves no wall")]
     InThePortico,
+    /// The front was said to go round and does not.
+    #[error("a front that goes round follows its wall without a sharp corner, and has no portico")]
+    NoCurve,
 }
 
 /// The walls of a house as somebody saw them: every opening in its wall,
@@ -399,6 +493,8 @@ pub enum SeenError {
 #[derive(Debug, Clone, PartialEq)]
 pub struct SeenWalls {
     spec: SeenWallsSpec,
+    /// The line of the front, where it goes round.
+    line: Option<FrontLine>,
     portico: Option<Colonnade>,
 }
 
@@ -416,11 +512,20 @@ impl SeenWallsSpec {
                 .cornice
                 .is_none_or(|height| height > 0.0 && height < eaves)
             && self.brackets.is_none_or(|brackets| brackets.is_sound())
+            && self
+                .crown
+                .is_none_or(|crown| crown.is_sound() && crown.height < eaves)
+            && self
+                .cross
+                .is_none_or(|cross| (0.3..=HIGHEST_CROSS).contains(&cross.height))
             && self.lesenes.len() <= MOST_OPENINGS
             && self.lesenes.iter().all(|(_, strip)| {
                 strip.axis.is_finite()
                     && ordered(strip.heights)
                     && (0.05..=WIDTHS.1).contains(&strip.width)
+                    && strip
+                        .plain
+                        .is_none_or(|out| (PROUD.0..=PROUD.1).contains(&out))
             })
             && self
                 .quoins
@@ -451,7 +556,20 @@ impl SeenWalls {
         if !spec.is_sound(eaves) {
             return Err(SeenError::Measure);
         }
+        let line = if lot.look().curved {
+            let line = FrontLine::along(corners, lot.from(), lot.to());
+            // A portico runs straight.
+            Some(
+                line.filter(|_| spec.portico.is_none())
+                    .ok_or(SeenError::NoCurve)?,
+            )
+        } else {
+            None
+        };
         let length_of = |side: Side| {
+            if let Some(line) = line.as_ref().filter(|_| side == Side::Front) {
+                return line.length();
+            }
             corners
                 .iter()
                 .map(|corner| lot.reach(side, *corner))
@@ -521,7 +639,17 @@ impl SeenWalls {
                 return Err(SeenError::InThePortico);
             }
         }
-        Ok(Self { spec, portico })
+        Ok(Self {
+            spec,
+            line,
+            portico,
+        })
+    }
+
+    /// The line of the front, where it goes round: what is on the front is
+    /// measured along it.
+    pub fn front_line(&self) -> Option<&FrontLine> {
+        self.line.as_ref()
     }
 
     /// The portico on piers these walls stand on.
@@ -584,6 +712,16 @@ impl SeenWalls {
             .iter()
             .filter(move |(of, _)| *of == side)
             .map(|(_, thing)| thing)
+    }
+
+    /// The great cornice that goes round under the eaves.
+    pub fn crown(&self) -> Option<Crown> {
+        self.spec.crown
+    }
+
+    /// The cross on the tip of the front gable.
+    pub fn cross(&self) -> Option<Cross> {
+        self.spec.cross
     }
 
     /// The brackets under the eaves.
@@ -748,11 +886,86 @@ mod tests {
             ..window(3.0, 1.0)
         };
         assert_eq!(on(Side::Front, vec![lost]), Err(SeenError::Measure));
+        // What closes an opening is in the wall, not in the next room; rays
+        // want something round to start from.
+        for (depth, head, rayed, sound) in [
+            (Some(0.4), Head::Flat, false, true),
+            (Some(4.0), Head::Flat, false, false),
+            (None, Head::Round, true, true),
+            (None, Head::Flat, true, false),
+        ] {
+            let seen = OpeningSpec {
+                head,
+                depth,
+                rayed,
+                ..window(3.0, 1.0)
+            };
+            assert_eq!(on(Side::Front, vec![seen]).is_ok(), sound, "{seen:?}");
+        }
+        // A frame has a width only where there is a frame.
+        for (frame, border, sound) in [
+            (Frame::Moulded, Some(0.4), true),
+            (Frame::Plain, Some(0.4), false),
+            (Frame::Moulded, Some(3.0), false),
+        ] {
+            let seen = OpeningSpec {
+                frame,
+                border,
+                ..window(3.0, 1.0)
+            };
+            assert_eq!(on(Side::Front, vec![seen]).is_ok(), sound, "{seen:?}");
+        }
         // A building nobody told from its block has no front to speak of.
         let (_, corners) = house();
         assert_eq!(
             SeenWalls::new(SeenWallsSpec::default(), None, &corners, 9.0),
             Err(SeenError::NoFront)
         );
+    }
+
+    #[test]
+    fn a_great_cornice_a_cross_and_a_strip_of_wall_have_measures_of_their_own() {
+        let (lot, corners) = house();
+        let fits = |spec: SeenWallsSpec| SeenWalls::new(spec, Some(&lot), &corners, 9.0).is_ok();
+        let crown = |reach, height, returns| SeenWallsSpec {
+            crown: Some(Crown {
+                reach,
+                height,
+                cove: false,
+                returns,
+            }),
+            ..SeenWallsSpec::default()
+        };
+        assert!(fits(crown(0.35, 0.5, Some(2.3))) && fits(crown(0.35, 0.5, None)));
+        // It sticks out like a roof, is not there, stops before it starts.
+        for (reach, height, returns) in [
+            (2.0, 0.5, None),
+            (0.35, 0.0, None),
+            (0.35, 0.5, Some(0.0)),
+            (f32::NAN, 0.5, None),
+        ] {
+            assert!(!fits(crown(reach, height, returns)));
+        }
+        let cross = |height| SeenWallsSpec {
+            cross: Some(Cross {
+                height,
+                double: false,
+            }),
+            ..SeenWallsSpec::default()
+        };
+        assert!(fits(cross(1.8)) && !fits(cross(0.0)) && !fits(cross(60.0)));
+        let strip = |plain| SeenWallsSpec {
+            lesenes: vec![(
+                Side::Front,
+                Lesene {
+                    axis: 2.0,
+                    heights: (0.0, 8.0),
+                    width: 1.9,
+                    plain,
+                },
+            )],
+            ..SeenWallsSpec::default()
+        };
+        assert!(fits(strip(None)) && fits(strip(Some(0.12))) && !fits(strip(Some(3.0))));
     }
 }

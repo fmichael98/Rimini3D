@@ -40,7 +40,7 @@ use rimini_domain::terrain::Terrain;
 use rimini_domain::tone::Tone;
 
 use crate::building::WallPlane;
-use crate::mesh::{MeshBuffer, Surface, Tint, World, shade, tint};
+use crate::mesh::{MeshBuffer, PLAIN, Surface, Tint, World, shade, tint};
 use crate::monuments::facing;
 use crate::plan::{
     Region, area, band, difference, fine_triangles, grown, intersection, region_of, triangles,
@@ -51,7 +51,9 @@ use crate::stone_bridge;
 
 mod arcs;
 mod blocks;
+mod bricks;
 mod covers;
+mod flags;
 mod lawns;
 mod quays;
 mod rounds;
@@ -70,7 +72,7 @@ use waves::{straying, wave};
 
 /// The stone pavings and what each is laid in, the larger stones first:
 /// where two meet, the larger stay whole and the cubes are cut around them.
-const STONE: [(Paving, Surface); 13] = [
+const STONE: [(Paving, Surface); 14] = [
     (Paving::Granite, Surface::Granite),
     (Paving::Flagstone, Surface::Flagstone),
     (Paving::Chevron, Surface::Chevron),
@@ -85,6 +87,7 @@ const STONE: [(Paving, Surface); 13] = [
     // Not stone, but level like it and laid piece by piece.
     (Paving::Planks, Surface::Wood),
     (Paving::Concrete, Surface::Concrete),
+    (Paving::Bricks, Surface::PaleBrick),
 ];
 /// Boards that have lain in the weather for years: grey, a breath of brown.
 const BOARDS: Tint = [0.36, 0.33, 0.29, 1.0];
@@ -97,11 +100,13 @@ const SAWN: Tint = [0.54, 0.54, 0.54, 1.0];
 /// Concrete nobody saw the colour of: that of the paths by the bridge of
 /// Tiberius, as it is seen from the air.
 const CAST: Tint = [0.75, 0.75, 0.7, 1.0];
+/// Bricks laid on the ground, where nobody saw their colour.
+const BRICKS: Tint = [0.42, 0.15, 0.07, 1.0];
 /// The pavings painted much paler than most of them are laid: the part of
 /// the picture a colour is has to be reckoned in light. (The others stay
 /// within a shade or two of their picture, and their tints were chosen by
 /// eye with the numbers of the picture itself.)
-const PAINTED_PALE: [Surface; 2] = [Surface::SawnSlabs, Surface::Concrete];
+const PAINTED_PALE: [Surface; 3] = [Surface::SawnSlabs, Surface::Concrete, Surface::PaleBrick];
 /// From the numbers of a picture to light, as a power.
 const GAMMA: f32 = 2.2;
 /// The middle colour of each stone paving as it is laid (red, green, blue
@@ -109,7 +114,7 @@ const GAMMA: f32 = 2.2;
 /// `assets/materials`, and of the others as they are painted (a test paints
 /// them and compares). A tint is a part of this, so this is the lightest
 /// and warmest they can be.
-const AS_LAID: [(Surface, [f32; 3]); 12] = [
+const AS_LAID: [(Surface, [f32; 3]); 13] = [
     (Surface::Slabs, [158.0, 144.0, 126.0]),
     (Surface::Sett, [145.0, 139.0, 127.0]),
     (Surface::Porphyry, PAINTED[0]),
@@ -123,6 +128,7 @@ const AS_LAID: [(Surface, [f32; 3]); 12] = [
     // Brought to `rimini_materials::PALE`, like all that takes its colour
     // from what is built with it.
     (Surface::Concrete, [236.0, 236.0, 236.0]),
+    (Surface::PaleBrick, [236.0, 236.0, 236.0]),
     (Surface::Chevron, PAINTED[8]),
 ];
 /// The middle colours of the pavings painted in code: porphyry, flagstones,
@@ -175,18 +181,14 @@ const TWO_TONE: Tint = [0.74, 0.74, 0.74, 1.0];
 /// The dark guide in a pale paving, as it is seen from the air (120 of 255):
 /// the same long stones, tinted.
 const DARK_STONE: Tint = [0.24, 0.24, 0.26, 1.0];
-/// The frame of a grating let into the ground: iron that rusted, worn paler
-/// by the feet than the grating in it (by eye, on a photograph of piazza
-/// sull'Acqua). Rust does not shine: it is painted as a wall is.
-const RUSTY: Tint = [0.36, 0.27, 0.21, 1.0];
-/// The same where it is paler: the square plates between the stairs there,
-/// between how they are seen from the air and on that photograph.
-const UNRUSTED: Tint = [0.55, 0.46, 0.39, 1.0];
-/// How much lighter than its frame a grating is tinted: half of its picture
-/// is the dark between its bars.
-const BARS: f32 = 1.3;
-/// How wide that frame is, in metres.
-const FRAME: f32 = 0.05;
+/// The mesh of a grating let into the ground: redder and darker than the
+/// plates of the risers beside it, for one walks on it (by eye, on
+/// photographs of piazza sull'Acqua from near by).
+const MESH: Tint = [0.31, 0.107, 0.055, 1.0];
+/// Concrete with its gravel washed out (by eye, on the same photographs).
+const WASHED: Tint = [0.78, 0.7, 0.57, 1.0];
+/// How wide the frame around a grating is, in metres.
+const FRAME: f32 = 0.03;
 /// The guide stones of the lanes of the Borgo, as brown as the blocks beside
 /// them.
 const BROWN_STONE: Tint = [0.44, 0.38, 0.31, 1.0];
@@ -206,6 +208,10 @@ const CYCLE_PATH: Tint = [1.0, 0.44, 0.36, 1.0];
 const WHITE: Tint = [0.95, 0.95, 0.92, 1.0];
 /// The same for the buses, worn by them.
 const YELLOW: Tint = [0.74, 0.47, 0.08, 1.0];
+/// The red a crossing is painted on, faded in the sun.
+const RED: Tint = [0.6, 0.2, 0.19, 1.0];
+/// Tar, that never quite dries.
+const TAR: Tint = [0.03, 0.031, 0.034, 1.0];
 /// What people walk on is cut in triangles about this large, in metres:
 /// the mottling needs corners to hang on.
 const FINEST: f32 = 5.0;
@@ -938,16 +944,26 @@ fn drawn_with(stone: Stone) -> (Surface, Tint) {
         Stone::Cubes => (Surface::TwoToneCubes, TWO_TONE),
         Stone::Paint => (Surface::Paint, WHITE),
         Stone::YellowPaint => (Surface::Paint, YELLOW),
-        Stone::Grate => (Surface::Plaster, RUSTY),
-        Stone::PaleGrate => (Surface::Plaster, UNRUSTED),
+        Stone::Grate => (Surface::Corten, PLAIN),
+        Stone::Cast => (Surface::Concrete, WASHED),
+        Stone::RedPaint => (Surface::Paint, RED),
+        Stone::Tar => (Surface::Paint, TAR),
     }
 }
 
 /// What is drawn into the pavings, in its own stone, each piece with the
 /// stone running its own way. It is laid before the pavings themselves,
 /// which then go around it; where two pieces cross, the first stays whole.
-fn inlays(city: &City, grains: &Grains, skin: &mut Skin) {
+///
+/// Those on a lane that lies a kerb lower (`low`) wait for it.
+fn inlays(city: &City, grains: &Grains, low: bool, skin: &mut Skin) {
+    let lanes: Vec<&Area> = (city.areas().iter())
+        .filter(|area| area.is_sunken())
+        .collect();
     for inlay in city.inlays() {
+        if lanes.iter().any(|lane| lane.covers(inlay.middle())) != low {
+            continue;
+        }
         if inlay.stone().is_paint() && is_on_the_road(city, inlay.middle()) {
             // Painted with the other marks, a kerb lower.
             continue;
@@ -969,7 +985,7 @@ fn inlays(city: &City, grains: &Grains, skin: &mut Skin) {
         for (part, grain) in drawn(inlay) {
             let part = union(&[part]);
             let laying = Laying {
-                height: 0.0,
+                height: if low { -KERB } else { 0.0 },
                 surface,
                 tint,
                 grain: grain.unwrap_or(grains.town),
@@ -978,7 +994,7 @@ fn inlays(city: &City, grains: &Grains, skin: &mut Skin) {
             if inlay.stone().is_grate() {
                 // The grating first; its frame is what is left around it.
                 let within = grown(&part, -FRAME);
-                let (surface, tint) = (Surface::Grating, shade(tint, BARS));
+                let (surface, tint) = (Surface::Grating, MESH);
                 skin.claim(
                     &within,
                     Laying {
@@ -1030,14 +1046,16 @@ fn is_on_the_road(city: &City, at: Vec2) -> bool {
         street.line().distance_to(at) <= street.width() * 0.5 + aside
     };
     let stone = city.areas().iter().any(|area| {
-        matches!(area.kind(), AreaKind::Square(paving) if paving.is_stone()) && area.covers(at)
+        matches!(area.kind(), AreaKind::Square(paving) if paving.is_stone())
+            && !area.is_sunken()
+            && area.covers(at)
     }) || city
         .streets()
         .iter()
         .filter(|street| street.paving().is_stone())
         .any(|street| on(&street));
     let asphalt = AreaKind::Square(Paving::Asphalt);
-    let mut parks = city.areas().iter().filter(|area| area.kind() == asphalt);
+    let mut parks = (city.areas().iter()).filter(|area| area.kind() == asphalt || area.is_sunken());
     let mut roads = city.streets().iter();
     !stone
         && (roads.any(|street| street.is_carriageway() && on(&street))
@@ -1105,10 +1123,11 @@ fn part_of(surface: Surface, tone: Colour) -> Tint {
         .map_or([255.0; 3], |(_, colour)| *colour);
     let part = [0, 1, 2].map(|channel| f32::from(tone.0[channel]) / photographed[channel]);
     let most = part.iter().copied().fold(1.0, f32::max);
-    let darkest = if surface == Surface::Wood {
-        DARKEST_PLANKS
-    } else {
-        DARKEST_TONE
+    let darkest = match surface {
+        Surface::Wood => DARKEST_PLANKS,
+        // Painted nearly white: the whole colour is in the tint.
+        Surface::PaleBrick => 0.0,
+        _ => DARKEST_TONE,
     };
     let [red, green, blue] = part.map(|channel| (channel / most).max(darkest));
     [red, green, blue, 1.0]
@@ -1137,16 +1156,25 @@ fn squares(city: &City, wanted: Paving) -> impl Iterator<Item = (&Area, Vec<Regi
                 area.outline().area() < size && area.outline().bounds().overlaps(&bounds)
             };
             // One that only overlaps it is a slip of the map: whichever is
-            // of the larger stones keeps the place.
+            // of the larger stones keeps the place. A lane that somebody saw
+            // lie lower was put there on purpose, from edge to edge.
             let within = |field: &&&Area| {
                 let mut corners = field.outline().points().iter();
-                corners.all(|corner| square.outline().contains(*corner))
+                field.is_sunken() || corners.all(|corner| square.outline().contains(*corner))
             };
             let inside: Vec<Region> = lawns
                 .iter()
                 .filter(smaller)
                 .chain(fields.iter().filter(smaller).filter(within))
-                .map(|lawn| region_of(lawn.outline(), lawn.holes()))
+                .flat_map(|field| {
+                    let own = region_of(field.outline(), field.holes());
+                    if field.is_sunken() && !square.is_sunken() {
+                        // Room for the kerb along it.
+                        grown(&[own], KERB_STONE.0)
+                    } else {
+                        vec![own]
+                    }
+                })
                 .collect();
             let whole = [region_of(square.outline(), square.holes())];
             (square, difference(&whole, &union(&inside)))
@@ -1157,11 +1185,21 @@ fn squares(city: &City, wanted: Paving) -> impl Iterator<Item = (&Area, Vec<Regi
 /// streets. A square is paved from wall to wall, whatever street the map
 /// draws across it.
 fn stone_pavings(city: &City, grains: &Grains, skin: &mut Skin) {
+    squares_of_stone(city, 0.0, skin);
+    streets::carriageways(city, grains, skin);
+}
+
+/// The squares of stone that lie at a height: those level with the
+/// doorsteps, or those a kerb lower.
+fn squares_of_stone(city: &City, height: f32, skin: &mut Skin) {
     for (paving, surface) in STONE {
         for (square, region) in squares(city, paving) {
+            if square.is_sunken() != (height < 0.0) {
+                continue;
+            }
             let grain = square.outline().oriented_box().axis;
             let laying = Laying {
-                height: 0.0,
+                height,
                 surface,
                 // The colour it was seen in, if anybody looked.
                 tint: square.tone().map_or_else(
@@ -1220,7 +1258,13 @@ fn stone_pavings(city: &City, grains: &Grains, skin: &mut Skin) {
             skin.claim_along(&region, laying, &|_| run);
         }
     }
-    streets::carriageways(city, grains, skin);
+}
+
+/// The lanes and the gutters of stone that lie a kerb lower than what is
+/// around them.
+fn sunken(city: &City) -> impl Iterator<Item = Region> {
+    let areas = city.areas().iter().filter(|area| area.is_sunken());
+    areas.map(|area| region_of(area.outline(), area.holes()))
 }
 
 /// The carriageways and the car parks with their paint, a kerb lower than
@@ -1259,6 +1303,7 @@ fn carriageways(city: &City, grains: &Grains, skin: &mut Skin) -> Vec<Region> {
             .flatten()
             .cloned()
             .chain(squares(city, Paving::Asphalt).flat_map(|(_, region)| region))
+            .chain(sunken(city))
             .collect::<Vec<_>>(),
     );
 
@@ -1267,6 +1312,7 @@ fn carriageways(city: &City, grains: &Grains, skin: &mut Skin) -> Vec<Region> {
     let lower = skin.taken.left(&everywhere);
     let low = -KERB;
     covers::lay(city, Where::Road, grains, skin);
+    inlays(city, grains, true, skin);
     // The paint first: it is cut into the asphalt, not laid over it.
     let marks: Vec<Region> = city
         .marks()
@@ -1278,6 +1324,8 @@ fn carriageways(city: &City, grains: &Grains, skin: &mut Skin) -> Vec<Region> {
     for (marks, tint) in [
         (marks, WHITE),
         (lines_on_the_road(city, Stone::YellowPaint), YELLOW),
+        (lines_on_the_road(city, Stone::RedPaint), RED),
+        (lines_on_the_road(city, Stone::Tar), TAR),
     ] {
         skin.claim(
             &intersection(&union(&marks), &lower),
@@ -1290,6 +1338,7 @@ fn carriageways(city: &City, grains: &Grains, skin: &mut Skin) -> Vec<Region> {
             },
         );
     }
+    squares_of_stone(city, low, skin);
     // The same asphalt for all the roads: where two of them meet there is
     // no seam to see, only the mottling of years of traffic. It is laid bed
     // by bed, each one a small job.
@@ -1311,22 +1360,40 @@ fn carriageways(city: &City, grains: &Grains, skin: &mut Skin) -> Vec<Region> {
 
 /// The kerbs around the low ground: a row of stones level with the
 /// pavement, and the face that goes down to the asphalt.
-fn kerbs(lower: &[Region], grains: &Grains, skin: &mut Skin) {
+fn kerbs(city: &City, lower: &[Region], grains: &Grains, skin: &mut Skin) {
     let (wide, tint) = KERB_STONE;
     // The stones lie end to end along the side of the road they border.
     let sides = Sides::of(lower, wide * 2.0);
     let town = Run::by_the_compass(grains.town);
-    skin.claim_along(
-        &difference(&grown(lower, wide), lower),
-        Laying {
+    let stones = difference(&grown(lower, wide), lower);
+    let mut row = |part: &[Region], tint: Tint| {
+        let laying = Laying {
             height: 0.0,
             surface: Surface::Kerb,
             tint,
             grain: grains.town,
             walked: false,
-        },
-        &|at| sides.nearest(at).unwrap_or(town),
-    );
+        };
+        skin.claim_along(part, laying, &|at| sides.nearest(at).unwrap_or(town));
+    };
+    // First those of a stone somebody saw, then all the others.
+    let seen: Vec<(&Area, Tint)> = city
+        .areas()
+        .iter()
+        .filter_map(|area| Some((area, crate::mesh::tint(area.kerb_tone()?))))
+        .collect();
+    for (area, tint) in &seen {
+        let around = grown(&[region_of(area.outline(), &[])], wide * 1.1);
+        row(&intersection(&stones, &around), *tint);
+    }
+    row(&stones, tint);
+    // The face of a stone is of the area on whose side it stands.
+    let of_the_side = |at: Vec2, towards: Vec2| {
+        let mut own = seen.iter().filter(|(area, _)| {
+            area.covers(at + towards * wide * 0.5) || area.covers(at - towards * wide * 0.5)
+        });
+        own.next().map_or(tint, |(_, tint)| *tint)
+    };
     let tile = Surface::Kerb.tile_metres();
     for ring in lower.iter().flatten() {
         for index in 0..ring.len() {
@@ -1357,7 +1424,10 @@ fn kerbs(lower: &[Region], grains: &Grains, skin: &mut Skin) {
                     (from.distance(pair[0]), from.distance(pair[1])),
                     (ground.0 - KERB, ground.1 - KERB),
                     ground,
-                    shade(tint, 0.9),
+                    shade(
+                        of_the_side(pair[0].midpoint(pair[1]), direction.perp()),
+                        0.9,
+                    ),
                 );
             }
         }
@@ -1622,6 +1692,7 @@ fn faced(masonry: Masonry, colour: Option<Colour>) -> (Surface, Tint) {
         Masonry::Stone => (Surface::Stone, seen.unwrap_or(BANK.1)),
         Masonry::Marble => (Surface::Marble, seen.unwrap_or(plain)),
         Masonry::Sheet => (Surface::Metal, seen.unwrap_or(plain)),
+        Masonry::Corten => (Surface::Corten, seen.unwrap_or(PLAIN)),
     }
 }
 
@@ -1629,6 +1700,7 @@ fn faced(masonry: Masonry, colour: Option<Colour>) -> (Surface, Tint) {
 /// the ground beside the water down to its bed.
 fn water_and_banks(city: &City, water: &[Region], world: &mut World) -> Waters {
     let terrain = city.terrain();
+    let decks = crate::bridges::decks_of_today(city);
     let mut waters = Vec::with_capacity(water.len());
     for stretch in water {
         let level = level_of(city, stretch);
@@ -1659,13 +1731,13 @@ fn water_and_banks(city: &City, water: &[Region], world: &mut World) -> Waters {
                 };
                 let wall = WallPlane::new(a, direction, offset);
                 let inland = Vec2::new(-direction.y, direction.x);
-                for pair in quays::bank_pieces(terrain, a, b).windows(2) {
+                for pair in quays::bank_pieces(terrain, &decks, a, b).windows(2) {
                     let middle = (pair[0] + pair[1]) * 0.5;
                     let seen = city.banks().iter().find(|bank| bank.holds(middle));
                     let (surface, tint) =
                         seen.map_or(BANK, |bank| faced(bank.masonry(), bank.colour()));
                     let mesh = world.chunk_at(middle).surface(surface);
-                    let top = |at: Vec2| quays::bank_top(terrain, (at, middle), inland);
+                    let top = |at: Vec2| quays::bank_top(terrain, &decks, (at, middle), inland);
                     let tops = (top(pair[0]), top(pair[1]));
                     let ends = (a.distance(pair[0]), a.distance(pair[1]));
                     let tile = surface.tile_metres();
@@ -1779,10 +1851,10 @@ pub(crate) fn ground(city: &City, world: &mut World) -> Waters {
     // Nor under a platform, which hides it.
     tracks::platforms(city, &mut skin);
     covers::lay(city, Where::Paving, &grains, &mut skin);
-    inlays(city, &grains, &mut skin);
+    inlays(city, &grains, false, &mut skin);
     stone_pavings(city, &grains, &mut skin);
     let lower = carriageways(city, &grains, &mut skin);
-    kerbs(&lower, &grains, &mut skin);
+    kerbs(city, &lower, &grains, &mut skin);
     tracks::beds(city, &mut skin);
     paths_and_pavements(city, &grains, &mut skin);
 
@@ -2124,9 +2196,9 @@ mod tests {
                 let at = Vec2::new(corner.0.x, -corner.0.z);
                 assert!((corner.0.y - city.ground(at)).abs() < 0.01, "{at}");
             }
-            // The frame, five centimetres of iron, and then grass.
-            let frame = middle + Vec2::Y * 0.675;
-            assert!(under(&world, Surface::Plaster, frame).is_some());
+            // The frame, three centimetres of steel, and then grass.
+            let frame = middle + Vec2::Y * 0.685;
+            assert!(under(&world, Surface::Corten, frame).is_some());
             assert!(under(&world, Surface::Grating, frame).is_none());
             assert!(under(&world, Surface::Grass, frame).is_none());
         }
@@ -2697,6 +2769,56 @@ mod tests {
             lying(&world, Vec2::new(20.0, 1.3)),
             [(Surface::Asphalt, -KERB)]
         );
+    }
+
+    #[test]
+    fn a_sunken_lane_of_stone_lies_a_kerb_lower_between_kerbs_of_the_stone_seen() {
+        let square = |id: u64, x: (f32, f32), y: (f32, f32), paving: Paving| {
+            let corners = [(x.0, y.0), (x.1, y.0), (x.1, y.1), (x.0, y.1)];
+            Area::new(
+                rimini_domain::city::ElementId(id),
+                AreaKind::Square(paving),
+                corners.map(|(x, y)| Vec2::new(x, y)).to_vec(),
+                Vec::new(),
+                None,
+            )
+            .expect("a square")
+        };
+        let brown = Colour([120, 60, 40]);
+        // No city without a street: one far from here.
+        let far: &[(f32, f32)] = &[(-40.0, 60.0), (40.0, 60.0)];
+        let world = few_streets(&[(far, 4.0, Paving::Asphalt, None)], |parts| {
+            let garden = square(70, (-20.0, 20.0), (-20.0, 20.0), Paving::Slabs);
+            parts.areas.push(garden.with_kerbs_of(brown));
+            let lane = square(71, (-20.0, 20.0), (-2.0, 2.0), Paving::Sett);
+            parts.areas.push(lane.sunken());
+            // A course of other stones across it lies as low as it does.
+            let course = Inlay::stripe(Vec2::new(12.0, -1.5), Vec2::new(12.0, 1.5), 0.6);
+            parts
+                .inlays
+                .push(course.expect("a course").in_stone(Stone::Grey));
+            // A line of red on it is painted where its stones are.
+            let line = Inlay::stripe(Vec2::new(-5.0, 1.0), Vec2::new(5.0, 1.0), 0.4);
+            parts
+                .inlays
+                .push(line.expect("a line").in_stone(Stone::RedPaint));
+        });
+        assert_eq!(
+            lying(&world, Vec2::new(0.3, -0.4)),
+            [(Surface::Sett, -KERB)]
+        );
+        assert_eq!(
+            lying(&world, Vec2::new(0.3, 1.0)),
+            [(Surface::Paint, -KERB)]
+        );
+        assert_eq!(
+            lying(&world, Vec2::new(12.1, 0.3)),
+            [(Surface::Kerb, -KERB)]
+        );
+        assert_eq!(lying(&world, Vec2::new(0.3, 9.0)), [(Surface::Slabs, 0.0)]);
+        let [stone, ..] = under(&world, Surface::Kerb, Vec2::new(0.3, 2.1)).expect("a kerb");
+        assert!(stone.2[0] > 2.0 * stone.2[2], "it is brown: {stone:?}");
+        assert!(under(&world, Surface::Kerb, Vec2::new(0.3, 3.0)).is_none());
     }
 
     #[test]

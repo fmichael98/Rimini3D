@@ -163,6 +163,10 @@ pub struct HouseLook {
     pub gable: Feature,
     /// Where its two sides run.
     pub flanks: Flanks,
+    /// Whether its front goes round, following its wall from one street into
+    /// the next: what is on it is then measured along the wall
+    /// ([`crate::bent::FrontLine`]).
+    pub curved: bool,
     /// The edge of its roof, as one sees it from the street.
     pub edge: Option<RoofEdge>,
     /// The colour of its street door.
@@ -355,7 +359,7 @@ impl Lot {
             return Err(LotError::Crowded);
         }
         let along = (to - from) / width;
-        let strays = |corner: Vec2| (corner - from).perp_dot(along).abs() > BEND;
+        let strays = |corner: Vec2| !look.curved && (corner - from).perp_dot(along).abs() > BEND;
         let mut walked = 0.0;
         for (a, b) in outline.edges() {
             let on_front = (walked - start).rem_euclid(around) < wall;
@@ -466,7 +470,12 @@ impl Lot {
 
     /// A point just behind the middle of the front: inside the house.
     pub fn doorstep(&self, outline: &Polygon) -> Vec2 {
-        let middle = onto_wall(outline, self.from.midpoint(self.to)).0.point;
+        let middle = if self.look.curved {
+            // The middle of the chord of a round front is far from its wall.
+            point_at(outline, self.start + self.wall * 0.5)
+        } else {
+            onto_wall(outline, self.from.midpoint(self.to)).0.point
+        };
         middle + self.inwards() * 0.6
     }
 

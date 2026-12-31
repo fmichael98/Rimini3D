@@ -19,6 +19,7 @@
 //! | `surface=paving_stones` + `paving_stones:pattern=split_courses` | grey slabs split by hand, in courses |
 //! | `surface=paving_stones` + `paving_stones:material=granite` | large granite slabs |
 //! | `surface=wood` | boards along the way |
+//! | `surface=bricks` | bricks in courses |
 //! | `surface=concrete` | concrete cast smooth |
 //! | `surface=metal_grid` | boards of iron grating, the ground between them |
 //! | `surface=ground` | a lawn walked bare |
@@ -54,7 +55,8 @@ pub(crate) fn surface_paving(tags: &Tags) -> Option<Paving> {
         }
         "unhewn_cobblestone" => Paving::Pebbles,
         "wood" => Paving::Planks,
-        "paving_stones" | "bricks" | "brick" | "stone" | "metal" | "paved" => {
+        "bricks" | "brick" => Paving::Bricks,
+        "paving_stones" | "stone" | "metal" | "paved" => {
             if is(tags, "paving_stones:material", &["granite"]) {
                 Paving::Granite
             } else if is(tags, "paving_stones:pattern", &["herringbone"]) {

@@ -242,7 +242,8 @@ pub(crate) fn convert(
     let barriers = barriers(&lines, &nodes, &streets, window, &mut report);
     let mut props = props(&nodes, &outlines, &buildings, window, &plan, &mut found);
     let site = (&buildings[..], window);
-    props.extend(planted(&nodes, &lines, site, &plan, written, &mut report));
+    let trees = planted(&nodes, &lines, site, &plan, written, &mut report);
+    props.extend(trees::above_the_walls(trees, &terrain));
     // A pier carries floors that begin above the heads: where what is over
     // it was not opened after all (a scrap too small, the end of the path),
     // there is nothing for it to carry.
@@ -358,7 +359,9 @@ fn walkways(
 ) -> Vec<rimini_domain::floor::Walkway> {
     let tags = tags_of_streets(lines);
     let of_the_map = |street: &Street| tags.get(&street.id()).copied();
-    let mut walkways = written.walkways.on_the_plan(survey.projection, report);
+    let ground = |at: Vec2| terrain.height_at(at);
+    let surveyed: Option<&dyn Fn(Vec2) -> f32> = (!terrain.is_flat()).then_some(&ground);
+    let mut walkways = (written.walkways).on_the_plan(survey.projection, surveyed, report);
     walkways.extend(crate::stairs::steps(streets, &of_the_map, terrain, report));
     let railings = written.walkways;
     railings.rail(&mut walkways, survey.projection, report);
@@ -526,15 +529,15 @@ fn bridges(outlines: &[Outline], lines: &[Line], found: &mut Found, report: &mut
             continue;
         };
         let (from, to) = read_along(outline.tags, from, to);
-        found.roadways.extend(
-            numbers(outline.tags, "bridge:roadway:ele")
-                .and_then(|heights| terrain::Roadway::new(from, to, heights))
-                .map(|roadway| roadway.ashore(HEADS)),
-        );
         let span = from.distance(to);
         let width = length(outline.tags, "width")
             .unwrap_or(area(&outline.ring) / span.max(1.0))
             .clamp(3.0, 20.0);
+        found.roadways.extend(
+            numbers(outline.tags, "bridge:roadway:ele")
+                .and_then(|heights| terrain::Roadway::new(from, to, heights))
+                .map(|roadway| roadway.ashore(HEADS).wide(width)),
+        );
         let arches = get(outline.tags, "bridge:spans")
             .and_then(|spans| spans.parse::<u8>().ok())
             .unwrap_or((span / USUAL_SPAN).round().clamp(1.0, 12.0) as u8);
@@ -1231,7 +1234,8 @@ fn theatre(
         // Or the market hall, or the church with its lantern.
         let told = (outline.tags, outline.label.as_str());
         let spec = crate::loggia::measured(spec, told, survey.projection, report);
-        return crate::church::measured(spec, told, survey.projection, report);
+        let spec = crate::church::measured(spec, told, survey.projection, report);
+        return crate::basilica::measured(spec, told, survey.projection, report);
     };
     if let Ok(measures) = written {
         let mut measured = spec.clone();
@@ -2083,6 +2087,16 @@ fn areas(outlines: &[Outline], window: Aabb, found: &mut Found, report: &mut Rep
                     Some(tone) => shape.with_tone(tone),
                     None => shape,
                 };
+                // Between two pavements, a kerb lower: nobody maps that.
+                let shape = if is(tags, "sunken", &["yes"]) {
+                    shape.sunken()
+                } else {
+                    shape
+                };
+                let shape = match get(tags, "kerb:colour").and_then(tags::colour) {
+                    Some(tone) => shape.with_kerbs_of(tone),
+                    None => shape,
+                };
                 areas.push(if is(tags, "water", &["reflection_pool"]) {
                     shape.under_water(length(tags, "depth").unwrap_or(USUAL_FILM))
                 } else {
@@ -2167,6 +2181,7 @@ fn masonry(tags: &Tags) -> Option<Masonry> {
         "concrete" => Some(Masonry::Concrete),
         "plaster" => Some(Masonry::Plaster),
         "metal_sheet" | "metal" => Some(Masonry::Sheet),
+        "corten" => Some(Masonry::Corten),
         _ => None,
     }
 }
@@ -2276,6 +2291,8 @@ fn made_of(
     let apart = length(tags, "post:spacing");
     let railing = if is(tags, "post:material", &["stone"]) {
         Railing::Crossed(apart.unwrap_or(4.0))
+    } else if is(tags, "post:shape", &["blade"]) {
+        Railing::Bladed(apart.unwrap_or(1.5))
     } else if is(tags, "fence_type", &["railing"]) {
         Railing::Posts(apart.unwrap_or(1.25))
     } else {
@@ -3431,6 +3448,7 @@ fn lamp(tags: &Tags) -> PropKind {
             PropKind::TwinLamp(high(tags, 6.2), bearing)
         }
         Some("lanterna") => PropKind::Lantern(high(tags, 4.6)),
+        Some("lanterna a vetri") => PropKind::CarriageLamp(high(tags, 4.1)),
         _ => PropKind::Lamp,
     }
 }
@@ -3493,16 +3511,23 @@ fn stone_bench(tags: &Tags) -> Option<PropKind> {
 
 /// A bollard somebody looked at: `bollard:shape` says what it is (the map
 /// alone does not, and a bollard of any shape would be made up), `height`
-/// how high, `min_height` how far above the ground the floor under it is.
+/// how high, `min_height` how far above the ground the floor under it is,
+/// `bollard:diameter` how thick it is.
 fn bollard_of(tags: &Tags) -> Option<Bollard> {
     let (shape, usual) = match get(tags, "bollard:shape")? {
         "post" => (BollardShape::Post, 0.85),
         "ball" => (BollardShape::Ball, 0.44),
         "stone" => (BollardShape::Stone, 0.95),
+        "pile" => (BollardShape::Pile, 1.6),
+        "pile_with_ring" => (BollardShape::PileWithRing, 1.6),
         _ => return None,
     };
     let height = length(tags, "height").unwrap_or(usual);
-    Bollard::new(shape, height, length(tags, "min_height").unwrap_or(0.0))
+    let bollard = Bollard::new(shape, height, length(tags, "min_height").unwrap_or(0.0))?;
+    match length(tags, "bollard:diameter") {
+        Some(wide) => bollard.as_wide_as(wide),
+        None => Some(bollard),
+    }
 }
 
 /// Whether a named point is worth a line in the list of places.

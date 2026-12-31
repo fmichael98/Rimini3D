@@ -5,6 +5,7 @@
 
 use glam::{Vec2, Vec3};
 use rimini_domain::front::{ArcadeFront, Ceiling, FlankArch, Hand};
+use rimini_materials::Surface;
 
 use super::flank::{FAR_WALL, piers};
 use super::moulding::{BASE, Bed, CAPITAL, scaled, wrapped};
@@ -129,7 +130,8 @@ fn paving(site: &Site, parts: &mut Parts) {
         }
         at
     };
-    let colour = shade(treads::worn(site.stone), 0.9);
+    let colour = treads::slabs(site);
+    let tile = Surface::SawnSlabs.tile_metres();
     let at = |x: f32, z: f32| {
         let point = site.frame.at(x, 0.0, z);
         let ground = (site.land)(Vec2::new(point.x, -point.z));
@@ -143,7 +145,7 @@ fn paving(site: &Site, parts: &mut Parts) {
                 at(x[1], z[1]),
                 at(x[0], z[1]),
             ];
-            Frame::panel(&mut parts.paving, slab, Vec3::Y, site.frame.x, colour);
+            Frame::panel_by(tile, &mut parts.floor, slab, Vec3::Y, site.frame.x, colour);
         }
     }
 }

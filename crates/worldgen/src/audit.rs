@@ -25,6 +25,7 @@ use rimini_domain::floor::{Against, Datum, Obstacle, Under};
 use rimini_domain::matter::Matter;
 use rimini_domain::railway::RAIL_HEIGHT;
 use rimini_domain::shape::{Aabb, distance_to_segment};
+use rimini_domain::shrubs::SINKS;
 use rimini_domain::walk::{BODY_HEIGHT, BODY_RADIUS, STEP_RISE};
 
 use crate::mesh::{Chunk, MeshBuffer, World};
@@ -497,19 +498,29 @@ fn answer(drawn: &Drawn, questions: &mut Questions) {
         heights[0].min(heights[1]).min(heights[2]),
         heights[0].max(heights[1]).max(heights[2]),
     );
-    for index in questions.within(low - NEAR, high + NEAR) {
+    for index in questions.within(low - NEAR - SINKS, high + NEAR + SINKS) {
         let Some((at, question)) = questions.asked.get_mut(index as usize) else {
             continue;
         };
         match question {
             Question::Seen {
-                low, high, found, ..
+                low,
+                high,
+                found,
+                matter,
+                ..
             } => {
                 if *found || drawn.matter == Matter::Water || highest < *low || lowest > *high {
                     continue;
                 }
                 let part = drawn.between(*low, *high);
-                *found = part.len() >= 2 && distance_on_the_plan(*at, &part) <= NEAR;
+                // The branches that stop are inside the leaves one sees.
+                let deep = if *matter == Matter::Foliage {
+                    SINKS
+                } else {
+                    0.0
+                };
+                *found = part.len() >= 2 && distance_on_the_plan(*at, &part) <= NEAR + deep;
             }
             Question::Laid { height, found } => {
                 if !*found && drawn.up > 0.5 {

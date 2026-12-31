@@ -402,20 +402,24 @@ pub struct Chunk {
 /// says otherwise ([`Chunk::made_of`]).
 pub fn matter_of(surface: Surface) -> Matter {
     match surface {
-        Surface::Plaster => Matter::Plaster,
+        Surface::Plaster | Surface::Roughcast => Matter::Plaster,
         Surface::Brick
         | Surface::PaleBrick
         | Surface::OldBrick
         | Surface::WornBrick
         | Surface::PatchedBrick => Matter::Brick,
-        Surface::Ashlar | Surface::Sandstone | Surface::Stone => Matter::Stone,
+        Surface::Ashlar
+        | Surface::Sandstone
+        | Surface::Stone
+        | Surface::Carving
+        | Surface::Travertine => Matter::Stone,
         Surface::Marble => Matter::Marble,
         Surface::RoofTiles => Matter::Terracotta,
         Surface::Glass | Surface::Window => Matter::Glass,
         Surface::Shutter | Surface::Door | Surface::Wood | Surface::Bark | Surface::PaleBark => {
             Matter::Wood
         }
-        Surface::Metal | Surface::Grating => Matter::Iron,
+        Surface::Metal | Surface::Grating | Surface::Corten => Matter::Iron,
         Surface::Sett
         | Surface::Slabs
         | Surface::Cubes
@@ -484,6 +488,22 @@ impl Chunk {
             .into_iter()
             .filter(|(_, mesh)| !mesh.indices.is_empty())
             .map(|((surface, matter), mesh)| (surface, matter, mesh))
+    }
+
+    /// Puts what is in another chunk into this one.
+    pub(crate) fn take(&mut self, other: Self) {
+        for (piece, mesh) in other.surfaces {
+            self.surfaces.entry(piece).or_default().append(&mesh);
+        }
+    }
+
+    /// Moves everything by as much. The textures stay where they are on it.
+    pub(crate) fn shift(&mut self, by: Vec3) {
+        for mesh in self.surfaces.values_mut() {
+            for position in &mut mesh.positions {
+                *position = (Vec3::from_array(*position) + by).to_array();
+            }
+        }
     }
 
     /// Number of triangles.

@@ -8,11 +8,16 @@
 //! building's id, so a house looks the same every time the city is built.
 
 mod balcony;
+mod bent;
 mod blind_arch;
+mod closed;
 mod columns;
 pub(crate) mod dressing;
+mod fittings;
+mod great_cornice;
 mod hung;
 mod piers;
+mod relief;
 mod row;
 mod seen;
 
@@ -285,6 +290,14 @@ impl WallPlane {
         }
     }
 
+    /// The same plane `out` metres further out of the wall.
+    fn moved(&self, out: f32) -> Self {
+        Self {
+            origin: self.origin + self.normal * out,
+            ..*self
+        }
+    }
+
     /// The same plane for who stands behind it: `s` becomes `sum - s`.
     fn turned(&self, sum: f32) -> Self {
         Self {
@@ -494,6 +507,8 @@ struct Run {
     neighbour_top: Option<f32>,
     /// Whether it looks onto a street or a square, where people walk past.
     public: bool,
+    /// Whether it is a front that goes round, laid out flat to be bent.
+    round: bool,
 }
 
 impl Run {
@@ -730,6 +745,7 @@ fn runs_of(city: &City, building: &Building) -> Vec<Run> {
                     to,
                     neighbour_top,
                     public: neighbour_top.is_none() && public(from, to),
+                    round: false,
                 });
             }
             offset += length;
@@ -1400,6 +1416,10 @@ fn built_otherwise(
         crate::church::build(church, building.look_id().0, chunk);
         return true;
     }
+    if let Some(church) = building.basilica() {
+        crate::basilica::build(church, building.look_id().0, chunk);
+        return true;
+    }
     let Some(elevation) = building.elevation() else {
         return false;
     };
@@ -1528,7 +1548,7 @@ pub(crate) fn walls_with(
         if of_the_front(building, style, run, &land, painter.chunk) {
             continue;
         }
-        if as_seen(&mut painter, run, building) {
+        if bent::takes(building, run) || as_seen(&mut painter, run, building) {
             continue;
         }
         let asked = asked
@@ -1575,6 +1595,7 @@ pub(crate) fn walls_with(
     if let Some(front) = building.front() {
         crate::arcade::front_on(building, front, style, &land, painter.chunk);
     }
+    bent::front(&mut painter, building);
     if let Some(portico) = building.seen().and_then(|(_, seen)| seen.portico()) {
         piers::build(&mut painter, portico, &land);
     }

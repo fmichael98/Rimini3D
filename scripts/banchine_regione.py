@@ -4,8 +4,8 @@
 `data/regione/rive.json.gz` dice quanto è alto il suolo ogni mezzo metro lungo l'acqua (DTM 0,5 m RER 2023-24,
 CC BY 4.0). Qui se ne leggono le sezioni di traverso alla riva, una ogni quattro metri: a che quota sta la
 banchina, dove finisce contro il muro (a mezza altezza del salto), dove invece dietro c'è un pendio (dal piede
-al ciglio). Ne esce la lista `banchine` sotto `way/113883622` in `data/osm/correzioni.json`, che il gioco legge
-(`crates/osm/src/quays.rs`; che cosa vuol dire ogni parola è in `docs/DATI.md`).
+al ciglio). Ne escono le liste `banchine` e `terrazze` (le alzate dei prati attorno al bacino) sotto `way/113883622`
+in `data/osm/correzioni.json`, che il gioco legge (`crates/osm/src/quays.rs`; che cosa vuol dire ogni parola è in `docs/DATI.md`).
 
 Ciò che il laser non può dire è scritto a mano nelle tabelle qui sotto, col suo perché: la passerella, il
 moletto, la rampa del Borgo, il posto delle scale contro il muro.
@@ -170,6 +170,10 @@ def written(bank: Bank | None, rows: list[tuple]) -> tuple[list, list | None]:
 
 def geo(place: np.ndarray) -> list[float]:
     return [round(LAT + float(place[1]) / NORTH, 7), round(LON + float(place[0]) / EAST, 7)]
+
+
+def plan(latitude: float, longitude: float) -> tuple[float, float]:
+    return (longitude - LON) * EAST, (latitude - LAT) * NORTH
 
 
 def railing(bank: Bank, along: float) -> float:
@@ -361,31 +365,205 @@ def crossing() -> list[dict]:
     return [bridge]
 
 
+# Le alzate di corten dei prati attorno al bacino: il filo sull'ortofoto a 20 cm (±0,3 m), dietro le panche, percorso col monte
+# a sinistra. Quote e altezze le dice il laser, che rispetto all'ortofoto è spostato fino a 0,9 m: il salto si cerca lì attorno.
+RISERS = {
+    "borgo, fila di mezzo a ponente": [(-444.7, 323.9), (-424.2, 330.5)],
+    "borgo, fila di mezzo": [(-423.7, 336.2), (-410.4, 344.8)],
+    "borgo, fila alta": [(-448.0, 333.5), (-427.2, 338.2)],
+    "borgo, fila alta verso la piazza": [(-412.3, 352.2), (-404.2, 358.5)],
+    "borgo, fila alta a ponente": [(-458.0, 325.5), (-448.4, 328.5)],
+    "borgo, fila bassa a ponente": [(-449.8, 313.5), (-443.1, 318.3)],
+    "borgo, fila bassa verso la piazza": [(-405.7, 344.7), (-398.2, 352.2)],
+    "città, a ponente": [(-351.33, 233.11), (-365.93, 229.51)],
+    "città, in mezzo": [(-329.93, 239.51), (-334.93, 238.21), (-345.92, 235.51), (-348.88, 234.23)],
+    "città, a levante": [(-306.64, 253.34), (-316.15, 247.74), (-319.84, 245.54), (-324.84, 242.25), (-327.34, 240.74)],
+}
+# Quanto è larga la fascia in piano ai piedi, e in quanti metri il suolo torna quello del prato, davanti e dietro.
+STRIP, BEFORE, BEHIND = 2.0, 1.0, 1.8
+# Alte tutte uguali: il salto che il laser vede, smussato, è fra 0,32 e 0,59 m, in mezzo 0,48; le panche davanti arrivano al ciglio.
+RISE = 0.48
+
+
+def terraces(ground: Ground) -> list[dict]:
+    """The risers of the lawns round the basin, each with its level strip."""
+    found = []
+    for name, line in RISERS.items():
+        places = [np.array(line[0])]
+        for from_, to in zip(line, line[1:]):
+            from_, to = np.array(from_), np.array(to)
+            pieces = max(1, round(float(np.hypot(*(to - from_))) / 4.0))
+            places += [from_ + (to - from_) * step / pieces for step in range(1, pieces + 1)]
+        # The heights across each station, from downhill to uphill, a little inside the two ends.
+        across = np.arange(-2.5, 2.51, 0.25)
+        profiles = []
+        for index, place in enumerate(places):
+            here, there = places[max(index - 1, 0)], places[min(index + 1, len(places) - 1)]
+            along = (there - here) / np.hypot(*(there - here))
+            uphill = np.array((-along[1], along[0]))
+            inwards = along * (0.8 if index == 0 else -0.8 if index == len(places) - 1 else 0.0)
+            at = place + inwards + np.multiply.outer((-0.6, 0.0, 0.6), along)[:, None] + np.multiply.outer(across, uphill)
+            profiles.append(np.nanmedian(ground.at(at), axis=0))
+        # Where the step is for the laser: the half metre that rises most, less than a metre and a quarter away.
+        middle = np.nanmedian(profiles, axis=0)
+        climbs = [(middle[index + 2] - middle[index], across[index + 1]) for index in range(len(across) - 2) if abs(across[index + 1]) <= 1.25]
+        step = max(climbs)[1]
+        # The strip is level from end to end.
+        height = lambda away: float(np.nanmedian(np.array(profiles)[:, np.abs(across - step - away) < 0.01]))
+        foot = float(np.median([height(-away) for away in (1.0, 1.25, 1.5)]))
+        if "--stampa" in sys.argv:
+            print(f"{name}: piede {foot:.2f}, salto {height(0.5) - foot:.2f} a {step:+.2f} m dal filo")
+        found.append({
+            "_cosa": f"Alzata di corten e fascia in piano nel prato attorno al bacino: {name}.",
+            "_nota": "Filo dall'ortofoto della Regione a 20 cm (±0,3 m); quote dal laser 2023-24 (rive.json.gz, ±0,05 m), che vede il salto: 0,48 m, la mediana. "
+                     "Corten, giunti e lucette visti su immagini del Comune di Rimini mandate dall'autore (31/12/2026). STIMA: in quanti metri "
+                     "il suolo torna quello del prato.",
+            "alzata": [geo(place) for place in places], "quote": [round(foot, 2)] * len(places), "alta": RISE,
+            "fascia": STRIP, "raccordi": [BEFORE, BEHIND], "muro": "corten"})
+    return found
+
+
+# Le piattaforme quadrate di ghiaietto, larghe 2 m, dove una scala incontra una fascia: la linea di mezzo di ciascuna.
+LANDINGS = {
+    "borgo 1": [(-449.5, 330.8), (-448.8, 332.7)],
+    "borgo 2": [(-447.5, 326.3), (-446.8, 328.2)],
+    "borgo 3": [(-445.1, 321.7), (-444.2, 323.5)],
+    "borgo 4": [(-442.0, 317.1), (-440.8, 318.7)],
+    "borgo 5": [(-426.2, 336.2), (-425.6, 338.2)],
+    "borgo 6": [(-424.5, 333.2), (-423.5, 335.0)],
+    "borgo 7": [(-423.2, 328.4), (-422.8, 330.4)],
+    "borgo 8": [(-413.5, 349.2), (-412.3, 350.8)],
+    "borgo 9": [(-409.4, 344.6), (-408.0, 346.0)],
+    "borgo 10": [(-406.3, 341.8), (-404.9, 343.2)],
+    "città 1": [(-350.3, 233.6), (-349.9, 235.6)],
+    "città 2": [(-328.9, 239.8), (-328.5, 241.7)],
+    "città 3": [(-367.9, 228.3), (-367.3, 230.2)],
+    "città 4": [(-306.1, 254.8), (-304.9, 256.4)],
+    "città 5": [(-305.8, 249.3), (-305.6, 251.3)],
+    "città 6": [(-306.5, 244.8), (-306.3, 246.7)],
+}
+WASHED_GRAVEL = "cemento #d0bb97"
+
+
+def landings(ground: Ground, steps: list[dict]) -> list[dict]:
+    """The small level places of washed gravel between the stairs of the lawns: as high as the strip they touch."""
+    found = []
+    for name, (from_, to) in LANDINGS.items():
+        from_, to = np.array(from_), np.array(to)
+        along = (to - from_) / np.hypot(*(to - from_))
+        uphill = np.array((-along[1], along[0]))
+        inside = np.arange(-0.75, 0.76, 0.5)
+        middle = (from_ + to) / 2 + np.multiply.outer(inside, along)[:, None] + np.multiply.outer(inside, uphill)
+        height = float(np.nanmedian(ground.at(middle)))
+        feet = [one["quote"][0] for one in steps if abs(one["quote"][0] - height) < 0.1
+                and min(np.hypot(*(np.array(plan(*at)) - (from_ + to) / 2)) for at in one["alzata"]) < 2.6]
+        height = round(feet[0] if feet else height, 2)
+        line = lambda aside: {"punti": [geo(at + uphill * aside) for at in (from_, to)], "quote": [height] * 2}
+        found.append({
+            "_cosa": f"Piattaforma di ghiaietto chiaro nel prato attorno al bacino: {name}.",
+            "_nota": "Posto e misura (2 x 2 m) dall'ortofoto della Regione a 20 cm (±0,3 m); in piano, alla quota della fascia accanto: laser 2023-24 "
+                     "(rive.json.gz). Ghiaietto lavato visto su immagini del Comune di Rimini mandate dall'autore (31/12/2026).",
+            "linee": [line(-1.0), line(1.0)], "di": [WASHED_GRAVEL], "muro": "corten"})
+    return found
+
+
+# Le scale fra una piattaforma e l'altra, o fra una piattaforma e il prato, hanno il loro suolo, una salita sola: il reticolo
+# del prato (10 m) sbaglia fino a mezzo metro, e dalla piattaforma si saliva di 40-75 cm in un colpo. Una scala è di una
+# piattaforma se il suo capo le sta a meno di così.
+AT_A_LANDING = 1.7
+
+
+def dug_stairs(corrections: dict, level: list[dict]) -> list[dict]:
+    """The ground under the stairs that touch a landing: one slope from it to the other landing or to the lawn, as wide as they are."""
+    middles = [(np.mean([plan(*at) for line in one["linee"] for at in line["punti"]], axis=0), one["linee"][0]["quote"][0]) for one in level]
+    found = []
+    stairs = {name: known for name, known in corrections.items() if isinstance(known, dict) and known.get("surface") == "metal_grid"}
+    for name, stair in stairs.items():
+        if stair.get("highway") != "steps":
+            continue
+        ends = [np.array(plan(*at)) for at in (stair["punti"][0], stair["punti"][-1])]
+        near = [min((float(np.hypot(*(middle - at))), height) for middle, height in middles) for at in ends]
+        # How high the landing at each end is, if there is one: the lower one is the foot, a stair with one alone climbs from it.
+        heights = [height if away < AT_A_LANDING else None for away, height in near]
+        if heights == [None, None]:
+            continue
+        if heights[0] is None or (heights[1] is not None and heights[1] < heights[0]):
+            ends, heights = ends[::-1], heights[::-1]
+        up = (ends[1] - ends[0]) / np.hypot(*(ends[1] - ends[0]))
+        aside = np.array((up[1], -up[0])) * stair["width"] / 2
+        across = lambda at: [geo(at - aside), geo(at + aside)]
+        line = lambda at, height: {"punti": across(at), "quote": [height] * 2}
+        one = {
+            "_cosa": f"Il suolo sotto la scala {name}: una salita sola fra la piattaforma e l'altro capo.",
+            "_nota": "Scala di gradini pieni di corten che parte dalla piattaforma, coi fianchi di corten contro il prato: immagini del Comune di "
+                     "Rimini mandate dall'autore (31/12/2026). Capi e larghezza sono quelli della scala; quote quelle delle piattaforme. "
+                     "STIMA: salita uguale da capo a capo.",
+            # A little way under the landing: between the two no blade of the lawn is left standing.
+            "linee": [line(ends[0] - up * 0.3, heights[0]), line(ends[0] + up * 0.05, heights[0])], "di": ["prato", "prato"], "muro": "corten"}
+        if heights[1] is None:
+            # To the lawn, up or down, as high as the lawn is there.
+            one["ciglio"] = across(ends[1])
+        else:
+            one["linee"] += [line(ends[1], heights[1]), line(ends[1] + up * 0.3, heights[1])]
+            one["di"].append("prato")
+        if "--stampa" in sys.argv:
+            print(f"{name}: da {heights[0]} a {heights[1] or 'il prato'} in {np.hypot(*(ends[1] - ends[0])):.1f} m, {stair['step_count']} gradini")
+        found.append(one)
+    return found
+
+
+BRICKS = "mattoni #a8623f"
+WALL_SQUARE = "brick #a5714c"
+# Il filo fra i mattoni e il primo gradone, da ponente a levante, e il verso in cui i gradoni scendono nell'acqua.
+STEPS, INTO_THE_WATER = [(-387.15, 352.3), (-379.55, 358.3)], np.array((0.62, -0.785))
+
+
 def square() -> list[dict]:
-    """The brick court of piazza sull'Acqua, and under the stair that comes down to it."""
-    shore = [(-398.4, 357.0), (-391.0, 351.5), (-386.0, 350.0), (-378.4, 357.0), (-373.9, 350.4), (-366.0, 356.6)]
-    wall = [(-398.4, 368.2), (-388.0, 367.4), (-381.0, 366.6), (-379.5, 366.4), (-375.3, 366.1), (-371.3, 362.0)]
-    lines = [{"punti": [geo(np.array(place)) for place in line], "quote": [0.6] * len(line)} for line in (shore, wall)]
-    return [{
-        "_cosa": "Piazzale di mattoni di piazza sull'Acqua, col piede della gradonata.",
-        "_nota": "Quota del piazzale dal laser 2023-24 della Regione (rive.json.gz): 0,6 m sul mare, piatto entro 5 cm. Contorno dall'ortofoto "
-                 "a 20 cm (±0,3 m). Mattoni visti nelle fotografie dell'autore. STIMA: il filo del muro dietro (±1 m, sotto i pini) e la fascia "
-                 "fra il piazzale e il muro, che dal vero è un'aiuola alta 0,8-1,6 m.",
-        "linee": lines, "di": ["selciato #b98c6e"], "muro": "brick #b98c6e"}, lawn()]
-
-
-def lawn() -> dict:
-    """The boardwalk along the water, and the grass that comes down to it and to the court: slopes, not walls."""
-    within = [(-401.9, 335.3), (-394.1, 341.4), (-385.0, 348.6), (-386.5, 351.2), (-397.6, 357.4), (-397.6, 367.6)]
-    edge = [(-403.8, 337.8), (-396.0, 343.9), (-389.3, 349.3), (-391.0, 351.5), (-398.4, 357.0), (-398.4, 367.6)]
-    brink = [(-406.5, 341.2), (-399.5, 348.0), (-399.0, 351.0), (-400.5, 352.5), (-403.0, 354.8), (-403.5, 367.0)]
+    """The brick court of piazza sull'Acqua, its steps into the water, the foot of the stair that comes down to it, and the lawn around."""
     place = lambda line: [geo(np.array(at)) for at in line]
-    return {
-        "_cosa": "L'assito lungo la riva e il prato che scende a lui e al piazzale di mattoni di piazza sull'Acqua.",
-        "_nota": "Dal laser 2023-24 della Regione (rive.json.gz): l'assito è in piano a 0,6 m; il prato sale a 1,5-2,5 m in 4-5 m, senza muri. "
-                 "Contorni dall'ortofoto a 20 cm (±0,3 m).",
-        "linee": [{"punti": place(line), "quote": [0.6] * len(line)} for line in (within, edge)],
-        "ciglio": place(brink), "di": ["assito #7d5938", "prato"], "muro": "brick #b98c6e"}
+    level = lambda line, height: {"punti": place(line), "quote": [height] * len(line)}
+    seen = ("Contorno dall'ortofoto a 20 cm (±0,3 m); quota del piazzale dal laser 2023-24 della Regione (rive.json.gz): 0,6 m sul mare, piatto "
+            "entro 5 cm. Mattoni rossi a file parallele alla gradonata: ortofoto e immagini del Comune di Rimini mandate dall'autore (31/12/2026). ")
+    shore = [(-398.4, 357.0), (-391.0, 351.5), *STEPS]
+    wall = [(-398.4, 366.4), (-392.0, 365.6), (-386.0, 364.9), (-378.2, 364.0)]
+    made = [
+        {"_cosa": "Piazzale di mattoni di piazza sull'Acqua.",
+         "_nota": seen + "STIMA: il filo del muro dipinto dietro (±0,5 m, sotto i pini).",
+         "linee": [level(shore, 0.6), level(wall, 0.6)], "di": [BRICKS], "verso": 141.7, "muro": "plaster #ece6da"},
+        {"_cosa": "Piazza sull'Acqua, sotto la gradonata.", "_nota": seen,
+         "linee": [level([STEPS[1], (-373.9, 350.4), (-366.0, 356.6)], 0.6), level([(-378.2, 364.0), (-375.3, 366.1), (-371.3, 362.0)], 0.6)],
+         "di": [BRICKS], "verso": 141.7, "muro": WALL_SQUARE},
+    ]
+    for index, height in enumerate((0.42, 0.24, 0.06)):
+        lines = [[tuple(np.array(at) + INTO_THE_WATER * 0.6 * (index + out)) for at in STEPS] for out in (1, 0)]
+        made.append({
+            "_cosa": f"Gradone {index + 1} di piazza sull'Acqua, verso l'acqua.",
+            "_nota": "Tre gradoni che scendono nell'acqua: immagini del Comune di Rimini mandate dall'autore (31/12/2026); fascia larga 1,8 m "
+                     "sull'ortofoto a 20 cm. STIMA: alzate di 18 cm.",
+            "linee": [level(line, height) for line in lines], "di": ["mattoni #8d6a4a"], "verso": 51.7, "muro": WALL_SQUARE})
+    return made + lawn()
+
+
+def lawn() -> list[dict]:
+    """The boardwalk along the water, and the grass that comes down to it and to the court: slopes, not walls."""
+    place = lambda line: [geo(np.array(at)) for at in line]
+    level = lambda line: {"punti": place(line), "quote": [0.6] * len(line)}
+    note = ("Dal laser 2023-24 della Regione (rive.json.gz): l'assito è in piano a 0,6 m; il prato sale a 1,5-2,5 m in 4-5 m, senza muri. "
+            "Contorni dall'ortofoto a 20 cm (±0,3 m).")
+    return [
+        {"_cosa": "L'assito lungo la riva fino all'angolo di piazza sull'Acqua, e il prato che gli scende addosso.", "_nota": note,
+         "linee": [level([(-401.9, 335.3), (-394.1, 341.4), (-385.2, 348.5), (-386.03, 350.89), (-387.15, 352.3)]),
+                   level([(-403.8, 337.8), (-396.0, 343.9), (-389.0, 349.4), (-389.8, 350.24), (-391.0, 351.5)])],
+         "ciglio": place([(-405.6, 340.2), (-398.5, 346.8), (-393.5, 350.6), (-393.55, 350.75), (-393.6, 350.9)]), "di": [BOARDS, "prato"], "muro": WALL_SQUARE},
+        {"_cosa": "Il prato che scende al piazzale di mattoni di piazza sull'Acqua.", "_nota": note,
+         "linee": [level([(-390.9, 351.6), (-394.6, 354.3), (-398.3, 357.1), (-398.3, 361.0), (-398.3, 366.4)]),
+                   level([(-391.0, 351.5), (-394.7, 354.2), (-398.45, 357.0), (-398.45, 361.0), (-398.45, 366.4)])],
+         "ciglio": place([(-393.6, 350.9), (-396.3, 352.6), (-401.0, 354.9), (-402.4, 359.5), (-402.4, 366.4)]),
+         "di": [BRICKS, "prato"], "muro": "plaster #ece6da"},
+    ]
+
+
+BOARDS = "assito #7d5938"
 
 
 def main() -> None:
@@ -395,12 +573,16 @@ def main() -> None:
         for bank, start, end in ((Bank(*CITY), 18, 178), (Bank(*BORGO), 22, 208)):
             for one in sections(ground, bank, start, end):
                 print("  ".join(f"{key} {value:.2f}" for key, value in one.items()))
+        dug_stairs(json.loads(CORRECTIONS.read_text(encoding="utf-8")), landings(ground, terraces(ground)))
         return
     corrections = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
     # L'approdo prima della passerella che ci arriva: dove si sovrappongono conta il primo.
     corrections[WATER]["banchine"] = banks + crossing() + square()
+    corrections[WATER]["terrazze"] = terraces(ground)
+    level = landings(ground, corrections[WATER]["terrazze"])
+    corrections[WATER]["piazzole"] = level + dug_stairs(corrections, level)
     CORRECTIONS.write_text(json.dumps(corrections, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    print(f"{len(corrections[WATER]['banchine'])} banchine in {CORRECTIONS.name}")
+    print(f"{len(corrections[WATER]['banchine'])} banchine, {len(corrections[WATER]['terrazze'])} terrazze e {len(corrections[WATER]['piazzole'])} piazzole in {CORRECTIONS.name}")
 
 
 if __name__ == "__main__":

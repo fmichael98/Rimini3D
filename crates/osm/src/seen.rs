@@ -5,7 +5,9 @@
 //! `sinistra`, `retro` (as seen by who looks at the front), each a list of
 //! openings, and the measures that go round the house: `zoccolo` (height and
 //! colour; `zoccolo:fronte` for a wall that has another), `fasce` (the string courses), `cornice` (the band under the
-//! eaves), `mensole` (the brackets that carry them: `apart x out x high`),
+//! eaves), `cornicione` (the great cornice of a church, `out x high`, with
+//! `gira=2.3` if it stops on the front after turning the corner), `croce` (the
+//! cross on the tip of the front gable), `mensole` (the brackets that carry them: `apart x out x high`),
 //! `cantonali` (the blocks at the corners), `finiture` (the colour of
 //! what is painted pale), `piano` (the height above the sea of the level the
 //! heights are measured from).
@@ -27,8 +29,8 @@ mod portico;
 
 use rimini_domain::city::Colour;
 use rimini_domain::seen::{
-    BalconySpec, Brackets, Course, Frame, Grate, Head, Leaves, Lesene, MOST_OPENINGS, OpeningKind,
-    OpeningSpec, Parapet, Quoins, SeenWallsSpec, Side, USUAL_COURSE,
+    BalconySpec, Brackets, Course, Cross, Crown, Frame, Grate, Head, Leaves, Lesene, MOST_OPENINGS,
+    OpeningKind, OpeningSpec, Parapet, Quoins, SeenWallsSpec, Side, USUAL_COURSE,
 };
 
 use crate::tags;
@@ -64,6 +66,9 @@ fn detail(opening: &mut OpeningSpec, word: &str) -> bool {
         "aperte" => opening.leaves = Leaves::Open,
         "chiuse" => opening.leaves = Leaves::Closed,
         "tapparella" => opening.leaves = Leaves::Blind,
+        "socchiuse" => opening.leaves = Leaves::Ajar,
+        "sporgere" => opening.leaves = Leaves::Awning,
+        "raggiera" => opening.rayed = true,
         "grata" => opening.grate = Grate::Bars,
         "inferriata" => opening.grate = Grate::Crested,
         "cornice" => opening.frame = Frame::Moulded,
@@ -80,6 +85,18 @@ fn detail(opening: &mut OpeningSpec, word: &str) -> bool {
             return opening.colour.is_some();
         }
         _ => {
+            if let Some(depth) = word.strip_prefix("fondo=") {
+                opening.depth = number(depth);
+                return opening.depth.is_some();
+            }
+            if let Some(wide) = word.strip_prefix("cornice=") {
+                (opening.frame, opening.border) = (Frame::Moulded, number(wide));
+                return opening.border.is_some();
+            }
+            if let Some(share) = word.strip_prefix("tapparella=").and_then(number) {
+                (opening.leaves, opening.lowered) = (Leaves::Blind, share);
+                return true;
+            }
             let panel = word.strip_prefix("pannello=").and_then(number);
             opening.panel = panel.unwrap_or_default();
             return panel.is_some();
@@ -115,6 +132,9 @@ fn opening(text: &str) -> Option<Vec<OpeningSpec>> {
         "vano" => OpeningKind::Hatch,
         "vetrata" => OpeningKind::Glazed,
         "loggia" => OpeningKind::Loggia,
+        "nicchia" => OpeningKind::Niche,
+        "rilievo" => OpeningKind::Relief,
+        "serranda" => OpeningKind::Roller,
         _ => return None,
     };
     let (axes, rest) = rest.split_once(':')?;
@@ -158,15 +178,25 @@ fn balcony(text: &str) -> Option<Vec<BalconySpec>> {
     Some(places(axes)?.into_iter().map(of).collect())
 }
 
-/// The flat pilasters of a piece: `lesena@places:bottom-top x width`.
+/// The flat pilasters of a piece: `lesena@places:bottom-top x width`, and
+/// `muro=0.12` for a strip of the wall itself that stands so far out of it.
 fn lesene(text: &str) -> Option<Vec<Lesene>> {
     let (axes, rest) = text.split_once('@')?.1.split_once(':')?;
-    let (heights, width) = rest.split_once('x')?;
-    let (heights, width) = (range(heights)?, number(width)?);
+    let (heights, rest) = rest.split_once('x')?;
+    let mut words = rest.split_whitespace();
+    let (heights, width) = (range(heights)?, number(words.next()?)?);
+    let plain = match words.next() {
+        Some(word) => Some(number(word.strip_prefix("muro=")?)?),
+        None => None,
+    };
+    if words.next().is_some() {
+        return None;
+    }
     let of = |axis| Lesene {
         axis,
         heights,
         width,
+        plain,
     };
     Some(places(axes)?.into_iter().map(of).collect())
 }
@@ -176,6 +206,41 @@ fn brackets(text: &str) -> Option<Brackets> {
     let mut sizes = text.splitn(3, 'x').map(number);
     let (apart, out, height) = (sizes.next()??, sizes.next()??, sizes.next()??);
     Some(Brackets { apart, out, height })
+}
+
+/// The cross on the tip of the front gable: how high, and `doppia` if it has
+/// two pairs of arms.
+fn cross(text: &str) -> Option<Cross> {
+    let mut words = text.split_whitespace();
+    let height = number(words.next()?)?;
+    let double = match words.next() {
+        Some("doppia") => true,
+        Some(_) => return None,
+        None => false,
+    };
+    words.next().is_none().then_some(Cross { height, double })
+}
+
+/// The great cornice under the eaves: `out x high`, `guscia` where it is a
+/// cove, and `gira=2.3` where it stops on a gable end after it turned the
+/// corner.
+fn crown(text: &str) -> Option<Crown> {
+    let mut words = text.split_whitespace();
+    let (reach, height) = words.next()?.split_once('x')?;
+    let (mut returns, mut cove) = (None, false);
+    for word in words {
+        match word.strip_prefix("gira=") {
+            Some(long) => returns = Some(number(long)?),
+            None if word == "guscia" => cove = true,
+            None => return None,
+        }
+    }
+    Some(Crown {
+        reach: number(reach)?,
+        height: number(height)?,
+        cove,
+        returns,
+    })
 }
 
 /// The pieces of a list written with `;` between them.
@@ -253,9 +318,12 @@ fn wall(walls: &mut SeenWallsSpec, side: Side, text: &str) -> Result<(), String>
             .extend(strips.into_iter().map(|strip| (side, strip)));
     }
     for piece in pieces(text).filter(|piece| hung::is_one(piece)) {
-        let things = hung::read(piece).ok_or_else(|| format!("«{piece}» is nothing a wall has"))?;
-        let all = things.into_iter().map(|thing| (side, thing));
-        walls.hung.extend(all);
+        let (what, floors) = again(piece)?;
+        let things = hung::read(what).ok_or_else(|| format!("«{piece}» is nothing a wall has"))?;
+        for up in floors {
+            let all = things.iter().map(|thing| (side, thing.raised(up)));
+            walls.hung.extend(all);
+        }
     }
     let others = pieces(text).filter(|piece| {
         !piece.starts_with(BALCONY) && !piece.starts_with(LESENE) && !hung::is_one(piece)
@@ -291,6 +359,14 @@ fn around(walls: &mut SeenWallsSpec, word: &str, text: &str) -> Option<bool> {
         "cornice" => {
             walls.cornice = number(text);
             walls.cornice.is_some()
+        }
+        "cornicione" => {
+            walls.crown = crown(text);
+            walls.crown.is_some()
+        }
+        "croce" => {
+            walls.cross = cross(text);
+            walls.cross.is_some()
         }
         "mensole" => {
             walls.brackets = brackets(text);
@@ -446,6 +522,21 @@ mod tests {
     }
 
     #[test]
+    fn blocks_go_up_a_wall_one_over_the_other_and_a_cornice_may_be_a_cove() {
+        let seen = read(
+            r#"{"cornicione": "0.9x1.1 guscia",
+                "fronte": "blocco@2:4.7-5.03x0.2x0.05 intonaco #d9b04e ogni 0.66 per 8"}"#,
+        )
+        .expect("valid");
+        let crown = seen.crown.expect("a cornice");
+        assert!(crown.cove && crown.returns.is_none());
+        let feet: Vec<f32> = seen.hung.iter().map(|(_, thing)| thing.foot()).collect();
+        assert_eq!(feet.len(), 8);
+        assert!((feet[7] - (4.7 + 7.0 * 0.66)).abs() < 1e-4, "{feet:?}");
+        assert!(read(r#"{"cornicione": "0.9x1.1 tonda"}"#).is_err());
+    }
+
+    #[test]
     fn what_repeats_is_written_once_and_balconies_stand_among_the_windows() {
         let seen = read(
             r#"{"fronte": "vetrata@2.0+4.5*3:1-4x1.9; balcone@3+6*2:4.6x5.2x1.3 #d9c9a0; loggia@6:9-10x3",
@@ -525,6 +616,52 @@ mod tests {
         assert!(read(r#"{"fronte": "lesena@2:4-5"}"#).is_err());
         assert!(read(r#"{"fronte": "pluviale@2"}"#).is_err());
         assert!(read(r#"{"mensole": "0.6x0.3"}"#).is_err());
+    }
+
+    #[test]
+    fn what_a_church_front_has_and_how_windows_stand_ajar_have_their_words() {
+        let seen = read(
+            r#"{"cornicione": "0.35x0.5 gira=2.3", "croce": "1.8 doppia",
+                "fronte": "lesena@1:0-14.3x1.95 muro=0.12; nicchia@5:0-7x2.4 tondo fondo=0.2; rilievo@9:6-7.5x3 tondo; finestra@9:9-11x2 oculo raggiera cornice=0.43; serranda@13:0-2.4x2.2; finestra@16:4-6x1 socchiuse; finestra@18:4-6x1 sporgere; finestra@20:4-6x1 tapparella=0.4"}"#,
+        )
+        .expect("valid");
+        let crown = Crown {
+            reach: 0.35,
+            height: 0.5,
+            cove: false,
+            returns: Some(2.3),
+        };
+        let tall = Cross {
+            height: 1.8,
+            double: true,
+        };
+        assert_eq!((seen.crown, seen.cross), (Some(crown), Some(tall)));
+        assert_eq!(seen.lesenes[0].1.plain, Some(0.12));
+        let front = &seen.walls[0].1;
+        let kinds: Vec<OpeningKind> = front.iter().map(|opening| opening.kind).collect();
+        assert_eq!(kinds[..2], [OpeningKind::Niche, OpeningKind::Relief]);
+        assert_eq!(kinds[3], OpeningKind::Roller);
+        assert_eq!((front[0].depth, front[1].depth), (Some(0.2), None));
+        assert!(front[2].rayed && !front[1].rayed);
+        assert_eq!(
+            (front[2].frame, front[2].border),
+            (Frame::Moulded, Some(0.43))
+        );
+        assert_eq!(
+            (front[4].leaves, front[5].leaves),
+            (Leaves::Ajar, Leaves::Awning)
+        );
+        assert_eq!((front[6].leaves, front[6].lowered), (Leaves::Blind, 0.4));
+        for wrong in [
+            r#"{"cornicione": "0.35"}"#,
+            r#"{"cornicione": "0.35x0.5 torna=2"}"#,
+            r#"{"croce": "alta"}"#,
+            r#"{"croce": "1.8 tripla"}"#,
+            r#"{"fronte": "lesena@1:0-14x2 fuori=0.1"}"#,
+            r#"{"fronte": "nicchia@1:0-1x2 fondo"}"#,
+        ] {
+            assert!(read(wrong).is_err(), "{wrong}");
+        }
     }
 
     #[test]

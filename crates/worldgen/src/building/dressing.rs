@@ -15,6 +15,9 @@ use crate::mesh::{Chunk, MeshBuffer, Surface, Tint, shade};
 const LESENE: (f32, f32, f32) = (0.07, 0.24, 0.05);
 /// How much of the room between two brackets a bracket takes.
 const BRACKET: f32 = 0.4;
+/// Rays of iron: where their hub ends, in shares of the radius, and how
+/// thick they are, in metres.
+const RAYS: (f32, f32) = (0.3, 0.018);
 /// In how many pieces a round head is.
 const PIECES: usize = 12;
 /// A balustrade: how thick, how high its rail and its foot are, how far
@@ -41,6 +44,140 @@ pub(super) fn lesene(
     let wider = (x.0 - more, x.1 + more);
     strip(wider, (y.0, y.0 + high), out + more);
     strip(wider, (y.1 - high, y.1), out + more);
+}
+
+/// A strip of the wall itself that stands `out` of it, from the ground up:
+/// no foot and no head, the bricks go on over it.
+pub(super) fn strip_of_wall(
+    plane: &WallPlane,
+    (surface, tint): (Surface, Tint),
+    x: (f32, f32),
+    y: (f32, f32),
+    out: f32,
+    chunk: &mut Chunk,
+) {
+    let mesh = chunk.surface(surface);
+    let tile = surface.tile_metres();
+    plane.rect(mesh, tile, x, y, out, tint);
+    let sides = shade(tint, 0.93);
+    let p = |s: f32, y: f32, out: f32| plane.at(s, y, out);
+    for (corners, way) in [
+        (
+            [
+                p(x.0, y.0, 0.0),
+                p(x.0, y.0, out),
+                p(x.0, y.1, out),
+                p(x.0, y.1, 0.0),
+            ],
+            plane.normal,
+        ),
+        (
+            [
+                p(x.1, y.0, out),
+                p(x.1, y.0, 0.0),
+                p(x.1, y.1, 0.0),
+                p(x.1, y.1, out),
+            ],
+            -plane.normal,
+        ),
+        (
+            [
+                p(x.0, y.1, out),
+                p(x.1, y.1, out),
+                p(x.1, y.1, 0.0),
+                p(x.0, y.1, 0.0),
+            ],
+            plane.along,
+        ),
+    ] {
+        mesh.quad_mapped(corners, way, -Vec3::Y, tile, sides);
+    }
+}
+
+/// The inner sides of an opening with a round head: its two jambs and, over
+/// them, the underside of the arch. With `whole` it is round at the foot too.
+pub(super) fn arched_reveals(
+    plane: &WallPlane,
+    mesh: &mut MeshBuffer,
+    (x, y): ((f32, f32), (f32, f32)),
+    depth: f32,
+    whole: bool,
+    tile: f32,
+    tint: Tint,
+) {
+    let (half, middle) = ((x.1 - x.0) * 0.5, f32::midpoint(x.0, x.1));
+    let spring = (y.1 - half).max(y.0);
+    let pieces = if whole { PIECES * 2 } else { PIECES };
+    // From the right end of the arch over its top (and back under it).
+    let on = |piece: usize| {
+        let (sin, cos) = sin_cos(core::f32::consts::PI * piece as f32 / PIECES as f32);
+        (middle + half * cos, spring + half * sin)
+    };
+    let mut quad = |a: (f32, f32), b: (f32, f32)| {
+        // Seen from within the opening: from the face of the wall inwards.
+        let corners = [
+            plane.at(a.0, a.1, 0.0),
+            plane.at(b.0, b.1, 0.0),
+            plane.at(b.0, b.1, -depth),
+            plane.at(a.0, a.1, -depth),
+        ];
+        let way = (corners[1] - corners[0]).normalize_or(Vec3::Y);
+        mesh.quad_mapped(corners, plane.normal, way, tile, tint);
+    };
+    if !whole && spring > y.0 {
+        quad((x.1, y.0), (x.1, spring));
+    }
+    for piece in 0..pieces {
+        quad(on(piece), on(piece + 1));
+    }
+    if !whole {
+        if spring > y.0 {
+            quad((x.0, spring), (x.0, y.0));
+        }
+        quad((x.0, y.0), (x.1, y.0));
+    }
+}
+
+/// Thin irons that go out like rays from the middle of a round head (or of a
+/// round window, with `whole`), between a small ring and the edge.
+pub(super) fn rays(
+    plane: &WallPlane,
+    mesh: &mut MeshBuffer,
+    middle: Vec2,
+    radius: f32,
+    (whole, out): (bool, f32),
+    tint: Tint,
+) {
+    let (hub, thick) = RAYS;
+    let tile = Surface::Metal.tile_metres();
+    let mut bar = |a: Vec2, b: Vec2| {
+        let across = (b - a).perp().normalize_or(Vec2::X) * thick * 0.5;
+        let corners = [b - across, b + across, a + across, a - across];
+        let face = corners.map(|at| plane.at(at.x, at.y, out));
+        mesh.quad_mapped(face, plane.along, -Vec3::Y, tile, tint);
+    };
+    let (count, turn) = if whole {
+        (16_u8, core::f32::consts::TAU)
+    } else {
+        (8, core::f32::consts::PI)
+    };
+    let at = |step: f32, radius: f32| {
+        let (sin, cos) = sin_cos(turn * step / f32::from(count));
+        middle + Vec2::new(cos, sin) * radius
+    };
+    for ray in 0..=count {
+        if whole && ray == count {
+            continue;
+        }
+        bar(at(f32::from(ray), radius * hub), at(f32::from(ray), radius));
+    }
+    let rings: &[f32] = if whole { &[hub, 0.66] } else { &[hub] };
+    for ring in rings {
+        for piece in 0..count * 2 {
+            let step = f32::from(piece) * 0.5;
+            bar(at(step, radius * ring), at(step + 0.5, radius * ring));
+        }
+    }
 }
 
 /// The brackets that carry the eaves over a stretch of wall.
@@ -102,13 +239,14 @@ pub(super) fn round_head(
 }
 
 /// A ring round the head of a round-headed opening, `wide` metres of it,
-/// standing `out` of the wall: bricks on end, or a moulding.
+/// standing `out` of the wall: bricks on end, or a moulding. A `whole` one
+/// goes all round an opening that is round.
 pub(super) fn ring(
     plane: &WallPlane,
     mesh: &mut MeshBuffer,
-    x: (f32, f32),
-    top: f32,
+    (x, top): ((f32, f32), f32),
     (wide, out): (f32, f32),
+    whole: bool,
     tile: f32,
     tint: Tint,
 ) {
@@ -119,7 +257,7 @@ pub(super) fn ring(
         plane.at(middle + radius * cos, top - half + radius * sin, out)
     };
     let around = core::f32::consts::PI * (half + wide * 0.5) / PIECES as f32;
-    for piece in 0..PIECES {
+    for piece in 0..if whole { PIECES * 2 } else { PIECES } {
         let face = [
             on(piece, half, out),
             on(piece + 1, half, out),
@@ -136,14 +274,19 @@ pub(super) fn ring(
             Vec2::new(wide / tile, a),
         ];
         mesh.quad(face, uv, tint);
-        // Its edge over the wall, and the one one sees from below.
-        let over = [
-            on(piece, half + wide, out),
-            on(piece + 1, half + wide, out),
-            on(piece + 1, half + wide, 0.0),
-            on(piece, half + wide, 0.0),
-        ];
-        mesh.quad_mapped(over, plane.along, plane.normal, tile, tint);
+        // Its edge over the wall, and the one towards the opening.
+        for (radius, inner) in [(half + wide, false), (half, true)] {
+            let mut edge = [
+                on(piece, radius, out),
+                on(piece + 1, radius, out),
+                on(piece + 1, radius, 0.0),
+                on(piece, radius, 0.0),
+            ];
+            if inner {
+                edge.reverse();
+            }
+            mesh.quad_mapped(edge, plane.along, plane.normal, tile, tint);
+        }
     }
 }
 
@@ -197,5 +340,98 @@ pub(crate) fn balustrade(
         mesh.post(at(low), (neck, belly), waist - low, 6, tile, tint);
         mesh.post(at(waist), (belly, neck), up - waist, 6, tile, tint);
         index += 1.0;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn wall() -> WallPlane {
+        WallPlane::new(Vec2::ZERO, Vec2::X, 0.0)
+    }
+
+    /// The faces of a mesh: a corner each and the way they look.
+    fn faces(mesh: &MeshBuffer) -> Vec<(Vec3, Vec3)> {
+        mesh.indices
+            .chunks(3)
+            .map(|face| {
+                let [a, b, c] = [0, 1, 2].map(|at| Vec3::from(mesh.positions[face[at] as usize]));
+                ((a + b + c) / 3.0, (b - a).cross(c - a).normalize_or_zero())
+            })
+            .collect()
+    }
+
+    #[test]
+    fn the_inner_sides_of_an_arch_look_into_it() {
+        let mut mesh = MeshBuffer::default();
+        let span = ((2.0, 4.0), (0.0, 3.0));
+        arched_reveals(&wall(), &mut mesh, span, 0.4, false, 1.0, [1.0; 4]);
+        let faces = faces(&mesh);
+        assert!(faces.len() > 20);
+        for (at, way) in faces {
+            // Towards the axis from the jambs, down from over the head, up
+            // from the threshold.
+            let inwards = Vec2::new(3.0 - at.x, 1.2 - at.y);
+            assert!(inwards.dot(Vec2::new(way.x, way.y)) > 0.0, "{at} {way}");
+            assert!((-0.4..=0.0).contains(&at.z));
+        }
+    }
+
+    #[test]
+    fn rays_look_at_the_street_and_stay_in_their_arch() {
+        for whole in [false, true] {
+            let mut mesh = MeshBuffer::default();
+            rays(
+                &wall(),
+                &mut mesh,
+                Vec2::new(5.0, 4.0),
+                1.0,
+                (whole, -0.1),
+                [1.0; 4],
+            );
+            let mut lowest = 4.0_f32;
+            for (at, way) in faces(&mesh) {
+                assert!(way.z > 0.99, "{way}");
+                let from = Vec2::new(at.x - 5.0, at.y - 4.0);
+                assert!(from.length() < 1.01);
+                lowest = lowest.min(at.y);
+            }
+            assert_eq!(lowest < 3.5, whole);
+        }
+    }
+
+    #[test]
+    fn a_ring_has_a_face_and_two_edges_and_goes_all_round_only_if_told() {
+        for whole in [false, true] {
+            let mut mesh = MeshBuffer::default();
+            let opening = ((4.0, 6.0), 5.0);
+            ring(
+                &wall(),
+                &mut mesh,
+                opening,
+                (0.4, 0.05),
+                whole,
+                1.0,
+                [1.0; 4],
+            );
+            let mut lowest = 5.0_f32;
+            for (at, way) in faces(&mesh) {
+                let from = Vec2::new(at.x - 5.0, at.y - 4.0);
+                let (far, out) = (from.length(), from.dot(Vec2::new(way.x, way.y)));
+                assert!((0.98..1.41).contains(&far), "{far}");
+                // The face to the street, one edge away, the other within.
+                let right = if way.z > 0.99 {
+                    true
+                } else if far > 1.2 {
+                    out > 0.0
+                } else {
+                    out < 0.0
+                };
+                assert!(right, "{at} {way}");
+                lowest = lowest.min(at.y);
+            }
+            assert_eq!(lowest < 3.0, whole);
+        }
     }
 }

@@ -14,6 +14,7 @@ use rimini_domain::city::{Barrier, BarrierKind};
 use rimini_domain::math::to_world;
 use rimini_domain::matter::Matter;
 use rimini_domain::rng::DetRng;
+use rimini_domain::shape::Polyline;
 use rimini_materials::MIXED;
 
 use crate::mesh::{MeshBuffer, Surface, Tint, World, tint};
@@ -201,6 +202,10 @@ fn masonry(make: &BarrierMake) -> ((Surface, Matter), Tint) {
         Masonry::Sheet => (
             (Surface::Metal, Matter::Iron),
             seen.unwrap_or([0.3, 0.3, 0.3, 1.0]),
+        ),
+        Masonry::Corten => (
+            (Surface::Corten, Matter::Iron),
+            seen.unwrap_or([1.0, 1.0, 1.0, 1.0]),
         ),
     }
 }
@@ -400,23 +405,10 @@ fn posts(barrier: &Barrier, make: &BarrierMake, apart: f32, world: &mut World) {
     }
 }
 
-/// Posts of white stone with a round head, and between each and the next
-/// panels of iron: an upright every metre or so, a rail at the top and one
-/// at the foot, and a cross in each panel. The iron follows the ground from
-/// post to post.
-fn crossed(barrier: &Barrier, make: &BarrierMake, apart: f32, world: &mut World) {
-    /// How thick a post is (its half), and how much lower the iron is.
-    const STONE: f32 = 0.17;
-    const LOWER: f32 = 0.24;
-    /// How long a panel is, about; how thick its bars; how high its foot.
-    const PANEL: f32 = 1.2;
-    const BAR: f32 = 0.035;
-    const FROM: f32 = 0.1;
+/// Where the posts of a railing stand, about so far `apart`.
+fn posts_of(line: &Polyline, apart: f32) -> Vec<Vec2> {
     /// The cosine of the least turn that makes a corner: two degrees.
     const STRAIGHT: f32 = 0.9994;
-    let line = barrier.line();
-    let height = barrier.height();
-    let colour = make.colour().map_or(IRON, tint);
     // A post at every corner: a panel that cut one off would not stand where
     // the railing stops people. (Where the line only bends with the ground
     // under it there is no corner.)
@@ -435,6 +427,95 @@ fn crossed(barrier: &Barrier, make: &BarrierMake, apart: f32, world: &mut World)
         let count = (side[0].distance(side[1]) / apart).round().max(1.0) as usize;
         posts.extend((1..=count).map(|post| side[0].lerp(side[1], post as f32 / count as f32)));
     }
+    posts
+}
+
+/// A railing over the water: upright blades of brown steel, seven thin rods
+/// between them, and two handrails of bright steel, one on top and one lower
+/// down on the side one walks on, the left of its line.
+fn bladed(barrier: &Barrier, make: &BarrierMake, apart: f32, world: &mut World) {
+    /// A blade: how thick, how deep across the line.
+    const BLADE: (f32, f32) = (0.02, 0.085);
+    const RODS: u8 = 7;
+    /// The lowest rod and the highest, as parts of the height.
+    const FROM: (f32, f32) = (0.11, 0.76);
+    const ROD: f32 = 0.014;
+    /// A handrail, and where the lower one is: how high (a part of the
+    /// height) and how far in.
+    const RAIL: f32 = 0.045;
+    const LOWER: (f32, f32) = (0.83, 0.13);
+    const BRIGHT: Tint = [0.74, 0.75, 0.76, 1.0];
+    let height = barrier.height();
+    let colour = make.colour().map_or(IRON, tint);
+    let tile = Surface::Metal.tile_metres();
+    let bar = |world: &mut World, a: (Vec2, f32), b: (Vec2, f32), thick: f32, colour: Tint| {
+        let [from, to] = [a, b].map(|(place, up)| to_world(place, up));
+        let iron = world.chunk_at(a.0).made_of(Surface::Metal, Matter::Iron);
+        let size = Vec3::new(from.distance(to), thick, thick);
+        let foot = from.midpoint(to) - Vec3::Y * (thick * 0.5);
+        iron.slab(foot, to - from, size, tile, colour);
+    };
+    let posts = posts_of(barrier.line(), apart);
+    let aside = |from: Vec2, to: Vec2| (to - from).normalize_or(Vec2::X).perp();
+    for (index, &place) in posts.iter().enumerate() {
+        let near = posts.get(index + 1).map_or_else(
+            || {
+                index
+                    .checked_sub(1)
+                    .map_or(Vec2::Y, |last| aside(posts[last], place))
+            },
+            |next| aside(place, *next),
+        );
+        let (thick, deep) = BLADE;
+        let iron = world.chunk_at(place).made_of(Surface::Metal, Matter::Iron);
+        let size = Vec3::new(deep, height - RAIL * 0.5, thick);
+        iron.block(
+            to_world(place, 0.0),
+            to_world(near, 0.0),
+            size,
+            tile,
+            colour,
+        );
+        // The arm that holds the lower handrail.
+        let (up, inside) = LOWER;
+        bar(
+            world,
+            (place, height * up - 0.1),
+            (place + near * inside, height * up),
+            0.03,
+            colour,
+        );
+    }
+    for pair in posts.windows(2) {
+        let (a, b) = (pair[0], pair[1]);
+        for rod in 0..RODS {
+            let share = f32::from(rod) / f32::from(RODS - 1);
+            let up = height * (FROM.0 + (FROM.1 - FROM.0) * share);
+            bar(world, (a, up), (b, up), ROD, colour);
+        }
+        let inside = aside(a, b) * LOWER.1;
+        let (top, low) = (height - RAIL * 0.5, height * LOWER.0);
+        bar(world, (a, top), (b, top), RAIL, BRIGHT);
+        bar(world, (a + inside, low), (b + inside, low), RAIL, BRIGHT);
+    }
+}
+
+/// Posts of white stone with a round head, and between each and the next
+/// panels of iron: an upright every metre or so, a rail at the top and one
+/// at the foot, and a cross in each panel. The iron follows the ground from
+/// post to post.
+fn crossed(barrier: &Barrier, make: &BarrierMake, apart: f32, world: &mut World) {
+    /// How thick a post is (its half), and how much lower the iron is.
+    const STONE: f32 = 0.17;
+    const LOWER: f32 = 0.24;
+    /// How long a panel is, about; how thick its bars; how high its foot.
+    const PANEL: f32 = 1.2;
+    const BAR: f32 = 0.035;
+    const FROM: f32 = 0.1;
+    let line = barrier.line();
+    let height = barrier.height();
+    let colour = make.colour().map_or(IRON, tint);
+    let posts = posts_of(line, apart);
     for &place in &posts {
         let tile = Surface::Marble.tile_metres();
         let stone = world
@@ -514,6 +595,7 @@ pub(crate) fn as_seen(barrier: &Barrier, world: &mut World) -> bool {
         (BarrierKind::Wall, _) => wall(barrier, make, world),
         (BarrierKind::Fence, Railing::Posts(apart)) => posts(barrier, make, apart, world),
         (BarrierKind::Fence, Railing::Crossed(apart)) => crossed(barrier, make, apart, world),
+        (BarrierKind::Fence, Railing::Bladed(apart)) => bladed(barrier, make, apart, world),
         (
             BarrierKind::Fence | BarrierKind::CityWall | BarrierKind::Hedge | BarrierKind::Chain,
             _,
@@ -639,6 +721,32 @@ mod tests {
         let highest = iron.iter().map(|p| p[1]).fold(f32::MIN, f32::max);
         assert!((highest - 0.945).abs() < 0.01, "{highest}");
         assert!(iron.len() > 600, "{}", iron.len());
+    }
+
+    #[test]
+    fn blades_carry_seven_rods_and_two_handrails_the_lower_one_on_the_left() {
+        let world = built(
+            BarrierKind::Fence,
+            1.15,
+            BarrierMakeSpec {
+                railing: Railing::Bladed(1.5),
+                ..BarrierMakeSpec::default()
+            },
+        );
+        let iron = corners(&world, Surface::Metal);
+        // Between two blades, on the first side: what crosses that place.
+        let across: Vec<&[f32; 3]> = iron
+            .iter()
+            .filter(|p| p[0] > 0.2 && p[0] < 9.8 && -p[2] < 0.5)
+            .collect();
+        let highest = across.iter().map(|p| p[1]).fold(f32::MIN, f32::max);
+        assert!((highest - 1.15).abs() < 1e-3, "{highest}");
+        // The lower handrail is on the left of who goes along, to the north.
+        let inside = across.iter().map(|p| -p[2]).fold(f32::MIN, f32::max);
+        assert!((inside - 0.1525).abs() < 0.01, "{inside}");
+        // Seven rods and two rails on every stretch, seven stretches a side.
+        let lengths = corners(&world, Surface::Metal).len();
+        assert!(lengths > 14 * 9 * 8, "{lengths}");
     }
 
     #[test]

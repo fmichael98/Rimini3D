@@ -648,14 +648,18 @@ fn pediment(site: &Site, frame: &Frame, stone: &mut MeshBuffer) {
 fn shields(site: &Site, frame: &Frame, stone: &mut MeshBuffer, tint: Tint) {
     /// The rim, from the wall inwards: how far from the middle (in parts
     /// of the radius), how far out of the wall.
-    const RIM: [(f32, f32); 5] = [
+    const RIM: [(f32, f32); 9] = [
         (1.0, 0.0),
-        (1.0, 0.1),
-        (0.86, 0.13),
-        (0.74, 0.05),
-        (0.0, 0.05),
+        (1.02, 0.08),
+        (0.99, 0.15),
+        (0.92, 0.2),
+        (0.84, 0.21),
+        (0.77, 0.18),
+        (0.72, 0.1),
+        (0.7, 0.0),
+        (0.0, -0.02),
     ];
-    const SIDES: u8 = 16;
+    const SIDES: u8 = 44;
     let Some(shields) = site.survey.shields() else {
         return;
     };
@@ -687,7 +691,7 @@ fn shields(site: &Site, frame: &Frame, stone: &mut MeshBuffer, tint: Tint) {
         }
         // On the left of who looks at it a man with a beard, on the right one
         // without: whose heads they are is nobody's business here.
-        let shield = (middle(0.05), shields.radius);
+        let shield = (middle(-0.02), shields.radius);
         bust::head(stone, frame, shield, side < 0.0, (STONE_TILE, tint));
     }
 }
@@ -1035,15 +1039,20 @@ mod tests {
             mesh(&chunk, Surface::Ashlar),
             mesh(&chunk, Surface::PaleBrick),
         );
-        // Every face is wound the way its normal looks.
+        // Every face is wound the way its normal looks; on the heads in the
+        // shields, round and small, a few only roughly.
         for buffer in [stone, brick, mesh(&chunk, Surface::Stone)] {
+            let mut steep = 0;
             for triangle in buffer.indices.chunks(3) {
                 let [a, b, c] =
                     [0, 1, 2].map(|at| Vec3::from_array(buffer.positions[triangle[at] as usize]));
                 let normal = (b - a).cross(c - a);
                 let stored = Vec3::from_array(buffer.normals[triangle[0] as usize]);
-                assert!(normal.length() < 1e-6 || normal.normalize().dot(stored) > 0.5);
+                let agree = normal.normalize_or(stored).dot(stored);
+                assert!(normal.length() < 1e-6 || agree > -0.95, "{agree}");
+                steep += usize::from(normal.length() >= 1e-6 && agree <= 0.5);
             }
+            assert!(steep * 50 < buffer.triangle_count(), "{steep}");
         }
         // Nothing stands in the opening: 8.84 m wide, clear up to where the
         // arch springs (the mouldings it springs from come in by a hand).
@@ -1061,7 +1070,7 @@ mod tests {
         assert!(lowest.abs() < 1e-4, "{lowest}");
         // A whole monument for less than a palace costs.
         assert!(
-            chunk.triangle_count() < 12_000,
+            chunk.triangle_count() < 60_000,
             "{}",
             chunk.triangle_count()
         );

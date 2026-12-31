@@ -18,10 +18,12 @@ use core::f32::consts::PI;
 use glam::Vec3;
 use rimini_domain::bridge::{Aedicule, BridgeSurvey, Cornice, Cutwater, Ruin};
 use rimini_domain::city::ArchBridge;
+use rimini_domain::matter::Matter;
 use rimini_domain::rng::DetRng;
 
 use crate::mesh::{Chunk, MeshBuffer, Surface, Tint, shade};
 use crate::monuments::{Frame, facing};
+use crate::rough::{Rough, roughened};
 
 /// The colours of the stone of a bridge, part by part.
 struct Palette {
@@ -41,6 +43,8 @@ struct Palette {
     walkway: Tint,
     /// The mortar and rubble behind a broken slab.
     rubble: Tint,
+    /// What is left of a cutwater: near the water, in its middle, at its top.
+    heap: [Tint; 3],
 }
 
 /// Istrian stone two thousand years in the weather, read on photographs of
@@ -57,6 +61,11 @@ const WEATHERED: Palette = Palette {
     cutwater: [0.36, 0.2, 0.11, 1.0],
     walkway: [0.42, 0.37, 0.29, 1.0],
     rubble: [0.16, 0.135, 0.105, 1.0],
+    heap: [
+        [0.95, 0.84, 0.66, 1.0],
+        [0.62, 0.52, 0.42, 1.0],
+        [0.85, 0.68, 0.36, 1.0],
+    ],
 };
 /// The stone of a bridge nobody looked at: one colour, a shade darker in
 /// the arches.
@@ -69,6 +78,7 @@ const PLAIN: Palette = Palette {
     cutwater: PLAIN_STONE,
     walkway: PLAIN_STONE,
     rubble: PLAIN_STONE,
+    heap: [PLAIN_STONE; 3],
 };
 const PLAIN_STONE: Tint = [0.93, 0.92, 0.88, 1.0];
 /// How far above the water the foot of a pier is dark with weed: what the
@@ -331,6 +341,13 @@ pub(crate) fn bridge(bridge: &ArchBridge, drop: f32, bottom: f32, chunk: &mut Ch
     for span in &body.spans {
         vault(&body, span, stone);
     }
+    // What is left of the cutwaters: pebbles and broken stone in mortar.
+    if let Some(survey) = survey {
+        let core = chunk.made_of(Surface::Pebbles, Matter::Stone);
+        for side in [-1.0, 1.0] {
+            heaps(&Face { body: &body, side }, survey, core);
+        }
+    }
     roadway(&body, chunk);
 }
 
@@ -579,21 +596,15 @@ fn carvings(face: &Face, survey: &BridgeSurvey, mesh: &mut MeshBuffer) {
     let cutwater = survey
         .cutwater()
         .filter(|cutwater| cutwater.on_the_left == (face.side > 0.0));
-    for (number, pair) in face.body.spans.windows(2).enumerate() {
+    for pair in face.body.spans.windows(2) {
         let pier = (pair[0].end + slide, pair[1].start + slide);
         if let Some(aedicule) = survey.aedicule() {
             self::aedicule(face, pier, aedicule, mesh);
         }
-        if let Some(cutwater) = cutwater {
-            let ruins = survey.ruins();
-            if ruins.is_empty() {
-                self::cutwater(face, pier, cutwater, mesh);
-            }
-            for ruin in ruins {
-                if usize::from(ruin.pier) == number + 1 {
-                    ruined(face, pier, (cutwater.length, *ruin), mesh);
-                }
-            }
+        if let Some(cutwater) = cutwater
+            && survey.ruins().is_empty()
+        {
+            self::cutwater(face, pier, cutwater, mesh);
         }
     }
 }
@@ -801,13 +812,41 @@ fn cutwater(face: &Face, pier: (f32, f32), cutwater: Cutwater, mesh: &mut MeshBu
     );
 }
 
+/// What is left of the cutwaters of a face.
+fn heaps(face: &Face, survey: &BridgeSurvey, core: &mut MeshBuffer) {
+    let slide = face.slide();
+    let Some(cutwater) = survey.cutwater() else {
+        return;
+    };
+    if cutwater.on_the_left != (face.side > 0.0) {
+        return;
+    }
+    for (number, pair) in face.body.spans.windows(2).enumerate() {
+        let pier = (pair[0].end + slide, pair[1].start + slide);
+        for ruin in survey.ruins() {
+            if usize::from(ruin.pier) == number + 1 {
+                let mut heap = MeshBuffer::default();
+                ruined(face, pier, (cutwater.length, *ruin), &mut heap);
+                let rough = Rough {
+                    edge: 0.1,
+                    depth: 0.2,
+                    stone: 0.2,
+                    tile: 1.2,
+                    seed: face.body.seed ^ (number as u64 + 1),
+                };
+                roughened(&heap, rough, core);
+            }
+        }
+    }
+}
+
 /// What is left of a cutwater: a heap of its core against the pier, wide at
 /// the water and ragged all the way up, stones below and brick above.
 fn ruined(face: &Face, pier: (f32, f32), (length, ruin): (f32, Ruin), mesh: &mut MeshBuffer) {
     /// How large the heap is at each level, for its size at the water, and
     /// how many corners it has from one end on the wall to the other.
-    const LEVELS: [f32; 5] = [1.0, 1.0, 0.86, 0.72, 0.4];
-    const AROUND: usize = 7;
+    const LEVELS: [f32; 6] = [1.0, 1.0, 0.97, 0.9, 0.62, 0.42];
+    const AROUND: usize = 9;
     /// How much of the pier it takes at the water.
     const WIDE: f32 = 0.72;
     let body = face.body;
@@ -820,7 +859,7 @@ fn ruined(face: &Face, pier: (f32, f32), (length, ruin): (f32, Ruin), mesh: &mut
     let half = (pier.1 - pier.0) * 0.5 * WIDE;
     // Where the wall of the pier is, behind the foot that comes out of it.
     let wall = body.outer + PLINTH - 0.1;
-    let heights = [body.low, body.weed, 0.4, 0.75, 1.0].map(|part| {
+    let heights = [body.low, body.weed, 0.24, 0.5, 0.72, 1.0].map(|part| {
         if part < 0.0 {
             part
         } else {
@@ -833,6 +872,8 @@ fn ruined(face: &Face, pier: (f32, f32), (length, ruin): (f32, Ruin), mesh: &mut
         let ring = (0..AROUND).map(|corner| {
             let (sin, cos) = (PI * corner as f32 / (AROUND - 1) as f32).sin_cos();
             let reach = size * rng.range(1.0 - ragged, 1.0 + ragged);
+            // Rather a block than a cone: its front is nearly flat.
+            let (cos, sin) = (cos.signum() * cos.abs().powf(0.55), sin.powf(0.55));
             let out = sin * length * reach;
             let x = middle - cos * half * reach + body.shear * face.side * out;
             let y = height
@@ -849,12 +890,14 @@ fn ruined(face: &Face, pier: (f32, f32), (length, ruin): (f32, Ruin), mesh: &mut
     let outward = |at: Vec3| Vec3::new(at.x - axis.x, 0.3, at.z - axis.z);
     let tile = Surface::Ashlar.tile_metres();
     for (step, pair) in levels.windows(2).enumerate() {
-        let rubble = shade(body.palette.cutwater, 0.8);
         for corner in 0..AROUND - 1 {
+            // Black with weed at the water, pale stones over it, brown in
+            // the hollow, and lichen on what sticks out at the top.
             let tint = match step {
                 0 => body.palette.foot,
-                1 => shade(rubble, rng.range(0.7, 1.1)),
-                _ => shade(body.palette.cutwater, rng.range(0.75, 1.2)),
+                1 => shade(body.palette.heap[0], rng.range(0.8, 1.15)),
+                2 | 3 => shade(body.palette.heap[1], rng.range(0.75, 1.2)),
+                _ => shade(body.palette.heap[2], rng.range(0.8, 1.2)),
             };
             let quad = [
                 pair[0][corner],
@@ -871,7 +914,7 @@ fn ruined(face: &Face, pier: (f32, f32), (length, ruin): (f32, Ruin), mesh: &mut
     if let Some(ring) = levels.last() {
         for pair in ring[1..].windows(2) {
             let corners = [ring[0], pair[0], pair[1]];
-            facing(mesh, corners, Vec3::Y, frame.x, tile, body.palette.ledge);
+            facing(mesh, corners, Vec3::Y, frame.x, tile, body.palette.heap[2]);
         }
     }
 }
@@ -1359,12 +1402,16 @@ mod tests {
             .surveyed(&survey(vec![Ruin { pier: 2, top: 4.0 }]))
             .expect("a ruin that fits");
         let chunk = built(&ruined);
-        let mesh = stone(&chunk);
-        assert!(outward(mesh));
+        assert!(outward(stone(&chunk)));
+        let heaps = chunk
+            .pieces()
+            .find(|(surface, _, _)| *surface == Surface::Pebbles)
+            .map(|(_, _, mesh)| mesh)
+            .expect("a heap");
         // South (world +z) is where the stream comes from. Beyond the foot
         // of the piers something stands at the second only, not above its
         // top, and no farther out than the cutwater was.
-        let out: Vec<Vec3> = mesh
+        let out: Vec<Vec3> = heaps
             .positions
             .iter()
             .map(|p| Vec3::from_array(*p))

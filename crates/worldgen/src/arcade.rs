@@ -190,7 +190,10 @@ struct Parts {
     /// Dressed stone and the plaster of the portico.
     stone: MeshBuffer,
     blinds: MeshBuffer,
-    paving: MeshBuffer,
+    /// The stones one climbs, and the edge of a floor.
+    steps: MeshBuffer,
+    /// The slabs of a floor.
+    floor: MeshBuffer,
     /// The cobbles of a terrace.
     setts: MeshBuffer,
     /// Courses of big stones.
@@ -210,12 +213,24 @@ fn boxed(
     under: bool,
     colour: Tint,
 ) {
+    boxed_by(1.0, mesh, frame, [x, y, z], under, colour);
+}
+
+/// The same with a picture that is `tile` metres wide.
+fn boxed_by(
+    tile: f32,
+    mesh: &mut MeshBuffer,
+    frame: &Frame,
+    [x, y, z]: [(f32, f32); 3],
+    under: bool,
+    colour: Tint,
+) {
     let base = frame.at(f32::midpoint(x.0, x.1), y.0, f32::midpoint(z.0, z.1));
     let size = Vec3::new(x.1 - x.0, y.1 - y.0, z.1 - z.0);
     if under {
-        mesh.slab(base, frame.x, size, 1.0, colour);
+        mesh.slab(base, frame.x, size, tile, colour);
     } else {
-        mesh.block(base, frame.x, size, 1.0, colour);
+        mesh.block(base, frame.x, size, tile, colour);
     }
 }
 
@@ -271,7 +286,8 @@ fn hand_over(parts: &Parts, style: &Style, chunk: &mut Chunk) {
         .made_of(Surface::Plaster, Matter::Stone)
         .append(&parts.stone);
     chunk.surface(Surface::Shutter).append(&parts.blinds);
-    chunk.surface(Surface::Slabs).append(&parts.paving);
+    chunk.surface(Surface::Kerb).append(&parts.steps);
+    chunk.surface(Surface::SawnSlabs).append(&parts.floor);
     chunk.surface(Surface::Sett).append(&parts.setts);
     chunk.surface(Surface::Ashlar).append(&parts.ashlar);
     chunk.surface(Surface::Metal).append(&parts.iron);

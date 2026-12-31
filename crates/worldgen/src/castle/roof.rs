@@ -22,6 +22,10 @@ const TILES: Tint = [0.56, 0.47, 0.44, 1.0];
 /// so it is drawn like a coat of paint.
 const SHEET: Tint = [0.16, 0.155, 0.15, 1.0];
 const DULL: Surface = Surface::Plaster;
+/// How dark the boards under a roof are against its beams: no sun ever gets
+/// there, and at night the lamps at the foot of the walls must not light them
+/// up like a ceiling.
+const UNDER: f32 = 0.45;
 /// How thick a roof is at its edge.
 const THICK: f32 = 0.14;
 /// From one seam of a metal sheet to the next, how wide a seam is, how high.
@@ -73,7 +77,7 @@ fn laid(plan: &[Vec2], corners: &[Vec3], cover: Cover, chunk: &mut Chunk) {
             -Vec3::Y,
             Vec3::X,
             Surface::Wood.tile_metres(),
-            TIMBER,
+            shade(TIMBER, UNDER),
         );
     }
     let edge = match cover {
@@ -131,6 +135,19 @@ fn seams(corners: &[Vec3], chunk: &mut Chunk) {
             }
         }
     }
+}
+
+/// How high the underside of the hipped roof of a loggia is, `inwards`
+/// metres in from its edge.
+pub(super) fn underside(work: &Work, made: &Loggia, inwards: f32) -> f32 {
+    let edge = work.grown(made.over);
+    let [a, b, c, d] = edge[..] else {
+        return made.eaves - THICK;
+    };
+    let half = |one: f32, other: f32| (one + other) * 0.25;
+    let short = half(a.distance(b), c.distance(d)).min(half(b.distance(c), d.distance(a)));
+    let share = (inwards / short.max(0.1)).clamp(0.0, 1.0);
+    made.eaves + (made.ridge - made.eaves) * share - THICK
 }
 
 /// The low hipped roof on a loggia: its ridge runs along the longer sides.

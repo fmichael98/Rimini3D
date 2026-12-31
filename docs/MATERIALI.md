@@ -5,8 +5,8 @@ intonaco, mattone, mattone chiaro, pietra, pietra d'Istria a conci, arenaria, ma
 coppi,
 vetro, finestra, persiana, porta, legno, metallo, selciato, lastre, porfido ad
 archi (coi giunti di sabbia o di malta), cubetti a file, lastre a spina, mattonelle a lisca, lastre segate, granito, ciottoli, cordolo, asfalto,
-ghiaia, cemento, grigliato di ferro, letto del binario, erba, acqua, corteccia, fogliame, corteccia chiara a placche,
-vernice stradale, fronde, patina.
+ghiaia, cemento, lamiera stirata, corten, letto del binario, erba, acqua, corteccia, fogliame, corteccia chiara a placche,
+vernice stradale, fronde, patina, intagli.
 
 Dodici sono le **pavimentazioni fatte apposta** (`crates/materials/src/paving.rs`),
 dipinte per un pezzo di suolo più grande di quello delle scansioni perché non
@@ -23,8 +23,10 @@ colore lo dà la geometria; cordoli e fasce). Il loro colore medio è scritto in
 `worldgen/src/ground.rs` (`PAINTED`) e un test lo confronta col pittore.
 
 Il **cemento** (`concrete`: liscio, a campi di 4 m) e il **grigliato**
-(`grating`: ferri ogni 10 cm nei due versi, il suolo in ombra fra l'uno e
-l'altro) sono dipinti chiari: il colore lo dà la geometria. Un **prato**
+(`grating`: lamiera stirata a rombi di 6 cm per 2,5) sono dipinti chiari: il
+colore lo dà la geometria. Il **corten** (`corten`) ha il colore suo, ocra e
+arancio a nuvole, scuro dove cola l'acqua: un'immagine è una lastra di 2 m col
+giunto al bordo. Un **prato**
 (`worldgen/src/ground/lawns.rs`) è tagliato in pezzi di 5 m perché abbia chiazze
 di paglia di una decina di passi; dove la mappa dice `surface=ground` la tinta passa da
 terra a erba in un paio di metri.
@@ -137,6 +139,18 @@ La quarta è l'**arenaria** (`sandstone`, `crates/materials/src/paint.rs`):
 senza giunti, perché ogni concio è geometria; gli strati teneri scavati dalla
 pioggia, i buchi del sale a chiazze, la sabbia, un po' di ruggine. Colore e
 croste scure li porta ogni concio (Porta Montanara).
+
+Una è di **intagli** (`carving`, `crates/materials/src/carving.rs`): un foglio di
+4,88 m con ciò che uno scalpellino del Quattrocento ha scolpito sul Tempio
+Malatestiano, ridisegnato guardando le fotografie: quattro tratti di fregio
+(ghirlande, nastri, rose, acanto), due ghirlande di frutta attorno a un tondo,
+una corona d'alloro, festoni, una conchiglia, girali, tre righe di segni che non
+sono lettere, ovoli, foglie, dentelli; e due marmi colorati, il porfido rosso e
+la breccia verde. Ogni pezzo sa dov'è sul foglio (`Carving::at`); il colore
+della pietra lo dà la geometria, lo sporco è già nei cavi. Chi costruisce mette
+la forma grossa (l'anello, il fascio, il capitello) e il foglio ci mette il
+rilievo fine: dal vicino si legge, e costa due triangoli dove prima ne servivano
+cento. È scritto al doppio dei punti delle altre superfici.
 
 Due sono degli alberi, dipinte in codice. La **corteccia chiara a placche**
 (`pale_bark`: chiazze irregolari dai bordi sfrangiati, più chiare dove la

@@ -14,10 +14,11 @@ use rimini_domain::floor::{Floor, Top, Under};
 use rimini_domain::math::to_world;
 use rimini_domain::matter::Matter;
 use rimini_domain::rng::DetRng;
+use rimini_domain::shape::Polygon;
 
 use crate::bridges::{IRON, RAILING};
 use crate::building::WallPlane;
-use crate::mesh::{Chunk, Surface, World, shade, tint};
+use crate::mesh::{Chunk, PLAIN, Surface, Tint, World, shade, tint};
 use crate::{DUG_IN, plan, relief};
 
 /// How much darker than its top the sides of a floor are drawn: risers in
@@ -33,13 +34,14 @@ pub(crate) fn walkways(city: &City, world: &mut World) {
         for floor in walkway.floors() {
             let floor = floor.clone().lifted(level);
             let chunk = world.chunk_at(floor.outline().centroid());
-            let surface = if floor.top() == Top::Grated {
-                // Iron that rusted does not shine: it is painted as a wall is.
-                Surface::Plaster
-            } else {
-                surface_of(floor.matter())
+            // Iron that rusted does not shine: it has a surface of its own,
+            // whose colour is its own too where the tone is of its mesh.
+            let (surface, colour) = match floor.top() {
+                Top::Whole => (surface_of(floor.matter()), tint(floor.tone())),
+                Top::Rusted => (Surface::Corten, tint(floor.tone())),
+                Top::Grated => (Surface::Corten, PLAIN),
             };
-            draw(city, &floor, (surface, surface), chunk);
+            draw(city, &floor, (surface, surface), colour, chunk);
             if floor.top() == Top::Grated {
                 grating(&floor, chunk);
             }
@@ -67,7 +69,7 @@ fn grating(floor: &Floor, chunk: &mut Chunk) {
     let inside = plan::grown(&[whole], -FRAME);
     let (points, indices) = plan::triangles(&inside);
     let seed = u64::from(from.x.to_bits()) << 32 | u64::from(from.y.to_bits());
-    let light = DetRng::new(seed ^ 0x4752_4154_4544).range(1.15, 1.5);
+    let light = DetRng::new(seed ^ 0x4752_4154_4544).range(0.92, 1.12);
     let tile = Surface::Grating.tile_metres();
     let mesh = chunk.surface(Surface::Grating);
     for corner in indices.as_chunks::<3>().0 {
@@ -132,19 +134,44 @@ pub(crate) fn under_a_house(city: &City, building: &Building, level: f32, chunk:
     for floor in portico.floors(&ground) {
         // Paved like a pavement, faced towards the street like its piers.
         let floor = floor.lifted(level);
-        draw(city, &floor, (Surface::Slabs, Surface::Marble), chunk);
+        let colour = tint(floor.tone());
+        draw(
+            city,
+            &floor,
+            (Surface::Slabs, Surface::Marble),
+            colour,
+            chunk,
+        );
     }
+}
+
+/// The direction of the longest side of an outline.
+fn longest(outline: &Polygon) -> Vec2 {
+    outline
+        .edges()
+        .max_by(|a, b| a.0.distance(a.1).total_cmp(&b.0.distance(b.1)))
+        .and_then(|(from, to)| (to - from).try_normalize())
+        .unwrap_or(Vec2::X)
 }
 
 /// A floor: its top, its sides down into the ground (or to its underside)
 /// in the stone they are faced with, and its underside when there is air
 /// below.
-fn draw(city: &City, floor: &Floor, (paved, facing): (Surface, Surface), chunk: &mut Chunk) {
+fn draw(
+    city: &City,
+    floor: &Floor,
+    (paved, facing): (Surface, Surface),
+    colour: Tint,
+    chunk: &mut Chunk,
+) {
     let mesh = chunk.made_of(paved, floor.matter());
     let tile = paved.tile_metres();
-    let (colour, height) = (tint(floor.tone()), floor.height());
+    let height = floor.height();
     let region = plan::region_of(floor.outline(), &[]);
     let (points, indices) = plan::triangles(std::slice::from_ref(&region));
+    // Its slabs run along its longest side, not by the compass.
+    let along = longest(floor.outline());
+    let laid = |point: Vec2| Vec2::new(point.dot(along), point.perp_dot(along)) / tile;
     let below = match floor.under() {
         Under::Solid => None,
         Under::Open(below) => Some(below),
@@ -156,13 +183,13 @@ fn draw(city: &City, floor: &Floor, (paved, facing): (Surface, Surface), chunk: 
         };
         mesh.triangle(
             [a, b, c].map(|point| to_world(point, height)),
-            [a, b, c].map(|point| point / tile),
+            [a, b, c].map(laid),
             colour,
         );
         if let Some(below) = below {
             mesh.triangle(
                 [a, c, b].map(|point| to_world(point, below)),
-                [a, c, b].map(|point| point / tile),
+                [a, c, b].map(laid),
                 shade(colour, BELOW),
             );
         }

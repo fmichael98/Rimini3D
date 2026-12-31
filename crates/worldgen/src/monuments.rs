@@ -74,7 +74,25 @@ impl Frame {
         along: Vec3,
         tint: Tint,
     ) {
-        let tile = Surface::Stone.tile_metres();
+        Self::panel_by(
+            Surface::Stone.tile_metres(),
+            mesh,
+            corners,
+            toward,
+            along,
+            tint,
+        );
+    }
+
+    /// The same with a picture that is `tile` metres wide.
+    pub(crate) fn panel_by(
+        tile: f32,
+        mesh: &mut MeshBuffer,
+        corners: [Vec3; 4],
+        toward: Vec3,
+        along: Vec3,
+        tint: Tint,
+    ) {
         facing(
             mesh,
             [corners[0], corners[1], corners[2]],
@@ -94,8 +112,10 @@ impl Frame {
     }
 }
 
-/// How upright its normal is for a face to be level: within half a degree.
-const LEVEL: f32 = 0.99996;
+/// How upright its normal is for a face to be laid like a floor: within ten
+/// degrees. A pavement goes up and down with its street, and its stones go on
+/// from one piece of it to the next all the same.
+const LEVEL: f32 = 0.985;
 
 /// A triangle wound so that it is seen from the side `toward` points to,
 /// with the texture running along `along` and down the face.
@@ -119,12 +139,15 @@ pub(crate) fn facing(
     };
     // "Down" on the face: as vertical as the face allows. On a level one no
     // way is down: what is left of the vertical is the rounding of its
-    // corners, which on a long triangle points anywhere.
+    // corners, which on a long triangle points anywhere. On a floor that
+    // follows the ground it points another way on every triangle, and the
+    // slabs came out in splinters: seen from above, they are laid as if it
+    // were level.
     let level = normal.y.abs() > LEVEL;
     let down = (-Vec3::Y + normal * normal.y)
         .try_normalize()
         .filter(|_| !level)
-        .unwrap_or(normal.cross(along));
+        .unwrap_or((Vec3::Y * normal.y.signum()).cross(along));
     mesh.triangle_mapped(corners, along, down, tile, tint);
 }
 

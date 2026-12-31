@@ -22,6 +22,7 @@
 //! [`City::push_out`](crate::city::City::push_out)).
 
 pub mod ascent;
+pub mod basilica;
 pub mod loggia;
 pub mod portico;
 pub mod theatre;
@@ -310,6 +311,8 @@ pub enum Top {
     Whole,
     /// A grating in its frame.
     Grated,
+    /// Plates of steel left to rust, sides and all.
+    Rusted,
 }
 
 /// The stone of a floor nobody said the colour of.
@@ -769,6 +772,8 @@ pub fn access_of(
         theatre::access(house, top, wall, &ground)
     } else if let Some(hall) = building.loggia() {
         loggia::access(hall, top, wall, &ground)
+    } else if let Some(church) = building.basilica() {
+        basilica::access(church)
     } else if let Some(portico) = building.seen().and_then(|(_, seen)| seen.portico()) {
         portico.access(wall, &ground)
     } else {

@@ -264,13 +264,21 @@ pub(crate) fn deck_of(street: &Street) -> Vec<Region> {
     )]
 }
 
+/// The streets that are bridges of today: not on a monument.
+fn of_today(city: &City) -> impl Iterator<Item = &Street> {
+    let streets = city.streets().iter();
+    streets.filter(|street| street.is_bridge() && !on_a_monument(city.monuments(), street))
+}
+
+/// What the bridges of today cover.
+pub(crate) fn decks_of_today(city: &City) -> Vec<Region> {
+    of_today(city).flat_map(deck_of).collect()
+}
+
 /// Builds what carries every street marked as a bridge where it is over
 /// water: nothing for one on a monument, nor over dry land.
 pub(crate) fn road_bridges(city: &City, waters: &Waters, world: &mut World) {
-    for street in city.streets() {
-        if !street.is_bridge() || on_a_monument(city.monuments(), street) {
-            continue;
-        }
+    for street in of_today(city) {
         let roadway = deck_of(street);
         let deck: Vec<Region> = waters
             .stretches()
@@ -422,6 +430,44 @@ mod tests {
             );
             // And the same bridge every time.
             assert_eq!(world, bridges_of(&city).0);
+        }
+    }
+
+    #[test]
+    fn the_bank_does_not_come_out_of_the_roadway_of_a_bridge() {
+        for hilly in [true, false] {
+            let city = with_a_street((-258.0, 120.0), (-210.0, 120.0), hilly);
+            let mut world = World::default();
+            let waters = ground::ground(&city, &mut world);
+            let (along, middle) = (of_the_district(1.0, 0.0), of_the_district(-234.0, 120.0));
+            // On the edge of the water: wet on one side, dry on the other.
+            let edge = |at: Vec2| {
+                let around = [Vec2::X, Vec2::Y, Vec2::NEG_X, Vec2::NEG_Y];
+                let wet = around.map(|step| waters.level_at(at + step * 0.2).is_some());
+                wet.contains(&true) && wet.contains(&false)
+            };
+            let (mut under, mut beside) = (0, 0);
+            for (corner, normal) in corners(&world) {
+                let at = Vec2::new(corner.x, -corner.z);
+                let off = at - middle;
+                let aside = along.perp_dot(off).abs();
+                if normal.y.abs() > 1e-3 || along.dot(off).abs() > 24.0 || !edge(at) {
+                    continue;
+                }
+                let over = corner.y - city.ground(at);
+                // The bank is cut at the sides of the bridge: the piece
+                // under it ends below the asphalt, the one beside it does
+                // not, and nothing between them comes out of the road.
+                let kerb = rimini_domain::city::KERB;
+                assert!(aside > 3.4 || over < -kerb, "{at}: {over}");
+                if (3.4..3.6).contains(&aside) {
+                    under += usize::from((-0.2..-kerb).contains(&over));
+                    beside += usize::from(over.abs() < 1e-3);
+                }
+            }
+            // On both banks, on both sides of the bridge.
+            assert!(under >= 4, "{under} corners of the banks under it");
+            assert!(beside >= 4, "{beside} corners of the banks at its sides");
         }
     }
 

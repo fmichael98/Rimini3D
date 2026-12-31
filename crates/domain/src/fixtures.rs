@@ -17,11 +17,15 @@ use crate::city::{
     RoadMarkKind, RoofShape, Street, StreetKind, WallFinish,
 };
 use crate::geo::LatLon;
+use crate::hung::{Block, Facing, Hung, Rustic};
 use crate::inlay::{Inlay, Stone};
+use crate::lot::{HouseLook, Lot, LotSpec};
 use crate::math::sin_cos;
 use crate::on_roof::Known;
 use crate::patina::{Beneath, MarkSpec, Patina, Subject, Wear};
 use crate::rng::DetRng;
+use crate::seen::{OpeningKind, OpeningSpec, SeenWallsSpec, Side};
+use crate::shape::Polygon;
 use crate::shrubs::{ShrubHabit, Shrubs, ShrubsSpec};
 use crate::statue::{Pose, Statue, StatueSpec};
 use crate::strip::{Beside, Make, Strip};
@@ -662,9 +666,10 @@ fn odd_shapes(maker: &mut Maker, x0: f32, y0: f32, x1: f32, y1: f32) {
     ]);
     maker.building(tee, BuildingKind::House, |spec| spec.levels = Some(2));
     let villa = maker.rectangle(x0 + 4.0, my + 6.0, x0 + 22.0, y1 - 4.0);
-    maker.building(villa, BuildingKind::House, |spec| {
+    maker.building(villa.clone(), BuildingKind::House, |spec| {
         spec.roof = Some(RoofShape::Hipped);
         spec.finish = Some(WallFinish::Stone);
+        front_of_a_villa(spec, &villa);
     });
     let shed = maker.rectangle(x1 - 6.0, y1 - 5.0, x1 - 2.0, y1 - 1.0);
     maker.building(shed, BuildingKind::Utility, |_| {});
@@ -673,6 +678,48 @@ fn odd_shapes(maker: &mut Maker, x0: f32, y0: f32, x1: f32, y1: f32) {
     for step in 0..3 {
         maker.tree(TreeForm::HolmOak, x0 + 30.0 + step as f32 * 8.0, y1 - 9.0);
     }
+}
+
+/// The front of a villa somebody looked at: a door between two stones of
+/// travertine, and a piece of wall in rough blocks beside it.
+fn front_of_a_villa(spec: &mut BuildingSpec, corners: &[Vec2]) {
+    let (Ok(outline), [from, to, ..]) = (Polygon::new(corners.to_vec()), corners) else {
+        return;
+    };
+    let lot = LotSpec {
+        from: *from,
+        to: *to,
+        depth: None,
+        look: HouseLook::default(),
+    };
+    let stone = |axis| {
+        Hung::Block(Block {
+            axis,
+            heights: (0.0, 2.6),
+            width: 0.4,
+            out: (0.0, 0.1),
+            facing: Facing::Travertine,
+            colour: Colour([214, 204, 184]),
+        })
+    };
+    let rough = Hung::Rustic(Rustic {
+        axis: 14.0,
+        heights: (0.3, 2.7),
+        width: 5.0,
+        course: 0.4,
+        block: 0.8,
+        facing: Facing::Roughcast,
+        colour: Colour([196, 178, 150]),
+    });
+    let door = OpeningSpec::plain(OpeningKind::Door, 9.0, (0.0, 2.5), 1.4);
+    spec.lot = Lot::new(lot, &outline, &[]).ok();
+    spec.seen = Some(SeenWallsSpec {
+        walls: vec![(Side::Front, vec![door])],
+        hung: [stone(8.0), stone(10.0), rough]
+            .map(|thing| (Side::Front, thing))
+            .into(),
+        ..SeenWallsSpec::default()
+    });
 }
 
 fn river_and_walls(maker: &mut Maker) {

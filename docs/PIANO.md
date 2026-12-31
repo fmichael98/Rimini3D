@@ -3,6 +3,8 @@
 Che cosa stiamo costruendo, a che punto siamo, chi fa che cosa e come non
 pestarsi i piedi. Vale per tutti: persone e modelli.
 
+- **Come si lavora, dall'inizio alla fine**: [`MANUALE.md`](MANUALE.md).
+- **A che punto è ogni zona e da dove si riprende**: [`RIPRESA.md`](RIPRESA.md).
 - **Lo stato di ogni lavoro** sta nelle [issue](https://github.com/fmichael98/Rimini3D/issues), non qui.
 - **Come si contribuisce**, passo per passo: [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 - **Le regole del codice**: [`CLAUDE.md`](../CLAUDE.md).

@@ -15,6 +15,7 @@
 //! them has the door, or `no`; `botteghe`: `yes` or `no`; `persiane`: `no`,
 //! `yes` or their colour; `marcapiani`, `cornici`, `zoccolo`, `timpano`:
 //! `yes` or `no`; `fianchi`: whether its sides are those of the block;
+//! `fronte`: `curvo`, where it goes round with its wall;
 //! `sporto`: the edge of its roof seen from the street, `grondaia`: the
 //! colour of its gutter, `porta`: that of its door, `ringhiera_tetto`: that of
 //! the railing round the terrace on its roof;
@@ -292,6 +293,7 @@ fn our_word(house: &mut Entry, word: &str, value: &serde_json::Value) -> Option<
             house.look.terrace_rail = Some(colour);
         }),
         "fianchi" => flanks(value).map(|flanks| house.look.flanks = flanks),
+        "fronte" => (value.as_str() == Some("curvo")).then(|| house.look.curved = true),
         "pianta" => plan(value).map(|plan| house.plan = plan),
         "cortile" => plan(value).map(|yard| house.yard = yard),
         _ => return None,
@@ -1061,6 +1063,7 @@ mod tests {
              "finestre": 3, "portone": 2, "botteghe": "no",
              "sporto": "0,55 legno #3b2a24 sinistra=0.4", "grondaia": "#23292e", "porta": "#2f5358", "ringhiera_tetto": "#2c3036",
              "marcapiani": "yes", "cornici": false, "zoccolo": "yes", "timpano": "no", "fianchi": "isolato",
+             "fronte": "curvo",
              "building:levels": 3, "building:colour": "#e7cf9d",
              "building:material": "plaster", "roof:shape": "hipped", "roof:colour": "#9a6a50"},
             {"da": [44.0601, 12.56], "a": [44.0602, 12.56], "persiane": "no", "building": "church",
@@ -1104,6 +1107,7 @@ mod tests {
                 plinth: Feature::Present,
                 gable: Feature::Absent,
                 flanks: Flanks::OfTheBlock,
+                curved: true,
                 edge: RoofEdge::new(
                     0.55,
                     (0.4, BESIDE_A_HOUSE),

@@ -10,7 +10,7 @@
 //! texture adds the life: stains, grain, wear.
 
 use crate::noise::{cells, clouds, hash, smoothstep, value};
-use crate::{Surface, Texel, patchwork, paving, ramparts, split};
+use crate::{Surface, Texel, facings, patchwork, paving, ramparts, split};
 
 type Painter = fn(f32, f32) -> Texel;
 
@@ -29,6 +29,9 @@ pub(crate) fn recipe(surface: Surface) -> Option<(Painter, f32)> {
         Surface::Ashlar => (ashlar, 1.6),
         Surface::Sandstone => (sandstone, 9.0),
         Surface::Marble => (marble, 0.8),
+        Surface::Carving => (crate::carving::carved, crate::carving::DEEP),
+        Surface::Travertine => (facings::travertine, 1.4),
+        Surface::Roughcast => (facings::roughcast, 11.0),
         Surface::Stone => (stone, 2.5),
         Surface::RoofTiles => (roof_tiles, 45.0),
         Surface::Glass => (glass, 0.5),
@@ -62,7 +65,8 @@ pub(crate) fn recipe(surface: Surface) -> Option<(Painter, f32)> {
         Surface::PaleBark => (pale_bark, 5.0),
         Surface::Paint => (road_paint, 1.2),
         Surface::Concrete => (paving::concrete, 1.0),
-        Surface::Grating => (paving::grating, 12.0),
+        Surface::Grating => (paving::grating, 5.0),
+        Surface::Corten => (paving::corten, 1.0),
         Surface::Fronds | Surface::Stains => return None,
     })
 }
@@ -169,11 +173,14 @@ fn brick(u: f32, v: f32) -> Texel {
     }
 }
 
+/// How many courses of bricks the picture of the pale ones has.
+pub const PALE_BRICK_COURSES: u32 = 24;
+
 fn pale_brick(u: f32, v: f32) -> Texel {
     // The same bricks of 26 x 6.5 cm, fine-jointed and close to white: the
     // wall brings the colour, the texture the courses, the odd darker or
     // rosier brick and the grit.
-    let (du, dv, id, id2) = bond(u, v, 24, 6, 61);
+    let (du, dv, id, id2) = bond(u, v, PALE_BRICK_COURSES as i32, 6, 61);
     let inside = smoothstep(0.0, 2.5, (du * 260.0).min(dv * 65.0) - 3.5);
     let grit = clouds(u * 96.0, v * 96.0, (96, 96), 3, 62);
     let weather = clouds(u * 3.0, v * 3.0, (3, 3), 3, 63);

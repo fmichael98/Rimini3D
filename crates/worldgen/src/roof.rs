@@ -44,7 +44,7 @@ const GUTTER: f32 = 0.07;
 /// that near its wall.
 const LOW_OVERHANG: f32 = 0.15;
 /// Thickness of the boxed eaves under the edge of the roof.
-const EAVES_BOX: f32 = 0.13;
+pub(crate) const EAVES_BOX: f32 = 0.13;
 /// Pitch of the spires of towers.
 const SPIRE_PITCH: f32 = 0.9;
 /// Shrinking the outline of a hipped roof: the step from one outline to the
@@ -337,6 +337,13 @@ fn flat(building: &Building, footprint: &Region, style: &Style, chunk: &mut Chun
     }
     if building.elevation().is_some() {
         // A measured elevation has its own parapet, or none.
+        return;
+    }
+    if building
+        .seen()
+        .is_some_and(|(_, seen)| seen.crown().is_some())
+    {
+        // The great cornice is the edge of the roof: nothing stands on it.
         return;
     }
     edge::railing(building, top, chunk);

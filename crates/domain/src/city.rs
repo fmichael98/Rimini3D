@@ -13,6 +13,7 @@ use glam::Vec2;
 
 use crate::bank::Bank;
 use crate::barrier::BarrierMake;
+use crate::basilica::{Basilica, BasilicaError, BasilicaSpec};
 use crate::bed::Bed;
 use crate::blockwork::{Blockwork, BlockworkSpec};
 use crate::bollard::Bollard;
@@ -302,6 +303,9 @@ pub struct BuildingSpec {
     /// The church with a lantern this is, when somebody measured one: the
     /// same holds.
     pub church: Option<ChurchSpec>,
+    /// The church wrapped in marble this is, when somebody measured one: the
+    /// same holds.
+    pub basilica: Option<BasilicaSpec>,
     /// The building this is a piece of, where a passage was cut through one.
     pub part_of: Option<Whole>,
     /// What somebody saw in its walls, opening by opening.
@@ -335,6 +339,7 @@ impl BuildingSpec {
             playhouse: None,
             loggia: None,
             church: None,
+            basilica: None,
             part_of: None,
             seen: None,
             canopy: None,
@@ -410,6 +415,14 @@ pub enum ElementError {
         id: ElementId,
         /// What does not fit.
         problem: ChurchError,
+    },
+    /// The measures of a church wrapped in marble do not hold together.
+    #[error("building {}: {problem}", id.0)]
+    Basilica {
+        /// Its id.
+        id: ElementId,
+        /// What does not fit.
+        problem: BasilicaError,
     },
     /// The measures of a canopy do not hold together, or it is a building.
     #[error("building {}: {problem}", id.0)]
@@ -536,6 +549,23 @@ fn measured_church(spec: &mut BuildingSpec) -> Result<Option<Church>, ElementErr
     Ok(Some(church))
 }
 
+/// The church wrapped in marble somebody measured, in the same way.
+fn measured_basilica(spec: &mut BuildingSpec) -> Result<Option<Basilica>, ElementError> {
+    let Some(measured) = spec.basilica.take() else {
+        return Ok(None);
+    };
+    let id = spec.id;
+    let church =
+        Basilica::new(measured).map_err(|problem| ElementError::Basilica { id, problem })?;
+    spec.outline = church.outline();
+    spec.courtyards.clear();
+    let heights = &church.measures().heights;
+    (spec.base, spec.eaves) = (0.0, Some(heights.entablature[3]));
+    let rise = heights.roof.1 - heights.entablature[3];
+    (spec.roof, spec.roof_height) = (Some(RoofShape::Gabled), Some(rise));
+    Ok(Some(church))
+}
+
 /// A building: a footprint with a height, a number of floors and a finish.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Building {
@@ -560,6 +590,7 @@ pub struct Building {
     playhouse: Option<Playhouse>,
     loggia: Option<Loggia>,
     church: Option<Church>,
+    basilica: Option<Basilica>,
     part_of: Option<Whole>,
     seen: Option<SeenWalls>,
     canopy: Option<Canopy>,
@@ -662,6 +693,7 @@ impl Building {
         let playhouse = measured_theatre(&mut spec)?;
         let loggia = measured_hall(&mut spec)?;
         let church = measured_church(&mut spec)?;
+        let basilica = measured_basilica(&mut spec)?;
         let outline = Polygon::new(spec.outline).map_err(shape_error("building", id))?;
         if outline.area() < MIN_FOOTPRINT {
             return Err(ElementError::TinyBuilding {
@@ -758,6 +790,7 @@ impl Building {
             playhouse,
             loggia,
             church,
+            basilica,
             part_of: spec.part_of,
             seen,
             canopy,
@@ -890,9 +923,17 @@ impl Building {
     /// How high its walls are near a point of its edge: what a neighbour
     /// that leans on it there does not show.
     pub fn wall_top_near(&self, point: Vec2) -> f32 {
+        if let Some(church) = &self.basilica {
+            return church.top_near(point);
+        }
         self.church
             .as_ref()
             .map_or(self.eaves, |church| church.top_near(point))
+    }
+
+    /// The church wrapped in marble it is, when somebody measured one.
+    pub fn basilica(&self) -> Option<&Basilica> {
+        self.basilica.as_ref()
     }
 
     /// The church with a lantern it is, when somebody measured one.
@@ -1043,6 +1084,8 @@ pub enum Paving {
     /// A lawn walked bare: straw and earth where people pass, grass again
     /// beside it.
     Earth,
+    /// Bricks laid flat in courses.
+    Bricks,
     /// Concrete cast smooth.
     Concrete,
     /// Boards of iron grating laid one after the other: the ground goes on
@@ -1066,6 +1109,7 @@ impl Paving {
             | Self::SawnSlabs
             | Self::SplitSlabs
             | Self::TwoToneCubes
+            | Self::Bricks
             | Self::Pebbles => true,
             Self::Asphalt
             | Self::Gravel
@@ -1465,6 +1509,8 @@ pub struct Area {
     level: Option<f32>,
     tone: Option<Tone>,
     film: Option<f32>,
+    sunken: bool,
+    kerb_tone: Option<Colour>,
 }
 
 impl Area {
@@ -1488,7 +1534,34 @@ impl Area {
             level: None,
             tone: None,
             film: None,
+            sunken: false,
+            kerb_tone: None,
         })
+    }
+
+    /// The same area laid a kerb lower than the pavements around it: a lane
+    /// of small blocks between two of them, a gutter along the asphalt.
+    #[must_use]
+    pub fn sunken(mut self) -> Self {
+        self.sunken = true;
+        self
+    }
+
+    /// Whether it lies a [`KERB`] lower than what is around it.
+    pub fn is_sunken(&self) -> bool {
+        self.sunken
+    }
+
+    /// The same area with the colour of the kerb stones along its edge.
+    #[must_use]
+    pub fn with_kerbs_of(mut self, tone: Colour) -> Self {
+        self.kerb_tone = Some(tone);
+        self
+    }
+
+    /// The colour of the kerb stones along its edge, where somebody saw it.
+    pub fn kerb_tone(&self) -> Option<Colour> {
+        self.kerb_tone
     }
 
     /// The same area with the height of its surface above the sea: for
@@ -1593,7 +1666,8 @@ impl BarrierKind {
     }
 }
 
-/// A wall, a fence, a hedge: a line nobody walks through.
+/// A wall, a fence, a hedge: a line one does not walk through, but for a low
+/// hedge.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Barrier {
     id: ElementId,
@@ -1717,6 +1791,9 @@ pub enum PropKind {
     /// One of cast iron with a lamp under a hat on its top: how high it is,
     /// in decimetres.
     Lantern(u8),
+    /// One of cast iron, turned and fluted, with a lantern of four panes on
+    /// its top like that of a carriage: how high it is, in decimetres.
+    CarriageLamp(u8),
     /// A street lamp on a tall pole.
     Mast(Mast),
     /// A mast with a crown of floodlights that look down on all sides, over
@@ -1758,7 +1835,7 @@ impl PropKind {
                 let height = f32::from(high) / 10.0 - below;
                 vec![(out, height), (-out, height)]
             }
-            Self::Lantern(high) | Self::LightTower(high) => {
+            Self::Lantern(high) | Self::CarriageLamp(high) | Self::LightTower(high) => {
                 vec![(Vec2::ZERO, f32::from(high) / 10.0 - LANTERN_LIGHT)]
             }
             _ => Vec::new(),
@@ -1773,7 +1850,7 @@ impl PropKind {
             Self::Pillar(_) => 0.3,
             Self::Lamp | Self::Mast(_) | Self::Pole(_) => 0.12,
             Self::LightTower(_) => 0.25,
-            Self::TwinLamp(..) | Self::Lantern(_) | Self::Basket => 0.2,
+            Self::TwinLamp(..) | Self::Lantern(_) | Self::CarriageLamp(_) | Self::Basket => 0.2,
             Self::Fountain => 2.6,
             Self::Bench | Self::StoneBench(_) => 0.5,
             Self::Bollard(bollard) => bollard.radius(),

@@ -50,7 +50,7 @@ document.body.classList.toggle('tocco', tocco);
 // Superfici che fanno da pavimento (non fanno ombra), finiture appoggiate ai
 // muri (vincono sul muro quando sono alla stessa profondità), cose minute e
 // verde (da lontano non si disegnano).
-const FONDI = new Set(['asphalt', 'sett', 'slabs', 'cubes', 'porphyry', 'porphyry_pointed', 'flagstone', 'sawn_slabs', 'split_slabs', 'two_tone_cubes', 'limestone', 'granite', 'pebbles', 'gravel', 'track', 'grass', 'water', 'shallows']);
+const FONDI = new Set(['asphalt', 'sett', 'slabs', 'cubes', 'porphyry', 'porphyry_pointed', 'flagstone', 'sawn_slabs', 'split_slabs', 'two_tone_cubes', 'limestone', 'granite', 'concrete', 'grating', 'pebbles', 'gravel', 'track', 'grass', 'water', 'shallows']);
 const FINITURE = new Set(['window', 'shutter', 'door', 'glass', 'stains']);
 const MINUTE = new Set(['window', 'shutter', 'door', 'glass', 'metal', 'wood']);
 // La luce di giorno, tarata sulle fotografie (docs/STRUMENTI.md, «La luce dell'anteprima»): sole, e nell'ombra ciò che
@@ -889,6 +889,11 @@ const TRAME = {
   pebbles: { libera: 0.6, gira: true, tono: 0.07 },
   foliage: { libera: 0.6, tono: 0.1 },
   marble: { libera: 0.5, tono: 0.05 },
+  roughcast: { libera: 0.6, tono: 0.05 },
+  travertine: {
+    righe: 8, fase: 0, tratto: 1 / 4, salta: true, fermi: true, tono: 0.05,
+    giunti: [[0.015, 0.265, 0.515, 0.765], [0.133, 0.383, 0.633, 0.883], [0.008, 0.258, 0.508, 0.758], [0.138, 0.388, 0.638, 0.888], [0.015, 0.265, 0.515, 0.765], [0.142, 0.392, 0.642, 0.892], [0.012, 0.262, 0.512, 0.762], [0.13, 0.38, 0.63, 0.88]],
+  },
   sandstone: { libera: 0.5, tono: 0.06 },
   water: { libera: 0.5, tono: 0 },
   shallows: { libera: 0.5, tono: 0 },
@@ -946,6 +951,8 @@ const TRAME = {
   split_slabs: { tono: 0.06 },
   concrete: { tono: 0.06 },
   grating: { tono: 0.08 },
+  carving: { tono: 0.05 },
+  corten: { tono: 0.06 }, // una lastra ogni due metri: coi suoi giunti, non si sposta
 };
 
 // Il pezzo di shader di una trama. `leggi` prende il colore o il rilievo dal posto scelto da `scegli`.
@@ -1422,12 +1429,89 @@ function pavimenti(elenco) {
   };
 }
 
+// Su tutto ciò che è disegnato si sale (docs/CAMMINABILITA.md): tetti, muri, panchine, paletti. Reggono i triangoli
+// disegnati, quelli rivolti in su. Le forme si rileggono dal blocco dei dati un pezzo di città alla volta, solo quando
+// qualcuno si stacca da terra lì vicino, e si tengono in celle di quattro metri. `sopra(x, y, piedi)` dà la più alta che
+// un passo raggiunge e, se niente regge, se lì c'è altro più su.
+const NON_REGGE = new Set(['stains', 'shallows', 'water', 'foliage', 'fronds', 'glass', 'window', 'paint']);
+// Più in basso di così è un gradino, e lo sanno già suolo e pavimenti; più in alto di un piano è un tetto.
+const SU_UNA_COSA = 0.31;
+const SUL_TETTO = 2;
+function tetti(pezzi, dati, suolo) {
+  const CELLA = 4;
+  const letti = new Map();
+  const leggi = (m) => {
+    const celle = new Map();
+    const tenuti = [];
+    const punti = m.compatte ? new Uint16Array(dati, m.posizioni, m.vertici * 3) : new Float32Array(dati, m.posizioni, m.vertici * 3);
+    const indici = m.indici16 ? new Uint16Array(dati, m.triangoli, m.indici) : new Uint32Array(dati, m.triangoli, m.indici);
+    const base = m.compatte ? m.da : [0, 0, 0];
+    const scala = m.compatte ? m.lato.map((lato) => lato / 65535) : [1, 1, 1];
+    // In pianta: est, nord, quota.
+    const [ex, ey, ez] = [(i) => base[0] + punti[i * 3] * scala[0], (i) => -(base[2] + punti[i * 3 + 2] * scala[2]), (i) => base[1] + punti[i * 3 + 1] * scala[1]];
+    for (let i = 0; i < indici.length; i += 3) {
+      const [a, b, c] = [indici[i], indici[i + 1], indici[i + 2]];
+      const [ax, ay, az, bx, by, bz, cx, cy, cz] = [ex(a), ey(a), ez(a), ex(b), ey(b), ez(b), ex(c), ey(c), ez(c)];
+      const [ux, uy, uz, vx, vy, vz] = [bx - ax, by - ay, bz - az, cx - ax, cy - ay, cz - az];
+      const su = ux * vy - uy * vx;
+      // Rivolto in su, e meno ripido di sessanta gradi.
+      if (su <= 0 || su < 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, su)) continue;
+      if (Math.max(az, bz, cz) < suolo((ax + bx + cx) / 3, (ay + by + cy) / 3) + SU_UNA_COSA) continue;
+      const quale = tenuti.length;
+      tenuti.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+      const [e0, e1] = [Math.floor(Math.min(ax, bx, cx) / CELLA), Math.floor(Math.max(ax, bx, cx) / CELLA)];
+      const [n0, n1] = [Math.floor(Math.min(ay, by, cy) / CELLA), Math.floor(Math.max(ay, by, cy) / CELLA)];
+      for (let e = e0; e <= e1; e++) {
+        for (let r = n0; r <= n1; r++) {
+          const dove = e * 100003 + r;
+          const cella = celle.get(dove);
+          if (cella) cella.push(quale);
+          else celle.set(dove, [quale]);
+        }
+      }
+    }
+    return { celle, t: new Float32Array(tenuti) };
+  };
+  const vicino = (m, x, y, margine) => x >= m.da[0] - margine && x <= m.da[0] + m.lato[0] + margine && -y >= m.da[2] - margine && -y <= m.da[2] + m.lato[2] + margine;
+  const sopra = (x, y, piedi) => {
+    let [quota, coperto] = [-Infinity, false];
+    for (const { m } of pezzi) {
+      if (NON_REGGE.has(m.superficie) || !vicino(m, x, y, 0)) continue;
+      if (!letti.has(m)) letti.set(m, leggi(m));
+      const { celle, t } = letti.get(m);
+      for (const i of celle.get(Math.floor(x / CELLA) * 100003 + Math.floor(y / CELLA)) ?? []) {
+        const [ax, ay, az] = [t[i], t[i + 1], t[i + 2]];
+        const [ux, uy, vx, vy] = [t[i + 3] - ax, t[i + 4] - ay, t[i + 6] - ax, t[i + 7] - ay];
+        const giro = ux * vy - uy * vx;
+        const u = ((x - ax) * vy - (y - ay) * vx) / giro;
+        const v = (ux * (y - ay) - uy * (x - ax)) / giro;
+        if (!(u >= -1e-4 && v >= -1e-4 && u + v <= 1.0001)) continue;
+        const z = az + (t[i + 5] - az) * u + (t[i + 8] - az) * v;
+        if (z > piedi) coperto = true;
+        else if (z > quota) quota = z;
+      }
+    }
+    return { quota, coperto };
+  };
+  // Prepara un pezzo vicino a chi cammina, uno per volta: chi salta non aspetta.
+  const prepara = (x, y) => {
+    const manca = pezzi.find(({ m }) => !letti.has(m) && !NON_REGGE.has(m.superficie) && vicino(m, x, y, 12));
+    if (manca) letti.set(manca.m, leggi(manca.m));
+  };
+  return { sopra, prepara };
+}
+
 // Come `City::support`: ciò che regge chi ha i piedi a quella quota (sul mare): il pavimento più alto
 // lì sotto che un passo raggiunge, o il suolo.
 function sostegno(mondo, x, y, piedi) {
   const suolo = mondo.suolo(x, y);
   let quota = -Infinity;
   for (const p of mondo.pavimenti.sopra(x, y)) if (p.quota <= piedi + mondo.passo.alzata) quota = Math.max(quota, p.quota);
+  if (piedi > suolo + 0.05) {
+    // Chi è già salito fa i passi di sempre; chi cade si posa su ciò che ha sotto i piedi.
+    const cosa = mondo.tetti.sopra(x, y, piedi + (piedi > suolo + SU_UNA_COSA ? mondo.passo.alzata : 0)).quota;
+    if (cosa > suolo + SU_UNA_COSA) quota = Math.max(quota, cosa);
+  }
   return quota > suolo ? { quota, pavimento: true } : { quota: suolo, pavimento: false };
 }
 
@@ -1539,7 +1623,8 @@ function posa(mondo) {
 function appoggia(mondo, a_terra) {
   const p = mondo.passo;
   const piedi = occhio.terra + occhio.quota;
-  const sotto = sostegno(mondo, occhio.x, occhio.y, piedi);
+  // Chi cade forte non passa attraverso ciò che era sotto di lui un passo prima.
+  const sotto = sostegno(mondo, occhio.x, occhio.y, piedi + Math.max(0, -occhio.salita) / p.al_secondo);
   const era = occhio.pavimento;
   occhio.pavimento = sotto.pavimento;
   // Staccarsi con un salto non è scendere un gradino.
@@ -1599,6 +1684,19 @@ function passo(mondo) {
     const [tenuta, massima] = [Math.hypot(kx, ky), Math.hypot(occhio.vx, occhio.vy)];
     if (tenuta > massima && tenuta > 0) [kx, ky] = [(kx / tenuta) * massima, (ky / tenuta) * massima];
     [occhio.vx, occhio.vy] = [kx, ky];
+  }
+  // Da un tetto non si entra in ciò che sale accanto (un corpo più alto, un abbaino): lì sotto non regge niente.
+  const piedi = occhio.terra + occhio.quota;
+  if (!occhio.volo && piedi > mondo.suolo(rx, ry) + SUL_TETTO) {
+    const dentro = (x, y) => {
+      const { quota, coperto } = mondo.tetti.sopra(x, y, piedi + p.alzata);
+      return coperto && quota === -Infinity && !libero(mondo, x, y);
+    };
+    if (dentro(rx, ry) && !dentro(occhio.x, occhio.y)) {
+      if (!dentro(rx, occhio.y)) [ry, occhio.vy] = [occhio.y, 0];
+      else if (!dentro(occhio.x, ry)) [rx, occhio.vx] = [occhio.x, 0];
+      else [rx, ry, occhio.vx, occhio.vy] = [occhio.x, occhio.y, 0, 0];
+    }
   }
   [occhio.x, occhio.y] = [rx, ry];
   if (occhio.volo) {
@@ -1981,6 +2079,7 @@ async function avvia() {
   // --- chi cammina
   const numeri = indice.ostacoli.numeri;
   const ostacoli = new Float32Array(dati, indice.ostacoli.da, indice.ostacoli.quanti * numeri);
+  const suolo = terreno(indice, dati);
   const mondo = {
     passo: indice.passo,
     confini: indice.confini,
@@ -1988,7 +2087,8 @@ async function avvia() {
     griglia: griglia(ostacoli, indice.ostacoli.quanti, numeri),
     pavimenti: pavimenti(indice.pavimenti),
     soccorso: indice.ostacoli.soccorso,
-    suolo: terreno(indice, dati),
+    suolo,
+    tetti: tetti(pezzi, dati, suolo),
     liberi: indice.liberi,
     celleLibere: new Uint8Array(dati, indice.liberi.da, Math.ceil((indice.liberi.colonne * indice.liberi.righe) / 8)),
   };
@@ -2028,7 +2128,9 @@ async function avvia() {
       [occhio.x, occhio.y, occhio.terra, occhio.pavimento] = [x, y, suolo, false];
       occhio.quota = Math.min(mondo.passo.soffitto, Math.max(0, quota));
     } else {
-      [x, y] = puntoLibero(mondo, x, y);
+      // Su un tetto si arriva dove si è puntato; altrove, nel punto libero più vicino.
+      const sulTetto = piano && punto[1] > mondo.suolo(x, y) + SUL_TETTO && mondo.tetti.sopra(x, y, punto[1] + 0.05).quota > punto[1] - 0.1;
+      if (!sulTetto) [x, y] = puntoLibero(mondo, x, y);
       const sotto = sostegno(mondo, x, y, punto[1] + 0.05);
       [occhio.x, occhio.y, occhio.quota, occhio.terra, occhio.pavimento] = [x, y, 0, sotto.quota, sotto.pavimento];
     }
@@ -2037,8 +2139,11 @@ async function avvia() {
   }
 
   function volo() {
-    // Come `Walker::toggle_flight`: scendendo su un tetto o sull'acqua si atterra sul libero più vicino.
-    if (occhio.volo && !libero(mondo, occhio.x, occhio.y)) {
+    // Come `Walker::toggle_flight`: scendendo sull'acqua o dentro una casa si atterra sul libero più vicino. Sopra un
+    // tetto si scende sul tetto.
+    const piedi = occhio.terra + occhio.quota;
+    const sulTetto = piedi > mondo.suolo(occhio.x, occhio.y) + SUL_TETTO && mondo.tetti.sopra(occhio.x, occhio.y, piedi + 0.3).quota > -Infinity;
+    if (occhio.volo && !sulTetto && !libero(mondo, occhio.x, occhio.y)) {
       [occhio.x, occhio.y] = puntoLibero(mondo, occhio.x, occhio.y);
       [occhio.vx, occhio.vy] = [0, 0];
       occhio.terra = mondo.suolo(occhio.x, occhio.y);
@@ -2369,6 +2474,8 @@ async function avvia() {
       luce: { sole, volto, scena, pittore, delGiorno, materiali, THREE },
       triangoli: () => pittore.info.render.triangles,
       suolo: mondo.suolo,
+      ostacoli,
+      sopra: mondo.tetti.sopra,
       notte: accendi,
       tono(quale, esposizione) {
         pittore.toneMapping = THREE[quale];
@@ -2413,6 +2520,7 @@ async function avvia() {
     let passi = 0;
     for (; resto >= dt && passi < 24; passi++, resto -= dt) passo(mondo);
     if (passi === 24) resto = 0;
+    mondo.tetti.prepara(occhio.x, occhio.y);
     disegna();
     requestAnimationFrame(giro);
   };

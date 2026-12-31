@@ -1,0 +1,317 @@
+{
+ "_nota": "Palazzo dell'Arengo, fronte su piazza Cavour. Metri. x lungo la facciata dallo spigolo ovest del corpo merlato (lato Podestà) verso palazzo Garampi; z dal pavimento della loggia. Misure prese su una foto raddrizzata (Emilio Salvatori, CC BY-SA 4.0); scala orizzontale dal passo dei merli misurato sull'ortofoto regionale; scala verticale da una seconda foto con dati di ripresa intatti (Diego Baglieri, CC BY-SA 4.0). Precisione: ±0,15 m in orizzontale, ±2% in verticale. Le voci in 'stime' non sono misurate.",
+ "osm": {
+  "edificio": "way/223827843",
+  "torre": "way/1544545345",
+  "lunghezza_fronte_sulla_mappa": 39.0,
+  "profondita_sulla_mappa": 16.9
+ },
+ "facciata": {
+  "lunghezza": 40.3,
+  "lunghezza_incertezza": 0.4,
+  "livelli": [
+   "loggia",
+   "sala con polifore",
+   "coronamento merlato"
+  ]
+ },
+ "quote": {
+  "pavimento_loggia": 0.0,
+  "plinto_pilastri": [
+   0.0,
+   0.39
+  ],
+  "imposta_archi": 3.55,
+  "capitello": [
+   3.37,
+   3.55
+  ],
+  "chiave_archi_intradosso": 6.15,
+  "chiave_archi_estradosso_ghiera": 6.51,
+  "marcapiano": [
+   10.37,
+   10.51
+  ],
+  "davanzale_polifore": 10.51,
+  "imposta_archetti_polifore": 11.87,
+  "chiave_archetti_polifore": 12.37,
+  "imposta_arconi_ciechi": 11.85,
+  "chiave_arconi_ciechi": {
+   "cinque_luci": 14.75,
+   "sei_luci": 15.3
+  },
+  "pietre_bianche": 17.7,
+  "mensole_di_pietra": 18.54,
+  "cornice_a_dentelli": [
+   20.05,
+   20.34
+  ],
+  "davanzale_merli": 20.9,
+  "cima_merli": 22.42
+ },
+ "loggia": {
+  "arcate": 6,
+  "interasse": 5.84,
+  "primo_asse": 5.37,
+  "assi": [
+   5.37,
+   11.21,
+   17.05,
+   22.89,
+   28.73,
+   34.57
+  ],
+  "luce": 4.35,
+  "arco": {
+   "forma": "acuto a due centri, poco rialzato",
+   "freccia": 2.6,
+   "raggio": 2.64,
+   "centri_dall_asse": 0.47,
+   "ghiera": 0.45
+  },
+  "pilastri": {
+   "larghezza_in_fronte": 1.49,
+   "testata_ovest": 3.2,
+   "testata_est": 3.55,
+   "semicolonne": "in laterizio, addossate ai fianchi del pilastro sotto ogni arco, capitello di pietra",
+   "plinto": "blocco di pietra bianca sporgente sul fronte"
+  }
+ },
+ "polifore": {
+  "numero": 4,
+  "luci": [
+   5,
+   6,
+   6,
+   5
+  ],
+  "assi": [
+   7.0,
+   15.28,
+   25.05,
+   33.29
+  ],
+  "passo_luci": 1.15,
+  "luce_netta": 0.95,
+  "estremi": [
+   [
+    4.1,
+    9.9
+   ],
+   [
+    11.8,
+    18.7
+   ],
+   [
+    21.6,
+    28.5
+   ],
+   [
+    30.4,
+    36.2
+   ]
+  ],
+  "arcone_cieco": {
+   "forma": "tutto sesto",
+   "raggi": [
+    2.9,
+    3.45,
+    3.45,
+    2.9
+   ]
+  }
+ },
+ "coronamento": {
+  "pietre_bianche": {
+   "numero": 13,
+   "x": [
+    3.45,
+    6.36,
+    9.14,
+    11.98,
+    14.76,
+    17.51,
+    20.31,
+    23.05,
+    25.84,
+    28.62,
+    31.33,
+    34.15,
+    36.93
+   ],
+   "dimensioni": [
+    0.46,
+    0.33
+   ]
+  },
+  "mensole": {
+   "passo": 2.8,
+   "sfalsate_rispetto_alle_pietre": true
+  },
+  "merli": {
+   "numero_sul_fronte": 17,
+   "passo": 2.445,
+   "larghezza": 1.43,
+   "larghezza_angolari": 1.18,
+   "vano": 1.01,
+   "altezza": 1.52,
+   "forma": "ghibellina, a coda di rondine",
+   "intaglio": 0.45,
+   "copertine": "pietra bianca"
+  }
+ },
+ "altezze_regione": {
+  "suolo_slm": 5.52,
+  "mediana": 22.7,
+  "p90": 24.0,
+  "p97": 24.4,
+  "colmo_dalla_griglia": 23.9,
+  "nota": "modello delle superfici 2008, celle di 2 m: il colmo sta 8 m dietro il fronte e non si vede dalla piazza"
+ },
+ "stime": {
+  "gradoni_verso_la_piazza": {
+   "alzate": 4,
+   "dislivello": 1.0,
+   "incertezza": 0.15
+  },
+  "cima_merli_dalla_piazza": 23.4,
+  "davanzale_merli_dalla_piazza": 21.9,
+  "torre": {
+   "pianta_sulla_mappa": [
+    3.1,
+    4.9
+   ],
+   "posizione": "spigolo nord-est, sul retro, 12 m dietro il fronte",
+   "altezza_dalla_piazza": 32,
+   "incertezza": 5,
+   "coronamento": "cella con bifore e merli a coda di rondine"
+  },
+  "tetto": {
+   "forma": "due falde dietro i merli",
+   "colmo_dalla_piazza": 23.9,
+   "pendenza_gradi": 19
+  },
+  "profondita_loggia": null,
+  "semicolonna_diametro": 0.55,
+  "sporto_merli": 0.0,
+  "raccordo_col_podesta": {
+   "larghezza": 2.6,
+   "arco": {
+    "luce": 2.0,
+    "soglia": 2.4,
+    "chiave": 5.4
+   },
+   "cresta_a_coda_di_rondine": [
+    10.0,
+    10.9
+   ]
+  }
+ },
+ "colori_al_sole": {
+  "mattone_parete": "#e3d4bf",
+  "mattone_alto": "#eadbc4",
+  "pietra_marcapiano": "#cebca7",
+  "pietra_bianca": "#ffffff",
+  "arcone_cieco": "#edd4b3"
+ },
+ "altri_lati": {
+  "_nota": "Aggiunta del 29/12 (zona-cavour). x lungo ogni muro dal capo sinistro per chi lo guarda da fuori; z dal pavimento della loggia; per la torre quote dal suolo. Vedi il .md per fonti e incertezze.",
+  "fianco_est": {
+   "verso": 53,
+   "quadrifora": {
+    "asse": 7.5,
+    "luci": 4,
+    "passo": 1.15,
+    "davanzale": 10.51,
+    "imposta": 11.87,
+    "chiave": 12.37,
+    "larghezza_misurata": 4.55,
+    "incertezza_asse": 0.6
+   },
+   "scala": {
+    "da": 0.0,
+    "a": 11.9,
+    "pianerottolo_dal_suolo": 6.2,
+    "larghezza": 3.1,
+    "stima": true
+   }
+  },
+  "retro": {
+   "verso": 323,
+   "merli": 17,
+   "aperture_dallo_spigolo_ovest": [
+    {
+     "tipo": "bifora",
+     "u": 4.5,
+     "larghezza": 2.1,
+     "davanzale": 9.95,
+     "chiave": 11.8
+    },
+    {
+     "tipo": "monofora",
+     "u": 8.3,
+     "larghezza": 1.05,
+     "davanzale": 8.35,
+     "chiave": 10.75
+    },
+    {
+     "tipo": "bifora",
+     "u": 11.45,
+     "larghezza": 1.6,
+     "davanzale": 11.05,
+     "chiave": 13.05
+    },
+    {
+     "tipo": "bifora",
+     "u": 20.7,
+     "larghezza": 1.3,
+     "davanzale": 10.8,
+     "chiave": 12.8
+    }
+   ],
+   "incertezza_u": 0.5,
+   "incertezza_quote": 0.7
+  },
+  "fianco_ovest": "cieco",
+  "torre": {
+   "osm": "way/1544545345",
+   "pianta_mappa": [
+    3.1,
+    4.9
+   ],
+   "cima_ortofoto": [
+    3.7,
+    4.2
+   ],
+   "cima_merli_dal_suolo": 31.3,
+   "incertezza": 2.0,
+   "parapetto": 30.0,
+   "merli_per_faccia_corta": 3,
+   "merlo_larghezza": 0.75,
+   "intaglio": 0.5,
+   "bifora": {
+    "davanzale": 26.4,
+    "imposta": 27.53,
+    "chiave": 27.8,
+    "passo": 0.66
+   },
+   "feritoie_asse_quota": [
+    14.0,
+    16.8,
+    21.4,
+    24.7
+   ],
+   "portale": {
+    "larghezza": 2.0,
+    "soglia": 6.2,
+    "chiave": 9.7,
+    "forma_vera": "sesto acuto"
+   }
+  },
+  "tetto": {
+   "forma": "due falde dietro il parapetto",
+   "colmo_dal_suolo": 23.9,
+   "canale_sotto_il_parapetto": 0.7
+  }
+ }
+}

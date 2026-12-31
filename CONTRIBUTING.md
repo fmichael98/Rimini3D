@@ -1,6 +1,7 @@
 # Contribuire
 
-Prima leggi il [piano di lavoro](docs/PIANO.md): dice che cosa serve e come ci
+Se parti da zero, il [manuale](docs/MANUALE.md) porta per mano dal primo
+comando alla consegna. Prima leggi il [piano di lavoro](docs/PIANO.md): dice che cosa serve e come ci
 si divide il lavoro. Vale per persone e modelli allo stesso modo.
 
 ## I passi

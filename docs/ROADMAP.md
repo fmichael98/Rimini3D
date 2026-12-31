@@ -259,9 +259,12 @@ una pull request piccola; quando è unito lo si spunta qui.
        di ferro e le terrazze dei prati, le piante e l'arco murato sul muro della
        città, i due speroni in rovina, la rampa del Borgo, il lampione alto;
        i prati fra il ponte e il parco (31 dicembre): grigliato, sedute, erba
-       consumata, canne, il parapetto della riva, le pietre non rimontate.
-       Restano:
-       la banchina più a valle
+       consumata, il parapetto della riva, le pietre non rimontate; le terrazze di
+       corten alte come sono, il piazzale di mattoni rossi coi gradoni, i pini;
+       si arriva a ogni ponte in un piano solo, le alghe a pelo d'acqua al posto
+       delle canne, gli alberi sopra i muri, le scale dei prati salibili gradino
+       per gradino dalle piattaforme. Restano: il ponte dei Mille com'è (tubi,
+       ringhiera coi vasi, lastre) dalle fotografie; la banchina più a valle
        (e sotto il ponte dei Mille), il ponte della ferrovia, la passerella
        ciclabile di legno a est, le ringhiere vere dei ponti e delle scale.
 7l. [ ] **Usare le fonti nuove** (`docs/FONTI.md`; i dati sono già in
@@ -418,6 +421,15 @@ qui (ADR 0012, contratto in `docs/PACCHETTO.md`).
       corpo dal laser, col campanile. Restano: le facciate della chiesa e delle
       altre vie, il pavimento delle piazzette (oggi stimati: elenco delle foto
       che servono in `schede/borgo-da-fotografare.md`, fuori dalla repo).
+- [x] **Il Duomo** (Tempio Malatestiano, ADR 0025): facciata, fianchi, fine del
+      rivestimento, porta laterale, tetto, abside e campanile misurati; intagli
+      dipinti, sporco e danni dove le fotografie li mostrano; sagrato più basso
+      della via coi due gradini e i suoi paracarri. Restano: il lato sinistro
+      dietro la cancellata, i palazzi attorno, l'interno.
+- [ ] **Viale Tiberio** dalle fotografie: fatti il palazzo tondo (fronte curvo,
+      ADR 0030) e le due case all'angolo di via San Giuliano. Restano: le altre
+      case dei due lati, la strada coi suoi arredi, i pini, il giardino verso la
+      rotatoria.
 - [x] **Le texture non si ripetono** (ADR 0023): nella pagina intonaco, prati,
       asfalto, mattoni, pietre, lastre e coppi prendono ogni volta un pezzo
       diverso della loro immagine, sui giunti veri. Restano: il gioco Bevy, il

@@ -62,6 +62,8 @@ enum Written {
     Grey,
     #[serde(rename = "scura")]
     Dark,
+    #[serde(rename = "ghiaietto")]
+    Cast,
     #[serde(rename = "listello")]
     Slip,
     #[serde(rename = "cubetti")]
@@ -70,6 +72,10 @@ enum Written {
     Paint,
     #[serde(rename = "vernice gialla")]
     YellowPaint,
+    #[serde(rename = "vernice rossa")]
+    RedPaint,
+    #[serde(rename = "bitume")]
+    Tar,
 }
 
 impl From<Written> for Stone {
@@ -78,11 +84,14 @@ impl From<Written> for Stone {
             Written::Pale => Self::Pale,
             Written::Ivory => Self::Ivory,
             Written::Grey => Self::Grey,
+            Written::Cast => Self::Cast,
             Written::Dark => Self::Dark,
             Written::Slip => Self::Slip,
             Written::Cubes => Self::Cubes,
             Written::Paint => Self::Paint,
             Written::YellowPaint => Self::YellowPaint,
+            Written::RedPaint => Self::RedPaint,
+            Written::Tar => Self::Tar,
         }
     }
 }

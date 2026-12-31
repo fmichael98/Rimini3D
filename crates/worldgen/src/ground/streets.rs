@@ -17,8 +17,8 @@ use rimini_materials::chevron::{ACROSS, ACROSS_PERIOD};
 
 use super::run::{Run, Sides};
 use super::{
-    BOARDS, CAST, CUBES, Grains, KERB_STONE, Laying, SAWN, STONE, Skin, TWO_TONE, arcs, bar,
-    by_importance, drawn_with, shaded, slabs, toned,
+    BOARDS, BRICKS, CAST, CUBES, Grains, KERB_STONE, Laying, SAWN, STONE, Skin, TWO_TONE, arcs,
+    bar, by_importance, drawn_with, shaded, slabs, toned,
 };
 use crate::mesh::{Surface, Tint};
 use crate::plan::{Region, band, difference, grown, region_of};
@@ -66,6 +66,7 @@ pub(super) fn plain(surface: Surface) -> Tint {
         Surface::Cubes => CUBES,
         Surface::SawnSlabs => SAWN,
         Surface::Concrete => CAST,
+        Surface::PaleBrick => BRICKS,
         Surface::SplitSlabs => slabs::SANDSTONE,
         Surface::TwoToneCubes => TWO_TONE,
         _ => [1.0, 1.0, 1.0, 1.0],

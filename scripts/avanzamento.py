@@ -31,6 +31,8 @@ CENTRES = [
     ("Porta Galliana", 44.06469, 12.56668, 70),
     ("Duomo", 44.05965, 12.57016, 110),
 ]
+# Where somebody is at work right now: a thicker circle. The other centres are begun and wait for their turn.
+NOW = {"Duomo", "Borgo e viale Tiberio"}
 # The centres already asked for and waiting for their turn: drawn, not yet counted as work.
 # The last word says where the name goes, so that it does not fall on another one.
 QUEUED = [
@@ -156,8 +158,9 @@ def main():
     for name, x, y, radius in centres:
         left, top = px((x - radius, y + radius))
         right, bottom = px((x + radius, y - radius))
-        draw.ellipse([left, top, right, bottom], outline=(200, 90, 20, 255), width=4)
-        draw.text((left + 8, top - 38), name, font=bold, fill=(120, 50, 10), stroke_width=4, stroke_fill=(247, 244, 238))
+        draw.ellipse([left, top, right, bottom], outline=(200, 30, 30, 255) if name in NOW else (200, 90, 20, 255), width=9 if name in NOW else 3)
+        at = (right + 10, (top + bottom) / 2 - 18) if name == "Duomo" else (left + 8, top - 38)
+        draw.text(at, f"{name} (ora)" if name in NOW else name, font=bold, fill=(120, 50, 10), stroke_width=4, stroke_fill=(247, 244, 238))
 
     small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf", 24)
     for name, lat, lon, radius, side in QUEUED:
@@ -173,7 +176,7 @@ def main():
     rows = [
         (DONE, f"Ricostruito da immagini e misure, già nell'anteprima: {counts['done']}"),
         (LOTS, f"Diviso in case vere dal catasto (non ancora dalle foto): {counts['lots']}"),
-        (DOING, f"In lavorazione (dentro i dieci centri): {counts['doing']}"),
+        (DOING, f"Zone cominciate (cerchi; rosso spesso = al lavoro ora): {counts['doing']}"),
         (BASE, f"Solo struttura di base (mappa + altezze): {counts['base']}"),
     ]
     for i, (colour, text) in enumerate(rows):

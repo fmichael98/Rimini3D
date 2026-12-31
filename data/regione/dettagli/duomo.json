@@ -1,0 +1,18 @@
+{
+ "fonte": "Regione Emilia-Romagna, servizi cartografici (geoportale.regione.emilia-romagna.it)",
+ "prodotto": "ortofoto a colori, alla risoluzione del volo",
+ "che cosa": "Tempio Malatestiano: facciata, fianchi, abside e campanile dall'alto, il sagrato, via Quattro Novembre lì davanti e il palazzo di fronte",
+ "servizio": "https://servizigis.regione.emilia-romagna.it/arcgis/rest/services/public/RER2023_24_RGB/ImageServer",
+ "nome": "public/RER2023_24_RGB",
+ "descrizione": "Ortoimmagini a quattro bande visualizzabili a colori in RGB, con pixel medio di 20 cm. L'acquisizione delle immagini è realizzata in condizioni con limitata fogliazione, minimi residui di neve e inclinazione dei raggi solari non inferiori a 25°; taglio cartografico: 1000x1000metri. Per maggiori info",
+ "diritti": "Regione Emilia-Romagna - DG REII - Settore Innovazione Digitale, Dati, Tecnologia e Polo Archivistico",
+ "cella_m": 0.1999999999929711,
+ "licenza": "dati aperti della Regione Emilia-Romagna: citare la fonte (CC BY 4.0, come dichiarato per i voli della Regione)",
+ "scaricato": "2026-12-31T10:01:16Z",
+ "ovest": 12.56919,
+ "sud": 44.05892469986486,
+ "est": 12.571390991437507,
+ "nord": 44.060511,
+ "colonne": 1221,
+ "righe": 880
+}

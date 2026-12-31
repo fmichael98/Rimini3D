@@ -10,6 +10,13 @@
 //! (`ciglio`) and what the wall is of (`muro`). Here they become the
 //! [`Quay`]s of the nucleus; one that does not hold together is left out,
 //! and the report says so.
+//!
+//! A list called `terrazze` tells the steps of a lawn ([`Terrace`]): the
+//! foot of each low wall (`alzata`, with the hill on the left, and its
+//! `quote`), how high it is (`alta`), how wide the level strip at its foot
+//! (`fascia`), over how many metres the ground goes back to the lawn before
+//! and behind it (`raccordi`), and what it is of (`muro`). One called
+//! `piazzole` the small level places between its stairs, as quays are told.
 
 use std::collections::BTreeMap;
 
@@ -17,6 +24,8 @@ use glam::Vec2;
 use rimini_domain::barrier::Masonry;
 use rimini_domain::city::{Colour, ElementId, Paving};
 use rimini_domain::geo::{LatLon, Projection};
+use rimini_domain::math::sin_cos;
+use rimini_domain::quay::terrace::Terrace;
 use rimini_domain::quay::{Laid, Quay, QuayLine, QuaySpec};
 use rimini_domain::shape::{Aabb, Polygon};
 use rimini_domain::terrain::Terrain;
@@ -29,6 +38,12 @@ use crate::tags;
 /// The word of the corrections under which the quays are listed.
 pub(crate) const LIST: &str = "banchine";
 
+/// The word under which the terraces of the lawns are listed.
+pub(crate) const TERRACES: &str = "terrazze";
+
+/// The word under which the small level places between the stairs of a lawn
+/// are listed, written as the quays are.
+pub(crate) const LANDINGS: &str = "piazzole";
 /// Two cuts nearer than this, as shares of the way between two stations, are
 /// one.
 const SAME: f32 = 1e-3;
@@ -84,28 +99,59 @@ struct Written {
     erba: f32,
     #[serde(default)]
     galleggia: bool,
+    /// Which way what it is laid in runs, in degrees from north.
+    #[serde(default)]
+    verso: Option<f32>,
 }
 
-/// The quays somebody measured, element by element: each as read, or not.
+#[derive(Debug, Clone, Deserialize)]
+struct Step {
+    alzata: Vec<[f64; 2]>,
+    quote: Vec<f32>,
+    alta: f32,
+    fascia: f32,
+    raccordi: [f32; 2],
+    #[serde(default)]
+    muro: Option<String>,
+}
+
+/// The quays somebody measured, element by element, and the terraces: each
+/// as read, or not.
 #[derive(Debug, Clone, Default)]
-pub(crate) struct Quays(Vec<(String, Option<Written>)>);
+pub(crate) struct Quays {
+    banks: Vec<(String, Option<Written>)>,
+    terraces: Vec<(String, Option<Step>)>,
+    landings: Vec<(String, Option<Written>)>,
+}
 
 /// Reads the quays written with the corrections. One that cannot be read is
 /// kept as such, to be left out and said.
 pub(crate) fn parse(bytes: &[u8]) -> Result<Quays, ImportError> {
     let all: BTreeMap<String, serde_json::Value> = serde_json::from_slice(bytes)
         .map_err(|source| ImportError::Corrections(source.to_string()))?;
-    let mut found = Vec::new();
+    let mut found = Quays::default();
     for (element, known) in all {
-        let Some(list) = known.get(LIST) else {
-            continue;
-        };
-        for (index, entry) in list.as_array().into_iter().flatten().enumerate() {
-            let read = serde_json::from_value(entry.clone()).ok();
-            found.push((format!("{element} {LIST} {}", index + 1), read));
-        }
+        found.banks.extend(listed(&element, &known, LIST));
+        found.terraces.extend(listed(&element, &known, TERRACES));
+        found.landings.extend(listed(&element, &known, LANDINGS));
     }
-    Ok(Quays(found))
+    Ok(found)
+}
+
+/// The entries of a list under an element, each with its name, as read.
+fn listed<T: serde::de::DeserializeOwned>(
+    element: &str,
+    known: &serde_json::Value,
+    list: &str,
+) -> Vec<(String, Option<T>)> {
+    let entries = known.get(list).and_then(serde_json::Value::as_array);
+    let entries = entries.into_iter().flatten().enumerate();
+    entries
+        .map(|(index, entry)| {
+            let read = serde_json::from_value(entry.clone()).ok();
+            (format!("{element} {list} {}", index + 1), read)
+        })
+        .collect()
 }
 
 /// What a strip is laid in: `prato`, or a paving in the words of the map
@@ -120,10 +166,12 @@ fn laid(words: &str) -> Option<Laid> {
         "lastre" => Paving::Slabs,
         "lastre_segate" => Paving::SawnSlabs,
         "selciato" => Paving::Sett,
+        "due_toni" => Paving::TwoToneCubes,
         "ciottoli" => Paving::Pebbles,
         "ghiaia" => Paving::Gravel,
         "assito" => Paving::Planks,
         "cemento" => Paving::Concrete,
+        "mattoni" => Paving::Bricks,
         "asfalto" => Paving::Asphalt,
         _ => return None,
     };
@@ -147,6 +195,7 @@ fn wall(words: Option<&str>) -> Option<(Masonry, Option<Colour>)> {
         "marble" => Masonry::Marble,
         "concrete" => Masonry::Concrete,
         "plaster" => Masonry::Plaster,
+        "corten" => Masonry::Corten,
         _ => return None,
     };
     let colour = match words.next() {
@@ -154,6 +203,36 @@ fn wall(words: Option<&str>) -> Option<(Masonry, Option<Colour>)> {
         None => None,
     };
     Some((masonry, colour))
+}
+
+fn placed(places: &[[f64; 2]], projection: &Projection) -> Option<Vec<Vec2>> {
+    let place = |&[latitude, longitude]: &[f64; 2]| {
+        let place = LatLon::new(latitude, longitude).ok()?;
+        Some(projection.to_plan(place))
+    };
+    places.iter().map(place).collect()
+}
+
+impl Step {
+    /// The terrace, its two pieces of ground named after its place in the
+    /// list, after all the quays.
+    fn terrace(&self, index: usize, projection: &Projection) -> Option<Terrace> {
+        let name = |half: u64| ElementId(1_000 + 2 * index as u64 + half);
+        let [before, behind] = self.raccordi;
+        let fine = self.alta > 0.0 && self.fascia > 0.2 && before > 0.2 && behind > 0.2;
+        fine.then_some(())?;
+        Some(Terrace {
+            ids: [name(0), name(1)],
+            foot: QuayLine {
+                places: placed(&self.alzata, projection)?,
+                heights: self.quote.clone(),
+            },
+            rise: self.alta,
+            strip: self.fascia,
+            slopes: (before, behind),
+            wall: wall(self.muro.as_deref())?,
+        })
+    }
 }
 
 /// The places of a line of a quay, with the height somebody measured at each.
@@ -219,13 +298,7 @@ impl Written {
         projection: &Projection,
         town: Option<&Terrain>,
     ) -> Option<QuaySpec> {
-        let on_the_plan = |places: &[[f64; 2]]| -> Option<Vec<Vec2>> {
-            let place = |&[latitude, longitude]: &[f64; 2]| {
-                let place = LatLon::new(latitude, longitude).ok()?;
-                Some(projection.to_plan(place))
-            };
-            places.iter().map(place).collect()
-        };
+        let on_the_plan = |places: &[[f64; 2]]| placed(places, projection);
         let mut lines = Vec::new();
         for line in &self.linee {
             let places = on_the_plan(&line.punti)?;
@@ -245,7 +318,12 @@ impl Written {
         Some(QuaySpec {
             id,
             lines: lines.iter().map(|line| on_the_ground(line, town)).collect(),
+            front: None,
             brink,
+            along: self.verso.map(|bearing| {
+                let (east, north) = sin_cos(bearing.to_radians());
+                Vec2::new(east, north)
+            }),
             strips: self
                 .di
                 .iter()
@@ -262,11 +340,38 @@ impl Written {
     }
 }
 
+/// The quays of a list that are inside a window, named from `first` on; what
+/// is wrong with the others is said.
+fn dug(
+    list: &[(String, Option<Written>)],
+    first: u64,
+    (terrain, projection, window): (&Terrain, &Projection, Aabb),
+    report: &mut Report,
+) -> Vec<Quay> {
+    let mut quays = Vec::new();
+    for (index, (label, written)) in list.iter().enumerate() {
+        let id = ElementId(first + index as u64);
+        let spec = written
+            .as_ref()
+            .and_then(|written| written.spec(id, projection, Some(terrain)));
+        match spec.map(|spec| Quay::new(&spec, terrain)) {
+            Some(Ok(quay)) if quay.outline().bounds().overlaps(&window) => quays.push(quay),
+            Some(Ok(_)) => {}
+            Some(Err(problem)) => report.leave_out(WRONG, &format!("{label}: {problem}")),
+            None => report.leave_out(WRONG, label),
+        }
+    }
+    quays
+}
+
 impl Quays {
     /// Where the quays are, with the slopes behind them: what the ground
     /// around them is measured without.
     pub(crate) fn plans(&self, projection: &Projection) -> Vec<Polygon> {
-        let written = self.0.iter().filter_map(|(_, written)| written.as_ref());
+        let written = self
+            .banks
+            .iter()
+            .filter_map(|(_, written)| written.as_ref());
         let on_land = written.filter(|written| !written.galleggia);
         let outline = |written: &Written| {
             let spec = written.spec(ElementId(1), projection, None)?;
@@ -290,22 +395,30 @@ impl Quays {
         if terrain.is_flat() {
             return terrain;
         }
-        let mut quays = Vec::new();
-        for (index, (label, written)) in self.0.iter().enumerate() {
-            let id = ElementId(index as u64 + 1);
-            let spec = written
+        // The level places first, then the terraces: where one overlaps the
+        // slope behind a quay it is the terrace that is there.
+        let around = (&terrain, projection, window);
+        let landings = dug(&self.landings, 2_000, around, report);
+        let mut quays: Vec<Quay> = landings.into_iter().map(Quay::all_around).collect();
+        for (index, (label, step)) in self.terraces.iter().enumerate() {
+            let terrace = step
                 .as_ref()
-                .and_then(|written| written.spec(id, projection, Some(&terrain)));
-            match spec.map(|spec| Quay::new(&spec, &terrain)) {
-                Some(Ok(quay)) => {
-                    if quay.outline().bounds().overlaps(&window) {
-                        quays.push(quay);
-                    }
-                }
+                .and_then(|step| step.terrace(index, projection));
+            let made = terrace.map(|terrace| {
+                let [foot, top] = terrace.quays().map(|spec| Quay::new(&spec, &terrain));
+                Ok::<_, rimini_domain::city::ElementError>([foot?, top?])
+            });
+            match made {
+                Some(Ok(pieces)) => quays.extend(
+                    pieces
+                        .into_iter()
+                        .filter(|piece| piece.outline().bounds().overlaps(&window)),
+                ),
                 Some(Err(problem)) => report.leave_out(WRONG, &format!("{label}: {problem}")),
                 None => report.leave_out(WRONG, label),
             }
         }
+        quays.extend(dug(&self.banks, 1, around, report));
         report.quays = quays.len();
         terrain.with_quays(quays)
     }

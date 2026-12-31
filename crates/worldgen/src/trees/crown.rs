@@ -106,6 +106,18 @@ fn made(kind: Kind, seen: Seen) -> MeshBuffer {
     for card in &cards {
         lay(&mut mesh, card, size, &light, leaf);
     }
+    if let Some((colour, share)) = skeleton.blossom {
+        // Bunches of flowers at the tips of the sprays that lie outside.
+        let petals = tint_for(colour, 1.0);
+        let mut rng = rng.fork();
+        for card in &cards {
+            if rng.unit() < share && light.at(card.middle) > 0.55 {
+                for _ in 0..BUNCH.2 {
+                    lay(&mut mesh, &bunch(card, &mut rng), size, &light, petals);
+                }
+            }
+        }
+    }
     for strip in &strips {
         lay_strip(&mut mesh, strip, size, leaf);
     }
@@ -254,6 +266,29 @@ fn spray(bough: &Bough, out: Vec3, half: f32, stands: bool, rng: &mut DetRng) ->
         frame: Spray::Broadleaf.frames()[0],
         hub: (bough.centre, bough.radii),
         tone: 1.0,
+    }
+}
+
+/// How large a bunch of flowers is beside the spray it is on, how far out
+/// along it, and how many there are on one.
+const BUNCH: (f32, f32, u8) = (0.087, 0.9, 1);
+
+/// A bunch of flowers at the tip of a spray: a little card, turned any way,
+/// all of it petals (of the plain picture of the bark, that takes a tint).
+fn bunch(card: &Card, rng: &mut DetRng) -> Card {
+    let out = (card.middle - card.hub.0).normalize_or(Vec3::Y);
+    let half = card.up.length() * BUNCH.0 * rng.range(0.6, 1.2);
+    let aside = card.right * rng.range(-0.8, 0.8);
+    let turned = card.up * rng.range(-1.0, 1.0) + card.right * rng.range(-1.0, 1.0);
+    let right = turned.cross(out).normalize_or(Vec3::X);
+    let up = out.cross(right).normalize_or(Vec3::Y);
+    Card {
+        middle: card.middle + card.up * BUNCH.1 * rng.unit() + aside + out * half,
+        right: right * half,
+        up: up * half,
+        frame: Spray::Limb.frames()[0],
+        tone: rng.range(0.8, 1.2),
+        ..*card
     }
 }
 

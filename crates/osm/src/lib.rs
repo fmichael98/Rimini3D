@@ -12,6 +12,7 @@
 //! License: the game must say so wherever it shows them.
 
 mod added;
+mod basilica;
 mod blocks;
 mod canopy;
 mod castle;

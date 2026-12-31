@@ -91,6 +91,7 @@ fn streets(city: &City) -> Vec<Value> {
                 Paving::TwoToneCubes => "two_tone_cubes",
                 Paving::Planks => "wood",
                 Paving::Concrete => "concrete",
+                Paving::Bricks => "bricks",
                 Paving::Grating => "metal_grid",
                 Paving::Pebbles => "pebbles",
                 Paving::Gravel => "gravel",

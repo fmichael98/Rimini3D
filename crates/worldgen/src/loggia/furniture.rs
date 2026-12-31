@@ -14,7 +14,7 @@ use crate::monuments::{Frame, facing};
 use crate::playhouse::{Hole, Span, block, brick_tile, lining, pierced, sheet};
 
 /// How long a slab of a counter is, and how thick.
-const SLAB: Span = (2.05, 0.2);
+const SLAB: Span = (3.1, 0.2);
 /// The distance from a pier under a counter to the next.
 const PITCH: f32 = 1.5;
 /// The foot of a counter: how thick along it, how far back from its edges.
@@ -60,13 +60,14 @@ fn counter(site: &Site, (near, far): Span, (high, low): Span, (from, to): Span, 
             from + step * piece as f32,
             from + step * (piece as f32 + 1.0),
         );
-        let level = ground(f32::midpoint(s.0, s.1)) + dice.range(-0.008, 0.008);
+        let level = ground(f32::midpoint(s.0, s.1)) + dice.range(-0.003, 0.003);
         let ends = (
-            s.0 + dice.range(0.004, 0.012),
-            s.1 - dice.range(0.004, 0.012),
+            // One against the other: from the aisle it is one long table.
+            s.0 + dice.range(0.0005, 0.0015),
+            s.1 - dice.range(0.0005, 0.0015),
         );
-        let edge = (near + dice.range(-0.012, 0.012), level + low);
-        let colour = shade(site.stone, dice.range(0.82, 1.0));
+        let edge = (near + dice.range(-0.004, 0.004), level + low);
+        let colour = shade(site.stone, dice.range(0.92, 1.0));
         top(
             &mut parts.stone,
             room,

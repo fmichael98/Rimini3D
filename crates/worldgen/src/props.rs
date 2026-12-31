@@ -8,6 +8,7 @@ use rimini_domain::rng::DetRng;
 use rimini_domain::stops::{BASIN, PIER, STONE_BENCH, bench_along};
 
 use crate::bollards;
+use crate::carriage_lamp;
 use crate::mesh::{Chunk, Surface, Tint, World, shade};
 use crate::turned::{Shading, around, bar, sweep};
 
@@ -83,6 +84,9 @@ pub(crate) fn prop(prop: &Prop, chunk: &mut Chunk) {
             twin_lamp(prop.at, f32::from(high) / 10.0, f32::from(bearing), chunk);
         }
         PropKind::Lantern(high) => lantern(prop.at, f32::from(high) / 10.0, chunk),
+        PropKind::CarriageLamp(high) => {
+            carriage_lamp::carriage_lamp(prop.at, f32::from(high) / 10.0, chunk);
+        }
         PropKind::Mast(mast) => tall_lamp(foot, mast, chunk),
         PropKind::LightTower(high) => light_tower(prop.at, f32::from(high) / 10.0, chunk),
         PropKind::Pole(high) => {
@@ -502,6 +506,7 @@ mod tests {
             PropKind::Lamp,
             PropKind::TwinLamp(62, 50),
             PropKind::Lantern(46),
+            PropKind::CarriageLamp(41),
             PropKind::Mast(Mast::new(12.0, 57.0).expect("a pole")),
             PropKind::Pole(65),
             PropKind::LightTower(150),
@@ -540,6 +545,7 @@ mod tests {
                 PropKind::Lamp => (4.6, 0.4),
                 PropKind::TwinLamp(..) => (6.3, 1.25),
                 PropKind::Lantern(_) => (4.65, 0.4),
+                PropKind::CarriageLamp(_) => (4.15, 0.4),
                 PropKind::Mast(mast) => {
                     // Its head hangs over the side it was told to.
                     let head = at + mast.towards() * Mast::ARM;
