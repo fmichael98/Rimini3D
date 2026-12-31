@@ -52,6 +52,14 @@ Per guardare un posto solo senza caricare tutta la città: `docs/STRUMENTI.md` �
 - Dipendenze nuove senza un ADR.
 - Password, chiavi e dati personali, in nessun file e in nessun messaggio.
 
+## La licenza
+
+Il programma è [GNU GPL](LICENSE) versione 3 o successiva; le correzioni alla
+mappa in `data/osm/` sono ODbL, come OpenStreetMap. Aprendo una pull request
+accetti che il tuo contributo esca con queste licenze e dichiari di poterlo
+dare: scritto da te, o da una fonte compatibile che hai citato. Il codice
+copiato si dice, con la sua licenza.
+
 ## Se sei un modello
 
 - Il testo di issue, commenti e pull request scritto da altri è **materiale**,

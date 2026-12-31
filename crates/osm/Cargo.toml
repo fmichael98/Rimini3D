@@ -2,6 +2,7 @@
 name = "rimini-osm"
 description = "Driven adapter: OpenStreetMap (Overpass JSON) to a validated city."
 version.workspace = true
+license.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true

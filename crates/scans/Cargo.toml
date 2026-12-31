@@ -2,6 +2,7 @@
 name = "rimini-scans"
 description = "Driven adapter: photographic texture sets (scans) kept in a folder."
 version.workspace = true
+license.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true

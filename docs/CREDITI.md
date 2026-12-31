@@ -1,5 +1,11 @@
 # Crediti e licenze
 
+## La licenza del programma
+
+Codice, strumenti, documenti e texture dipinte in codice: GNU General Public
+License, versione 3 o successiva (`LICENSE`). Ciò che segue tiene la licenza
+della sua fonte.
+
 ## Mappa
 
 I dati della città (edifici, strade, piazze, acqua, mura, alberi, nomi) vengono

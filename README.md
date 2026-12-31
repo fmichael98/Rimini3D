@@ -69,6 +69,15 @@ Chi continua il lavoro legga prima `CLAUDE.md`, poi `docs/PIANO.md` e
 
 ## Di chi è cosa
 
+- **Il programma** (codice, strumenti, documenti, texture dipinte in codice):
+  © fmichael98 e chi ha contribuito, [GNU GPL](LICENSE) versione 3 o successiva.
+  Chi lo modifica e lo distribuisce deve renderne pubblico il codice, con la
+  stessa licenza.
+- **I dati** tengono la licenza delle loro fonti, qui sotto. Le correzioni alla
+  mappa (`data/osm/`) seguono OpenStreetMap: ODbL.
+- **La città esportata** (i dati della pagina, il glTF) non diventa GPL perché l'ha prodotta il
+  programma: vale ciò che chiedono i dati, a cominciare dai crediti.
+
 - Mappa: © OpenStreetMap contributors, licenza ODbL.
 - Altezze, terreno, ortofoto: Regione Emilia-Romagna, CC BY 4.0; laser
   nazionale: Ministero dell'Ambiente, CC BY 4.0; catasto: Agenzia delle Entrate,
