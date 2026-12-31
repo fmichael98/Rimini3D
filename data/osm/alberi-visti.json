@@ -1129,11 +1129,10 @@
   {
    "lat": 44.064072,
    "lon": 12.563127,
-   "_perché": "chioma liscia e grigia del gruppo sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), prima dedotta come il cedro di una fotografia libera: dal belvedere (immagine del Comune di Rimini mandata dall'autore, 31/12/2026: guardata, non copiata) lungo la ringhiera ci sono solo pini domestici. Il cedro, se c'è ancora, è più indietro: DA FOTOGRAFARE",
-   "form": "stone_pine",
+   "_perché": "il cedro «più indietro» di Terragio67, «Rimini - Ponte di Tiberio e centro storico - 2024-09-28 20-34-19 001.jpg», Wikimedia Commons, CC BY-SA 4.0: DEDOTTO, è la sola chioma liscia e grigia del gruppo sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio)",
+   "form": "conifer",
    "diameter_crown": 7.5,
-   "leaf_cycle": "evergreen",
-   "species": "Pinus pinea"
+   "leaf_cycle": "evergreen"
   },
   {
    "lat": 44.063936,
@@ -1363,22 +1362,20 @@
   {
    "lat": 44.063157,
    "lon": 12.562333,
-   "_perché": "uno dei due pioppi cipressini sul bordo del lungolago, stretti e alti: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate); ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
-   "form": "poplar",
-   "diameter_crown": 3.5,
+   "_perché": "spogliante alto e snello lungo il vialetto del parco, specie non riconosciuta; ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "broadleaf",
+   "diameter_crown": 6.0,
    "leaf_cycle": "deciduous",
-   "height": 12.0,
-   "species": "Populus nigra 'Italica'"
+   "height": 12.0
   },
   {
    "lat": 44.063101,
    "lon": 12.562342,
-   "_perché": "uno dei due pioppi cipressini sul bordo del lungolago, stretti e alti: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate); ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
-   "form": "poplar",
-   "diameter_crown": 3.5,
+   "_perché": "spogliante alto e snello lungo il vialetto del parco, specie non riconosciuta; ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "broadleaf",
+   "diameter_crown": 6.5,
    "leaf_cycle": "deciduous",
-   "height": 14.0,
-   "species": "Populus nigra 'Italica'"
+   "height": 14.0
   },
   {
    "lat": 44.062932,
@@ -1433,6 +1430,275 @@
    "diameter_crown": 6.5,
    "leaf_cycle": "evergreen",
    "height": 12.0
+  },
+  {
+   "lat": 44.063842,
+   "lon": 12.561927,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.06388,
+   "lon": 12.56202,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 7.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.063891,
+   "lon": 12.562102,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 7.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.063921,
+   "lon": 12.562208,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 7.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.063944,
+   "lon": 12.562307,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 7.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.063998,
+   "lon": 12.562352,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.064043,
+   "lon": 12.562421,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.064083,
+   "lon": 12.562496,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 9.0,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.064131,
+   "lon": 12.562564,
+   "_perché": "filare fitto di sempreverdi fra il parcheggio e i prati della piazza sull'acqua, chiome che si toccano sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), ±1 m; altezza dall'ombra (13 m, sole a 34°: 9 m ±1); specie non riconosciuta. (Prima erano segnati 10-12 m più a nord-ovest, sulle loro ombre, in mezzo alle auto.)",
+   "form": "holm_oak",
+   "diameter_crown": 9.5,
+   "leaf_cycle": "evergreen",
+   "height": 9.0
+  },
+  {
+   "lat": 44.060198,
+   "lon": 12.564103,
+   "_perché": "albero alto e spoglio in una vasca quadrata di piazza Malatesta, accanto alla vasca d'acqua: chioma di circa 9 m sull'ortofoto 2023-24 a 20 cm (+-1 m), tronco grosso in una fotografia dell'autore (13); altezza STIMATA da quella foto",
+   "form": "broadleaf",
+   "diameter_crown": 9.0,
+   "height": 15.0
+  },
+  {
+   "lat": 44.057013,
+   "lon": 12.564297,
+   "_perché": "piazza Mazzini, chioma spoglia bruno-viola accanto alle case, ortofoto 2023-24 della Regione a 20 cm (porta-montanara): posto ±1 m; altezza STIMATA; specie non riconosciuta",
+   "leaf_cycle": "deciduous",
+   "height": 7.0,
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.058402,
+   "lon": 12.563807,
+   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.05833,
+   "lon": 12.56385,
+   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.058225,
+   "lon": 12.563956,
+   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.5
+  },
+  {
+   "lat": 44.058221,
+   "lon": 12.56404,
+   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.058249,
+   "lon": 12.563906,
+   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
+   "form": "holm_oak",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 4.0
+  },
+  {
+   "lat": 44.057668,
+   "lon": 12.564586,
+   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.5,
+   "form": "holm_oak"
+  },
+  {
+   "lat": 44.057821,
+   "lon": 12.564382,
+   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
+   "leaf_cycle": "evergreen",
+   "height": 6.0,
+   "diameter_crown": 5.0,
+   "form": "holm_oak"
+  },
+  {
+   "lat": 44.057872,
+   "lon": 12.564342,
+   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
+   "leaf_cycle": "evergreen",
+   "height": 5.0,
+   "diameter_crown": 3.6,
+   "form": "holm_oak"
+  },
+  {
+   "lat": 44.058033,
+   "lon": 12.564289,
+   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma spoglia sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
+   "leaf_cycle": "deciduous",
+   "height": 6.0,
+   "diameter_crown": 5.0
+  },
+  {
+   "lat": 44.056733,
+   "lon": 12.564293,
+   "_perché": "San Gaudenzo e giardino di piazza Mazzini: grande sempreverde a fiamma accanto alla navatella (cipresso o tuia); fotografie dell'autore «rimini3dproject2027» 01: posto ±0,7 m, altezza ±0,5 m, chioma ±0,5 m",
+   "form": "cypress",
+   "leaf_cycle": "evergreen",
+   "height": 10.6,
+   "diameter_crown": 4.7
+  },
+  {
+   "lat": 44.056775,
+   "lon": 12.564276,
+   "_perché": "San Gaudenzo e giardino di piazza Mazzini: oleandro ad alberello, fiorito; fotografie dell'autore «rimini3dproject2027» 01: posto ±0,7 m, altezza ±0,5 m, chioma ±0,5 m",
+   "form": "oleander",
+   "leaf_cycle": "evergreen",
+   "height": 5.1,
+   "diameter_crown": 4.4
+  },
+  {
+   "lat": 44.056809,
+   "lon": 12.564235,
+   "_perché": "San Gaudenzo e giardino di piazza Mazzini: oleandro ad alberello, fiorito, oltre la rampa; fotografie dell'autore «rimini3dproject2027» 01: posto ±0,7 m, altezza ±0,5 m, chioma ±0,5 m",
+   "form": "oleander",
+   "leaf_cycle": "evergreen",
+   "height": 4.8,
+   "diameter_crown": 3.5
+  },
+  {
+   "lat": 44.056853,
+   "lon": 12.564201,
+   "_perché": "San Gaudenzo e giardino di piazza Mazzini: cipresso (l'ortofoto dà lo stesso posto); fotografie dell'autore «rimini3dproject2027» 04: posto ±0,7 m, altezza ±0,5 m, chioma ±0,5 m",
+   "form": "cypress",
+   "leaf_cycle": "evergreen",
+   "height": 13.4,
+   "diameter_crown": 4.1
+  },
+  {
+   "lat": 44.056856,
+   "lon": 12.564181,
+   "_perché": "San Gaudenzo e giardino di piazza Mazzini: olivo a più tronchi; fotografie dell'autore «rimini3dproject2027» 04: posto ±0,7 m, altezza ±0,5 m, chioma ±0,5 m",
+   "form": "olive",
+   "leaf_cycle": "evergreen",
+   "height": 4.8,
+   "diameter_crown": 5.5
+  },
+  {
+   "lat": 44.056816,
+   "lon": 12.564377,
+   "_perché": "San Gaudenzo e giardino di piazza Mazzini: carpino piramidale: sulla mappa (node/13820099066) sta 2,8 m più a nord-est; fotografie dell'autore «rimini3dproject2027» 01, 04 e 05: posto ±0,7 m, altezza ±0,5 m, chioma ±0,5 m",
+   "form": "hornbeam",
+   "leaf_cycle": "deciduous",
+   "height": 10.0,
+   "diameter_crown": 6.5
+  },
+  {
+   "lat": 44.056903,
+   "lon": 12.564519,
+   "_perché": "San Gaudenzo e giardino di piazza Mazzini: carpino piramidale; fotografie dell'autore «rimini3dproject2027» 04 e 05: posto ±0,7 m, altezza ±0,5 m, chioma ±0,5 m",
+   "form": "hornbeam",
+   "leaf_cycle": "deciduous",
+   "height": 10.9,
+   "diameter_crown": 4.4
+  },
+  {
+   "lat": 44.064072,
+   "lon": 12.563127,
+   "_perché": "chioma liscia e grigia del gruppo sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio), prima dedotta come il cedro di una fotografia libera: dal belvedere (immagine del Comune di Rimini mandata dall'autore, 31/12/2026: guardata, non copiata) lungo la ringhiera ci sono solo pini domestici. Il cedro, se c'è ancora, è più indietro: DA FOTOGRAFARE",
+   "form": "stone_pine",
+   "diameter_crown": 7.5,
+   "leaf_cycle": "evergreen",
+   "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.063157,
+   "lon": 12.562333,
+   "_perché": "uno dei due pioppi cipressini sul bordo del lungolago, stretti e alti: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate); ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "poplar",
+   "diameter_crown": 3.5,
+   "leaf_cycle": "deciduous",
+   "height": 12.0,
+   "species": "Populus nigra 'Italica'"
+  },
+  {
+   "lat": 44.063101,
+   "lon": 12.562342,
+   "_perché": "uno dei due pioppi cipressini sul bordo del lungolago, stretti e alti: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate); ortofoto 2023-24 della Regione a 20 cm (verde-tiberio): piede letto sul capo dell'ombra (±1 m), altezza dall'ombra (sole a 34°, ±2 m), chioma stimata dai rami (±2 m)",
+   "form": "poplar",
+   "diameter_crown": 3.5,
+   "leaf_cycle": "deciduous",
+   "height": 14.0,
+   "species": "Populus nigra 'Italica'"
   },
   {
    "lat": 44.063842,
@@ -1525,14 +1791,6 @@
    "species": "Pinus pinea"
   },
   {
-   "lat": 44.060198,
-   "lon": 12.564103,
-   "_perché": "albero alto e spoglio in una vasca quadrata di piazza Malatesta, accanto alla vasca d'acqua: chioma di circa 9 m sull'ortofoto 2023-24 a 20 cm (+-1 m), tronco grosso in una fotografia dell'autore (13); altezza STIMATA da quella foto",
-   "form": "broadleaf",
-   "diameter_crown": 9.0,
-   "height": 15.0
-  },
-  {
    "lat": 44.056903,
    "lon": 12.564524,
    "_perché": "San Gaudenzo, giardino di piazza Mazzini: chioma bruna con le foglie secche ancora attaccate sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), chioma a fiamma larga e verde nella fotografia di settembre dell'autore: carpino piramidale (DEDOTTO). Posto ±1 m; altezza dalla fotografia (8 m ±1)",
@@ -1585,94 +1843,6 @@
    "leaf_cycle": "evergreen",
    "height": 4.0,
    "diameter_crown": 3.0
-  },
-  {
-   "lat": 44.057013,
-   "lon": 12.564297,
-   "_perché": "piazza Mazzini, chioma spoglia bruno-viola accanto alle case, ortofoto 2023-24 della Regione a 20 cm (porta-montanara): posto ±1 m; altezza STIMATA; specie non riconosciuta",
-   "leaf_cycle": "deciduous",
-   "height": 7.0,
-   "diameter_crown": 5.0
-  },
-  {
-   "lat": 44.058402,
-   "lon": 12.563807,
-   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
-   "form": "holm_oak",
-   "leaf_cycle": "evergreen",
-   "height": 6.0,
-   "diameter_crown": 5.0
-  },
-  {
-   "lat": 44.05833,
-   "lon": 12.56385,
-   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
-   "form": "holm_oak",
-   "leaf_cycle": "evergreen",
-   "height": 6.0,
-   "diameter_crown": 5.0
-  },
-  {
-   "lat": 44.058225,
-   "lon": 12.563956,
-   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
-   "form": "holm_oak",
-   "leaf_cycle": "evergreen",
-   "height": 6.0,
-   "diameter_crown": 5.5
-  },
-  {
-   "lat": 44.058221,
-   "lon": 12.56404,
-   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
-   "form": "holm_oak",
-   "leaf_cycle": "evergreen",
-   "height": 6.0,
-   "diameter_crown": 5.0
-  },
-  {
-   "lat": 44.058249,
-   "lon": 12.563906,
-   "_perché": "giardino fra via Circonvallazione e via Antonia de Barignano: massa verde di sempreverdi sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), una chioma ogni 5 m circa (±1,5 m); altezza STIMATA come quelle vicine del laser 2008 (5-6 m)",
-   "form": "holm_oak",
-   "leaf_cycle": "evergreen",
-   "height": 6.0,
-   "diameter_crown": 4.0
-  },
-  {
-   "lat": 44.057668,
-   "lon": 12.564586,
-   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
-   "leaf_cycle": "evergreen",
-   "height": 6.0,
-   "diameter_crown": 5.5,
-   "form": "holm_oak"
-  },
-  {
-   "lat": 44.057821,
-   "lon": 12.564382,
-   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
-   "leaf_cycle": "evergreen",
-   "height": 6.0,
-   "diameter_crown": 5.0,
-   "form": "holm_oak"
-  },
-  {
-   "lat": 44.057872,
-   "lon": 12.564342,
-   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma verde sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
-   "leaf_cycle": "evergreen",
-   "height": 5.0,
-   "diameter_crown": 3.6,
-   "form": "holm_oak"
-  },
-  {
-   "lat": 44.058033,
-   "lon": 12.564289,
-   "_perché": "via Antonia de Barignano, ai piedi delle mura o davanti alle case: chioma spoglia sull'ortofoto 2023-24 della Regione a 20 cm (porta-montanara), posto ±1 m; altezza STIMATA; specie non riconosciuta",
-   "leaf_cycle": "deciduous",
-   "height": 6.0,
-   "diameter_crown": 5.0
   }
  ],
  "zone": [

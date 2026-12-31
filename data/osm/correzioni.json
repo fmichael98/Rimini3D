@@ -29699,6 +29699,364 @@
     "_cosa": "Isolato diviso nelle sue case dal catasto",
     "case": [
       {
+        "_nota": "Misurata sulle fotografie dell'autore «rimini3dproject2027» 06, 03, raddrizzate sul muro (confini del catasto, quote del rilievo): ±0,1 m, più in là di 15 m dalla camera ±0,3. Civico 6: intonaco ocra bruno, spigoli e cornici bianchi, piano terra a bozze di intonaco strollato, serranda a maglia sotto una fascia d'insegna vuota. DA FOTOGRAFARE: il fianco sulla via (liscio). Confini: catasto, foglio 85 (Agenzia delle Entrate, CC BY 4.0). DA FOTOGRAFARE: il retro (liscio).",
+        "da": [
+          44.0569521,
+          12.5647232
+        ],
+        "a": [
+          44.0569054,
+          12.5646732
+        ],
+        "pianta": [
+          [
+            44.0569576,
+            12.5647133
+          ],
+          [
+            44.0569109,
+            12.5646633
+          ],
+          [
+            44.0568261,
+            12.5648157
+          ],
+          [
+            44.0568729,
+            12.5648657
+          ]
+        ],
+        "building:material": "plaster",
+        "timpano": "no",
+        "building:levels": 2,
+        "gronda": 7.9,
+        "roof:shape": "gabled",
+        "building:colour": "#c39a7a",
+        "persiane": "#34343c",
+        "sporto": "0.5 liscio #ddd2b4",
+        "grondaia": "#3b3836",
+        "patina": "colature 0.25 giu=0.9 sotto=davanzali; umido 0.25 alto=0.7",
+        "muri": {
+          "piano": 7.0,
+          "fasce": "3.68-3.79x0.06",
+          "finiture": "#dcd8cc",
+          "cornice": 0.5,
+          "fronte": "zona@0.21:3.79-7.34x0.42 intonaco #ece9e2; zona@6.38:3.79-7.34x0.33 intonaco #ece9e2; blocco@1.04:0.24-0.82x2.08x0.07 ruvido #bfae83; blocco@5.58:0.24-0.82x1.84x0.07 ruvido #bfae83; blocco@0.21:0.84-3.6x0.42x0.03 ruvido #e6e3db; bugnato@1.25:0.84-3.6x1.60 corsi=0.46 conci=1.05 ruvido #c9bb92; bugnato@5.45:0.84-3.6x1.54 corsi=0.46 conci=1.05 ruvido #c9bb92; serranda@3.55:0.29-3.09x2.20 grata fondo=0.3 #2f2d2e; zona@2.25:0.24-3.12x0.35 intonaco #ece9e2; blocco@3.18:3.16-3.66x3.07x0.12 intonaco #b3aa97; finestra@3.38:4.69-6.69x1.05 chiuse cornice=0.17 #34343c; blocco@3.35:4.48-4.57x1.60x0.12 intonaco #dedbd4; blocco@0.79:3.86-4.24x0.47x0.3 metallo #d3cfbe; blocco@0.65:3.46-3.66x0.40x0.28 metallo #2c2d30; blocco@4.38:3.44-3.66x0.45x0.3 metallo #2c2d30; vano@6.02:0.27-0.82x0.47 #e4e4e0; filo@0-6.5:7.36-7.34 pende=0.05 #4a4746; filo@0.1-1.6:3.74-3.71 pende=0.03 #4a4746"
+        }
+      },
+      {
+        "_nota": "Misurata sulle fotografie dell'autore «rimini3dproject2027» 06, 03, 05, raddrizzate sul muro (confini del catasto, quote del rilievo): ±0,1 m, più in là di 15 m dalla camera ±0,3. Civici 7-10: gialla, persiane verde-azzurro socchiuse, tenda rossa sulla tabaccheria, porta ad arco del 10 in una cornice bianca. STIMA: la vetrina fra 11,5 e 13 m, vista solo a metà. Confini: catasto, foglio 85 (Agenzia delle Entrate, CC BY 4.0). DA FOTOGRAFARE: il retro (liscio).",
+        "da": [
+          44.0569054,
+          12.5646732
+        ],
+        "a": [
+          44.0568411,
+          12.5646044
+        ],
+        "pianta": [
+          [
+            44.0569109,
+            12.5646633
+          ],
+          [
+            44.0568466,
+            12.5645946
+          ],
+          [
+            44.056774,
+            12.5647252
+          ],
+          [
+            44.0568382,
+            12.5647939
+          ]
+        ],
+        "building:material": "plaster",
+        "timpano": "no",
+        "building:levels": 2,
+        "gronda": 7.85,
+        "roof:shape": "gabled",
+        "building:colour": "#dcc994",
+        "persiane": "#4a6362",
+        "sporto": "0.5 liscio #e6ddbd",
+        "grondaia": "#3b3836",
+        "patina": "colature 0.2 giu=0.8 sotto=davanzali; umido 0.25 alto=0.6",
+        "muri": {
+          "piano": 7.0,
+          "fasce": "3.56-3.68x0.06",
+          "finiture": "#dcd8cc",
+          "cornice": 0.5,
+          "fronte": "finestra@0.95:4.84-6.74x0.94 socchiuse #4a6362; blocco@0.95:4.74-4.84x1.20x0.12 intonaco #b9b2a2; finestra@4.55:4.84-6.74x0.94 socchiuse #4a6362; blocco@4.55:4.74-4.84x1.20x0.12 intonaco #b9b2a2; finestra@8.05:4.84-6.74x0.94 socchiuse #4a6362; blocco@8.05:4.74-4.84x1.20x0.12 intonaco #b9b2a2; tenda@2.5:3.64x2.80x1.05 giu=0.68 mantovana=0.12 #b9475a; vetrina@2.63:0.32-2.99x2.25 fondo=0.55 #b9b8b2; blocco@1.86:0.36-2.94x0.67x-0.5/-0.06 metallo #dcdddd; blocco@2.63:0.24-0.34x2.25x0.04 intonaco #8d8b86; bugnato@4.3:0.86-2.99x1.00 corsi=0.46 conci=1.0 ruvido #c9bb92; blocco@4.3:0.24-0.84x1.00x0.06 ruvido #bfae83; vetrina@6.09:0.49-2.86x2.17 fondo=0.25 #2f4038; porta@8.03:0.38-2.98x0.80 tondo raggiera cornice=0.33 fondo=0.3 #587178; blocco@8.03:0.24-0.38x1.46x0.18 intonaco #cfcac0; blocco@8.03:3.1-3.36x0.16x0.09 intonaco #ece9e2; blocco@8.61:1.79-2.04x0.16x0.05 metallo #3a3c3e; blocco@0.53:3.39-3.64x0.25x0.12 metallo #cfcfca; blocco@0.92:3.39-3.64x0.25x0.12 metallo #cfcfca; blocco@2.91:4.29-4.44x0.12x0.3 metallo #e3e2dd; pluviale@0.13 #38353a; filo@0.05-8.95:7.32-6.86 pende=0.05 #4a4746; filo@0.05-8.85:3.74-3.54 pende=0.04 #4a4746"
+        }
+      },
+      {
+        "_nota": "Misurata sulle fotografie dell'autore «rimini3dproject2027» 03, 05, raddrizzate sul muro (confini del catasto, quote del rilievo): ±0,1 m, più in là di 15 m dalla camera ±0,3. Civico 11: bianca, gronda a file di mattoni, garage con la tenda verde. Il quadro dipinto fra la finestra e la tenda non è riprodotto. Confini: catasto, foglio 85 (Agenzia delle Entrate, CC BY 4.0). DA FOTOGRAFARE: il retro (liscio).",
+        "da": [
+          44.0568411,
+          12.5646044
+        ],
+        "a": [
+          44.056814,
+          12.5645754
+        ],
+        "pianta": [
+          [
+            44.0568466,
+            12.5645946
+          ],
+          [
+            44.0568195,
+            12.5645655
+          ],
+          [
+            44.0567469,
+            12.5646962
+          ],
+          [
+            44.056774,
+            12.5647252
+          ]
+        ],
+        "building:material": "plaster",
+        "timpano": "no",
+        "building:levels": 2,
+        "gronda": 6.85,
+        "roof:shape": "gabled",
+        "building:colour": "#e6e8ea",
+        "persiane": "#45444f",
+        "sporto": "0.5 liscio #7c6a55",
+        "grondaia": "#36393a",
+        "patina": "colature 0.2 giu=0.7 sotto=davanzali; umido 0.3 alto=0.5",
+        "muri": {
+          "piano": 7.0,
+          "finiture": "#e4e4e2",
+          "fronte": "finestra@2.34:4.82-6.22x0.98 chiuse #45444f; blocco@2.35:4.74-4.82x1.20x0.1 intonaco #dfe0df; serranda@2.08:0.36-2.92x1.54 fondo=0.25 #6d6864; zona@3.14:0.34-2.94x0.53 intonaco #dcd3ae; zona@1.19:0.34-2.94x0.20 intonaco #dcd3ae; tenda@2.2:3.32x2.90x1.75 giu=0.55 mantovana=0.28 #2a9079; zona@0.54:0.24-1.39x1.07 intonaco #a3a5a8; vano@0.52:0.69-1.44x0.45 #5a5e62; blocco@0.7:0.29-0.9x0.70x0.06 metallo #5b5f63; blocco@0.5:1.99-2.39x0.60x0.03 metallo #d8d9da; pluviale@3.67 #43363a; filo@0.05-3.65:3.36-3.36 pende=0.03 #4a4746; filo@0.05-3.65:6.34-6.34 pende=0.04 #4a4746"
+        }
+      },
+      {
+        "_nota": "Misurata sulle fotografie dell'autore «rimini3dproject2027» 03, 05, raddrizzate sul muro (confini del catasto, quote del rilievo): ±0,1 m, più in là di 15 m dalla camera ±0,3. Civici 12-13: bianca e bassa, gronda di travetti, caffè con la mostra di legno chiaro, l'insegna verde e la tenda arrotolata. Confini: catasto, foglio 85 (Agenzia delle Entrate, CC BY 4.0). DA FOTOGRAFARE: il retro (liscio).",
+        "da": [
+          44.056814,
+          12.5645754
+        ],
+        "a": [
+          44.0567698,
+          12.5645281
+        ],
+        "pianta": [
+          [
+            44.0568195,
+            12.5645655
+          ],
+          [
+            44.0567753,
+            12.5645182
+          ],
+          [
+            44.0566861,
+            12.5646786
+          ],
+          [
+            44.0567303,
+            12.5647259
+          ]
+        ],
+        "building:material": "plaster",
+        "timpano": "no",
+        "building:levels": 2,
+        "gronda": 6.35,
+        "roof:shape": "gabled",
+        "building:colour": "#e3e1dc",
+        "persiane": "#48565f",
+        "sporto": "0.75 legno #4d352b",
+        "grondaia": "#4c3c35",
+        "patina": "colature 0.2 giu=0.7 sotto=cornici; umido 0.3 alto=0.6; scrostato 0.15 da=0.3-1.2",
+        "muri": {
+          "piano": 7.0,
+          "finiture": "#e4e4e2",
+          "fronte": "finestra@4.13:4.22-5.66x0.87 chiuse #48565f; blocco@4.15:4.12-4.22x1.10x0.1 intonaco #dfe0df; porta@1.52:0.36-2.84x0.65 arco fondo=0.75 #4c4a4a; blocco@1.55:0.24-0.36x0.90x0.1 intonaco #cfcac0; vetrina@4.17:0.36-2.74x2.45 fondo=0.3 #dedcd4; blocco@2.42:0.29-3.66x0.65x0.12 legno #e6e3da; blocco@5.71:0.29-3.66x0.48x0.12 legno #e6e3da; blocco@4.1:2.79-3.64x2.80x0.16 legno #4d6858; tenda@3.9:4.1x4.10x0.42 chiusa giu=0.1 mantovana=0.22 #8c918f; blocco@1.07:1.24-1.59x0.45x0.12 metallo #2f4a40; pluviale@0.15 #cfd0d0; pluviale@5.95 #8a9091; filo@0.05-6.05:5.86-5.99 pende=0.06 #4a4746"
+        }
+      },
+      {
+        "_nota": "Misurata sulle fotografie dell'autore «rimini3dproject2027» 02, 03, 05, raddrizzate sul muro (confini del catasto, quote del rilievo): ±0,1 m, più in là di 15 m dalla camera ±0,3. Civici 14-16: rosa, tre piani, persiane bruno-viola, due porte ad arco in cornici bianche, vetrina con la cappottina verde. STIMA: la seconda finestra del secondo piano al suo asse. Confini: catasto, foglio 85 (Agenzia delle Entrate, CC BY 4.0). DA FOTOGRAFARE: il retro (liscio).",
+        "da": [
+          44.0567698,
+          12.5645281
+        ],
+        "a": [
+          44.0566977,
+          12.564451
+        ],
+        "pianta": [
+          [
+            44.0567753,
+            12.5645182
+          ],
+          [
+            44.0567032,
+            12.5644411
+          ],
+          [
+            44.0566212,
+            12.5645886
+          ],
+          [
+            44.0566932,
+            12.5646657
+          ]
+        ],
+        "building:material": "plaster",
+        "timpano": "no",
+        "building:levels": 3,
+        "gronda": 10.05,
+        "roof:shape": "gabled",
+        "building:colour": "#dfb9a6",
+        "persiane": "#4b3436",
+        "sporto": "0.6 liscio #e2dfcf",
+        "grondaia": "#353230",
+        "patina": "colature 0.25 giu=0.9 sotto=davanzali; umido 0.25 alto=0.6",
+        "muri": {
+          "piano": 7.0,
+          "finiture": "#dedacb",
+          "cornice": 0.45,
+          "fronte": "finestra@1.2:4.72-6.24x0.94 chiuse #4b3436; blocco@1.2:4.62-4.72x1.20x0.1 intonaco #d9d3c8; finestra@1.2:7.86-9.34x0.90 aperte #4b3436; blocco@1.2:7.76-7.86x1.16x0.1 intonaco #d9d3c8; finestra@4.9:4.72-6.24x0.94 aperte #4b3436; blocco@4.9:4.62-4.72x1.20x0.1 intonaco #d9d3c8; finestra@4.9:7.86-9.34x0.90 chiuse #4b3436; blocco@4.9:7.76-7.86x1.16x0.1 intonaco #d9d3c8; finestra@6.45:4.72-6.24x0.94 chiuse #4b3436; blocco@6.45:4.62-4.72x1.20x0.1 intonaco #d9d3c8; finestra@6.45:7.86-9.34x0.90 chiuse #4b3436; blocco@6.45:7.76-7.86x1.16x0.1 intonaco #d9d3c8; finestra@8.8:4.72-6.24x0.94 chiuse #4b3436; blocco@8.8:4.62-4.72x1.20x0.1 intonaco #d9d3c8; finestra@8.8:7.86-9.34x0.90 chiuse #4b3436; blocco@8.8:7.76-7.86x1.16x0.1 intonaco #d9d3c8; vetrina@1.68:0.39-2.57x1.85 fondo=0.12 #50565b; nicchia@1.68:2.6-3.54x2.05 tondo fondo=0.03 #f3f0ea; tenda@1.65:3.86x2.90x0.8 giu=1.0 mantovana=0.12 botte #2f6b51; porta@4.93:0.49-2.94x0.93 tondo raggiera cornice=0.27 fondo=0.3 #6b4b30; blocco@4.93:0.24-0.49x1.47x0.15 intonaco #c9c4ba; porta@6.36:0.49-2.86x0.78 tondo raggiera cornice=0.27 fondo=0.3 #3b3634; blocco@6.36:0.24-0.49x1.32x0.15 intonaco #c9c4ba; vetrina@8.54:0.54-2.79x1.62 fondo=0.2 #3c3f42; zona@9.59:0.34-2.79x0.43 intonaco #d9d6b8; blocco@8.75:0.32-0.54x2.20x0.06 intonaco #c9c4ba; blocco@7.43:1.59-2.04x0.27x0.16 metallo #2b2d35; blocco@3.4:2.04-2.44x0.40x0.03 metallo #c9b27a; pluviale@2.83 #6f7a7a; pluviale@7.65 #33302f; filo@0.05-10.05:6.69-6.59 pende=0.12 #4a4746"
+        }
+      },
+      {
+        "_nota": "Misurata sulle fotografie dell'autore «rimini3dproject2027» 02, raddrizzate sul muro (confini del catasto, quote del rilievo): ±0,1 m, più in là di 15 m dalla camera ±0,3. Civici 17-18: bianca e bassa sotto una gronda a guscio, due serrande, porta su due gradini, zoccolo granigliato. La ghirlanda di Natale non è riprodotta. Confini: catasto, foglio 85 (Agenzia delle Entrate, CC BY 4.0). DA FOTOGRAFARE: il retro (liscio).",
+        "da": [
+          44.0566977,
+          12.564451
+        ],
+        "a": [
+          44.0566299,
+          12.5643785
+        ],
+        "pianta": [
+          [
+            44.0567032,
+            12.5644411
+          ],
+          [
+            44.0566354,
+            12.5643686
+          ],
+          [
+            44.0565534,
+            12.5645161
+          ],
+          [
+            44.0566212,
+            12.5645886
+          ]
+        ],
+        "building:material": "plaster",
+        "timpano": "no",
+        "building:levels": 2,
+        "gronda": 6.65,
+        "roof:shape": "gabled",
+        "building:colour": "#e4e5e9",
+        "persiane": "#c3cace",
+        "sporto": "0.8 liscio #e4e5e8",
+        "grondaia": "#36363a",
+        "patina": "colature 0.2 giu=0.8 sotto=davanzali; umido 0.3 alto=0.5",
+        "muri": {
+          "piano": 7.0,
+          "finiture": "#e3e4e6",
+          "cornice": 0.85,
+          "fronte": "finestra@1.25:4.16-5.66x0.84 socchiuse #c3cace; blocco@1.25:4.07-4.16x1.00x0.08 intonaco #dfe0e2; finestra@4.77:4.16-5.66x0.84 socchiuse #c3cace; blocco@4.77:4.07-4.16x1.00x0.08 intonaco #dfe0e2; finestra@8.35:4.16-5.66x0.84 socchiuse #c3cace; blocco@8.35:4.07-4.16x1.00x0.08 intonaco #dfe0e2; serranda@2.05:0.29-2.54x2.10 fondo=0.25 #6c6361; tenda@2.5:3.36x3.10x0.4 chiusa giu=0.1 mantovana=0.25 #a3a5a6; porta@4.91:0.59-2.89x1.17 fondo=0.6 #705c4d; blocco@4.93:0.26-0.59x1.25x0.1 intonaco #cfcdc8; serranda@7.14:0.29-2.54x1.78 fondo=0.25 #7b7c7e; blocco@0.5:0.24-1.04x0.94x0.03 ruvido #d4d3d2; blocco@8.88:0.24-1.04x1.15x0.03 ruvido #d4d3d2; blocco@5.95:1.54-1.84x0.50x0.3 metallo #3d4044; blocco@0.33:1.74-2.19x0.45x0.04 metallo #8d857a; pluviale@4.13 #37363a; filo@0.05-9.45:5.84-5.79 pende=0.08 #4a4746"
+        }
+      },
+      {
+        "_nota": "Misurata sulle fotografie dell'autore «rimini3dproject2027» 02, raddrizzate sul muro (confini del catasto, quote del rilievo): ±0,1 m, più in là di 15 m dalla camera ±0,3. La prima delle due case gialle oltre il 18: tre finestre per piano, tre aperture alte a terra. Vista di sbieco: ascisse ±0,5 m. Confini: catasto, foglio 85 (Agenzia delle Entrate, CC BY 4.0). DA FOTOGRAFARE: il retro (liscio).",
+        "da": [
+          44.0566299,
+          12.5643785
+        ],
+        "a": [
+          44.0565599,
+          12.5643037
+        ],
+        "pianta": [
+          [
+            44.0566354,
+            12.5643686
+          ],
+          [
+            44.0565654,
+            12.5642938
+          ],
+          [
+            44.0564994,
+            12.5644126
+          ],
+          [
+            44.0565693,
+            12.5644874
+          ]
+        ],
+        "building:material": "plaster",
+        "timpano": "no",
+        "building:levels": 3,
+        "gronda": 9.35,
+        "roof:shape": "gabled",
+        "building:colour": "#d3c391",
+        "persiane": "#8d9488",
+        "sporto": "0.6 liscio #c9bd9d",
+        "grondaia": "#35332f",
+        "muri": {
+          "piano": 7.0,
+          "fasce": "3.29-3.41x0.06",
+          "finiture": "#cfc6ab",
+          "fronte": "finestra@0.95:4.49-5.84x1.00 chiuse #b9ad8b; blocco@0.95:4.39-4.49x1.24x0.1 intonaco #cfc6ab; finestra@0.95:7.39-8.69x1.00 socchiuse #8d9488; blocco@0.95:7.29-7.39x1.24x0.1 intonaco #cfc6ab; finestra@4.3:4.49-5.84x1.00 chiuse #b9ad8b; blocco@4.3:4.39-4.49x1.24x0.1 intonaco #cfc6ab; finestra@4.3:7.39-8.69x1.00 socchiuse #8d9488; blocco@4.3:7.29-7.39x1.24x0.1 intonaco #cfc6ab; finestra@7.95:4.49-5.84x1.00 chiuse #b9ad8b; blocco@7.95:4.39-4.49x1.24x0.1 intonaco #cfc6ab; finestra@7.95:7.39-8.69x1.00 socchiuse #8d9488; blocco@7.95:7.29-7.39x1.24x0.1 intonaco #cfc6ab; vetrina@1.55:0.36-2.74x2.10 fondo=0.8 #a59a78; vetrina@4.58:0.36-2.74x1.95 fondo=0.8 #a59a78; porta@8.3:0.36-2.74x1.30 tondo fondo=0.5 #7a6b52; pluviale@3 #35332f; pluviale@5.8 #35332f"
+        }
+      },
+      {
+        "_nota": "Misurata sulle fotografie dell'autore «rimini3dproject2027» 02, raddrizzate sul muro (confini del catasto, quote del rilievo): ±0,1 m, più in là di 15 m dalla camera ±0,3. La seconda casa gialla, un po' più bassa. Vista molto di sbieco: ascisse ±0,7 m; oltre i 59,5 m STIMA. Confini: catasto, foglio 85 (Agenzia delle Entrate, CC BY 4.0). DA FOTOGRAFARE: il retro (liscio).",
+        "da": [
+          44.0565599,
+          12.5643037
+        ],
+        "a": [
+          44.0565171,
+          12.5642579
+        ],
+        "pianta": [
+          [
+            44.0565654,
+            12.5642938
+          ],
+          [
+            44.0565226,
+            12.564248
+          ],
+          [
+            44.0564241,
+            12.5644252
+          ],
+          [
+            44.0564669,
+            12.564471
+          ]
+        ],
+        "building:material": "plaster",
+        "timpano": "no",
+        "building:levels": 3,
+        "gronda": 8.75,
+        "roof:shape": "gabled",
+        "building:colour": "#d6c797",
+        "persiane": "#8d9488",
+        "sporto": "0.6 liscio #c9bd9d",
+        "grondaia": "#35332f",
+        "muri": {
+          "piano": 7.0,
+          "fasce": "3.29-3.41x0.06",
+          "finiture": "#cfc6ab",
+          "fronte": "finestra@0.75:4.49-5.84x1.00 chiuse #b9ad8b; blocco@0.75:4.39-4.49x1.24x0.1 intonaco #cfc6ab; finestra@0.75:7.39-8.69x1.00 socchiuse #8d9488; blocco@0.75:7.29-7.39x1.24x0.1 intonaco #cfc6ab; finestra@2.95:4.49-5.84x1.00 chiuse #b9ad8b; blocco@2.95:4.39-4.49x1.24x0.1 intonaco #cfc6ab; finestra@2.95:7.39-8.69x1.00 socchiuse #8d9488; blocco@2.95:7.29-7.39x1.24x0.1 intonaco #cfc6ab; porta@0.9:0.36-2.74x1.10 fondo=0.4 #7f8076; vetrina@2.9:0.36-2.74x1.10 fondo=0.3 #8d8c80; pluviale@4.4 #35332f"
+        }
+      },
+      {
         "_catasto": "H294_008500.3",
         "_nota": "Confine dal catasto: foglio 85, particella 3 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 27.8 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
         "da": [
@@ -29706,8 +30064,8 @@
           12.5649899
         ],
         "a": [
-          44.0569488,
-          12.564729
+          44.05687,
+          12.5648658
         ],
         "profonda": 6.9
       },
@@ -29764,6 +30122,84 @@
         "profonda": 7.9
       },
       {
+        "_catasto": "H294_008500.10",
+        "_nota": "Confine dal catasto: foglio 85, particella 10 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 8.2 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
+        "da": [
+          44.0565151,
+          12.5642555
+        ],
+        "a": [
+          44.0564562,
+          12.5641925
+        ],
+        "profonda": 11.4
+      },
+      {
+        "_catasto": "H294_008500.11",
+        "_nota": "Confine dal catasto: foglio 85, particella 11 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 7.8 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
+        "da": [
+          44.056309,
+          12.5642928
+        ],
+        "a": [
+          44.0563633,
+          12.5643539
+        ],
+        "profonda": 15.9
+      },
+      {
+        "_catasto": "H294_008500.15",
+        "_nota": "Confine dal catasto: foglio 85, particella 15 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 6.6 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
+        "da": [
+          44.0562339,
+          12.5641273
+        ],
+        "a": [
+          44.0562803,
+          12.5641785
+        ],
+        "profonda": 10.4
+      },
+      {
+        "_catasto": "H294_008500.13",
+        "_nota": "Confine dal catasto: foglio 85, particella 13 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 4.0 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
+        "da": [
+          44.0563991,
+          12.5641315
+        ],
+        "a": [
+          44.0563705,
+          12.5641009
+        ],
+        "profonda": 14.9
+      },
+      {
+        "_catasto": "H294_008500.14",
+        "_nota": "Confine dal catasto: foglio 85, particella 14 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 3.8 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
+        "da": [
+          44.0562616,
+          12.5642199
+        ],
+        "a": [
+          44.0562879,
+          12.5642492
+        ],
+        "profonda": 14.4
+      },
+      {
+        "_catasto": "H294_008500.3",
+        "_nota": "Confine dal catasto: foglio 85, particella 3 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 27.8 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
+        "da": [
+          44.0567843,
+          12.5649899
+        ],
+        "a": [
+          44.0569488,
+          12.564729
+        ],
+        "profonda": 6.9
+      },
+      {
         "_catasto": "H294_008500.5",
         "_nota": "Confine dal catasto: foglio 85, particella 5 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 9.8 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
         "da": [
@@ -29816,45 +30252,6 @@
         "profonda": 13.9
       },
       {
-        "_catasto": "H294_008500.10",
-        "_nota": "Confine dal catasto: foglio 85, particella 10 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 8.2 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
-        "da": [
-          44.0565151,
-          12.5642555
-        ],
-        "a": [
-          44.0564562,
-          12.5641925
-        ],
-        "profonda": 11.4
-      },
-      {
-        "_catasto": "H294_008500.11",
-        "_nota": "Confine dal catasto: foglio 85, particella 11 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 7.8 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
-        "da": [
-          44.056309,
-          12.5642928
-        ],
-        "a": [
-          44.0563633,
-          12.5643539
-        ],
-        "profonda": 15.9
-      },
-      {
-        "_catasto": "H294_008500.15",
-        "_nota": "Confine dal catasto: foglio 85, particella 15 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 6.6 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
-        "da": [
-          44.0562339,
-          12.5641273
-        ],
-        "a": [
-          44.0562803,
-          12.5641785
-        ],
-        "profonda": 10.4
-      },
-      {
         "_catasto": "H294_008500.9",
         "_nota": "Confine dal catasto: foglio 85, particella 9 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 6.0 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
         "da": [
@@ -29866,32 +30263,6 @@
           12.5642574
         ],
         "profonda": 16.9
-      },
-      {
-        "_catasto": "H294_008500.13",
-        "_nota": "Confine dal catasto: foglio 85, particella 13 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 4.0 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
-        "da": [
-          44.0563991,
-          12.5641315
-        ],
-        "a": [
-          44.0563705,
-          12.5641009
-        ],
-        "profonda": 14.9
-      },
-      {
-        "_catasto": "H294_008500.14",
-        "_nota": "Confine dal catasto: foglio 85, particella 14 (Agenzia delle Entrate, cartografia catastale, CC BY 4.0, 2026-12-30). Fronte di 3.8 m e profondità ricavati in automatico (scripts/case_dal_catasto.py) riportando la particella sul muro della mappa; fra gli spigoli della mappa e quelli del catasto qui c'è uno scarto mediano di 1.8 m. Nessuna descrizione: altezza dal rilievo della Regione, colori e finestre a sorte finché qualcuno non la guarda.",
-        "da": [
-          44.0562616,
-          12.5642199
-        ],
-        "a": [
-          44.0562879,
-          12.5642492
-        ],
-        "profonda": 14.4
       }
     ]
   },
@@ -31202,54 +31573,253 @@
     "_cosa": "Isolato diviso nelle sue case dal catasto",
     "case": [
       {
-        "_nota": "L'ala bassa a sinistra di San Gaudenzo. Fotografia dell'autore: tetto piano a 9 m (±0,5), mattoni come la chiesa. Il modello del 2008 a 2 m la dava alta quanto la chiesa. Pianta dalla mappa. DA FOTOGRAFARE.",
+        "_nota": "La navatella lungo via Saffi. Misurato sulle fotografie dell'autore «rimini3dproject2027» 01, 04 e 05 (accordate fra loro con le linee dei muri, il catasto e l'ortofoto a 20 cm, che tornano entro 0,3 m): larghezze ±0,1 m, quote ±0,15 m. Quote da 6,85 m sul mare; il pavimento davanti alla porta sta a 7,81. Quattro archi ciechi, tre pluviali, zoccolo intonacato, due bacheche (vuote).",
         "da": [
-          44.0567232,
-          12.5642694
+          44.056722,
+          12.5642565
         ],
         "a": [
-          44.0566998,
-          12.5642831
+          44.0566996,
+          12.5642826
         ],
         "pianta": [
           [
-            44.0567232,
-            12.5642694
+            44.0567276,
+            12.5642657
           ],
           [
-            44.0567025,
-            12.5642944
+            44.0566985,
+            12.5642994
           ],
           [
-            44.0566132,
-            12.5641356
+            44.0566031,
+            12.5641415
           ],
           [
-            44.0565898,
-            12.5641494
+            44.0566322,
+            12.5641078
+          ]
+        ],
+        "building:levels": 2,
+        "gronda": 9.96,
+        "roof:shape": "flat",
+        "building:material": "brick",
+        "building:colour": "#cdb4a3",
+        "persiane": "no",
+        "muri": {
+          "piano": 6.85,
+          "finiture": "#e4e1d8",
+          "zoccolo": "1.2 #d6b08c",
+          "cornicione": "0.35x0.5",
+          "fronte": "nicchia@1.7:1.2-8.16x2.3 tondo fondo=0.1",
+          "sinistra": "nicchia@2.12+3.45*4:1.2-8.11x2.35 tondo fondo=0.1; pluviale@4 #4b3d3a; pluviale@7.45 #4b3d3a; pluviale@10.9 #4b3d3a; blocco@2.35:1.29-2.36x1.3x0.09 metallo #2c2b2b; blocco@5.75:1.29-2.36x1.3x0.09 metallo #2c2b2b; blocco@2.35:1.35-2.3x1.18x0.1 intonaco #cfd3dc; blocco@5.75:1.35-2.3x1.18x0.1 intonaco #cfd3dc; blocco@10.9:2.75-2.81x3.2x1.4 metallo #83878a"
+        },
+        "patina": "umido 0.25 alto=1.6",
+        "patina:stima": "macchie 0.12"
+      },
+      {
+        "_nota": "L'ingresso di mattoni con la porta a vetri e, girato l'angolo, la canonica intonacata su via Saffi. Misurato sulle fotografie dell'autore «rimini3dproject2027» 01, 04 e 05 (accordate fra loro con le linee dei muri, il catasto e l'ortofoto a 20 cm, che tornano entro 0,3 m): larghezze ±0,1 m, quote ±0,15 m. Quote da 6,85 m sul mare; il pavimento davanti alla porta sta a 7,81. Sei finestre ad arco, zoccolo con la copertina chiara. DA FOTOGRAFARE: il fondo.",
+        "da": [
+          44.0566096,
+          12.564134
+        ],
+        "a": [
+          44.0565866,
+          12.5641607
+        ],
+        "pianta": [
+          [
+            44.0566124,
+            12.5641386
           ],
           [
-            44.0565078,
-            12.5640719
+            44.0565824,
+            12.5641734
+          ],
+          [
+            44.0565006,
+            12.5640787
           ],
           [
             44.0565772,
             12.5639894
           ],
           [
-            44.0565826,
-            12.5640331
+            44.0565757,
+            12.5640377
+          ],
+          [
+            44.0566239,
+            12.5641174
           ]
         ],
         "building:levels": 2,
-        "gronda": 9.0,
+        "gronda": 10.21,
         "roof:shape": "flat",
         "building:material": "brick",
-        "building:colour": "#8f6f62",
-        "finestre": 1,
-        "portone": "no",
-        "botteghe": "no",
-        "persiane": "no"
+        "building:colour": "#cdb4a3",
+        "persiane": "no",
+        "muri": {
+          "piano": 6.85,
+          "finiture": "#e2dfd8",
+          "cornicione": "0.35x0.5",
+          "fronte": "nicchia@1.77:3.66-7.96x1.25 tondo fondo=0.05 #e9e9ec; vetrina@1.77:0.95-3.59x1.3 #c9c7c1",
+          "sinistra": "zona@5.62:1.36-9.66x11.2 intonaco #b8abac; zona@5.62:0-1.3x11.2 intonaco #d6b08c; finestra@1.95+2.93*3:2.26-4.36x0.8 tondo #3a3c40; finestra@1.95+2.93*3:6.71-8.71x0.8 tondo #3a3c40; blocco@5.62:1.28-1.42x11.2x0.09 intonaco #dcdad4; blocco@1.95+2.93*3:2.14-2.26x0.98x0.09 intonaco #dcdad4; blocco@1.95+2.93*3:6.59-6.71x0.98x0.09 intonaco #dcdad4; pluviale@0.22 #4b3d3a; pluviale@11.1 #4b3d3a"
+        },
+        "patina": "umido 0.2 alto=0.6"
+      },
+      {
+        "_nota": "L'ingresso di mattoni con la porta a vetri e, girato l'angolo, la canonica intonacata su via Saffi. Misurato sulle fotografie dell'autore «rimini3dproject2027» 01, 04 e 05 (accordate fra loro con le linee dei muri, il catasto e l'ortofoto a 20 cm, che tornano entro 0,3 m): larghezze ±0,1 m, quote ±0,15 m. Quote da 6,85 m sul mare; il pavimento davanti alla porta sta a 7,81. Sei finestre ad arco, zoccolo con la copertina chiara. DA FOTOGRAFARE: il fondo.",
+        "da": [
+          44.0566096,
+          12.564134
+        ],
+        "a": [
+          44.0565866,
+          12.5641607
+        ],
+        "pianta": [
+          [
+            44.0566124,
+            12.5641386
+          ],
+          [
+            44.0565824,
+            12.5641734
+          ],
+          [
+            44.0565006,
+            12.5640787
+          ],
+          [
+            44.0565772,
+            12.5639894
+          ],
+          [
+            44.0565757,
+            12.5640377
+          ],
+          [
+            44.0566239,
+            12.5641174
+          ]
+        ],
+        "building:levels": 2,
+        "gronda": 10.21,
+        "roof:shape": "flat",
+        "building:material": "brick",
+        "building:colour": "#cdb4a3",
+        "persiane": "no",
+        "muri": {
+          "piano": 6.85,
+          "finiture": "#e2dfd8",
+          "cornicione": "0.35x0.5",
+          "fronte": "nicchia@1.77:3.66-7.96x1.25 tondo fondo=0.05 #e9e9ec; vetrina@1.77:0.95-3.59x1.3 #c9c7c1",
+          "sinistra": "zona@5.62:1.36-9.66x11.2 intonaco #b8abac; zona@5.62:0-1.3x11.2 intonaco #d6b08c; finestra@1.95+2.93*3:2.26-4.36x0.8 tondo #3a3c40; finestra@1.95+2.93*3:6.71-8.71x0.8 tondo #3a3c40; blocco@5.62:1.28-1.42x11.2x0.09 intonaco #dcdad4; blocco@1.95+2.93*3:2.14-2.26x0.98x0.09 intonaco #dcdad4; blocco@1.95+2.93*3:6.59-6.71x0.98x0.09 intonaco #dcdad4; pluviale@0.22 #4b3d3a; pluviale@11.1 #4b3d3a"
+        },
+        "patina": "umido 0.2 alto=0.6"
+      },
+      {
+        "_nota": "L'ingresso di mattoni con la porta a vetri e, girato l'angolo, la canonica intonacata su via Saffi. Misurato sulle fotografie dell'autore «rimini3dproject2027» 01, 04 e 05 (accordate fra loro con le linee dei muri, il catasto e l'ortofoto a 20 cm, che tornano entro 0,3 m): larghezze ±0,1 m, quote ±0,15 m. Quote da 6,85 m sul mare; il pavimento davanti alla porta sta a 7,81. Sei finestre ad arco, zoccolo con la copertina chiara. DA FOTOGRAFARE: il fondo.",
+        "da": [
+          44.0566096,
+          12.564134
+        ],
+        "a": [
+          44.0565866,
+          12.5641607
+        ],
+        "pianta": [
+          [
+            44.0566124,
+            12.5641386
+          ],
+          [
+            44.0565824,
+            12.5641734
+          ],
+          [
+            44.0565006,
+            12.5640787
+          ],
+          [
+            44.0565772,
+            12.5639894
+          ],
+          [
+            44.0565757,
+            12.5640377
+          ],
+          [
+            44.0566239,
+            12.5641174
+          ]
+        ],
+        "building:levels": 2,
+        "gronda": 10.21,
+        "roof:shape": "flat",
+        "building:material": "brick",
+        "building:colour": "#cdb4a3",
+        "persiane": "no",
+        "muri": {
+          "piano": 6.85,
+          "finiture": "#e2dfd8",
+          "cornicione": "0.35x0.5",
+          "fronte": "nicchia@1.77:3.66-7.96x1.25 tondo fondo=0.05 #e9e9ec; vetrina@1.77:0.95-3.59x1.3 #c9c7c1",
+          "sinistra": "zona@5.62:1.36-9.66x11.2 intonaco #b8abac; zona@5.62:0-1.3x11.2 intonaco #d6b08c; finestra@1.95+2.93*3:2.26-4.36x0.8 tondo #3a3c40; finestra@1.95+2.93*3:6.71-8.71x0.8 tondo #3a3c40; blocco@5.62:1.28-1.42x11.2x0.09 pietra #dcdad4; blocco@1.95+2.93*3:2.14-2.26x0.98x0.09 pietra #dcdad4; blocco@1.95+2.93*3:6.59-6.71x0.98x0.09 pietra #dcdad4; pluviale@0.22 #4b3d3a; pluviale@11.1 #4b3d3a"
+        },
+        "patina": "umido 0.2 alto=0.6"
+      },
+      {
+        "_nota": "L'ingresso di mattoni con la porta a vetri e, girato l'angolo, la canonica intonacata su via Saffi. Misurato sulle fotografie dell'autore «rimini3dproject2027» 01, 04 e 05 (accordate fra loro con le linee dei muri, il catasto e l'ortofoto a 20 cm, che tornano entro 0,3 m): larghezze ±0,1 m, quote ±0,15 m. Quote da 6,85 m sul mare; il pavimento davanti alla porta sta a 7,81. Sei finestre ad arco, zoccolo con la copertina chiara. DA FOTOGRAFARE: il fondo.",
+        "da": [
+          44.0566096,
+          12.564134
+        ],
+        "a": [
+          44.0565866,
+          12.5641607
+        ],
+        "pianta": [
+          [
+            44.0566124,
+            12.5641386
+          ],
+          [
+            44.0565824,
+            12.5641734
+          ],
+          [
+            44.0565006,
+            12.5640787
+          ],
+          [
+            44.0565772,
+            12.5639894
+          ],
+          [
+            44.0565757,
+            12.5640377
+          ],
+          [
+            44.0566239,
+            12.5641174
+          ]
+        ],
+        "building:levels": 2,
+        "gronda": 10.21,
+        "roof:shape": "flat",
+        "building:material": "brick",
+        "building:colour": "#c4a18d",
+        "persiane": "no",
+        "muri": {
+          "piano": 6.85,
+          "finiture": "#e2dfd8",
+          "cornicione": "0.35x0.5",
+          "fronte": "nicchia@1.77:3.66-7.96x1.25 tondo fondo=0.05 #e9e9ec; vetrina@1.77:0.95-3.59x1.3 #c9c7c1",
+          "sinistra": "zona@5.7:1.36-9.66x11.35 intonaco #b8abac; zona@5.7:0-1.3x11.35 intonaco #d6b08c; finestra@1.95+2.93*3:2.26-4.36x0.8 tondo #3a3c40; finestra@1.95+2.93*3:6.71-8.71x0.8 tondo #3a3c40; blocco@5.7:1.28-1.42x11.35x0.09 pietra #dcdad4; blocco@1.95+2.93*3:2.14-2.26x0.98x0.09 pietra #dcdad4; blocco@1.95+2.93*3:6.59-6.71x0.98x0.09 pietra #dcdad4; pluviale@0.22 #4b3d3a; pluviale@11.1 #4b3d3a"
+        },
+        "patina": "umido 0.2 alto=0.6"
       },
       {
         "_catasto": "H294_008400.214",
@@ -31354,6 +31924,56 @@
           12.5636638
         ],
         "profonda": 8.9
+      },
+      {
+        "_nota": "L'ala bassa a sinistra di San Gaudenzo. Fotografia dell'autore: tetto piano a 9 m (±0,5), mattoni come la chiesa. Il modello del 2008 a 2 m la dava alta quanto la chiesa. Pianta dalla mappa. DA FOTOGRAFARE.",
+        "da": [
+          44.0567232,
+          12.5642694
+        ],
+        "a": [
+          44.0566998,
+          12.5642831
+        ],
+        "pianta": [
+          [
+            44.0567232,
+            12.5642694
+          ],
+          [
+            44.0567025,
+            12.5642944
+          ],
+          [
+            44.0566132,
+            12.5641356
+          ],
+          [
+            44.0565898,
+            12.5641494
+          ],
+          [
+            44.0565078,
+            12.5640719
+          ],
+          [
+            44.0565772,
+            12.5639894
+          ],
+          [
+            44.0565826,
+            12.5640331
+          ]
+        ],
+        "building:levels": 2,
+        "gronda": 9.0,
+        "roof:shape": "flat",
+        "building:material": "brick",
+        "building:colour": "#8f6f62",
+        "finestre": 1,
+        "portone": "no",
+        "botteghe": "no",
+        "persiane": "no"
       }
     ]
   },
@@ -31420,20 +32040,6 @@
       [
         44.0572628,
         12.5651415
-      ]
-    ],
-    "barrier": "bollard",
-    "bollard:shape": "ball",
-    "height": 0.46,
-    "min_height": 0.23
-  },
-  "nuovo/porta-montanara-sfera-d": {
-    "_cosa": "Porta Montanara: sfera di ghisa sull'orlo della striscia di lastre, la quarta",
-    "_nota": "Vista in fila con le altre tre nella fotografia 08 di rimini3dproject2027. STIMA: il posto, continuando la fila con lo stesso passo (3,4 m), a ±0,5 m.",
-    "punti": [
-      [
-        44.0572391,
-        12.5651683
       ]
     ],
     "barrier": "bollard",
@@ -58428,576 +59034,6 @@
     "sett:pattern": "rows",
     "surface:colour": "#ada79f"
   },
-  "nuovo/siepe-parcheggio-1": {
-    "_cosa": "Siepe continua squadrata sotto i pini, fra il parcheggio e i prati di piazza sull'Acqua. Filo e varchi: ortofoto a 20 cm (±0,5 m); siepe tosata alta quanto una persona: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: alta 1,7 m, larga 1,3.",
-    "punti": [
-      [
-        44.0638282,
-        12.5618705
-      ],
-      [
-        44.0638606,
-        12.5619717
-      ]
-    ],
-    "barrier": "hedge",
-    "width": 1.3,
-    "height": 1.7,
-    "colour": "#4d5f31"
-  },
-  "nuovo/siepe-parcheggio-2": {
-    "_cosa": "Siepe continua squadrata sotto i pini, fra il parcheggio e i prati di piazza sull'Acqua. Filo e varchi: ortofoto a 20 cm (±0,5 m); siepe tosata alta quanto una persona: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: alta 1,7 m, larga 1,3.",
-    "punti": [
-      [
-        44.0638715,
-        12.5620117
-      ],
-      [
-        44.0639264,
-        12.5622217
-      ]
-    ],
-    "barrier": "hedge",
-    "width": 1.3,
-    "height": 1.7,
-    "colour": "#4d5f31"
-  },
-  "nuovo/siepe-parcheggio-3": {
-    "_cosa": "Siepe continua squadrata sotto i pini, fra il parcheggio e i prati di piazza sull'Acqua. Filo e varchi: ortofoto a 20 cm (±0,5 m); siepe tosata alta quanto una persona: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: alta 1,7 m, larga 1,3.",
-    "punti": [
-      [
-        44.06394,
-        12.5622743
-      ],
-      [
-        44.0639922,
-        12.5623843
-      ]
-    ],
-    "barrier": "hedge",
-    "width": 1.3,
-    "height": 1.7,
-    "colour": "#4d5f31"
-  },
-  "nuovo/siepe-parcheggio-4": {
-    "_cosa": "Siepe continua squadrata sotto i pini, fra il parcheggio e i prati di piazza sull'Acqua. Filo e varchi: ortofoto a 20 cm (±0,5 m); siepe tosata alta quanto una persona: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: alta 1,7 m, larga 1,3.",
-    "punti": [
-      [
-        44.0640139,
-        12.5624193
-      ],
-      [
-        44.0640914,
-        12.5625468
-      ]
-    ],
-    "barrier": "hedge",
-    "width": 1.3,
-    "height": 1.7,
-    "colour": "#4d5f31"
-  },
-  "nuovo/dissuasore-lungolago-1": {
-    "_cosa": "Uno dei quattro dissuasori bianchi dove il vialetto entra nel lungolago. Visti su immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate), presa dal drone. STIMA: posto ±1 m e misure (sull'ortofoto non si vedono).",
-    "punti": [
-      [
-        44.0635794,
-        12.5620167
-      ]
-    ],
-    "barrier": "bollard",
-    "bollard:shape": "stone",
-    "height": 0.9
-  },
-  "nuovo/dissuasore-lungolago-2": {
-    "_cosa": "Uno dei quattro dissuasori bianchi dove il vialetto entra nel lungolago. Visti su immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate), presa dal drone. STIMA: posto ±1 m e misure (sull'ortofoto non si vedono).",
-    "punti": [
-      [
-        44.0635686,
-        12.5620261
-      ]
-    ],
-    "barrier": "bollard",
-    "bollard:shape": "stone",
-    "height": 0.9
-  },
-  "nuovo/dissuasore-lungolago-3": {
-    "_cosa": "Uno dei quattro dissuasori bianchi dove il vialetto entra nel lungolago. Visti su immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate), presa dal drone. STIMA: posto ±1 m e misure (sull'ortofoto non si vedono).",
-    "punti": [
-      [
-        44.0635578,
-        12.5620355
-      ]
-    ],
-    "barrier": "bollard",
-    "bollard:shape": "stone",
-    "height": 0.9
-  },
-  "nuovo/dissuasore-lungolago-4": {
-    "_cosa": "Uno dei quattro dissuasori bianchi dove il vialetto entra nel lungolago. Visti su immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate), presa dal drone. STIMA: posto ±1 m e misure (sull'ortofoto non si vedono).",
-    "punti": [
-      [
-        44.063547,
-        12.5620449
-      ]
-    ],
-    "barrier": "bollard",
-    "bollard:shape": "stone",
-    "height": 0.9
-  },
-  "nuovo/erba-consumata-prato-alto": {
-    "_cosa": "Erba rada in cima al prato, dove si passa per scendere alla piazza: fotografia dell'autore dal prato, scattata da qui.",
-    "punti": [
-      [
-        44.064022,
-        12.5624705
-      ],
-      [
-        44.0640499,
-        12.5625268
-      ],
-      [
-        44.0640589,
-        12.5625743
-      ]
-    ],
-    "highway": "path",
-    "surface": "ground",
-    "width": 4.0
-  },
-  "nuovo/muro-dipinto": {
-    "_cosa": "Il muro chiaro dietro il piazzale di piazza sull'Acqua, la parte che sporge dal suolo di sopra (sotto è il muro del piazzale, way/113883622). Dal vero è dipinto: qui solo il fondo chiaro e macchie di colore nostre, nessuna figura. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: dove comincia a ponente (±2 m), alto 0,7 m sul suolo di sopra.",
-    "punti": [
-      [
-        44.0641094,
-        12.562558
-      ],
-      [
-        44.0641035,
-        12.5626343
-      ],
-      [
-        44.0640963,
-        12.5627143
-      ],
-      [
-        44.06409,
-        12.5627893
-      ],
-      [
-        44.0640819,
-        12.5628868
-      ]
-    ],
-    "barrier": "wall",
-    "material": "plaster",
-    "colour": "#ece6da",
-    "height": 0.7,
-    "width": 0.25,
-    "coping": "no",
-    "patina": "macchie 0.7 #d78f7c; macchie 0.55 #6c98a3; macchie 0.4 #c8b27c"
-  },
-  "nuovo/macchie-muro-dipinto": {
-    "_cosa": "Macchie di colore generiche sul muro chiaro dietro il piazzale (dal vero un dipinto, che non si riproduce).",
-    "punti": [
-      [
-        44.0641067,
-        12.5626355
-      ],
-      [
-        44.0640995,
-        12.5627143
-      ],
-      [
-        44.0640932,
-        12.5627893
-      ],
-      [
-        44.0640851,
-        12.5628855
-      ],
-      [
-        44.0640761,
-        12.5628855
-      ],
-      [
-        44.0640842,
-        12.5627893
-      ],
-      [
-        44.0640905,
-        12.5627143
-      ],
-      [
-        44.0640977,
-        12.5626355
-      ],
-      [
-        44.0641067,
-        12.5626355
-      ]
-    ],
-    "patina": "macchie 0.7 da=0.6-5 #d78f7c; macchie 0.55 da=0.6-5 #6c98a3; macchie 0.4 da=0.6-5 #c8b27c"
-  },
-  "nuovo/muretto-sedute-piazza-acqua": {
-    "_cosa": "Muretto di mattoni davanti al muro dipinto, con un'aiuola dietro e le panche di legno davanti. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate); filo dalle panche viste sull'ortofoto a 20 cm (±0,3 m). STIMA: alto 0,9 m.",
-    "punti": [
-      [
-        44.0641004,
-        12.562643
-      ],
-      [
-        44.0640873,
-        12.5626443
-      ],
-      [
-        44.0640819,
-        12.5627268
-      ],
-      [
-        44.0640774,
-        12.5627893
-      ],
-      [
-        44.064072,
-        12.5628768
-      ]
-    ],
-    "barrier": "wall",
-    "material": "brick",
-    "colour": "#a5714c",
-    "height": 0.9,
-    "width": 0.35,
-    "coping": "no",
-    "pavimenti": [
-      {
-        "contorno": [
-          [
-            44.0640986,
-            12.5626455
-          ],
-          [
-            44.0640887,
-            12.5626462
-          ],
-          [
-            44.0640833,
-            12.5627268
-          ],
-          [
-            44.0640788,
-            12.5627893
-          ],
-          [
-            44.0640733,
-            12.5628768
-          ],
-          [
-            44.0640801,
-            12.5628768
-          ],
-          [
-            44.0640873,
-            12.5627893
-          ],
-          [
-            44.0640932,
-            12.5627143
-          ]
-        ],
-        "quota": 0.72,
-        "colore": "#5c4c3d",
-        "di": "pietra",
-        "_cosa": "La terra dell'aiuola. STIMA."
-      }
-    ]
-  },
-  "nuovo/bordo-corten-piazza-acqua": {
-    "_cosa": "Bordo basso di corten fra i mattoni e il prato di piazza sull'Acqua. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: alto 10 cm.",
-    "punti": [
-      [
-        44.0640977,
-        12.562634
-      ],
-      [
-        44.0640175,
-        12.562634
-      ],
-      [
-        44.0639922,
-        12.5626805
-      ],
-      [
-        44.0639679,
-        12.5627268
-      ]
-    ],
-    "barrier": "wall",
-    "material": "corten",
-    "height": 0.1,
-    "width": 0.05,
-    "coping": "no"
-  },
-  "nuovo/ringhiera-belvedere": {
-    "_cosa": "Ringhiera del belvedere fra la gradonata e il ponte di Tiberio: montanti bruni a lama, sette tondini, due corrimano d'acciaio lucido. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). Posto: l'immagine vede il ponte e, a destra, il campanile dei Servi, con angoli che tornano solo da questa riva a ponente del ponte. STIMA, dalle proporzioni: alta 1,15 m, un montante ogni 1,5 m.",
-    "punti": [
-      [
-        44.0640661,
-        12.5629843
-      ],
-      [
-        44.0640391,
-        12.5633668
-      ]
-    ],
-    "barrier": "fence",
-    "post:shape": "blade",
-    "post:spacing": 1.5,
-    "height": 1.15,
-    "colour": "#4a372d"
-  },
-  "nuovo/cordolo-belvedere": {
-    "_cosa": "Cordolo di mattoni di coltello sotto la ringhiera del belvedere. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: largo 45 cm, alto 12.",
-    "punti": [
-      [
-        44.0640661,
-        12.5629843
-      ],
-      [
-        44.0640391,
-        12.5633668
-      ]
-    ],
-    "barrier": "wall",
-    "material": "brick",
-    "colour": "#a5714c",
-    "height": 0.12,
-    "width": 0.45,
-    "coping": "no"
-  },
-  "nuovo/palo-ormeggio-1": {
-    "_cosa": "Uno dei tre pali d'ormeggio lungo l'assito, di legno scuro con la punta chiara; quelli ai due capi hanno un salvagente (anello generico). immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). Posto: ai due angoli della riva e a metà, dove l'ortofoto a 20 cm ha una macchia scura (±0,5 m). STIMA: misure.",
-    "punti": [
-      [
-        44.0639395,
-        12.5627849
-      ]
-    ],
-    "barrier": "bollard",
-    "bollard:shape": "pile_with_ring",
-    "height": 1.7
-  },
-  "nuovo/palo-ormeggio-2": {
-    "_cosa": "Uno dei tre pali d'ormeggio lungo l'assito, di legno scuro con la punta chiara; quelli ai due capi hanno un salvagente (anello generico). immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). Posto: ai due angoli della riva e a metà, dove l'ortofoto a 20 cm ha una macchia scura (±0,5 m). STIMA: misure.",
-    "punti": [
-      [
-        44.0637579,
-        12.5624549
-      ]
-    ],
-    "barrier": "bollard",
-    "bollard:shape": "pile",
-    "height": 1.7
-  },
-  "nuovo/palo-ormeggio-3": {
-    "_cosa": "Uno dei tre pali d'ormeggio lungo l'assito, di legno scuro con la punta chiara; quelli ai due capi hanno un salvagente (anello generico). immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). Posto: ai due angoli della riva e a metà, dove l'ortofoto a 20 cm ha una macchia scura (±0,5 m). STIMA: misure.",
-    "punti": [
-      [
-        44.0635646,
-        12.5621349
-      ]
-    ],
-    "barrier": "bollard",
-    "bollard:shape": "pile_with_ring",
-    "height": 1.7
-  },
-  "nuovo/alghe-riva-ovest": {
-    "_cosa": "Alghe a pelo d'acqua: fili e brandelli lunghi una mano, in macchie rade. Fotografie dell'autore e dei suoi familiari (31/12/2026: il ponte al tramonto dal pontile, la piazza dal prato). Dove: le macchie brune nell'acqua dell'ortofoto della Regione a 20 cm (2023-24, CC BY 4.0), prima lette per canne. STIMA: quante sono.",
-    "punti": [
-      [
-        44.0633802,
-        12.5623493
-      ],
-      [
-        44.0632532,
-        12.5624868
-      ],
-      [
-        44.0631522,
-        12.5626043
-      ],
-      [
-        44.0630404,
-        12.5627293
-      ],
-      [
-        44.0629846,
-        12.5627993
-      ],
-      [
-        44.063026,
-        12.5628743
-      ],
-      [
-        44.0630404,
-        12.5629118
-      ],
-      [
-        44.0630648,
-        12.5629318
-      ],
-      [
-        44.0630747,
-        12.5628643
-      ],
-      [
-        44.0630891,
-        12.5628018
-      ],
-      [
-        44.0631126,
-        12.5627643
-      ],
-      [
-        44.063154,
-        12.562708
-      ],
-      [
-        44.0631865,
-        12.5626643
-      ],
-      [
-        44.0632027,
-        12.5626143
-      ],
-      [
-        44.0632351,
-        12.5625643
-      ],
-      [
-        44.0632784,
-        12.5625218
-      ],
-      [
-        44.0633144,
-        12.5624893
-      ],
-      [
-        44.0633505,
-        12.5624455
-      ],
-      [
-        44.0633559,
-        12.5624193
-      ],
-      [
-        44.0633631,
-        12.5623818
-      ],
-      [
-        44.0633802,
-        12.5623493
-      ]
-    ],
-    "natural": "shrubbery",
-    "habit": "algae",
-    "colour": "#5a5242"
-  },
-  "nuovo/alghe-assito-nord": {
-    "_cosa": "Alghe a pelo d'acqua: fili e brandelli lunghi una mano, in macchie rade. Fotografie dell'autore e dei suoi familiari (31/12/2026: il ponte al tramonto dal pontile, la piazza dal prato). Dove: le macchie brune nell'acqua dell'ortofoto della Regione a 20 cm (2023-24, CC BY 4.0), prima lette per canne. STIMA: quante sono.",
-    "punti": [
-      [
-        44.0636227,
-        12.5622493
-      ],
-      [
-        44.0636137,
-        12.5623018
-      ],
-      [
-        44.0636353,
-        12.5623568
-      ],
-      [
-        44.0636714,
-        12.5624068
-      ],
-      [
-        44.0637038,
-        12.5624293
-      ],
-      [
-        44.0637507,
-        12.5624593
-      ],
-      [
-        44.0637768,
-        12.5624943
-      ],
-      [
-        44.0637669,
-        12.5624743
-      ],
-      [
-        44.0637047,
-        12.5623643
-      ],
-      [
-        44.0636551,
-        12.5622768
-      ],
-      [
-        44.0636227,
-        12.5622493
-      ]
-    ],
-    "natural": "shrubbery",
-    "habit": "algae",
-    "colour": "#5a5242"
-  },
-  "nuovo/alghe-riva-citta": {
-    "_cosa": "Alghe a pelo d'acqua: fili e brandelli lunghi una mano, in macchie rade. Fotografie dell'autore e dei suoi familiari (31/12/2026: il ponte al tramonto dal pontile, la piazza dal prato). Dove: la metà del bacino verso la città, come nelle due fotografie. STIMA: contorno (±5 m) e quante sono.",
-    "punti": [
-      [
-        44.0631612,
-        12.5629643
-      ],
-      [
-        44.0630621,
-        12.5632143
-      ],
-      [
-        44.0630981,
-        12.5634268
-      ],
-      [
-        44.0632514,
-        12.5637894
-      ],
-      [
-        44.0633505,
-        12.5638769
-      ],
-      [
-        44.0635037,
-        12.5636643
-      ],
-      [
-        44.0634316,
-        12.5632893
-      ],
-      [
-        44.0633415,
-        12.5629393
-      ],
-      [
-        44.0631612,
-        12.5629643
-      ]
-    ],
-    "natural": "shrubbery",
-    "habit": "algae",
-    "colour": "#5a5242"
-  },
   "nuovo/tre-martiri-cubetti-sole": {
     "_cosa": "Cubetti di piazza Tre Martiri sotto il sole di pietra chiara",
     "_nota": "Visti nelle fotografie dell'autore (30/12/2026): cubetti grigi e beige a righe. Il contorno e' quello dell'anello, dall'ortofoto regionale. STIMA: verso delle righe.",
@@ -60035,40 +60071,6 @@
     ],
     "lampione": "palo dei proiettori",
     "height": 6.4
-  },
-  "nuovo/scala-1097840411-3": {
-    "_cosa": "Rampa corta di way/1097840411 fra due piastre. Ortofoto della Regione a 20 cm (2023-24, CC BY 4.0), ±0,3 m. Gradini: quelli di OpenStreetMap che restano dalle altre rampe.",
-    "punti": [
-      [
-        44.0638329,
-        12.5622957
-      ],
-      [
-        44.0638172,
-        12.562309
-      ]
-    ],
-    "surface": "metal_grid",
-    "width": 1.6,
-    "highway": "steps",
-    "step_count": 4
-  },
-  "nuovo/scala-1097840415-2": {
-    "_cosa": "Rampa corta di way/1097840415 fra due piastre. Ortofoto della Regione a 20 cm (2023-24, CC BY 4.0), ±0,3 m. Gradini: quelli di OpenStreetMap che restano dalle altre rampe.",
-    "punti": [
-      [
-        44.0639072,
-        12.5625129
-      ],
-      [
-        44.0638916,
-        12.5625369
-      ]
-    ],
-    "surface": "metal_grid",
-    "width": 1.6,
-    "highway": "steps",
-    "step_count": 3
   },
   "way/372560971": {
     "_cosa": "Mura attorno alla corte grande di Castel Sismondo: sono fra le opere del castello (way/223826361, castle:work:mura-*)",
@@ -66706,6 +66708,3308 @@
     "building:material": "brick",
     "building:colour": "#c4a18d"
   },
+  "way/59293599": {
+    "_cosa": "Il giardino di piazza Mazzini, dal cordolo",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m); il lato delle case a nord e la punta verso la porta dall'ortofoto a 20 cm (±0,3 m). La mappa dava insieme il giardino, il vialetto e il marciapiede della chiesa. DA CORREGGERE SU OPENSTREETMAP.",
+    "punti": [
+      [
+        44.0569404,
+        12.5641894
+      ],
+      [
+        44.0569368,
+        12.5641706
+      ],
+      [
+        44.0569287,
+        12.5641631
+      ],
+      [
+        44.0569233,
+        12.5641619
+      ],
+      [
+        44.0569197,
+        12.5641669
+      ],
+      [
+        44.0569152,
+        12.5641819
+      ],
+      [
+        44.0569107,
+        12.5642019
+      ],
+      [
+        44.0569044,
+        12.5642144
+      ],
+      [
+        44.0568962,
+        12.5642331
+      ],
+      [
+        44.0568863,
+        12.5642456
+      ],
+      [
+        44.0568746,
+        12.5642606
+      ],
+      [
+        44.0568665,
+        12.5642744
+      ],
+      [
+        44.0568476,
+        12.5642931
+      ],
+      [
+        44.0568322,
+        12.5643119
+      ],
+      [
+        44.0568097,
+        12.5643331
+      ],
+      [
+        44.0567926,
+        12.5643481
+      ],
+      [
+        44.0567834,
+        12.564347
+      ],
+      [
+        44.0567729,
+        12.5643546
+      ],
+      [
+        44.0567663,
+        12.5643634
+      ],
+      [
+        44.0567667,
+        12.5643749
+      ],
+      [
+        44.0567724,
+        12.5643873
+      ],
+      [
+        44.056787,
+        12.564406
+      ],
+      [
+        44.0568584,
+        12.5644824
+      ],
+      [
+        44.0569157,
+        12.564543
+      ],
+      [
+        44.0569328,
+        12.5645635
+      ],
+      [
+        44.0569548,
+        12.5645923
+      ],
+      [
+        44.0569683,
+        12.564596
+      ],
+      [
+        44.0569882,
+        12.5645923
+      ],
+      [
+        44.0570125,
+        12.5645698
+      ],
+      [
+        44.0570305,
+        12.5645348
+      ],
+      [
+        44.0570341,
+        12.564496
+      ],
+      [
+        44.0570197,
+        12.5644423
+      ],
+      [
+        44.056999,
+        12.564371
+      ],
+      [
+        44.0569792,
+        12.5642948
+      ],
+      [
+        44.0569404,
+        12.5641894
+      ]
+    ],
+    "surface": "paving_stones",
+    "paving_stones:pattern": "running_bond",
+    "surface:colour": "#8b807b",
+    "surface:colour:seen": "ground",
+    "kerb:colour": "#ab9c92"
+  },
+  "way/398700975": {
+    "_cosa": "Piazza Mazzini: la via attorno al giardino",
+    "_nota": "La carreggiata vera è il contorno nuovo/piazza-mazzini-asfalto (e -nord), misurato; qui resta stretta per non uscirne.",
+    "width": 3.2,
+    "lane_markings": "no"
+  },
+  "way/26601220": {
+    "_cosa": "Piazza Mazzini: la via attorno al giardino",
+    "_nota": "La carreggiata vera è il contorno nuovo/piazza-mazzini-asfalto (e -nord), misurato; qui resta stretta per non uscirne.",
+    "width": 3.0,
+    "lane_markings": "no"
+  },
+  "way/1080036129": {
+    "_cosa": "Piazza Mazzini: la via attorno al giardino",
+    "_nota": "La carreggiata vera è il contorno nuovo/piazza-mazzini-asfalto (e -nord), misurato; qui resta stretta per non uscirne.",
+    "width": 3.0,
+    "lane_markings": "no"
+  },
+  "way/1312374986": {
+    "_cosa": "Il percorso ciclopedonale davanti alla chiesa: corre sul marciapiede di cubetti, senza un suo lastrico",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01 (±0,2 m vicino alla camera, ±0,5 oltre 15 m)",
+    "highway": "no"
+  },
+  "way/1495785562": {
+    "_cosa": "Il passaggio nel giardino: è il lastricato della piazza",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04 (±0,2 m vicino alla camera, ±0,5 oltre 15 m)",
+    "highway": "no"
+  },
+  "node/10996650751": {
+    "_cosa": "Passaggio pedonale di via Saffi",
+    "_nota": "Rosso e bianco: è in pavimentazioni.json (piazza-mazzini).",
+    "highway": "no"
+  },
+  "node/12818580046": {
+    "_cosa": "Passaggio pedonale a nord del giardino",
+    "_nota": "Rosso e bianco: è in pavimentazioni.json (piazza-mazzini).",
+    "highway": "no"
+  },
+  "nuovo/piazza-mazzini-marciapiede-chiesa": {
+    "_cosa": "Piazza Mazzini: il marciapiede davanti a San Gaudenzo e lungo via Saffi. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 04 (±0,2 m vicino alla camera, ±0,5 oltre 15 m), cubetti di porfido ad archi coi giunti chiari.",
+    "punti": [
+      [
+        44.0568467,
+        12.5639694
+      ],
+      [
+        44.0568647,
+        12.5640344
+      ],
+      [
+        44.0568755,
+        12.5640819
+      ],
+      [
+        44.0568845,
+        12.5641131
+      ],
+      [
+        44.056889,
+        12.5641394
+      ],
+      [
+        44.0568908,
+        12.5641519
+      ],
+      [
+        44.0568904,
+        12.5641644
+      ],
+      [
+        44.0568872,
+        12.5641769
+      ],
+      [
+        44.0568818,
+        12.5641894
+      ],
+      [
+        44.0568701,
+        12.5642081
+      ],
+      [
+        44.0567962,
+        12.5642994
+      ],
+      [
+        44.0567818,
+        12.5643119
+      ],
+      [
+        44.0567656,
+        12.5643244
+      ],
+      [
+        44.0567484,
+        12.5643319
+      ],
+      [
+        44.0567349,
+        12.5643344
+      ],
+      [
+        44.0567196,
+        12.5643294
+      ],
+      [
+        44.0567079,
+        12.564319
+      ],
+      [
+        44.0566807,
+        12.56429
+      ],
+      [
+        44.0566305,
+        12.5642371
+      ],
+      [
+        44.0565591,
+        12.5641607
+      ],
+      [
+        44.0565123,
+        12.5640694
+      ],
+      [
+        44.056588,
+        12.5641604
+      ],
+      [
+        44.0566231,
+        12.5642019
+      ],
+      [
+        44.0566998,
+        12.5642844
+      ],
+      [
+        44.0567264,
+        12.5642638
+      ],
+      [
+        44.0568088,
+        12.5641681
+      ],
+      [
+        44.0567962,
+        12.5641469
+      ],
+      [
+        44.0567457,
+        12.5640631
+      ],
+      [
+        44.0568467,
+        12.5639694
+      ]
+    ],
+    "highway": "pedestrian",
+    "area": "yes",
+    "surface": "sett",
+    "sett:pattern": "arc",
+    "surface:colour": "#b8a89c",
+    "surface:colour:seen": "ground",
+    "kerb:colour": "#ab9c92"
+  },
+  "nuovo/piazza-mazzini-vialetto": {
+    "_cosa": "Piazza Mazzini: il vialetto di cubetti fra il giardino e la chiesa, un cordolo più in basso. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 04 (±0,2 m vicino alla camera, ±0,5 oltre 15 m), cubetti a file dritte.",
+    "punti": [
+      [
+        44.0569215,
+        12.5641606
+      ],
+      [
+        44.0569197,
+        12.5641669
+      ],
+      [
+        44.0569152,
+        12.5641819
+      ],
+      [
+        44.0569107,
+        12.5642019
+      ],
+      [
+        44.0569044,
+        12.5642144
+      ],
+      [
+        44.0568962,
+        12.5642331
+      ],
+      [
+        44.0568863,
+        12.5642456
+      ],
+      [
+        44.0568746,
+        12.5642606
+      ],
+      [
+        44.0568665,
+        12.5642744
+      ],
+      [
+        44.0568476,
+        12.5642931
+      ],
+      [
+        44.0568322,
+        12.5643119
+      ],
+      [
+        44.0568097,
+        12.5643331
+      ],
+      [
+        44.0567926,
+        12.5643481
+      ],
+      [
+        44.0567834,
+        12.564347
+      ],
+      [
+        44.0567729,
+        12.5643546
+      ],
+      [
+        44.0567663,
+        12.5643634
+      ],
+      [
+        44.0567667,
+        12.5643749
+      ],
+      [
+        44.0567561,
+        12.5643714
+      ],
+      [
+        44.056739,
+        12.5643634
+      ],
+      [
+        44.0567246,
+        12.5643464
+      ],
+      [
+        44.0567108,
+        12.5643261
+      ],
+      [
+        44.0567196,
+        12.5643294
+      ],
+      [
+        44.0567349,
+        12.5643344
+      ],
+      [
+        44.0567484,
+        12.5643319
+      ],
+      [
+        44.0567656,
+        12.5643244
+      ],
+      [
+        44.0567818,
+        12.5643119
+      ],
+      [
+        44.0567962,
+        12.5642994
+      ],
+      [
+        44.0568701,
+        12.5642081
+      ],
+      [
+        44.0568818,
+        12.5641894
+      ],
+      [
+        44.0568872,
+        12.5641769
+      ],
+      [
+        44.0568904,
+        12.5641644
+      ],
+      [
+        44.0568908,
+        12.5641519
+      ],
+      [
+        44.0568917,
+        12.5641519
+      ],
+      [
+        44.0569215,
+        12.5641606
+      ]
+    ],
+    "highway": "pedestrian",
+    "area": "yes",
+    "surface": "sett",
+    "surface:colour": "#9c908a",
+    "surface:colour:seen": "ground",
+    "sunken": "yes"
+  },
+  "nuovo/piazza-mazzini-marciapiede-case": {
+    "_cosa": "Piazza Mazzini: il marciapiede davanti alle case, dalla punta verso la porta a via Saffi. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 02, 03, 05, 06, 07 (±0,2 m vicino alla camera, ±0,5 oltre 15 m), cubetti di porfido ad archi coi giunti di malta chiara.",
+    "punti": [
+      [
+        44.0569596,
+        12.5647374
+      ],
+      [
+        44.0569717,
+        12.5647125
+      ],
+      [
+        44.0569889,
+        12.5646836
+      ],
+      [
+        44.0570061,
+        12.5646547
+      ],
+      [
+        44.0570197,
+        12.5646375
+      ],
+      [
+        44.0570332,
+        12.5646204
+      ],
+      [
+        44.0570391,
+        12.5646078
+      ],
+      [
+        44.0570333,
+        12.5646017
+      ],
+      [
+        44.0570166,
+        12.5646185
+      ],
+      [
+        44.0569937,
+        12.5646382
+      ],
+      [
+        44.0569662,
+        12.5646467
+      ],
+      [
+        44.0569398,
+        12.5646532
+      ],
+      [
+        44.0569261,
+        12.5646574
+      ],
+      [
+        44.0569168,
+        12.5646577
+      ],
+      [
+        44.0569045,
+        12.5646451
+      ],
+      [
+        44.0565262,
+        12.5642404
+      ],
+      [
+        44.0565145,
+        12.5642614
+      ],
+      [
+        44.0569596,
+        12.5647374
+      ]
+    ],
+    "highway": "pedestrian",
+    "area": "yes",
+    "surface": "sett",
+    "sett:pattern": "arc",
+    "surface:colour": "#b8a49a",
+    "surface:colour:seen": "ground",
+    "kerb:colour": "#ab9c92"
+  },
+  "nuovo/piazza-mazzini-cunetta": {
+    "_cosa": "Piazza Mazzini: la cunetta di cubetti in fila lungo il cordolo delle case. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 03, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569145,
+        12.5646557
+      ],
+      [
+        44.0569162,
+        12.5646465
+      ],
+      [
+        44.0566785,
+        12.5643923
+      ],
+      [
+        44.0566747,
+        12.5643992
+      ],
+      [
+        44.0569145,
+        12.5646557
+      ]
+    ],
+    "highway": "pedestrian",
+    "area": "yes",
+    "surface": "sett",
+    "surface:colour": "#a69b94",
+    "surface:colour:seen": "ground",
+    "sunken": "yes"
+  },
+  "nuovo/via-saffi-cunetta": {
+    "_cosa": "Piazza Mazzini: la cunetta di cubetti in fila lungo il cordolo. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 02 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0566411,
+        12.5643634
+      ],
+      [
+        44.056645,
+        12.5643564
+      ],
+      [
+        44.0565301,
+        12.5642335
+      ],
+      [
+        44.0565262,
+        12.5642404
+      ],
+      [
+        44.0566411,
+        12.5643634
+      ]
+    ],
+    "highway": "pedestrian",
+    "area": "yes",
+    "surface": "sett",
+    "surface:colour": "#a69b94",
+    "surface:colour:seen": "ground",
+    "sunken": "yes"
+  },
+  "nuovo/via-saffi-cordolo-ciclabile": {
+    "_cosa": "Piazza Mazzini: la striscia di cubetti fra la carreggiata e la ciclabile. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01 (±0,2 m vicino alla camera, ±0,5 oltre 15 m), STIMA: quanto continua lungo via Saffi.",
+    "punti": [
+      [
+        44.0566516,
+        12.5643077
+      ],
+      [
+        44.0566551,
+        12.5643013
+      ],
+      [
+        44.0565459,
+        12.5641845
+      ],
+      [
+        44.0565423,
+        12.5641909
+      ],
+      [
+        44.0566516,
+        12.5643077
+      ]
+    ],
+    "highway": "pedestrian",
+    "area": "yes",
+    "surface": "sett",
+    "surface:colour": "#b3aba4",
+    "surface:colour:seen": "ground"
+  },
+  "nuovo/piazza-mazzini-asfalto": {
+    "_cosa": "Piazza Mazzini: l'asfalto della via lungo le case, da cordolo a cordolo. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 03, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569154,
+        12.5646602
+      ],
+      [
+        44.056525,
+        12.5642426
+      ],
+      [
+        44.0565674,
+        12.5641664
+      ],
+      [
+        44.0567107,
+        12.5643181
+      ],
+      [
+        44.0567337,
+        12.564338
+      ],
+      [
+        44.0567623,
+        12.5643686
+      ],
+      [
+        44.0567815,
+        12.5643954
+      ],
+      [
+        44.0569171,
+        12.5645405
+      ],
+      [
+        44.0569417,
+        12.5645699
+      ],
+      [
+        44.0569566,
+        12.5645819
+      ],
+      [
+        44.0569837,
+        12.5645844
+      ],
+      [
+        44.0570062,
+        12.5645669
+      ],
+      [
+        44.0570215,
+        12.5645369
+      ],
+      [
+        44.0570269,
+        12.5644994
+      ],
+      [
+        44.0570882,
+        12.5645444
+      ],
+      [
+        44.0570684,
+        12.5646044
+      ],
+      [
+        44.0570278,
+        12.5646582
+      ],
+      [
+        44.0570053,
+        12.5646919
+      ],
+      [
+        44.0570081,
+        12.5646409
+      ],
+      [
+        44.0569709,
+        12.5646485
+      ],
+      [
+        44.0569154,
+        12.5646602
+      ]
+    ],
+    "highway": "pedestrian",
+    "area": "yes",
+    "surface": "asphalt"
+  },
+  "nuovo/piazza-mazzini-asfalto-nord": {
+    "_cosa": "Piazza Mazzini: l'asfalto della via a nord del giardino, coi posti auto. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sull'ortofoto 2023-24 della Regione a 20 cm (±0,3 m), STIMA: il cordolo delle case (4,8 m oltre l'asse della mappa).",
+    "punti": [
+      [
+        44.0570269,
+        12.5644994
+      ],
+      [
+        44.0570125,
+        12.5644444
+      ],
+      [
+        44.0569918,
+        12.5643719
+      ],
+      [
+        44.056971,
+        12.5642969
+      ],
+      [
+        44.0569332,
+        12.5641944
+      ],
+      [
+        44.056926,
+        12.5641744
+      ],
+      [
+        44.0569206,
+        12.5641569
+      ],
+      [
+        44.056889,
+        12.5641494
+      ],
+      [
+        44.0568827,
+        12.5641119
+      ],
+      [
+        44.0568737,
+        12.5640794
+      ],
+      [
+        44.0568629,
+        12.5640319
+      ],
+      [
+        44.0568449,
+        12.5639669
+      ],
+      [
+        44.0568917,
+        12.5639419
+      ],
+      [
+        44.0569314,
+        12.5639969
+      ],
+      [
+        44.05699,
+        12.5641206
+      ],
+      [
+        44.0570332,
+        12.5642794
+      ],
+      [
+        44.0571017,
+        12.5645319
+      ],
+      [
+        44.0570846,
+        12.5645519
+      ],
+      [
+        44.0570269,
+        12.5644994
+      ]
+    ],
+    "highway": "pedestrian",
+    "area": "yes",
+    "surface": "asphalt"
+  },
+  "nuovo/piazza-mazzini-cubetti-giardino": {
+    "_cosa": "Piazza Mazzini: i cubetti fra le fasce bianche e il cordolo. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 03, 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m), a file dritte coi giunti chiari.",
+    "punti": [
+      [
+        44.0569377,
+        12.5641694
+      ],
+      [
+        44.0569404,
+        12.5641894
+      ],
+      [
+        44.0569548,
+        12.5642356
+      ],
+      [
+        44.056935,
+        12.5642344
+      ],
+      [
+        44.0568647,
+        12.56428
+      ],
+      [
+        44.0568494,
+        12.5643019
+      ],
+      [
+        44.0568313,
+        12.5643256
+      ],
+      [
+        44.0568088,
+        12.5643494
+      ],
+      [
+        44.0568106,
+        12.5643656
+      ],
+      [
+        44.0567926,
+        12.5643981
+      ],
+      [
+        44.0568018,
+        12.5643998
+      ],
+      [
+        44.056837,
+        12.564439
+      ],
+      [
+        44.0568792,
+        12.5644858
+      ],
+      [
+        44.0569185,
+        12.5645278
+      ],
+      [
+        44.0569372,
+        12.5645556
+      ],
+      [
+        44.0569328,
+        12.5645635
+      ],
+      [
+        44.0569157,
+        12.564543
+      ],
+      [
+        44.0568584,
+        12.5644824
+      ],
+      [
+        44.056787,
+        12.564406
+      ],
+      [
+        44.0567724,
+        12.5643873
+      ],
+      [
+        44.0567667,
+        12.5643749
+      ],
+      [
+        44.0567663,
+        12.5643634
+      ],
+      [
+        44.0567729,
+        12.5643546
+      ],
+      [
+        44.0567926,
+        12.5643481
+      ],
+      [
+        44.0568097,
+        12.5643331
+      ],
+      [
+        44.0568322,
+        12.5643119
+      ],
+      [
+        44.0568476,
+        12.5642931
+      ],
+      [
+        44.0568665,
+        12.5642744
+      ],
+      [
+        44.0568746,
+        12.5642606
+      ],
+      [
+        44.0568863,
+        12.5642456
+      ],
+      [
+        44.0568962,
+        12.5642331
+      ],
+      [
+        44.0569044,
+        12.5642144
+      ],
+      [
+        44.0569107,
+        12.5642019
+      ],
+      [
+        44.0569152,
+        12.5641819
+      ],
+      [
+        44.0569197,
+        12.5641669
+      ],
+      [
+        44.0569233,
+        12.5641619
+      ],
+      [
+        44.0569287,
+        12.5641631
+      ],
+      [
+        44.0569368,
+        12.5641706
+      ],
+      [
+        44.0569404,
+        12.5641894
+      ],
+      [
+        44.0569377,
+        12.5641694
+      ]
+    ],
+    "highway": "pedestrian",
+    "area": "yes",
+    "surface": "sett",
+    "surface:colour": "#b3a59b",
+    "surface:colour:seen": "ground"
+  },
+  "nuovo/piazza-mazzini-aiuola-ovest": {
+    "_cosa": "Piazza Mazzini: aiuola. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04 (±0,2 m vicino alla camera, ±0,5 oltre 15 m), STIMA: che cosa ci cresce sotto gli alberi.",
+    "punti": [
+      [
+        44.0569359,
+        12.5642406
+      ],
+      [
+        44.0569512,
+        12.5642931
+      ],
+      [
+        44.0569701,
+        12.5642944
+      ],
+      [
+        44.0569494,
+        12.5642219
+      ],
+      [
+        44.0569359,
+        12.5642406
+      ]
+    ],
+    "landuse": "flowerbed"
+  },
+  "nuovo/piazza-mazzini-bordo-ovest": {
+    "_cosa": "Piazza Mazzini: il bordo di pietra chiara dell'aiuola. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569359,
+        12.5642406
+      ],
+      [
+        44.0569512,
+        12.5642931
+      ],
+      [
+        44.0569701,
+        12.5642944
+      ],
+      [
+        44.0569494,
+        12.5642219
+      ],
+      [
+        44.0569359,
+        12.5642406
+      ]
+    ],
+    "barrier": "wall",
+    "material": "concrete",
+    "colour": "#d8d3c9",
+    "height": 0.2,
+    "width": 0.28,
+    "coping": "no"
+  },
+  "nuovo/piazza-mazzini-aiuola-case": {
+    "_cosa": "Piazza Mazzini: aiuola. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sull'ortofoto 2023-24 della Regione a 20 cm (±0,3 m), STIMA: che cosa ci cresce sotto gli alberi.",
+    "punti": [
+      [
+        44.0569692,
+        12.564321
+      ],
+      [
+        44.0569584,
+        12.564341
+      ],
+      [
+        44.0569765,
+        12.5643848
+      ],
+      [
+        44.0569927,
+        12.5643748
+      ],
+      [
+        44.0569891,
+        12.564341
+      ],
+      [
+        44.0569692,
+        12.564321
+      ]
+    ],
+    "landuse": "flowerbed"
+  },
+  "nuovo/piazza-mazzini-bordo-case": {
+    "_cosa": "Piazza Mazzini: il bordo di pietra chiara dell'aiuola. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sull'ortofoto 2023-24 della Regione a 20 cm (±0,3 m).",
+    "punti": [
+      [
+        44.0569692,
+        12.564321
+      ],
+      [
+        44.0569584,
+        12.564341
+      ],
+      [
+        44.0569765,
+        12.5643848
+      ],
+      [
+        44.0569927,
+        12.5643748
+      ],
+      [
+        44.0569891,
+        12.564341
+      ],
+      [
+        44.0569692,
+        12.564321
+      ]
+    ],
+    "barrier": "wall",
+    "material": "concrete",
+    "colour": "#d8d3c9",
+    "height": 0.2,
+    "width": 0.28,
+    "coping": "no"
+  },
+  "nuovo/piazza-mazzini-aiuola-punta": {
+    "_cosa": "Piazza Mazzini: aiuola. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sull'ortofoto 2023-24 della Regione a 20 cm (±0,3 m), STIMA: che cosa ci cresce sotto gli alberi.",
+    "punti": [
+      [
+        44.0569972,
+        12.5644185
+      ],
+      [
+        44.0570188,
+        12.5644773
+      ],
+      [
+        44.0570161,
+        12.564521
+      ],
+      [
+        44.0569963,
+        12.5645598
+      ],
+      [
+        44.0569692,
+        12.564571
+      ],
+      [
+        44.056944,
+        12.5645598
+      ],
+      [
+        44.0569152,
+        12.5645273
+      ],
+      [
+        44.0568935,
+        12.5644973
+      ],
+      [
+        44.0569062,
+        12.564486
+      ],
+      [
+        44.0569314,
+        12.564506
+      ],
+      [
+        44.0569602,
+        12.564511
+      ],
+      [
+        44.0569656,
+        12.564481
+      ],
+      [
+        44.0569819,
+        12.5644385
+      ],
+      [
+        44.0569972,
+        12.5644185
+      ]
+    ],
+    "landuse": "flowerbed"
+  },
+  "nuovo/piazza-mazzini-bordo-punta": {
+    "_cosa": "Piazza Mazzini: il bordo di pietra chiara dell'aiuola. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sull'ortofoto 2023-24 della Regione a 20 cm (±0,3 m).",
+    "punti": [
+      [
+        44.0569972,
+        12.5644185
+      ],
+      [
+        44.0570188,
+        12.5644773
+      ],
+      [
+        44.0570161,
+        12.564521
+      ],
+      [
+        44.0569963,
+        12.5645598
+      ],
+      [
+        44.0569692,
+        12.564571
+      ],
+      [
+        44.056944,
+        12.5645598
+      ],
+      [
+        44.0569152,
+        12.5645273
+      ],
+      [
+        44.0568935,
+        12.5644973
+      ],
+      [
+        44.0569062,
+        12.564486
+      ],
+      [
+        44.0569314,
+        12.564506
+      ],
+      [
+        44.0569602,
+        12.564511
+      ],
+      [
+        44.0569656,
+        12.564481
+      ],
+      [
+        44.0569819,
+        12.5644385
+      ],
+      [
+        44.0569972,
+        12.5644185
+      ]
+    ],
+    "barrier": "wall",
+    "material": "concrete",
+    "colour": "#d8d3c9",
+    "height": 0.2,
+    "width": 0.28,
+    "coping": "no"
+  },
+  "nuovo/piazza-mazzini-aiuola-tavoli": {
+    "_cosa": "Piazza Mazzini: aiuola. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sull'ortofoto 2023-24 della Regione a 20 cm (±0,3 m), STIMA: che cosa ci cresce sotto gli alberi.",
+    "punti": [
+      [
+        44.0568638,
+        12.564431
+      ],
+      [
+        44.0568575,
+        12.564451
+      ],
+      [
+        44.0568827,
+        12.5644848
+      ],
+      [
+        44.0568953,
+        12.564481
+      ],
+      [
+        44.0568935,
+        12.5644523
+      ],
+      [
+        44.0568638,
+        12.564431
+      ]
+    ],
+    "landuse": "flowerbed"
+  },
+  "nuovo/piazza-mazzini-bordo-tavoli": {
+    "_cosa": "Piazza Mazzini: il bordo di pietra chiara dell'aiuola. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sull'ortofoto 2023-24 della Regione a 20 cm (±0,3 m).",
+    "punti": [
+      [
+        44.0568638,
+        12.564431
+      ],
+      [
+        44.0568575,
+        12.564451
+      ],
+      [
+        44.0568827,
+        12.5644848
+      ],
+      [
+        44.0568953,
+        12.564481
+      ],
+      [
+        44.0568935,
+        12.5644523
+      ],
+      [
+        44.0568638,
+        12.564431
+      ]
+    ],
+    "barrier": "wall",
+    "material": "concrete",
+    "colour": "#d8d3c9",
+    "height": 0.2,
+    "width": 0.28,
+    "coping": "no"
+  },
+  "nuovo/piazza-mazzini-aiuola-strada": {
+    "_cosa": "Piazza Mazzini: aiuola. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sull'ortofoto 2023-24 della Regione a 20 cm (±0,3 m), STIMA: che cosa ci cresce sotto gli alberi.",
+    "punti": [
+      [
+        44.0568214,
+        12.5643673
+      ],
+      [
+        44.0568007,
+        12.5643998
+      ],
+      [
+        44.0568214,
+        12.5644323
+      ],
+      [
+        44.0568395,
+        12.5644135
+      ],
+      [
+        44.0568214,
+        12.5643673
+      ]
+    ],
+    "landuse": "flowerbed"
+  },
+  "nuovo/piazza-mazzini-bordo-strada": {
+    "_cosa": "Piazza Mazzini: il bordo di pietra chiara dell'aiuola. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sull'ortofoto 2023-24 della Regione a 20 cm (±0,3 m).",
+    "punti": [
+      [
+        44.0568214,
+        12.5643673
+      ],
+      [
+        44.0568007,
+        12.5643998
+      ],
+      [
+        44.0568214,
+        12.5644323
+      ],
+      [
+        44.0568395,
+        12.5644135
+      ],
+      [
+        44.0568214,
+        12.5643673
+      ]
+    ],
+    "barrier": "wall",
+    "material": "concrete",
+    "colour": "#d8d3c9",
+    "height": 0.2,
+    "width": 0.28,
+    "coping": "no"
+  },
+  "nuovo/piazza-mazzini-cespuglio-1": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569427,
+        12.5642663
+      ],
+      [
+        44.0569472,
+        12.5642642
+      ],
+      [
+        44.0569499,
+        12.5642589
+      ],
+      [
+        44.0569499,
+        12.5642523
+      ],
+      [
+        44.0569472,
+        12.564247
+      ],
+      [
+        44.0569427,
+        12.564245
+      ],
+      [
+        44.0569382,
+        12.564247
+      ],
+      [
+        44.0569354,
+        12.5642523
+      ],
+      [
+        44.0569354,
+        12.5642589
+      ],
+      [
+        44.0569382,
+        12.5642642
+      ],
+      [
+        44.0569427,
+        12.5642663
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 0.72,
+    "colour": "#6f8a44"
+  },
+  "nuovo/piazza-mazzini-cespuglio-1-cima": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo, la cima. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569427,
+        12.5642633
+      ],
+      [
+        44.0569459,
+        12.5642618
+      ],
+      [
+        44.0569479,
+        12.564258
+      ],
+      [
+        44.0569479,
+        12.5642533
+      ],
+      [
+        44.0569459,
+        12.5642494
+      ],
+      [
+        44.0569427,
+        12.564248
+      ],
+      [
+        44.0569394,
+        12.5642494
+      ],
+      [
+        44.0569374,
+        12.5642533
+      ],
+      [
+        44.0569374,
+        12.564258
+      ],
+      [
+        44.0569394,
+        12.5642618
+      ],
+      [
+        44.0569427,
+        12.5642633
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 1.0,
+    "colour": "#6f8a44"
+  },
+  "nuovo/piazza-mazzini-cespuglio-2": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568611,
+        12.5644688
+      ],
+      [
+        44.0568661,
+        12.5644665
+      ],
+      [
+        44.0568692,
+        12.5644606
+      ],
+      [
+        44.0568692,
+        12.5644532
+      ],
+      [
+        44.0568661,
+        12.5644473
+      ],
+      [
+        44.0568611,
+        12.564445
+      ],
+      [
+        44.0568561,
+        12.5644473
+      ],
+      [
+        44.0568529,
+        12.5644532
+      ],
+      [
+        44.0568529,
+        12.5644606
+      ],
+      [
+        44.0568561,
+        12.5644665
+      ],
+      [
+        44.0568611,
+        12.5644688
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 1.08,
+    "colour": "#75803f"
+  },
+  "nuovo/piazza-mazzini-cespuglio-2-cima": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo, la cima. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568611,
+        12.5644654
+      ],
+      [
+        44.0568647,
+        12.5644638
+      ],
+      [
+        44.056867,
+        12.5644595
+      ],
+      [
+        44.056867,
+        12.5644543
+      ],
+      [
+        44.0568647,
+        12.56445
+      ],
+      [
+        44.0568611,
+        12.5644483
+      ],
+      [
+        44.0568575,
+        12.56445
+      ],
+      [
+        44.0568552,
+        12.5644543
+      ],
+      [
+        44.0568552,
+        12.5644595
+      ],
+      [
+        44.0568575,
+        12.5644638
+      ],
+      [
+        44.0568611,
+        12.5644654
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 1.5,
+    "colour": "#75803f"
+  },
+  "nuovo/piazza-mazzini-cespuglio-3": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568728,
+        12.5644831
+      ],
+      [
+        44.056877,
+        12.5644812
+      ],
+      [
+        44.0568797,
+        12.5644762
+      ],
+      [
+        44.0568797,
+        12.5644701
+      ],
+      [
+        44.056877,
+        12.5644651
+      ],
+      [
+        44.0568728,
+        12.5644631
+      ],
+      [
+        44.0568686,
+        12.5644651
+      ],
+      [
+        44.0568659,
+        12.5644701
+      ],
+      [
+        44.0568659,
+        12.5644762
+      ],
+      [
+        44.0568686,
+        12.5644812
+      ],
+      [
+        44.0568728,
+        12.5644831
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 0.83,
+    "colour": "#75803f"
+  },
+  "nuovo/piazza-mazzini-cespuglio-3-cima": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo, la cima. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568728,
+        12.5644803
+      ],
+      [
+        44.0568759,
+        12.564479
+      ],
+      [
+        44.0568777,
+        12.5644754
+      ],
+      [
+        44.0568777,
+        12.5644709
+      ],
+      [
+        44.0568759,
+        12.5644673
+      ],
+      [
+        44.0568728,
+        12.5644659
+      ],
+      [
+        44.0568698,
+        12.5644673
+      ],
+      [
+        44.0568679,
+        12.5644709
+      ],
+      [
+        44.0568679,
+        12.5644754
+      ],
+      [
+        44.0568698,
+        12.564479
+      ],
+      [
+        44.0568728,
+        12.5644803
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 1.15,
+    "colour": "#75803f"
+  },
+  "nuovo/piazza-mazzini-cespuglio-4": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568935,
+        12.5645113
+      ],
+      [
+        44.0568991,
+        12.5645088
+      ],
+      [
+        44.0569025,
+        12.5645022
+      ],
+      [
+        44.0569025,
+        12.5644941
+      ],
+      [
+        44.0568991,
+        12.5644875
+      ],
+      [
+        44.0568935,
+        12.564485
+      ],
+      [
+        44.056888,
+        12.5644875
+      ],
+      [
+        44.0568845,
+        12.5644941
+      ],
+      [
+        44.0568845,
+        12.5645022
+      ],
+      [
+        44.056888,
+        12.5645088
+      ],
+      [
+        44.0568935,
+        12.5645113
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 1.04,
+    "colour": "#75803f"
+  },
+  "nuovo/piazza-mazzini-cespuglio-4-cima": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo, la cima. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568935,
+        12.5645076
+      ],
+      [
+        44.0568975,
+        12.5645058
+      ],
+      [
+        44.0569,
+        12.5645011
+      ],
+      [
+        44.0569,
+        12.5644952
+      ],
+      [
+        44.0568975,
+        12.5644905
+      ],
+      [
+        44.0568935,
+        12.5644887
+      ],
+      [
+        44.0568895,
+        12.5644905
+      ],
+      [
+        44.0568871,
+        12.5644952
+      ],
+      [
+        44.0568871,
+        12.5645011
+      ],
+      [
+        44.0568895,
+        12.5645058
+      ],
+      [
+        44.0568935,
+        12.5645076
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 1.45,
+    "colour": "#75803f"
+  },
+  "nuovo/piazza-mazzini-cespuglio-5": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569071,
+        12.5645263
+      ],
+      [
+        44.0569121,
+        12.564524
+      ],
+      [
+        44.0569152,
+        12.5645181
+      ],
+      [
+        44.0569152,
+        12.5645107
+      ],
+      [
+        44.0569121,
+        12.5645048
+      ],
+      [
+        44.0569071,
+        12.5645025
+      ],
+      [
+        44.056902,
+        12.5645048
+      ],
+      [
+        44.0568989,
+        12.5645107
+      ],
+      [
+        44.0568989,
+        12.5645181
+      ],
+      [
+        44.056902,
+        12.564524
+      ],
+      [
+        44.0569071,
+        12.5645263
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 0.94,
+    "colour": "#75803f"
+  },
+  "nuovo/piazza-mazzini-cespuglio-5-cima": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo, la cima. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569071,
+        12.5645229
+      ],
+      [
+        44.0569107,
+        12.5645213
+      ],
+      [
+        44.0569129,
+        12.564517
+      ],
+      [
+        44.0569129,
+        12.5645118
+      ],
+      [
+        44.0569107,
+        12.5645075
+      ],
+      [
+        44.0569071,
+        12.5645058
+      ],
+      [
+        44.0569034,
+        12.5645075
+      ],
+      [
+        44.0569012,
+        12.5645118
+      ],
+      [
+        44.0569012,
+        12.564517
+      ],
+      [
+        44.0569034,
+        12.5645213
+      ],
+      [
+        44.0569071,
+        12.5645229
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 1.3,
+    "colour": "#75803f"
+  },
+  "nuovo/piazza-mazzini-cespuglio-6": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568683,
+        12.5644519
+      ],
+      [
+        44.056872,
+        12.5644502
+      ],
+      [
+        44.0568743,
+        12.5644458
+      ],
+      [
+        44.0568743,
+        12.5644404
+      ],
+      [
+        44.056872,
+        12.5644361
+      ],
+      [
+        44.0568683,
+        12.5644344
+      ],
+      [
+        44.0568646,
+        12.5644361
+      ],
+      [
+        44.0568623,
+        12.5644404
+      ],
+      [
+        44.0568623,
+        12.5644458
+      ],
+      [
+        44.0568646,
+        12.5644502
+      ],
+      [
+        44.0568683,
+        12.5644519
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 0.72,
+    "colour": "#8fa032"
+  },
+  "nuovo/piazza-mazzini-cespuglio-6-cima": {
+    "_cosa": "Piazza Mazzini: cespuglio tondo, la cima. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568683,
+        12.5644494
+      ],
+      [
+        44.056871,
+        12.5644482
+      ],
+      [
+        44.0568726,
+        12.5644451
+      ],
+      [
+        44.0568726,
+        12.5644412
+      ],
+      [
+        44.056871,
+        12.564438
+      ],
+      [
+        44.0568683,
+        12.5644368
+      ],
+      [
+        44.0568656,
+        12.564438
+      ],
+      [
+        44.056864,
+        12.5644412
+      ],
+      [
+        44.056864,
+        12.5644451
+      ],
+      [
+        44.0568656,
+        12.5644482
+      ],
+      [
+        44.0568683,
+        12.5644494
+      ]
+    ],
+    "barrier": "hedge",
+    "area": "yes",
+    "height": 1.0,
+    "colour": "#8fa032"
+  },
+  "nuovo/piazza-mazzini-tappezzante": {
+    "_cosa": "Piazza Mazzini: i cespugli bassi dell'aiuola verso la strada. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569224,
+        12.5645298
+      ],
+      [
+        44.0569494,
+        12.5645635
+      ],
+      [
+        44.0569738,
+        12.564566
+      ],
+      [
+        44.056971,
+        12.5645435
+      ],
+      [
+        44.0569296,
+        12.5645135
+      ],
+      [
+        44.0569224,
+        12.5645298
+      ]
+    ],
+    "natural": "shrubbery",
+    "habit": "loose",
+    "height": 0.45,
+    "colour": "#7d8a3f"
+  },
+  "nuovo/piazza-mazzini-siepe-bruna": {
+    "_cosa": "Piazza Mazzini: la siepe accanto al carpino. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569386,
+        12.5642444
+      ],
+      [
+        44.0569521,
+        12.5642894
+      ],
+      [
+        44.0569665,
+        12.5642906
+      ],
+      [
+        44.0569494,
+        12.5642319
+      ],
+      [
+        44.0569386,
+        12.5642444
+      ]
+    ],
+    "natural": "shrubbery",
+    "height": 0.8,
+    "colour": "#6b7340"
+  },
+  "nuovo/piazza-mazzini-panca-1": {
+    "_cosa": "Piazza Mazzini: panca di pietra bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m), STIMA: quanto è lunga.",
+    "punti": [
+      [
+        44.0568935,
+        12.5644281
+      ],
+      [
+        44.0568791,
+        12.5644169
+      ]
+    ],
+    "barrier": "wall",
+    "material": "concrete",
+    "colour": "#dedbd3",
+    "height": 0.45,
+    "width": 0.5,
+    "coping": "no"
+  },
+  "nuovo/piazza-mazzini-panca-2": {
+    "_cosa": "Piazza Mazzini: panca di pietra bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m), STIMA: quanto è lunga.",
+    "punti": [
+      [
+        44.0568854,
+        12.5644581
+      ],
+      [
+        44.0568872,
+        12.5644469
+      ]
+    ],
+    "barrier": "wall",
+    "material": "concrete",
+    "colour": "#dedbd3",
+    "height": 0.45,
+    "width": 0.5,
+    "coping": "no"
+  },
+  "nuovo/piazza-mazzini-panca-3": {
+    "_cosa": "Piazza Mazzini: panca di pietra bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04, 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m), STIMA: quanto è lunga.",
+    "punti": [
+      [
+        44.0569278,
+        12.5642844
+      ],
+      [
+        44.0569314,
+        12.5642956
+      ]
+    ],
+    "barrier": "wall",
+    "material": "concrete",
+    "colour": "#dedbd3",
+    "height": 0.45,
+    "width": 0.5,
+    "coping": "no"
+  },
+  "nuovo/piazza-mazzini-lampione-1": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.056926,
+        12.5641756
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-lampione-2": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569125,
+        12.5643194
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-lampione-3": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.056862,
+        12.5643756
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-lampione-4": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0570053,
+        12.5644269
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-lampione-5": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.056761,
+        12.5643113
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-lampione-6": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568366,
+        12.5642346
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-lampione-7": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0566754,
+        12.5642769
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-lampione-8": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0565015,
+        12.5640906
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-lampione-9": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569134,
+        12.5646659
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-lampione-10": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.056735,
+        12.5644728
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-lampione-11": {
+    "_cosa": "Piazza Mazzini: lampione a lanterna su colonnina di ghisa. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 02, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0566287,
+        12.5643591
+      ]
+    ],
+    "highway": "street_lamp",
+    "lampione": "lanterna a vetri",
+    "height": 4.1
+  },
+  "nuovo/piazza-mazzini-paletto-1": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568898,
+        12.5646407
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-2": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568691,
+        12.5646186
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-3": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568534,
+        12.5646018
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-4": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568374,
+        12.5645846
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-5": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0567985,
+        12.564543
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-6": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0567685,
+        12.564511
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-7": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0567207,
+        12.5644598
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-8": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0567064,
+        12.5644445
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-9": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0566921,
+        12.5644293
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-10": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0566686,
+        12.5644041
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-11": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0566507,
+        12.564385
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-12": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.056595,
+        12.5643254
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-13": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0567609,
+        12.5643773
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-14": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.056741,
+        12.564371
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-15": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0567232,
+        12.5643631
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-16": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0567077,
+        12.5643562
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-17": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0566928,
+        12.564344
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-18": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569107,
+        12.5641631
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-19": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569007,
+        12.5641594
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-20": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0570235,
+        12.5646306
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-21": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0570124,
+        12.5646424
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-22": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0570033,
+        12.5646547
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-23": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569943,
+        12.5646688
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-24": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569833,
+        12.5646886
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-paletto-25": {
+    "_cosa": "Piazza Mazzini: paletto di ghisa nera con la fascia bianca. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 01, 03, 04, 05, 06 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0569717,
+        12.5647094
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.0
+  },
+  "nuovo/piazza-mazzini-catena": {
+    "_cosa": "Piazza Mazzini: la catena appesa fra i paletti della punta. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 06, 07 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0570235,
+        12.5646306
+      ],
+      [
+        44.0570124,
+        12.5646424
+      ],
+      [
+        44.0570033,
+        12.5646547
+      ],
+      [
+        44.0569943,
+        12.5646688
+      ],
+      [
+        44.0569833,
+        12.5646886
+      ],
+      [
+        44.0569717,
+        12.5647094
+      ]
+    ],
+    "barrier": "chain",
+    "height": 0.82
+  },
+  "nuovo/piazza-mazzini-cestino-1": {
+    "_cosa": "Piazza Mazzini: cestino grigio col coperchio. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.0568737,
+        12.5641694
+      ]
+    ],
+    "amenity": "waste_basket"
+  },
+  "nuovo/piazza-mazzini-cestino-2": {
+    "_cosa": "Piazza Mazzini: cestino grigio. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 05 (±0,2 m vicino alla camera, ±0,5 oltre 15 m).",
+    "punti": [
+      [
+        44.056745,
+        12.5644835
+      ]
+    ],
+    "amenity": "waste_basket"
+  },
+  "nuovo/piazza-mazzini-palo-giallo": {
+    "_cosa": "Piazza Mazzini: palo di plastica bianca a strisce gialle e nere. DA DISEGNARE SU OPENSTREETMAP.",
+    "_nota": "Letto sul suolo raddrizzato delle fotografie dell'autore «rimini3dproject2027» 04 (±0,2 m vicino alla camera, ±0,5 oltre 15 m), STIMA: è una difesa provvisoria.",
+    "punti": [
+      [
+        44.0568666,
+        12.5641351
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "post",
+    "height": 1.15
+  },
+  "nuovo/porta-montanara-sfera-d": {
+    "_cosa": "Porta Montanara: sfera di ghisa sull'orlo della striscia di lastre, la quarta",
+    "_nota": "Vista in fila con le altre tre nella fotografia 08 di rimini3dproject2027. STIMA: il posto, continuando la fila con lo stesso passo (3,4 m), a ±0,5 m.",
+    "punti": [
+      [
+        44.0572391,
+        12.5651683
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "ball",
+    "height": 0.46,
+    "min_height": 0.23
+  },
+  "nuovo/siepe-parcheggio-1": {
+    "_cosa": "Siepe continua squadrata sotto i pini, fra il parcheggio e i prati di piazza sull'Acqua. Filo e varchi: ortofoto a 20 cm (±0,5 m); siepe tosata alta quanto una persona: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: alta 1,7 m, larga 1,3.",
+    "punti": [
+      [
+        44.0638282,
+        12.5618705
+      ],
+      [
+        44.0638606,
+        12.5619717
+      ]
+    ],
+    "barrier": "hedge",
+    "width": 1.3,
+    "height": 1.7,
+    "colour": "#4d5f31"
+  },
+  "nuovo/siepe-parcheggio-2": {
+    "_cosa": "Siepe continua squadrata sotto i pini, fra il parcheggio e i prati di piazza sull'Acqua. Filo e varchi: ortofoto a 20 cm (±0,5 m); siepe tosata alta quanto una persona: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: alta 1,7 m, larga 1,3.",
+    "punti": [
+      [
+        44.0638715,
+        12.5620117
+      ],
+      [
+        44.0639264,
+        12.5622217
+      ]
+    ],
+    "barrier": "hedge",
+    "width": 1.3,
+    "height": 1.7,
+    "colour": "#4d5f31"
+  },
+  "nuovo/siepe-parcheggio-3": {
+    "_cosa": "Siepe continua squadrata sotto i pini, fra il parcheggio e i prati di piazza sull'Acqua. Filo e varchi: ortofoto a 20 cm (±0,5 m); siepe tosata alta quanto una persona: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: alta 1,7 m, larga 1,3.",
+    "punti": [
+      [
+        44.06394,
+        12.5622743
+      ],
+      [
+        44.0639922,
+        12.5623843
+      ]
+    ],
+    "barrier": "hedge",
+    "width": 1.3,
+    "height": 1.7,
+    "colour": "#4d5f31"
+  },
+  "nuovo/siepe-parcheggio-4": {
+    "_cosa": "Siepe continua squadrata sotto i pini, fra il parcheggio e i prati di piazza sull'Acqua. Filo e varchi: ortofoto a 20 cm (±0,5 m); siepe tosata alta quanto una persona: immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: alta 1,7 m, larga 1,3.",
+    "punti": [
+      [
+        44.0640139,
+        12.5624193
+      ],
+      [
+        44.0640914,
+        12.5625468
+      ]
+    ],
+    "barrier": "hedge",
+    "width": 1.3,
+    "height": 1.7,
+    "colour": "#4d5f31"
+  },
+  "nuovo/dissuasore-lungolago-1": {
+    "_cosa": "Uno dei quattro dissuasori bianchi dove il vialetto entra nel lungolago. Visti su immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate), presa dal drone. STIMA: posto ±1 m e misure (sull'ortofoto non si vedono).",
+    "punti": [
+      [
+        44.0635794,
+        12.5620167
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "stone",
+    "height": 0.9
+  },
+  "nuovo/dissuasore-lungolago-2": {
+    "_cosa": "Uno dei quattro dissuasori bianchi dove il vialetto entra nel lungolago. Visti su immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate), presa dal drone. STIMA: posto ±1 m e misure (sull'ortofoto non si vedono).",
+    "punti": [
+      [
+        44.0635686,
+        12.5620261
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "stone",
+    "height": 0.9
+  },
+  "nuovo/dissuasore-lungolago-3": {
+    "_cosa": "Uno dei quattro dissuasori bianchi dove il vialetto entra nel lungolago. Visti su immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate), presa dal drone. STIMA: posto ±1 m e misure (sull'ortofoto non si vedono).",
+    "punti": [
+      [
+        44.0635578,
+        12.5620355
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "stone",
+    "height": 0.9
+  },
+  "nuovo/dissuasore-lungolago-4": {
+    "_cosa": "Uno dei quattro dissuasori bianchi dove il vialetto entra nel lungolago. Visti su immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate), presa dal drone. STIMA: posto ±1 m e misure (sull'ortofoto non si vedono).",
+    "punti": [
+      [
+        44.063547,
+        12.5620449
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "stone",
+    "height": 0.9
+  },
+  "nuovo/erba-consumata-prato-alto": {
+    "_cosa": "Erba rada in cima al prato, dove si passa per scendere alla piazza: fotografia dell'autore dal prato, scattata da qui.",
+    "punti": [
+      [
+        44.064022,
+        12.5624705
+      ],
+      [
+        44.0640499,
+        12.5625268
+      ],
+      [
+        44.0640589,
+        12.5625743
+      ]
+    ],
+    "highway": "path",
+    "surface": "ground",
+    "width": 4.0
+  },
+  "nuovo/muro-dipinto": {
+    "_cosa": "Il muro chiaro dietro il piazzale di piazza sull'Acqua, la parte che sporge dal suolo di sopra (sotto è il muro del piazzale, way/113883622). Dal vero è dipinto: qui solo il fondo chiaro e macchie di colore nostre, nessuna figura. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: dove comincia a ponente (±2 m), alto 0,7 m sul suolo di sopra.",
+    "punti": [
+      [
+        44.0641094,
+        12.562558
+      ],
+      [
+        44.0641035,
+        12.5626343
+      ],
+      [
+        44.0640963,
+        12.5627143
+      ],
+      [
+        44.06409,
+        12.5627893
+      ],
+      [
+        44.0640819,
+        12.5628868
+      ]
+    ],
+    "barrier": "wall",
+    "material": "plaster",
+    "colour": "#ece6da",
+    "height": 0.7,
+    "width": 0.25,
+    "coping": "no",
+    "patina": "macchie 0.7 #d78f7c; macchie 0.55 #6c98a3; macchie 0.4 #c8b27c"
+  },
+  "nuovo/macchie-muro-dipinto": {
+    "_cosa": "Macchie di colore generiche sul muro chiaro dietro il piazzale (dal vero un dipinto, che non si riproduce).",
+    "punti": [
+      [
+        44.0641067,
+        12.5626355
+      ],
+      [
+        44.0640995,
+        12.5627143
+      ],
+      [
+        44.0640932,
+        12.5627893
+      ],
+      [
+        44.0640851,
+        12.5628855
+      ],
+      [
+        44.0640761,
+        12.5628855
+      ],
+      [
+        44.0640842,
+        12.5627893
+      ],
+      [
+        44.0640905,
+        12.5627143
+      ],
+      [
+        44.0640977,
+        12.5626355
+      ],
+      [
+        44.0641067,
+        12.5626355
+      ]
+    ],
+    "patina": "macchie 0.7 da=0.6-5 #d78f7c; macchie 0.55 da=0.6-5 #6c98a3; macchie 0.4 da=0.6-5 #c8b27c"
+  },
+  "nuovo/muretto-sedute-piazza-acqua": {
+    "_cosa": "Muretto di mattoni davanti al muro dipinto, con un'aiuola dietro e le panche di legno davanti. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate); filo dalle panche viste sull'ortofoto a 20 cm (±0,3 m). STIMA: alto 0,9 m.",
+    "punti": [
+      [
+        44.0641004,
+        12.562643
+      ],
+      [
+        44.0640873,
+        12.5626443
+      ],
+      [
+        44.0640819,
+        12.5627268
+      ],
+      [
+        44.0640774,
+        12.5627893
+      ],
+      [
+        44.064072,
+        12.5628768
+      ]
+    ],
+    "barrier": "wall",
+    "material": "brick",
+    "colour": "#a5714c",
+    "height": 0.9,
+    "width": 0.35,
+    "coping": "no",
+    "pavimenti": [
+      {
+        "contorno": [
+          [
+            44.0640986,
+            12.5626455
+          ],
+          [
+            44.0640887,
+            12.5626462
+          ],
+          [
+            44.0640833,
+            12.5627268
+          ],
+          [
+            44.0640788,
+            12.5627893
+          ],
+          [
+            44.0640733,
+            12.5628768
+          ],
+          [
+            44.0640801,
+            12.5628768
+          ],
+          [
+            44.0640873,
+            12.5627893
+          ],
+          [
+            44.0640932,
+            12.5627143
+          ]
+        ],
+        "quota": 0.72,
+        "colore": "#5c4c3d",
+        "di": "pietra",
+        "_cosa": "La terra dell'aiuola. STIMA."
+      }
+    ]
+  },
+  "nuovo/bordo-corten-piazza-acqua": {
+    "_cosa": "Bordo basso di corten fra i mattoni e il prato di piazza sull'Acqua. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: alto 10 cm.",
+    "punti": [
+      [
+        44.0640977,
+        12.562634
+      ],
+      [
+        44.0640175,
+        12.562634
+      ],
+      [
+        44.0639922,
+        12.5626805
+      ],
+      [
+        44.0639679,
+        12.5627268
+      ]
+    ],
+    "barrier": "wall",
+    "material": "corten",
+    "height": 0.1,
+    "width": 0.05,
+    "coping": "no"
+  },
+  "nuovo/ringhiera-belvedere": {
+    "_cosa": "Ringhiera del belvedere fra la gradonata e il ponte di Tiberio: montanti bruni a lama, sette tondini, due corrimano d'acciaio lucido. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). Posto: l'immagine vede il ponte e, a destra, il campanile dei Servi, con angoli che tornano solo da questa riva a ponente del ponte. STIMA, dalle proporzioni: alta 1,15 m, un montante ogni 1,5 m.",
+    "punti": [
+      [
+        44.0640661,
+        12.5629843
+      ],
+      [
+        44.0640391,
+        12.5633668
+      ]
+    ],
+    "barrier": "fence",
+    "post:shape": "blade",
+    "post:spacing": 1.5,
+    "height": 1.15,
+    "colour": "#4a372d"
+  },
+  "nuovo/cordolo-belvedere": {
+    "_cosa": "Cordolo di mattoni di coltello sotto la ringhiera del belvedere. immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). STIMA: largo 45 cm, alto 12.",
+    "punti": [
+      [
+        44.0640661,
+        12.5629843
+      ],
+      [
+        44.0640391,
+        12.5633668
+      ]
+    ],
+    "barrier": "wall",
+    "material": "brick",
+    "colour": "#a5714c",
+    "height": 0.12,
+    "width": 0.45,
+    "coping": "no"
+  },
+  "nuovo/palo-ormeggio-1": {
+    "_cosa": "Uno dei tre pali d'ormeggio lungo l'assito, di legno scuro con la punta chiara; quelli ai due capi hanno un salvagente (anello generico). immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). Posto: ai due angoli della riva e a metà, dove l'ortofoto a 20 cm ha una macchia scura (±0,5 m). STIMA: misure.",
+    "punti": [
+      [
+        44.0639395,
+        12.5627849
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "pile_with_ring",
+    "height": 1.7
+  },
+  "nuovo/palo-ormeggio-2": {
+    "_cosa": "Uno dei tre pali d'ormeggio lungo l'assito, di legno scuro con la punta chiara; quelli ai due capi hanno un salvagente (anello generico). immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). Posto: ai due angoli della riva e a metà, dove l'ortofoto a 20 cm ha una macchia scura (±0,5 m). STIMA: misure.",
+    "punti": [
+      [
+        44.0637579,
+        12.5624549
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "pile",
+    "height": 1.7
+  },
+  "nuovo/palo-ormeggio-3": {
+    "_cosa": "Uno dei tre pali d'ormeggio lungo l'assito, di legno scuro con la punta chiara; quelli ai due capi hanno un salvagente (anello generico). immagini del Comune di Rimini mandate dall'autore (31/12/2026: guardate, non copiate). Posto: ai due angoli della riva e a metà, dove l'ortofoto a 20 cm ha una macchia scura (±0,5 m). STIMA: misure.",
+    "punti": [
+      [
+        44.0635646,
+        12.5621349
+      ]
+    ],
+    "barrier": "bollard",
+    "bollard:shape": "pile_with_ring",
+    "height": 1.7
+  },
+  "nuovo/alghe-riva-ovest": {
+    "_cosa": "Alghe a pelo d'acqua: fili e brandelli lunghi una mano, in macchie rade. Fotografie dell'autore e dei suoi familiari (31/12/2026: il ponte al tramonto dal pontile, la piazza dal prato). Dove: le macchie brune nell'acqua dell'ortofoto della Regione a 20 cm (2023-24, CC BY 4.0), prima lette per canne. STIMA: quante sono.",
+    "punti": [
+      [
+        44.0633802,
+        12.5623493
+      ],
+      [
+        44.0632532,
+        12.5624868
+      ],
+      [
+        44.0631522,
+        12.5626043
+      ],
+      [
+        44.0630404,
+        12.5627293
+      ],
+      [
+        44.0629846,
+        12.5627993
+      ],
+      [
+        44.063026,
+        12.5628743
+      ],
+      [
+        44.0630404,
+        12.5629118
+      ],
+      [
+        44.0630648,
+        12.5629318
+      ],
+      [
+        44.0630747,
+        12.5628643
+      ],
+      [
+        44.0630891,
+        12.5628018
+      ],
+      [
+        44.0631126,
+        12.5627643
+      ],
+      [
+        44.063154,
+        12.562708
+      ],
+      [
+        44.0631865,
+        12.5626643
+      ],
+      [
+        44.0632027,
+        12.5626143
+      ],
+      [
+        44.0632351,
+        12.5625643
+      ],
+      [
+        44.0632784,
+        12.5625218
+      ],
+      [
+        44.0633144,
+        12.5624893
+      ],
+      [
+        44.0633505,
+        12.5624455
+      ],
+      [
+        44.0633559,
+        12.5624193
+      ],
+      [
+        44.0633631,
+        12.5623818
+      ],
+      [
+        44.0633802,
+        12.5623493
+      ]
+    ],
+    "natural": "shrubbery",
+    "habit": "algae",
+    "colour": "#5a5242"
+  },
+  "nuovo/alghe-assito-nord": {
+    "_cosa": "Alghe a pelo d'acqua: fili e brandelli lunghi una mano, in macchie rade. Fotografie dell'autore e dei suoi familiari (31/12/2026: il ponte al tramonto dal pontile, la piazza dal prato). Dove: le macchie brune nell'acqua dell'ortofoto della Regione a 20 cm (2023-24, CC BY 4.0), prima lette per canne. STIMA: quante sono.",
+    "punti": [
+      [
+        44.0636227,
+        12.5622493
+      ],
+      [
+        44.0636137,
+        12.5623018
+      ],
+      [
+        44.0636353,
+        12.5623568
+      ],
+      [
+        44.0636714,
+        12.5624068
+      ],
+      [
+        44.0637038,
+        12.5624293
+      ],
+      [
+        44.0637507,
+        12.5624593
+      ],
+      [
+        44.0637768,
+        12.5624943
+      ],
+      [
+        44.0637669,
+        12.5624743
+      ],
+      [
+        44.0637047,
+        12.5623643
+      ],
+      [
+        44.0636551,
+        12.5622768
+      ],
+      [
+        44.0636227,
+        12.5622493
+      ]
+    ],
+    "natural": "shrubbery",
+    "habit": "algae",
+    "colour": "#5a5242"
+  },
+  "nuovo/alghe-riva-citta": {
+    "_cosa": "Alghe a pelo d'acqua: fili e brandelli lunghi una mano, in macchie rade. Fotografie dell'autore e dei suoi familiari (31/12/2026: il ponte al tramonto dal pontile, la piazza dal prato). Dove: la metà del bacino verso la città, come nelle due fotografie. STIMA: contorno (±5 m) e quante sono.",
+    "punti": [
+      [
+        44.0631612,
+        12.5629643
+      ],
+      [
+        44.0630621,
+        12.5632143
+      ],
+      [
+        44.0630981,
+        12.5634268
+      ],
+      [
+        44.0632514,
+        12.5637894
+      ],
+      [
+        44.0633505,
+        12.5638769
+      ],
+      [
+        44.0635037,
+        12.5636643
+      ],
+      [
+        44.0634316,
+        12.5632893
+      ],
+      [
+        44.0633415,
+        12.5629393
+      ],
+      [
+        44.0631612,
+        12.5629643
+      ]
+    ],
+    "natural": "shrubbery",
+    "habit": "algae",
+    "colour": "#5a5242"
+  },
+  "nuovo/scala-1097840411-3": {
+    "_cosa": "Rampa corta di way/1097840411 fra due piastre. Ortofoto della Regione a 20 cm (2023-24, CC BY 4.0), ±0,3 m. Gradini: quelli di OpenStreetMap che restano dalle altre rampe.",
+    "punti": [
+      [
+        44.0638329,
+        12.5622957
+      ],
+      [
+        44.0638172,
+        12.562309
+      ]
+    ],
+    "surface": "metal_grid",
+    "width": 1.6,
+    "highway": "steps",
+    "step_count": 4
+  },
+  "nuovo/scala-1097840415-2": {
+    "_cosa": "Rampa corta di way/1097840415 fra due piastre. Ortofoto della Regione a 20 cm (2023-24, CC BY 4.0), ±0,3 m. Gradini: quelli di OpenStreetMap che restano dalle altre rampe.",
+    "punti": [
+      [
+        44.0639072,
+        12.5625129
+      ],
+      [
+        44.0638916,
+        12.5625369
+      ]
+    ],
+    "surface": "metal_grid",
+    "width": 1.6,
+    "highway": "steps",
+    "step_count": 3
+  },
   "nuovo/san-gaudenzo-ala-sinistra": {
     "_cosa": "San Gaudenzo, il corpo basso lungo il fianco di via Circonvallazione",
     "_nota": "Pianta: Database Topografico della Regione (CC BY 4.0), d'accordo con l'ortofoto. Altezza 7,5 m e bordo chiaro di 35 cm dalla seconda fotografia dell'autore (faccia di Porta Montanara, la chiesa nel fornice), orientata coi conci della porta e con la larghezza del fronte (12,36 m sulla mappa): ±0,3 m. DA FOTOGRAFARE: il fianco (liscio).",
@@ -66820,158 +70124,6 @@
     ],
     "landuse": "flowerbed"
   },
-  "nuovo/piazza-mazzini-aiuola-curva": {
-    "_cosa": "Piazza Mazzini, giardino davanti a San Gaudenzo: aiuola. DA DISEGNARE SU OPENSTREETMAP.",
-    "_nota": "Contorno letto sull'ortofoto 2023-24 della Regione a 20 cm (data/regione/dettagli/porta-montanara.jpg): ±0,4 m. STIMA: che cosa ci cresce sotto gli alberi.",
-    "punti": [
-      [
-        44.0569972,
-        12.5644244
-      ],
-      [
-        44.0570215,
-        12.5644831
-      ],
-      [
-        44.0570188,
-        12.5645269
-      ],
-      [
-        44.0569981,
-        12.5645694
-      ],
-      [
-        44.0569692,
-        12.5645819
-      ],
-      [
-        44.0569422,
-        12.5645707
-      ],
-      [
-        44.0569107,
-        12.5645331
-      ],
-      [
-        44.056889,
-        12.5645031
-      ],
-      [
-        44.0569062,
-        12.5644919
-      ],
-      [
-        44.0569314,
-        12.5645119
-      ],
-      [
-        44.0569602,
-        12.5645169
-      ],
-      [
-        44.0569656,
-        12.5644869
-      ],
-      [
-        44.0569819,
-        12.5644444
-      ],
-      [
-        44.0569972,
-        12.5644244
-      ]
-    ],
-    "landuse": "flowerbed"
-  },
-  "nuovo/piazza-mazzini-aiuola-chiosco": {
-    "_cosa": "Piazza Mazzini, giardino davanti a San Gaudenzo: aiuola. DA DISEGNARE SU OPENSTREETMAP.",
-    "_nota": "Contorno letto sull'ortofoto 2023-24 della Regione a 20 cm (data/regione/dettagli/porta-montanara.jpg): ±0,4 m. STIMA: che cosa ci cresce sotto gli alberi.",
-    "punti": [
-      [
-        44.0568638,
-        12.5644369
-      ],
-      [
-        44.0568557,
-        12.5644569
-      ],
-      [
-        44.0568809,
-        12.5644944
-      ],
-      [
-        44.0568953,
-        12.5644869
-      ],
-      [
-        44.0568935,
-        12.5644581
-      ],
-      [
-        44.0568638,
-        12.5644369
-      ]
-    ],
-    "landuse": "flowerbed"
-  },
-  "nuovo/piazza-mazzini-aiuola-strada": {
-    "_cosa": "Piazza Mazzini, giardino davanti a San Gaudenzo: aiuola. DA DISEGNARE SU OPENSTREETMAP.",
-    "_nota": "Contorno letto sull'ortofoto 2023-24 della Regione a 20 cm (data/regione/dettagli/porta-montanara.jpg): ±0,4 m. STIMA: che cosa ci cresce sotto gli alberi.",
-    "punti": [
-      [
-        44.0568214,
-        12.5643731
-      ],
-      [
-        44.056798,
-        12.5644081
-      ],
-      [
-        44.0568196,
-        12.5644406
-      ],
-      [
-        44.0568395,
-        12.5644194
-      ],
-      [
-        44.0568214,
-        12.5643731
-      ]
-    ],
-    "landuse": "flowerbed"
-  },
-  "nuovo/piazza-mazzini-aiuola-case": {
-    "_cosa": "Piazza Mazzini, giardino davanti a San Gaudenzo: aiuola. DA DISEGNARE SU OPENSTREETMAP.",
-    "_nota": "Contorno letto sull'ortofoto 2023-24 della Regione a 20 cm (data/regione/dettagli/porta-montanara.jpg): ±0,4 m. STIMA: che cosa ci cresce sotto gli alberi.",
-    "punti": [
-      [
-        44.0569692,
-        12.5643269
-      ],
-      [
-        44.0569584,
-        12.5643469
-      ],
-      [
-        44.0569765,
-        12.5643906
-      ],
-      [
-        44.0569963,
-        12.5643806
-      ],
-      [
-        44.0569909,
-        12.5643469
-      ],
-      [
-        44.0569692,
-        12.5643269
-      ]
-    ],
-    "landuse": "flowerbed"
-  },
   "nuovo/piazza-mazzini-cespugli-nord": {
     "_cosa": "Piazza Mazzini, davanti a San Gaudenzo: arbusti",
     "_nota": "Contorno letto sull'ortofoto 2023-24 della Regione a 20 cm (data/regione/dettagli/porta-montanara.jpg): ±0,4 m. Colore dalla stessa ortofoto (volo d'inverno). STIMA: altezza, specie.",
@@ -67029,35 +70181,6 @@
     "natural": "shrubbery",
     "height": 1.0,
     "colour": "#5a6b3e"
-  },
-  "nuovo/piazza-mazzini-siepe-bruna": {
-    "_cosa": "Piazza Mazzini, davanti a San Gaudenzo: arbusti",
-    "_nota": "Contorno letto sull'ortofoto 2023-24 della Regione a 20 cm (data/regione/dettagli/porta-montanara.jpg): ±0,4 m. Colore dalla stessa ortofoto (volo d'inverno). STIMA: altezza, specie.",
-    "punti": [
-      [
-        44.056944,
-        12.5642419
-      ],
-      [
-        44.0569314,
-        12.5642481
-      ],
-      [
-        44.0569467,
-        12.5642969
-      ],
-      [
-        44.0569638,
-        12.5642906
-      ],
-      [
-        44.056944,
-        12.5642419
-      ]
-    ],
-    "natural": "shrubbery",
-    "height": 1.0,
-    "colour": "#7d6b45"
   },
   "nuovo/arco-paracarro-1": {
     "_cosa": "Paracarro di pietra bianca con la testa tonda, davanti all'Arco d'Augusto",
