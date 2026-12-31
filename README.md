@@ -5,8 +5,13 @@ storico di Rimini, ricostruito in 3D dai dati di OpenStreetMap: piazza Cavour,
 piazza Tre Martiri, il ponte di Tiberio, l'arco d'Augusto, Castel Sismondo, il
 porto canale, le mura.
 
-Per ora è **esplorazione**: la mappa c'è e si gira tutta. Sparatutto o gare
-verranno dopo, sopra queste fondamenta (vedi `docs/ROADMAP.md`).
+Questa repo costruisce **solo la mappa**: si gira tutta, nel browser o col
+programma, e si esporta per altri giochi (`docs/PACCHETTO.md`).
+
+**Vuoi dare una mano?** Comincia dal [piano di lavoro](docs/PIANO.md) e da
+[come si contribuisce](CONTRIBUTING.md). Le cose da fare sono nelle
+[issue](https://github.com/fmichael98/Rimini3D/issues): quelle `libera`
+aspettano qualcuno, persona o modello.
 
 ## Per giocare
 
@@ -39,12 +44,13 @@ dipinte), `--map file.json` (un'altra città: vedi `docs/DATI.md`).
 - **Pianta**: edifici, strade, piazze, acqua, mura, filari d'alberi sono quelli
   veri, come li riporta OpenStreetMap alla data dell'istantanea
   (`data/osm/centro-storico.txt`).
-- **Altezze**: la mappa le dà per pochissimi edifici; per gli altri sono stime
-  (tasto `I` per sapere quali). Come migliorarle: `docs/DATI.md`.
-- **Facciate**: inventate, nello stile delle città di Romagna. Dove la mappa
-  disegna un isolato intero come un solo edificio, il fronte è diviso in case.
-- **Monumenti**: al loro posto e del materiale giusto dove lo sappiamo
-  (`data/osm/correzioni.json`); le forme sono ancora generiche.
+- **Altezze e tetti**: dai rilievi aerei della Regione e dal laser nazionale;
+  dove non arrivano, stime (tasto `I` per sapere quali).
+- **Facciate**: misurate su fotografie libere per i palazzi dei centri; divise
+  casa per casa sul catasto in altre vie; altrove ancora inventate, nello stile
+  delle città di Romagna. Quante: la mappa che disegna `scripts/avanzamento.py`.
+- **Monumenti**: come sono oggi, danni compresi, con le misure e le stime
+  dichiarate in `data/osm/correzioni.json`.
 
 ## Per lavorarci
 
@@ -58,12 +64,15 @@ cargo xtask check                # tutti i controlli, come la CI
 cargo run -p rimini-tools -- map --file data/osm/centro-storico.osm.json.gz   # la pianta in SVG
 ```
 
-Chi continua il lavoro (persona o modello) legga prima `CLAUDE.md`, poi
-`docs/ARCHITECTURE.md` e `docs/ROADMAP.md`.
+Chi continua il lavoro legga prima `CLAUDE.md`, poi `docs/PIANO.md` e
+`docs/ARCHITECTURE.md`.
 
 ## Di chi è cosa
 
 - Mappa: © OpenStreetMap contributors, licenza ODbL.
+- Altezze, terreno, ortofoto: Regione Emilia-Romagna, CC BY 4.0; laser
+  nazionale: Ministero dell'Ambiente, CC BY 4.0; catasto: Agenzia delle Entrate,
+  CC BY 4.0.
 - Materiali fotografici: Poly Haven, CC0.
 - Caratteri: Lato e Cardo, SIL Open Font License.
 

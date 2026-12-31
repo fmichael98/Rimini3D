@@ -1,0 +1,17 @@
+name: Un difetto
+description: Qualcosa nella mappa è sbagliato, fuori posto o non si attraversa
+body:
+  - type: input
+    id: dove
+    attributes: { label: Dove, description: "Via o piazza, e le coordinate se le hai (est, nord)" }
+    validations: { required: true }
+  - type: textarea
+    id: vede
+    attributes: { label: Che cosa si vede, description: "E che cosa dovrebbe esserci. Una schermata della nostra mappa aiuta." }
+    validations: { required: true }
+  - type: textarea
+    id: fonte
+    attributes: { label: Come lo sai, description: "Ci sei stato, o una fonte libera. Niente Google, Apple, Bing o Mapillary." }
+  - type: input
+    id: versione
+    attributes: { label: Dove l'hai provata, description: "Browser o telefono, e il commit se lo sai" }

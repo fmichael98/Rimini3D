@@ -1,10 +1,10 @@
-# Rimini (repo `rimini`) — istruzioni per chi ci lavora
+# Rimini (repo `Rimini3D`) — istruzioni per chi ci lavora
 
 Il centro storico di Rimini da esplorare a piedi, in Rust: nucleo puro e
 deterministico, mappa letta da OpenStreetMap, Bevy 0.20 solo come adattatore
 di presentazione. Prima di toccare il codice leggi `docs/ARCHITECTURE.md`; il
-lavoro da fare è in `docs/ROADMAP.md` (un compito alla volta, nell'ordine in
-cui è scritto).
+piano, le tappe e chi fa che cosa sono in `docs/PIANO.md`; il lavoro da fare è
+nelle issue di GitHub (`docs/ROADMAP.md` è la memoria di ciò che è fatto).
 
 ## Comandi
 
@@ -60,9 +60,10 @@ toccato `crates/client` o `src/`, anche `cargo xtask check`.
 
 ## Come si lavora
 
-- Un compito della roadmap = un ramo = una pull request piccola. Quando la
-  CI è verde la si unisce su `main` e si controlla che anche lì passi; poi si
-  spunta il compito in `docs/ROADMAP.md`.
+- Una issue = un ramo = una pull request piccola (`CONTRIBUTING.md`). La issue
+  si prende con un commento prima di cominciare; le zone `presa` non si toccano.
+  Quando la CI è verde il coordinatore unisce su `main`; si aggiorna
+  `docs/ROADMAP.md` con ciò che è fatto e ciò che resta.
 - Codice, identificatori e commenti in **inglese**; documenti in `docs/` e
   testi di gioco in **italiano**.
 - I commenti spiegano il *perché*. Ogni elemento pubblico ha la sua riga di

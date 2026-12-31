@@ -1,0 +1,22 @@
+name: Un lavoro da fare
+description: Una zona, una capacità nuova, una correzione dai dati
+body:
+  - type: textarea
+    id: obiettivo
+    attributes: { label: Obiettivo, description: "Che cosa ci sarà, alla fine, che oggi non c'è" }
+    validations: { required: true }
+  - type: textarea
+    id: come
+    attributes: { label: Come, description: "I passi, i file che toccherai, le fonti e la loro licenza" }
+    validations: { required: true }
+  - type: textarea
+    id: fatto
+    attributes: { label: Fatto quando, description: "Un numero, una prova o una schermata che lo dimostra" }
+    validations: { required: true }
+  - type: checkboxes
+    id: letto
+    attributes:
+      label: Prima di aprirla
+      options:
+        - { label: "Ho letto docs/PIANO.md e guardato se la issue c'è già", required: true }
+        - { label: "Non tocca una zona presa da altri", required: true }
