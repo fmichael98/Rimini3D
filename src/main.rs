@@ -32,6 +32,8 @@ const PAVINGS: &[u8] = include_bytes!("../data/osm/pavimentazioni.json");
 const TREES: &[u8] = include_bytes!("../data/osm/alberi.json");
 /// What was seen standing on the roofs from the air.
 const ON_ROOFS: &[u8] = include_bytes!("../data/osm/sui-tetti.json");
+/// The signs of the shops and the plates of the streets, read on photographs.
+const SIGNS: &[u8] = include_bytes!("../data/osm/insegne.json");
 /// Heights of the buildings measured from the air (Regione Emilia-Romagna).
 const MEASURES: &[u8] = include_bytes!("../data/regione/edifici.json.gz");
 /// Heights measured from the air, cell by cell: they tell the bodies of a building apart.
@@ -214,6 +216,7 @@ fn main() -> ExitCode {
                 pavings: Some(PAVINGS),
                 trees: Some(TREES),
                 on_roofs: Some(ON_ROOFS),
+                signs: Some(SIGNS),
             },
         })
     };

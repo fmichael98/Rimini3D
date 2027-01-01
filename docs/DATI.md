@@ -13,6 +13,7 @@ Da **OpenStreetMap**, attraverso il servizio Overpass. Nella cartella
 | `correzioni.json` | ciò che sappiamo e la mappa non dice ancora |
 | `alberi.json` | gli alberi misurati dall'alto: altezza e chioma di quelli della mappa, e quelli che la mappa non ha (vedi «Gli alberi») |
 | `sui-tetti.json` | ciò che sta sui tetti (comignoli, canne, lucernari, torrini…), letto sulla foto aerea, e le zone guardate (vedi «Ciò che sta sui tetti») |
+| `insegne.json` | insegne dei negozi, targhe delle vie, numeri civici, letti sulle fotografie (vedi «Insegne, targhe e civici») |
 | `alberi-visti.json` | ciò che degli alberi è stato visto a occhio o letto in una fonte, luogo per luogo |
 
 In `data/catasto/`: le particelle del catasto per riquadri (vedi «Le case dal
@@ -73,7 +74,7 @@ Per un'altra zona o un'altra città basta cambiare il riquadro nella richiesta
   una strada le attraversa.
 - **Oggetti**: alberi e filari (vedi «Gli alberi»), lampioni, fontane,
   panchine. Un lampione che qualcuno ha guardato lo dice in
-  `correzioni.json`: `lampione` = `due bracci` (con `height` e `direction`, la
+  `correzioni.json`: `lampione` = `due bracci` o `un braccio` (con `height` e `direction`, la
   direzione dei bracci in gradi da nord) o `lanterna`. Un paracarro di
   pietra è `bollard:shape` = `stone` (vedi i dissuasori).
 - **Luoghi**: piazze, monumenti, chiese e palazzi con un nome.
@@ -1068,6 +1069,9 @@ chiare (1 m), riga gialla (15 cm), fascia chiara (85 cm), poi lastre grigie. È
 **misurato** sull'ortofoto a 20 cm (media di 40 m sui marciapiedi 4-5 e 6-7,
 ±0,1 m); sugli altri è lo stesso disegno, per **stima**.
 
+Un `building=roof` con `roof:shape=pyramidal` è un **tendone** da dehors: telo su
+quattro pali sottili, a punta nel mezzo (`height`, `roof:height`, `roof:colour`).
+
 La **pensilina** di un marciapiede è un `building=roof` con, nelle correzioni:
 
 | Chiave | Che cosa dice |
@@ -1077,6 +1081,7 @@ La **pensilina** di un marciapiede è un `building=roof` con, nelle correzioni:
 | `canopy:slab` | spessore del solaio al bordo |
 | `canopy:beam` | la trave sulle teste dei pilastri: larga x alta; senza, i pilastri arrivano al solaio |
 | `canopy:pier:colour` | il colore dei pilastri (senza: travertino) |
+| `canopy:edge:colour` | il colore del bordo del solaio, dove una scossalina lo copre (senza: cemento) |
 | `height` | la cima del solaio, dal suolo su cui sta (i binari, non il marciapiede) |
 
 I pilastri stanno in fila nel mezzo del contorno. Senza `canopy:pier` una
@@ -1984,9 +1989,18 @@ Le lastre e i cubetti in piano hanno due posture in più:
 Nello stesso file, sotto il luogo, i ferri che stanno a terra, **solo se
 misurati** su una fonte libera:
 
+- `crepe`: le crepe dell'asfalto, `punti` uno dopo l'altro e `larga` (1-4 cm);
+  si riempiono di bitume. I rappezzi sono `fasce` con `"pietra": "asfalto nuovo"`
+  (uno scavo richiuso, quasi nero) o `"asfalto vecchio"` (una striscia sbiadita);
 - `chiusini`: tondi, `centro` e `largo` (il diametro, telaio compreso);
 - `caditoie`: griglie, `centro`, `lunga` nella direzione `verso` (gradi da
   nord) e `larga`.
+
+**Ogni strada è diversa.** La fotografia dell'asfalto non ha più crepe
+(`scripts/asfalto_liscio.py`): tornavano uguali ogni tre metri. Una strada mai
+vista ha un grigio suo, scelto dal nome; di una strada fotografata si scrive il
+colore (`surface:colour` con `surface:colour:seen=ground` su un'area d'asfalto) e
+si scrivono, dove sono, crepe, rappezzi, chiusini e caditoie.
 
 Si posano per primi, a filo di ciò che hanno attorno (nel nucleo `Cover`,
 `domain/src/cover.rs`; `worldgen/src/ground/covers.rs`), e il rapporto li conta.
@@ -2421,6 +2435,11 @@ Per rifare il file: `cargo run --release -p rimini-tools -- above --file
 data/osm/centro-storico.osm.json.gz` (scrive in `target/dall-alto/` gli
 edifici come sono costruiti, corpo per corpo), poi `python3
 scripts/tetti_dal_laser.py --corpi target/dall-alto/edifici.json`.
+
+Con `--corpi` lo script dice anche ciò che il gioco non userà (`misurato: false`
+col suo `perché`): i contorni ridisegnati o divisi in corpi, e i tetti la cui
+forma è scritta a mano. **Va rilanciato ogni volta che si finisce un gruppo di
+case**, o i tetti di prima restano nel file senza un padrone.
 
 ## I tetti visti a occhio dall'alto
 
@@ -2874,6 +2893,87 @@ nuovi, con le parole della mappa dove ce ne sono (chi le legge:
   con `light:arm`, quanti metri la sua mensola sporge dal muro. Il punto è dove
   sta il vetro, `light:direction` è dove guarda il muro. Solo quelle con
   `light:arm` si disegnano di giorno.
+
+## Insegne, targhe e civici
+
+Ciò che è scritto sulla città sta in `data/osm/insegne.json`, a parte dai muri
+(perché così: `docs/adr/0031-le-insegne-lettera-per-lettera.md`; chi lo legge:
+`osm/src/signs.rs`; che cosa può esserci: `rimini_domain::sign`; si disegna in
+`worldgen/src/signs.rs`). È una lista di **fronti**, ognuno con le sue insegne:
+
+```json
+{
+  "fronti": [
+    {
+      "_nota": "Che casa è; la fonte (file); che cosa è misurato e che cosa è stima",
+      "edificio": "way/223827942",
+      "da": [44.0600001, 12.5650001], "a": [44.0600902, 12.5651103],
+      "insegne": [
+        { "dove": "cassonetto@4.2:3-3.6x3.4x0.2 luminosa", "testo": "CAFFÈ CENTRALE",
+          "fondo": "#1d4a2f", "lettere": "#ffffff", "cornice": "#8a8a88" },
+        { "dove": "lettere@9.1:3.4-3.7x2.6", "testo": "Forno", "lettere": "#2a2624", "carattere": "grazie corsivo" },
+        { "dove": "targa@0.6:3.2-3.5x0.7", "testo": ["VIA", "GARIBALDI"] },
+        { "dove": "civico@2.9:2.1-2.24x0.16", "testo": "14" }
+      ]
+    }
+  ]
+}
+```
+
+- **Il fronte**: `da` e `a` sono i suoi due capi, `[latitudine, longitudine]`, il
+  **sinistro e il destro per chi lo guarda**. `edificio` dice di che elemento è,
+  per chi legge. Ogni insegna si appende da sé al **muro più vicino** che guarda
+  dalla stessa parte, entro 2,5 m: chi rimisura la facciata non deve toccare
+  questo file. L'altezza parte da dove partono quelle della casa.
+- **`dove`** usa le parole dei muri: `tipo@asse:da-a x larghezza x spessore`. Metri;
+  `asse` è il mezzo dell'insegna, dal capo sinistro del fronte (anche ripetuto,
+  `2.4+3.1*5`); `da-a` piede e cima; lo spessore solo dove c'è.
+
+| Tipo | Che cos'è | Se non lo si dice |
+|---|---|---|
+| `cassonetto` | una scatola sul muro, o un pannello (spessore 0,02) | spesso 15 cm |
+| `lettere` | lettere staccate, una per una | spesse 3 cm |
+| `dipinta` | scritta dipinta o adesiva sul muro; con `fondo`, su una fascia dipinta | |
+| `vetrofania` | scritta sul vetro di una vetrina (22 cm dietro il filo del muro) | |
+| `volant` | scritta sul bordo di una tenda: `fuori=` dice quanto sporge la tenda | |
+| `bandiera` | tavola di traverso al muro, si legge dai due lati; la larghezza è quanto è lunga, `braccio=` quanto parte lontano dal muro | spessa 12 cm, braccio 15 |
+| `croce` | la croce di una farmacia, di traverso al muro | verde, spessa 14 cm, braccio 25 |
+| `totem` | un'insegna in piedi per terra: ferma chi cammina; `fuori=` quanto è lontana dal muro | spessa 20 cm |
+| `targa` | lastra di pietra col nome di una via | pietra chiara, lettere scure |
+| `civico` | numero di porta su smalto | bianco, cifre blu |
+
+Parole dopo le misure: `luminosa` (di notte fa luce), `fuori=0.1` (quanto davanti
+al muro sta il suo dietro: sopra una cornice, una lesena), `dietro=4.4` (in fondo a
+un portico), `verticale` (una lettera sotto l'altra), `coricata` (si legge dal
+basso in alto, di fianco), `tonda` (un disco, o un ovale), `arcuata=0.9` (tonda in
+alto, come nell'arco di una porta: quanto sale l'arco).
+
+- **`testo`**: una riga, o una lista di righe. Una riga può essere un oggetto con le
+  sue misure: `{ "testo": "dal 1925", "alta": 0.09, "larga": 0.8, "posto": [0.4, 0.05],
+  "carattere": "grazie corsivo", "colore": "#aa2020" }`: altezza delle maiuscole,
+  larghezza da capo a capo, il posto del suo mezzo (metri a destra del mezzo
+  dell'insegna, piede delle lettere sopra il piede dell'insegna). Ciò che non è
+  scritto viene da solo: righe in fila e centrate, grandi quanto ci sta.
+  `lettere`, `dipinta`, `vetrofania` e `volant` di una riga sola **riempiono**
+  l'altezza e la larghezza dette: si misurano dal piede alla cima delle maiuscole.
+- **Senza `testo`** l'insegna è vuota: si fa così quando c'è e **non si legge**. Il
+  rapporto le conta. Non si indovina un nome.
+- **`carattere`**: `lineare`, `grassetto` (se non lo si dice), `grazie`; dopo,
+  `corsivo` lo inclina. Sono i nostri caratteri, non quelli dell'insegna.
+- **Colori**: `lettere`, `fondo` (la faccia), `cornice` (i fianchi e un orlo di 2 cm
+  sulla faccia). `campi`: pezzi della faccia d'un altro colore, sotto le lettere:
+  `[{ "posto": [0, 1.1], "largo": 0.5, "alto": 0.6, "colore": "#1b1f4a" }]` (il
+  mezzo, come il posto di una riga). `rilievo`: lettere spesse su un cassonetto.
+
+Che cosa viene scartato, e detto nel rapporto (`rimini-tools check`, riga «insegne,
+targhe e civici: …», poi i motivi, «fronte 3 insegna 2 way/…»): una parola che non
+è fra queste; un testo con un segno che i nostri caratteri non hanno; un **telefono**
+(sei cifre di fila) o un **indirizzo web**; ciò che sporge più di 20 cm sotto i
+2,2 m; misure senza senso; nessun muro entro 2,5 m. Una scartata non toglie le
+altre. Sopra i 2,2 m niente ferma chi passa.
+
+Non si scrivono: marchi disegnati (si scrive il nome), nomi di persone sui
+campanelli e sugli studi, manifesti, menu, graffiti.
 
 ## Il Borgo San Giuliano
 

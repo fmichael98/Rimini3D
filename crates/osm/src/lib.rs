@@ -47,6 +47,7 @@ mod seen;
 mod seen_roofs;
 mod shores;
 mod shrubs;
+mod signs;
 mod stairs;
 mod street_things;
 mod surface;
@@ -64,6 +65,7 @@ use rimini_domain::city::{City, CityError};
 
 pub use on_roofs::OnRoofCount;
 pub use report::Report;
+pub use signs::SignCount;
 pub use trees::TreeCount;
 
 /// A city read from an extract, with the account of the reading.
@@ -110,6 +112,9 @@ pub enum ImportError {
     /// The file of what stands on the roofs is not what it should be.
     #[error("what stands on the roofs cannot be read: {0}")]
     OnRoofs(String),
+    /// The file of the signs is not what it should be.
+    #[error("the signs cannot be read: {0}")]
+    Signs(String),
     /// Nothing to build a city around.
     #[error("the extract holds no buildings")]
     NoBuildings,
@@ -149,6 +154,9 @@ pub struct Known<'a> {
     /// What stands on the roofs: what was seen from the air, where somebody
     /// looked, and what to do elsewhere (see [`ON_ROOFS_FILE`]).
     pub on_roofs: Option<&'a [u8]>,
+    /// The signs of the shops, the plates of the streets, the numbers of the
+    /// doors (see [`SIGNS_FILE`]).
+    pub signs: Option<&'a [u8]>,
 }
 
 /// A picture taken from the air and where it lies.
@@ -241,6 +249,11 @@ pub fn read_with(extract: &[u8], known: Known) -> Result<Import, ImportError> {
         .map(on_roofs::parse)
         .transpose()?
         .unwrap_or_default();
+    let signs = known
+        .signs
+        .map(signs::parse)
+        .transpose()?
+        .unwrap_or_default();
     let shores = known
         .corrections
         .map(shores::parse)
@@ -256,6 +269,7 @@ pub fn read_with(extract: &[u8], known: Known) -> Result<Import, ImportError> {
         walkways: &walkways,
         roofs: &seen_roofs,
         on_roofs: &on_roofs,
+        signs: &signs,
     };
     let mut import = convert::convert(document, written, &measures, air)?;
     import.report.roofs_measured = roofs.as_ref().map(roofs::Roofs::tally).unwrap_or_default();
@@ -277,6 +291,10 @@ pub const TREES_FILE: &str = "alberi.json";
 /// The name of the file of what stands on the roofs looked for next to an
 /// extract: chimneys, dormers, skylights read on the picture from the air.
 pub const ON_ROOFS_FILE: &str = "sui-tetti.json";
+
+/// The name of the file of the signs looked for next to an extract: what is
+/// written over the shops, at the corners of the streets, beside the doors.
+pub const SIGNS_FILE: &str = "insegne.json";
 
 /// Where the heights measured from the air, building by building, are looked
 /// for from the folder of an extract: a file `scripts/istantanea_regione.py`
@@ -304,8 +322,9 @@ pub const ROOFS_FILE: &str = "../regione/tetti.json.gz";
 
 /// Makes a city of an extract in a file. A file called
 /// [`CORRECTIONS_FILE`] in the same folder is applied on top, with the
-/// designs of the pavings in [`PAVINGS_FILE`], the trees in [`TREES_FILE`]
-/// and what stands on the roofs in [`ON_ROOFS_FILE`]; the measures
+/// designs of the pavings in [`PAVINGS_FILE`], the trees in [`TREES_FILE`],
+/// what stands on the roofs in [`ON_ROOFS_FILE`] and the signs in
+/// [`SIGNS_FILE`]; the measures
 /// in [`MEASURES_FILE`] and [`HEIGHTS_FILE`], the picture in [`PHOTO_FILE`]
 /// the ground in [`TERRAIN_FILE`] and the roofs in [`ROOFS_FILE`], if they
 /// are there, underneath.
@@ -332,6 +351,7 @@ pub fn read_file(path: &Path) -> Result<Import, ImportError> {
     let pavings = beside(PAVINGS_FILE)?;
     let trees = beside(TREES_FILE)?;
     let on_roofs = beside(ON_ROOFS_FILE)?;
+    let signs = beside(SIGNS_FILE)?;
     read_with(
         &extract,
         Known {
@@ -347,6 +367,7 @@ pub fn read_file(path: &Path) -> Result<Import, ImportError> {
             pavings: pavings.as_deref(),
             trees: trees.as_deref(),
             on_roofs: on_roofs.as_deref(),
+            signs: signs.as_deref(),
         },
     )
 }

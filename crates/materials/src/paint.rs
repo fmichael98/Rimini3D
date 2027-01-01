@@ -69,8 +69,20 @@ pub(crate) fn recipe(surface: Surface) -> Option<(Painter, f32)> {
         Surface::Concrete => (paving::concrete, 1.0),
         Surface::Grating => (paving::grating, 5.0),
         Surface::Corten => (paving::corten, 1.0),
-        Surface::Fronds | Surface::Stains => return None,
+        Surface::Board | Surface::LitBoard => (board, 0.0),
+        Surface::Fronds | Surface::Stains | Surface::Lettering | Surface::LitLettering => {
+            return None;
+        }
     })
+}
+
+/// The face of a sign: one colour, smooth, a little shiny.
+fn board(_: f32, _: f32) -> Texel {
+    Texel {
+        height: 0.5,
+        colour: [crate::PALE; 3],
+        roughness: 0.4,
+    }
 }
 
 /// A colour picked on screen (sRGB bytes) as linear light.
@@ -445,7 +457,8 @@ fn asphalt(u: f32, v: f32) -> Texel {
     let grain = value(u * 500.0, v * 500.0, (500, 500), 71);
     let stones = smoothstep(0.86, 0.95, value(u * 260.0, v * 260.0, (260, 260), 72));
     let patches = clouds(u * 4.0, v * 4.0, (4, 4), 4, 73);
-    let tone = 0.105 * (0.8 + 0.4 * patches) + 0.1 * stones + 0.02 * (grain - 0.5);
+    // Paler than any road: the tint of each says how dark it is.
+    let tone = 0.29 * (0.8 + 0.4 * patches) + 0.2 * stones + 0.05 * (grain - 0.5);
     Texel {
         height: 0.5 + 0.4 * (grain - 0.5) + 0.3 * stones,
         colour: [tone, tone, tone * 1.03],

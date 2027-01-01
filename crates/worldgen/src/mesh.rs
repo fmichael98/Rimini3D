@@ -420,7 +420,14 @@ pub fn matter_of(surface: Surface) -> Matter {
         Surface::Shutter | Surface::Door | Surface::Wood | Surface::Bark | Surface::PaleBark => {
             Matter::Wood
         }
-        Surface::Metal | Surface::Grating | Surface::Corten => Matter::Iron,
+        // Of a sign: sheet metal; letters go with what they are on.
+        Surface::Metal
+        | Surface::Grating
+        | Surface::Corten
+        | Surface::Lettering
+        | Surface::LitLettering
+        | Surface::Board
+        | Surface::LitBoard => Matter::Iron,
         Surface::Sett
         | Surface::Slabs
         | Surface::Cubes

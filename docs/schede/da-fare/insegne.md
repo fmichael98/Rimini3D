@@ -60,7 +60,10 @@ scriverla.
 | 130 | 10 11 | volant di tenda | Le Ragazze di MASSARI **[?]** |
 | 131 | 13 | fascia nera, corsivo | Lili Nail |
 
-## Viale Tiberio (`rimini3dproject2027`)
+## Viale Tiberio (`rimini3dproject2027`): appese
+
+Restano LA MARIANNA sul parapetto, il totem della banca, le due targhe di via
+San Giuliano.
 
 | Dove | Foto | Che cos'è | Testo |
 |---|---|---|---|

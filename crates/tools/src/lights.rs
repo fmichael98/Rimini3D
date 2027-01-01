@@ -25,6 +25,7 @@ fn row(city: &City, light: &Light) -> Value {
     let (kind, towards, rise, spread) = match light.kind() {
         LightKind::Post => ("lampione", Value::Null, Value::Null, Value::Null),
         LightKind::Wall { out, .. } => ("lanterna", json!(bearing(out)), Value::Null, Value::Null),
+        LightKind::Sign { out } => ("insegna", json!(bearing(out)), Value::Null, Value::Null),
         LightKind::Flood {
             towards,
             rise,

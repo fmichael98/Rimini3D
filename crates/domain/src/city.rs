@@ -50,6 +50,7 @@ use crate::shape::{
     Aabb, Polygon, Polyline, ShapeError, closest_on_segment, distance_to_segment, ray_to_segment,
 };
 use crate::shrubs::Shrubs;
+use crate::sign::Sign;
 use crate::statue::Statue;
 use crate::stops::{self, Stops};
 use crate::strip::Beside;
@@ -1789,6 +1790,9 @@ pub enum PropKind {
     /// each: how high it is, in decimetres, and the bearing of its arms, in
     /// degrees from north.
     TwinLamp(u8, u16),
+    /// The same with one arm only: how high it is, in decimetres, and the
+    /// bearing its arm points in.
+    HookLamp(u8, u16),
     /// One of cast iron with a lamp under a hat on its top: how high it is,
     /// in decimetres.
     Lantern(u8),
@@ -1829,12 +1833,16 @@ impl PropKind {
     pub fn lamps(self) -> Vec<(Vec2, f32)> {
         match self {
             Self::Lamp => vec![(Vec2::ZERO, crate::light::ON_A_POST)],
-            Self::TwinLamp(high, bearing) => {
+            Self::TwinLamp(high, bearing) | Self::HookLamp(high, bearing) => {
                 let (reach, below) = TWIN_LAMP;
                 let (east, north) = crate::math::sin_cos(f32::from(bearing).to_radians());
                 let out = Vec2::new(east, north) * reach;
                 let height = f32::from(high) / 10.0 - below;
-                vec![(out, height), (-out, height)]
+                let mut lamps = vec![(out, height)];
+                if matches!(self, Self::TwinLamp(..)) {
+                    lamps.push((-out, height));
+                }
+                lamps
             }
             Self::Lantern(high) | Self::CarriageLamp(high) | Self::LightTower(high) => {
                 vec![(Vec2::ZERO, f32::from(high) / 10.0 - LANTERN_LIGHT)]
@@ -1851,7 +1859,11 @@ impl PropKind {
             Self::Pillar(_) => 0.3,
             Self::Lamp | Self::Mast(_) | Self::Pole(_) => 0.12,
             Self::LightTower(_) => 0.25,
-            Self::TwinLamp(..) | Self::Lantern(_) | Self::CarriageLamp(_) | Self::Basket => 0.2,
+            Self::TwinLamp(..)
+            | Self::HookLamp(..)
+            | Self::Lantern(_)
+            | Self::CarriageLamp(_)
+            | Self::Basket => 0.2,
             Self::Fountain => 2.6,
             Self::Bench | Self::StoneBench(_) => 0.5,
             Self::Bollard(bollard) => bollard.radius(),
@@ -2388,6 +2400,8 @@ pub struct CityParts {
     pub cables: Vec<Cable>,
     /// What is painted on its walls.
     pub murals: Vec<Mural>,
+    /// The signs of the shops and the plates of the streets.
+    pub signs: Vec<Sign>,
     /// Steps and platforms that stand on their own.
     pub walkways: Vec<Walkway>,
     /// Railway tracks.
@@ -2651,6 +2665,11 @@ impl City {
     /// The cables that hang across the streets.
     pub fn cables(&self) -> &[Cable] {
         &self.parts.cables
+    }
+
+    /// The signs of the shops and the plates of the streets.
+    pub fn signs(&self) -> &[Sign] {
+        &self.parts.signs
     }
 
     /// The lights somebody wrote down. Every light of the town, with the
@@ -3584,6 +3603,7 @@ mod tests {
             lights: Vec::new(),
             cables: Vec::new(),
             murals: Vec::new(),
+            signs: Vec::new(),
             walkways: Vec::new(),
             tracks: Vec::new(),
             platforms: Vec::new(),
@@ -3793,6 +3813,7 @@ mod tests {
             lights: Vec::new(),
             cables: Vec::new(),
             murals: Vec::new(),
+            signs: Vec::new(),
             walkways: Vec::new(),
             tracks: Vec::new(),
             platforms: Vec::new(),

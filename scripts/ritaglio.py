@@ -32,7 +32,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "target" / "ritaglio"
 WHOLE = ROOT / "data" / "osm" / "centro-storico.osm.json.gz"
-BESIDE = ("correzioni.json", "pavimentazioni.json", "alberi.json", "sui-tetti.json")
+BESIDE = ("correzioni.json", "pavimentazioni.json", "alberi.json", "sui-tetti.json", "insegne.json")
 
 
 def link(target: pathlib.Path, at: pathlib.Path) -> None:

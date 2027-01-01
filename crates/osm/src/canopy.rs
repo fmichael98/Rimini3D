@@ -1,7 +1,8 @@
 //! The roof of a platform on its row of piers, as somebody measured it and
 //! wrote it on a `building=roof` in the corrections (see `docs/DATI.md`):
 //! `canopy:pier` (how long along the roof x how thick), `canopy:pier:pitch`,
-//! `canopy:slab`, `canopy:beam` (how wide x how deep), `canopy:pier:colour`.
+//! `canopy:slab`, `canopy:beam` (how wide x how deep), `canopy:pier:colour`,
+//! `canopy:edge:colour`.
 //! Where the row does not stand in the middle, `canopy:pier:aside` says how
 //! far from it and towards which bearing (`1.7@32`); `canopy:arm` is the bar
 //! over each pier from edge to edge (how wide x how deep);
@@ -53,6 +54,7 @@ fn written(tags: &Tags) -> Option<CanopySpec> {
             Make::Stone
         },
         colour: get(tags, "canopy:pier:colour").and_then(colour),
+        edge: get(tags, "canopy:edge:colour").and_then(colour),
     })
 }
 
@@ -113,6 +115,7 @@ mod tests {
             ("canopy:pier:aside", "2.5@0"),
             ("canopy:arm", "0.1x0.25"),
             ("canopy:pier:material", "steel"),
+            ("canopy:edge:colour", "#5a4a42"),
         ] {
             behind.insert(key.to_owned(), value.to_owned());
         }
@@ -121,6 +124,7 @@ mod tests {
         let built = Building::new(standing).expect("a roof");
         let canopy = built.canopy().expect("posts");
         assert_eq!(canopy.make(), Make::Steel);
+        assert_eq!(canopy.edge(), colour("#5a4a42"));
         assert!(canopy.feet().iter().all(|foot| (foot.y - 6.5).abs() < 1e-3));
         assert_eq!(canopy.arms().len(), canopy.feet().len());
         // Piers one against the other: the roof stays on its posts.

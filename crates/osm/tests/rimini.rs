@@ -2481,13 +2481,13 @@ fn the_head_of_the_bridge_is_paved_as_it_was_seen_from_the_street() {
     // The irons somebody measured: the grates of the Corso, a round lid by
     // the fountain, those here and at the next crossing, ten grates and a
     // lid in piazza Tre Martiri, two grates in the Borgo, one of each by the
-    // posts before the Arch of Augustus.
+    // posts before the Arch of Augustus, ten of each along viale Tiberio.
     let grates = city
         .covers()
         .iter()
         .filter(|cover| matches!(cover, Cover::Grate { .. }))
         .count();
-    assert_eq!((grates, city.covers().len() - grates), (41, 12));
+    assert_eq!((grates, city.covers().len() - grates), (51, 22));
     let fountain = city
         .monuments()
         .iter()
@@ -3543,7 +3543,7 @@ fn the_cubes_at_the_arch_have_the_colour_somebody_saw_standing_on_them() {
     // the parts of piazza Tre Martiri, seen in the sun by somebody there, and
     // for piazza Malatesta: the square and the strip of it round the basin,
     // the two halves of the basin, the garden, and the three floors of the
-    // yards of the castle.
+    // yards of the castle; and for viale Tiberio, seen from end to end.
     let sun = import
         .city
         .inlays()
@@ -3556,11 +3556,18 @@ fn the_cubes_at_the_arch_have_the_colour_somebody_saw_standing_on_them() {
         .areas()
         .iter()
         .filter(|area| area.outline().centroid().distance(sun) > 60.0)
+        .filter(|area| !beyond_the_bridge(&import.city, area.outline().centroid()))
         .filter(|area| matches!(area.tone(), Some(Tone::FromTheGround(_))));
     let (castle, others): (Vec<&Area>, Vec<&Area>) =
         from_the_ground.partition(|area| by_the_castle(&import.city, area.outline().centroid()));
     // Two under and before the arch, one between them, one across the street.
     assert_eq!((castle.len(), others.len()), (8, 4));
+}
+
+/// Whether a place is past the bridge of Tiberius: along viale Tiberio.
+fn beyond_the_bridge(city: &City, at: Vec2) -> bool {
+    let head = told(city, -324.0, 349.0);
+    (at - head).dot(Vec2::new(-0.725, 0.689)) > 0.0
 }
 
 /// Whether a place is in piazza Malatesta: the castle, its garden, the basin.
@@ -4788,5 +4795,46 @@ fn the_round_palace_of_viale_tiberio_goes_round_with_its_seven_axes() {
         let beside = spot.foot + spot.out * 0.9;
         assert!(city.is_free(beside, BODY_RADIUS), "at {metre}");
         metre += 1.5;
+    }
+}
+
+#[test]
+fn every_sign_of_rimini_hangs_on_its_wall_and_none_says_what_stays_out() {
+    use rimini_domain::sign::{OVER_THE_HEADS, SignKind};
+
+    let import = rimini();
+    let (city, report) = (&import.city, &import.report);
+    let reasons: Vec<_> = (report.left_out.iter())
+        .filter(|(reason, _)| reason.starts_with("insegna"))
+        .collect();
+    assert_eq!(reasons, [], "every sign somebody read is there");
+    let signs = city.signs();
+    assert_eq!(signs.len(), report.signs.hung);
+    assert!(signs.len() >= 30, "{}", signs.len());
+    let says = |sign: &rimini_domain::sign::Sign| -> String {
+        let lines = sign.lines().iter().map(rimini_domain::sign::Line::text);
+        lines.collect::<Vec<_>>().join(" ")
+    };
+    // The post office on the Corso, by its name on the door, on the glass and
+    // on its flag; the plate of the street at its corner.
+    let post_office = signs.iter().filter(|sign| says(sign) == "Poste italiane");
+    assert_eq!(post_office.count(), 5);
+    let plate = signs.iter().find(|sign| says(sign) == "CORSO D’AUGUSTO");
+    let plate = plate.expect("the plate of the Corso");
+    assert_eq!(plate.kind(), SignKind::Plate { stone: true });
+    for sign in signs {
+        // Each is on a wall of a building, or behind it in a portico, and
+        // looks out into the open.
+        let near = sign.at() - sign.out() * 0.3;
+        assert!(
+            city.building_at(near).is_some(),
+            "{} is on nothing",
+            says(sign)
+        );
+        assert!(
+            sign.heights().0 >= OVER_THE_HEADS || sign.off() <= 0.2,
+            "{} is in the way",
+            says(sign)
+        );
     }
 }

@@ -125,7 +125,7 @@ impl TreeForm {
             Self::Plane => usual((14.0, 22.0), (0.55, 0.8), 0.036),
             Self::Linden => usual((10.0, 16.0), (0.5, 0.7), 0.03),
             Self::HolmOak => usual((7.0, 12.0), (0.7, 0.95), 0.04),
-            Self::StonePine => usual((12.0, 18.0), (0.6, 0.9), 0.034),
+            Self::StonePine => usual((12.0, 18.0), (0.6, 0.9), 0.04),
             Self::Cypress => usual((10.0, 16.0), (0.14, 0.22), 0.026),
             Self::Poplar => usual((16.0, 24.0), (0.3, 0.48), 0.028),
             Self::Palm => usual((5.0, 9.0), (0.5, 0.75), 0.06),

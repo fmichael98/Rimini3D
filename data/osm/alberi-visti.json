@@ -470,6 +470,111 @@
    "lat": 44.064095,
    "lon": 12.562969,
    "_perché": "fila di pini sopra il muro di piazza sull'Acqua: il modello del 2008 li metteva a filo del muro o davanti; rimessi al loro posto in 'aggiungi'"
+  },
+  {
+   "lat": 44.063941,
+   "lon": 12.563477,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064013,
+   "lon": 12.563414,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064051,
+   "lon": 12.563331,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064125,
+   "lon": 12.563489,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.06414,
+   "lon": 12.563231,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064194,
+   "lon": 12.56307,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064284,
+   "lon": 12.562944,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064293,
+   "lon": 12.563031,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064329,
+   "lon": 12.563006,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064347,
+   "lon": 12.56282,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064401,
+   "lon": 12.562794,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064482,
+   "lon": 12.562819,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.065102,
+   "lon": 12.561806,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.065299,
+   "lon": 12.561456,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.065299,
+   "lon": 12.561495,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.065443,
+   "lon": 12.561306,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.066153,
+   "lon": 12.560544,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.066234,
+   "lon": 12.560406,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.066279,
+   "lon": 12.560131,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.066333,
+   "lon": 12.560331,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
+  },
+  {
+   "lat": 44.064095,
+   "lon": 12.563468,
+   "_perché": "fuori posto rispetto alle fotografie rimini3dproject2027: gli alberi veri del viale sono in «aggiungi»"
   }
  ],
  "aggiungi": [
@@ -523,16 +628,6 @@
    "diameter_crown": 3.0
   },
   {
-   "lat": 44.064482,
-   "lon": 12.562819,
-   "height": 10.7,
-   "diameter_crown": 11.6,
-   "_perché": "boschetto di sempreverdi alla testa del ponte di Tiberio verso il Borgo, chiome scure fitte sull'ortofoto 2023-24; il portamento è dedotto dalla sagoma",
-   "_rilievo": "modello 2008",
-   "form": "stone_pine",
-   "leaf_cycle": "evergreen"
-  },
-  {
    "lat": 44.064176,
    "lon": 12.563006,
    "height": 11.7,
@@ -540,26 +635,6 @@
    "_perché": "boschetto di sempreverdi alla testa del ponte di Tiberio verso il Borgo, chiome scure fitte sull'ortofoto 2023-24; il portamento è dedotto dalla sagoma",
    "_rilievo": "modello 2008",
    "form": "stone_pine",
-   "leaf_cycle": "evergreen"
-  },
-  {
-   "lat": 44.064194,
-   "lon": 12.563069,
-   "height": 11.4,
-   "diameter_crown": 11.3,
-   "_perché": "boschetto di sempreverdi alla testa del ponte di Tiberio verso il Borgo, chiome scure fitte sull'ortofoto 2023-24; il portamento è dedotto dalla sagoma",
-   "_rilievo": "modello 2008",
-   "form": "stone_pine",
-   "leaf_cycle": "evergreen"
-  },
-  {
-   "lat": 44.064095,
-   "lon": 12.563469,
-   "height": 7.8,
-   "diameter_crown": 10.5,
-   "_perché": "alberello in foglia accanto alla testa del ponte, visto sull'ortofoto 2023-24",
-   "_rilievo": "modello 2008",
-   "form": "holm_oak",
    "leaf_cycle": "evergreen"
   },
   {
@@ -1125,25 +1200,6 @@
    "diameter_crown": 9.5,
    "leaf_cycle": "evergreen",
    "height": 9.4,
-   "species": "Pinus pinea"
-  },
-  {
-   "lat": 44.063941,
-   "lon": 12.563477,
-   "_perché": "grande pino domestico subito dietro il muro della riva, alla testa del ponte verso il Borgo, lato monte (Terragio67, «Rimini - Ponte di Tiberio e centro storico - 2024-09-28 20-34-19 001.jpg», Wikimedia Commons, CC BY-SA 4.0): è la chioma accanto al ponte sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio) (±0,5 m). Altezza non misurata: nel 2008 era alto 4-5 m",
-   "form": "stone_pine",
-   "diameter_crown": 9.0,
-   "leaf_cycle": "evergreen",
-   "species": "Pinus pinea"
-  },
-  {
-   "lat": 44.064013,
-   "lon": 12.563414,
-   "_perché": "chioma in foglia dietro il pino grande, vista sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio); portamento dedotto; altezza dal modello del 2008",
-   "form": "stone_pine",
-   "diameter_crown": 7.0,
-   "leaf_cycle": "evergreen",
-   "height": 8.4,
    "species": "Pinus pinea"
   },
   {
@@ -1733,6 +1789,662 @@
    "leaf_cycle": "evergreen",
    "height": 8.5,
    "species": "Pinus pinea"
+  },
+  {
+   "lat": 44.063949,
+   "lon": 12.563483,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "height": 10.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064011,
+   "lon": 12.563433,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 8.0,
+   "height": 9.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064099,
+   "lon": 12.56333,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 8.5,
+   "height": 10.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064194,
+   "lon": 12.563204,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.5,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064241,
+   "lon": 12.563142,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.5,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064278,
+   "lon": 12.563086,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064325,
+   "lon": 12.563016,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.2,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.06436,
+   "lon": 12.562965,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064402,
+   "lon": 12.562905,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.2,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064448,
+   "lon": 12.562836,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.2,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064498,
+   "lon": 12.562763,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 11.0,
+   "height": 12.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064198,
+   "lon": 12.563093,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 11.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064236,
+   "lon": 12.563031,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 11.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064284,
+   "lon": 12.562944,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064321,
+   "lon": 12.562856,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064366,
+   "lon": 12.562772,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064443,
+   "lon": 12.562696,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.0,
+   "height": 11.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064551,
+   "lon": 12.562667,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.6,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.0646,
+   "lon": 12.562595,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "height": 12.4,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064649,
+   "lon": 12.562524,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.8,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064697,
+   "lon": 12.562451,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "height": 12.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064742,
+   "lon": 12.562388,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.8,
+   "height": 12.6,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064788,
+   "lon": 12.562321,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.8,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064835,
+   "lon": 12.562249,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.8,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.0649,
+   "lon": 12.562149,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 11.5,
+   "height": 13.2,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065052,
+   "lon": 12.561884,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.0,
+   "height": 11.6,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065114,
+   "lon": 12.561786,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065172,
+   "lon": 12.5617,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "height": 11.6,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065346,
+   "lon": 12.561456,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 11.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065457,
+   "lon": 12.561301,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 8.5,
+   "height": 10.8,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065533,
+   "lon": 12.56119,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 8.5,
+   "height": 11.8,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065566,
+   "lon": 12.561139,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 8.0,
+   "height": 11.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065337,
+   "lon": 12.5617,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.0,
+   "height": 11.8,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065529,
+   "lon": 12.561411,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 11.0,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065594,
+   "lon": 12.561321,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065647,
+   "lon": 12.561238,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.2,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065717,
+   "lon": 12.561134,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065781,
+   "lon": 12.561038,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.5,
+   "height": 12.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065835,
+   "lon": 12.560956,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.06589,
+   "lon": 12.560874,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 12.2,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.06594,
+   "lon": 12.560804,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.5,
+   "height": 11.8,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.066026,
+   "lon": 12.560663,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.5,
+   "height": 11.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064399,
+   "lon": 12.563261,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.0,
+   "height": 11.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.066041,
+   "lon": 12.560398,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 12.0,
+   "height": 13.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.066118,
+   "lon": 12.560256,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.5,
+   "height": 12.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.066106,
+   "lon": 12.560587,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.0,
+   "height": 11.0,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.066167,
+   "lon": 12.560532,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.0,
+   "height": 11.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.066157,
+   "lon": 12.560474,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 11.0,
+   "height": 12.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.066251,
+   "lon": 12.56039,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 9.0,
+   "height": 11.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.066317,
+   "lon": 12.560366,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 10.5,
+   "height": 12.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.066308,
+   "lon": 12.560249,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 8.5,
+   "height": 11.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.066394,
+   "lon": 12.56024,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 8.5,
+   "height": 11.5,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.064756,
+   "lon": 12.562598,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 2.8,
+   "height": 5.2,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.065036,
+   "lon": 12.562178,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 2.8,
+   "height": 5.6,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.06511,
+   "lon": 12.56207,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 2.8,
+   "height": 5.8,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.065457,
+   "lon": 12.561254,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 5.5,
+   "height": 9.5,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.065465,
+   "lon": 12.561133,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 4.6,
+   "height": 10.0,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.06551,
+   "lon": 12.561111,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 5.0,
+   "height": 8.5,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.065876,
+   "lon": 12.560504,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 4.2,
+   "height": 8.5,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.065912,
+   "lon": 12.560433,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 3.2,
+   "height": 5.5,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.065383,
+   "lon": 12.561715,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "conifer",
+   "diameter_crown": 3.6,
+   "height": 7.5,
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065399,
+   "lon": 12.561688,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "conifer",
+   "diameter_crown": 3.2,
+   "height": 6.8,
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065351,
+   "lon": 12.561766,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "holm_oak",
+   "diameter_crown": 4.4,
+   "height": 7.0,
+   "leaf_cycle": "evergreen"
+  },
+  {
+   "lat": 44.065506,
+   "lon": 12.561719,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 4.6,
+   "height": 6.5,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.065552,
+   "lon": 12.561779,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 4.6,
+   "height": 6.5,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.065856,
+   "lon": 12.56107,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "broadleaf",
+   "diameter_crown": 4.2,
+   "height": 4.8,
+   "leaf_cycle": "deciduous"
+  },
+  {
+   "lat": 44.06413,
+   "lon": 12.563501,
+   "_perché": "visto sulle fotografie rimini3dproject2027: il piede del tronco steso in pianta da una o due foto (±0,4 m; ±1 dove lo coprono le auto), altezza e chioma sovrapposte alla foto (±1 m)",
+   "form": "stone_pine",
+   "diameter_crown": 8.0,
+   "height": 9.4,
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen"
   }
  ],
  "zone": [
@@ -1972,25 +2684,11 @@
    "_perché": "chioma grigia di rami spogli sull'ortofoto 2023-24: spogliante, non sempreverde"
   },
   {
-   "lat": 44.06414,
-   "lon": 12.563231,
-   "form": "holm_oak",
-   "leaf_cycle": "evergreen",
-   "_perché": "fila di chiome scure in foglia sull'ortofoto 2023-24 (nel 2008 erano alberelli: l'altezza è di allora); portamento tondo, specie non riconosciuta"
-  },
-  {
    "lat": 44.062658,
    "lon": 12.565669,
    "form": "holm_oak",
    "leaf_cycle": "evergreen",
    "_perché": "chioma in foglia sull'ortofoto 2023-24, in un cortile"
-  },
-  {
-   "lat": 44.064051,
-   "lon": 12.563331,
-   "form": "stone_pine",
-   "leaf_cycle": "evergreen",
-   "_perché": "pino del boschetto alla testa del ponte verso il Borgo, chioma larga vista sull'ortofoto 2023-24 della Regione a 20 cm (verde-tiberio); portamento dedotto dalla sagoma"
   },
   {
    "lat": 44.06246,
@@ -2071,6 +2769,86 @@
    "leaf_cycle": "deciduous",
    "height": 15.0,
    "diameter_crown": 8.0
+  },
+  {
+   "lat": 44.064095,
+   "lon": 12.563219,
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen",
+   "_perché": "nelle fotografie rimini3dproject2027 (18-25, 61-72) sono tutti pini domestici"
+  },
+  {
+   "lat": 44.06627,
+   "lon": 12.560519,
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen",
+   "_perché": "nelle fotografie rimini3dproject2027 (18-25, 61-72) sono tutti pini domestici"
+  },
+  {
+   "lat": 44.066324,
+   "lon": 12.560606,
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen",
+   "_perché": "nelle fotografie rimini3dproject2027 (18-25, 61-72) sono tutti pini domestici"
+  },
+  {
+   "lat": 44.066369,
+   "lon": 12.560618,
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen",
+   "_perché": "nelle fotografie rimini3dproject2027 (18-25, 61-72) sono tutti pini domestici"
+  },
+  {
+   "lat": 44.066396,
+   "lon": 12.560481,
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen",
+   "_perché": "nelle fotografie rimini3dproject2027 (18-25, 61-72) sono tutti pini domestici"
+  },
+  {
+   "lat": 44.066441,
+   "lon": 12.560556,
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen",
+   "_perché": "nelle fotografie rimini3dproject2027 (18-25, 61-72) sono tutti pini domestici"
+  },
+  {
+   "lat": 44.066477,
+   "lon": 12.560481,
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen",
+   "_perché": "nelle fotografie rimini3dproject2027 (18-25, 61-72) sono tutti pini domestici"
+  },
+  {
+   "lat": 44.066584,
+   "lon": 12.560294,
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen",
+   "_perché": "nelle fotografie rimini3dproject2027 (18-25, 61-72) sono tutti pini domestici"
+  },
+  {
+   "lat": 44.066378,
+   "lon": 12.560381,
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen",
+   "_perché": "nelle fotografie rimini3dproject2027 (18-25, 61-72) sono tutti pini domestici"
+  },
+  {
+   "lat": 44.066423,
+   "lon": 12.560394,
+   "form": "stone_pine",
+   "species": "Pinus pinea",
+   "leaf_cycle": "evergreen",
+   "_perché": "nelle fotografie rimini3dproject2027 (18-25, 61-72) sono tutti pini domestici"
   }
  ]
 }

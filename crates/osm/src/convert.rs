@@ -127,6 +127,8 @@ pub(crate) struct Written<'a> {
     pub(crate) roofs: &'a SeenRoofs,
     /// What somebody saw standing on the roofs.
     pub(crate) on_roofs: &'a OnRoofs,
+    /// The signs of the shops and the plates of the streets.
+    pub(crate) signs: &'a crate::signs::Signs,
     /// The shores that are no walls.
     pub(crate) shores: &'a crate::shores::Shores,
 }
@@ -257,7 +259,9 @@ pub(crate) fn convert(
     let (inlays, beds) = written.pavings.laid(&projection, window, &mut report);
     let standing = patina::standing(&buildings, &barriers, &found.monuments);
     let patinas = patinas((&outlines, &lines), written.houses, &standing, &mut report);
+    let signs = written.signs.hang(&buildings, &projection, &mut report);
     let parts = CityParts {
+        signs,
         walkways: walkways((&lines, &streets), &survey, written, &terrain, &mut report),
         inlays: [inlays, grates(&lines, &streets, &terrain)].concat(),
         name: town_name(&nodes),
@@ -3425,7 +3429,7 @@ fn gate_width(tags: &Tags) -> Option<f32> {
 }
 
 /// A street lamp, of the kind somebody saw: `lampione` says `due bracci`
-/// (with `height` and with `direction`, the bearing of the arms) or
+/// or `un braccio` (with `height` and with `direction`, the bearing of the arms) or
 /// `lanterna`; `lamp_mount=bent_mast` is a tall one, if somebody measured it
 /// and saw where its arm points. The usual one otherwise.
 fn lamp(tags: &Tags) -> PropKind {
@@ -3438,7 +3442,7 @@ fn lamp(tags: &Tags) -> PropKind {
         return PropKind::Mast(mast);
     }
     match get(tags, "lampione") {
-        Some("due bracci") => {
+        Some(arms @ ("due bracci" | "un braccio")) => {
             let bearing = length(tags, "direction").unwrap_or(0.0).rem_euclid(360.0);
             #[expect(
                 clippy::cast_possible_truncation,
@@ -3446,7 +3450,12 @@ fn lamp(tags: &Tags) -> PropKind {
                 reason = "clamped to what fits just before"
             )]
             let bearing = bearing.round().clamp(0.0, 359.0) as u16;
-            PropKind::TwinLamp(high(tags, 6.2), bearing)
+            let high = high(tags, 6.2);
+            if arms == "due bracci" {
+                PropKind::TwinLamp(high, bearing)
+            } else {
+                PropKind::HookLamp(high, bearing)
+            }
         }
         Some("lanterna") => PropKind::Lantern(high(tags, 4.6)),
         Some("lanterna a vetri") => PropKind::CarriageLamp(high(tags, 4.1)),

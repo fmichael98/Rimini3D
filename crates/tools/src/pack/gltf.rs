@@ -161,7 +161,7 @@ pub(super) struct Builder {
     views: Vec<Value>,
     accessors: Vec<Value>,
     pub(super) images: Vec<Value>,
-    textures: Vec<Value>,
+    pub(super) textures: Vec<Value>,
     pub(super) materials: Vec<Value>,
     pub(super) skins: BTreeMap<Surface, Skin>,
     meshes: Vec<Value>,

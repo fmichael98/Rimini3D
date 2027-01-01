@@ -31,6 +31,7 @@ use crate::quay::Fall;
 use crate::railway::Platform;
 use crate::rng::DetRng;
 use crate::shape::Polygon;
+use crate::sign::Sign;
 use crate::statue::Statue;
 use crate::temple::Temple;
 use crate::terrain::Terrain;
@@ -134,6 +135,11 @@ pub(crate) fn of(parts: &CityParts) -> Stops {
     }
     for monument in &parts.monuments {
         stops.monument(monument, &parts.terrain);
+    }
+    // The posts of the signs that stand on the ground.
+    for (plan, top) in parts.signs.iter().filter_map(Sign::stands) {
+        let reach = Reach::from_the_ground(top);
+        stops.stand(Solid::new(plan, reach, Matter::Iron));
     }
     for prop in &parts.props {
         stops.prop(prop, parts.terrain.height_at(prop.at));
@@ -699,6 +705,7 @@ impl Stops {
                 self.solid(round(at, radius, 6), up(4.6), level, Matter::Iron);
             }
             PropKind::TwinLamp(high, _)
+            | PropKind::HookLamp(high, _)
             | PropKind::Lantern(high)
             | PropKind::CarriageLamp(high) => {
                 let high = up(f32::from(high) / 10.0);
@@ -1004,6 +1011,7 @@ mod tests {
             covers: Vec::new(),
             lights: Vec::new(),
             cables: Vec::new(),
+            signs: Vec::new(),
             terrain: Terrain::flat(),
             ..district_parts()
         }
@@ -1109,6 +1117,7 @@ mod tests {
             fall: Vec2::ZERO,
             make: Make::Stone,
             colour: None,
+            edge: None,
         });
         parts.buildings = vec![Building::new(roof).expect("a roof")];
         let city = City::new(parts).expect("a place");

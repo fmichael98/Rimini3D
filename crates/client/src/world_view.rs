@@ -29,7 +29,8 @@ pub struct Prepared {
     pub meshes: Vec<(Surface, Mesh)>,
     /// The crowns of the trees.
     pub crowns: Crowns,
-    /// The images of every surface, with the metres one repetition covers.
+    /// The images of every surface that has its own, with the metres one
+    /// repetition covers.
     pub images: Vec<(Surface, f32, [Image; 3])>,
     /// How many triangles in all.
     pub triangles: usize,
@@ -51,8 +52,9 @@ pub struct Crowns {
 const FAR_CROWNS: f32 = 80.0;
 /// From how far a tree is a dot and is not drawn, in metres.
 const NO_CROWNS: f32 = 1500.0;
-/// The largest sheet of sprays, in pixels a side: it holds sixteen pictures
-/// and is painted twice as fine as the other surfaces, but no finer than this.
+/// The largest sheet of sprays, or of letters, in pixels a side: it holds many
+/// pictures and is painted twice as fine as the other surfaces, but no finer
+/// than this.
 const LARGEST_SHEET: u32 = 2048;
 
 /// Marks what belongs to the city on show.
@@ -101,8 +103,9 @@ pub fn prepare(
     let size = quality.texture_size();
     let images = Surface::ALL
         .iter()
+        .filter(|surface| surface.pictured_as() == **surface)
         .map(|surface| {
-            let size = if surface.cut_out() {
+            let size = if surface.cut_out() || *surface == Surface::Lettering {
                 (size * 2).min(LARGEST_SHEET)
             } else {
                 size
@@ -141,15 +144,16 @@ pub fn spawn(
 ) {
     let handles: Vec<(Surface, Handle<StandardMaterial>)> = prepared_images
         .into_iter()
-        .map(|(surface, tile, textures)| {
-            (
-                surface,
-                materials.add(material_of(
-                    surface,
-                    tile,
-                    textures.map(|image| images.add(image)),
-                )),
-            )
+        .flat_map(|(pictured, tile, textures)| {
+            let textures = textures.map(|image| images.add(image));
+            // One set of images does for the lit and for the unlit.
+            let alike = Surface::ALL.into_iter();
+            let alike = alike.filter(|surface| surface.pictured_as() == pictured);
+            let dressed = alike.map(|surface| {
+                let material = material_of(surface, tile, textures.clone());
+                (surface, materials.add(material))
+            });
+            dressed.collect::<Vec<_>>()
         })
         .collect();
     let of = |surface: Surface| handles.iter().find(|(of, _)| *of == surface);
@@ -190,6 +194,8 @@ pub fn spawn(
                 | Surface::Paint
                 | Surface::Stains
                 | Surface::Shallows
+                | Surface::Lettering
+                | Surface::LitLettering
         ) {
             piece.insert(NotShadowCaster);
         }
@@ -253,7 +259,9 @@ mod tests {
             |doing| said.push(doing),
         );
         assert_eq!(said, [Doing::Building, Doing::Painting]);
-        assert_eq!(prepared.images.len(), Surface::ALL.len());
+        // The lit surfaces show the images of the unlit ones.
+        let lit = Surface::ALL.iter().filter(|surface| surface.is_lit());
+        assert_eq!(prepared.images.len(), Surface::ALL.len() - lit.count());
         assert!(prepared.triangles > 50_000);
         let mut counted = 0;
         let crowns = prepared.crowns.models.iter().flatten();

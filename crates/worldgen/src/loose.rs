@@ -63,7 +63,10 @@ impl LooseKind {
             PropKind::StoneBench(_) => Some(Self::StoneBench),
             PropKind::Basket => Some(Self::Basket),
             PropKind::Planter(_) => Some(Self::Pot),
-            PropKind::Lamp | PropKind::TwinLamp(..) | PropKind::Lantern(_) => Some(Self::Lamp),
+            PropKind::Lamp
+            | PropKind::TwinLamp(..)
+            | PropKind::HookLamp(..)
+            | PropKind::Lantern(_) => Some(Self::Lamp),
             PropKind::Bollard(made) => match made.shape() {
                 BollardShape::Post => Some(Self::Post),
                 BollardShape::Ball => Some(Self::Ball),

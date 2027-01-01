@@ -440,12 +440,47 @@ def bodies(path: pathlib.Path) -> list[list[list[tuple[float, float]]]]:
     return [[[plan(lat, lon) for lat, lon in ring] for ring in [body["contorno"], *body.get("cortili", [])]] for body in listed["edifici"]]
 
 
+# The names `rimini-tools above` gives the shapes that are written by hand.
+SHAPES = {"flat": "piano", "skillion": "falda", "gabled": "due_falde", "hipped": "padiglione"}
+
+
+def written(path: pathlib.Path) -> list[str]:
+    """The shape somebody wrote for the roof of each body (empty where nobody did, or where it is the measure)."""
+    listed = json.loads(path.read_text(encoding="utf-8"))
+    return ["" if body.get("tetto_misurato") else SHAPES.get(body.get("tetto", ""), "") for body in listed["edifici"]]
+
+
+def middle_and_area(rings: list[list[tuple[float, float]]]) -> dict:
+    """The middle of an outline on the plan, and its area without the yards."""
+
+    def measure(ring: list[tuple[float, float]]) -> tuple[float, float, float]:
+        twice = east = north = 0.0
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+            cross = x1 * y2 - x2 * y1
+            twice, east, north = twice + cross, east + (x1 + x2) * cross, north + (y1 + y2) * cross
+        return abs(twice) / 2.0, east / (3.0 * twice), north / (3.0 * twice)
+
+    area, east, north = measure(rings[0])
+    return {"centro": (east, north), "area": area - sum(measure(ring)[0] for ring in rings[1:])}
+
+
+def unused(told: dict, built: list[tuple]) -> str | None:
+    """Why the game cannot use a roof it is told, if it cannot (the same rule as `crates/osm/src/roofs.rs`)."""
+    here = plan(*told["centro"])
+    same = [(math.dist(here, middle), shape) for middle, area, shape in built if math.dist(here, middle) <= 1.5 and abs(area - told["area"]) <= 0.1 * area]
+    if not same:
+        return "nel gioco questo contorno è ridisegnato o diviso in corpi"
+    shape = min(same)[1]
+    return "la forma è scritta a mano, vista da terra" if shape and shape != told["forma"] else None
+
+
 def main() -> None:
     arguments = sys.argv[1:]
     out = pathlib.Path(arguments[arguments.index("--uscita") + 1]) if "--uscita" in arguments else OUT
     survey = Survey()
     whole = outlines()
-    parts = bodies(pathlib.Path(arguments[arguments.index("--corpi") + 1])) if "--corpi" in arguments else []
+    path = pathlib.Path(arguments[arguments.index("--corpi") + 1]) if "--corpi" in arguments else None
+    parts = bodies(path) if path else []
     roofs: dict[str, list[dict]] = {}
     for key in sorted(whole):
         told = roof(survey, whole[key])
@@ -473,6 +508,14 @@ def main() -> None:
         for told in roofs.get(key, []):
             if told["misurato"] and math.dist(plan(*told["centro"]), (east, north)) < 3.0:
                 told.update({"misurato": False, "perché": f"smentito dalla fotografia: {why}"})
+    if parts:
+        # What nobody will use is said here, not discovered by the game: an outline that the game
+        # draws again or cuts into bodies, and a roof whose shape somebody wrote by hand.
+        built = [(told["centro"], told["area"], shape) for told, shape in ((middle_and_area(rings), shape) for rings, shape in zip(parts, written(path)))]
+        for told in (told for listed in roofs.values() for told in listed if told["misurato"]):
+            why = unused(told, built)
+            if why:
+                told.update({"misurato": False, "perché": why})
     believed = sum(1 for listed in roofs.values() for told in listed if told["misurato"])
     count = sum(len(listed) for listed in roofs.values())
     body = {

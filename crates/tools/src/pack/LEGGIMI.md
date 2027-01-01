@@ -83,6 +83,10 @@ capitolo dice che cosa guardare.
   (`alphaMode: BLEND`) 6 mm davanti ai muri; l'opacità è quella dell'immagine
   per quella dei vertici. Senza ombra. Si può non caricarla: la città resta
   intera, più pulita.
+- **Insegne** (`lettering`, `lit_lettering`): le scritte, un velo come la
+  patina, lettera per lettera; la loro tavola è `board` (o `lit_board`). Quelle col
+  nome che comincia per `lit_` di notte sono accese: date loro luce propria del
+  colore che hanno (`extras.luminosa` nel materiale). Si possono non caricare.
 - **Fronde** (`fronds`): ritagliate (`alphaMode: MASK`) e a due facce.
 - **Tangenti**: {{tangenti}}.
 - I muri hanno una faccia sola: da dentro un edificio non si vedono.

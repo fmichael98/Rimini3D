@@ -53,6 +53,8 @@ pub struct CanopySpec {
     pub make: Make,
     /// The colour of the piers, of the beam where it is of steel too.
     pub colour: Option<Colour>,
+    /// The colour of the edge of the slab, where a flashing covers it.
+    pub edge: Option<Colour>,
 }
 
 /// What the piers of a canopy are made of.
@@ -195,6 +197,11 @@ impl Canopy {
         self.spec.make
     }
 
+    /// The colour of the edge of the slab, if somebody saw one.
+    pub fn edge(&self) -> Option<Colour> {
+        self.spec.edge
+    }
+
     /// The colour of the piers.
     pub fn colour(&self) -> Colour {
         self.spec.colour.unwrap_or(TRAVERTINE)
@@ -215,6 +222,7 @@ mod tests {
         fall: Vec2::ZERO,
         make: Make::Stone,
         colour: None,
+        edge: None,
     };
 
     fn roof() -> Polygon {

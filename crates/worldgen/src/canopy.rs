@@ -137,6 +137,7 @@ fn slab(building: &Building, measured: &Canopy, chunk: &mut Chunk) {
     let (underside, thick) = (building.eaves(), measured.slab());
     let region = plan::region_of(building.outline(), &[]);
     let (points, indices) = plan::triangles(std::slice::from_ref(&region));
+    let edge = measured.edge().map_or(edge, tint);
     let tile = surface.tile_metres();
     let mesh = chunk.made_of(surface, matter);
     let above = building.roof_colour().map_or(TOP, tint);
@@ -176,7 +177,7 @@ fn slab(building: &Building, measured: &Canopy, chunk: &mut Chunk) {
 #[cfg(test)]
 mod tests {
     use rimini_domain::canopy::CanopySpec;
-    use rimini_domain::city::{BuildingKind, BuildingSpec, ElementId};
+    use rimini_domain::city::{BuildingKind, BuildingSpec, Colour, ElementId};
 
     use super::*;
 
@@ -199,6 +200,7 @@ mod tests {
             fall: Vec2::new(0.0, -0.4),
             make: Make::Stone,
             colour: None,
+            edge: None,
         });
         let building = Building::new(roof).expect("a roof");
         let measured = building.canopy().expect("arms").clone();
@@ -224,6 +226,9 @@ mod tests {
         );
     }
 
+    /// A flashing of brown metal along the edge.
+    const DARK: Colour = Colour([90, 74, 66]);
+
     #[test]
     fn a_canopy_is_a_slab_over_a_beam_over_its_piers() {
         let ring = [(0.0, 0.0), (48.0, 0.0), (48.0, 8.0), (0.0, 8.0)];
@@ -243,6 +248,7 @@ mod tests {
             fall: Vec2::ZERO,
             make: Make::Stone,
             colour: None,
+            edge: Some(DARK),
         });
         let building = Building::new(roof).expect("a roof");
         let measured = building.canopy().expect("piers").clone();
@@ -256,6 +262,11 @@ mod tests {
                 (low.min(up), high.max(up))
             })
         };
+        assert!(
+            chunk
+                .surfaces()
+                .any(|(_, mesh)| mesh.colours.contains(&tint(DARK)))
+        );
         // The piers from the ground into the beam; beam and slab over them.
         let (foot, head) = heights(Surface::Marble);
         assert!(foot.abs() < 1e-6 && (head - 4.52).abs() < 1e-4, "{head}");

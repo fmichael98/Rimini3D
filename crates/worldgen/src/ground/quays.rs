@@ -19,8 +19,8 @@ use super::flags::{self, Piece};
 use super::lawns::{self, Worn};
 use super::run::Run;
 use super::{
-    FRAME, GRAVEL, MESH, MOTTLING, Skin, bounds_of, bricks, covers, drawn, drawn_with, faced,
-    mottle, refined, streets, toned,
+    ASPHALT, FRAME, GRAVEL, MESH, MOTTLING, Skin, bounds_of, bricks, covers, drawn, drawn_with,
+    faced, mottle, refined, streets, toned,
 };
 use crate::building::WallPlane;
 use crate::mesh::{Surface, Tint, World, shade};
@@ -56,7 +56,7 @@ fn drawn_in(laid: Laid) -> (Surface, Tint) {
     }
     // Asphalt and packed earth: their own colours, unless somebody saw them.
     let (surface, plain) = if paving.is_stone() || paving == Paving::Asphalt {
-        (Surface::Asphalt, white)
+        (Surface::Asphalt, ASPHALT)
     } else {
         (Surface::Gravel, GRAVEL)
     };

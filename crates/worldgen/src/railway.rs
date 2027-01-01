@@ -20,6 +20,7 @@ use rimini_domain::terrain::Terrain;
 
 use crate::DUG_IN;
 use crate::building::WallPlane;
+use crate::ground::ASPHALT;
 use crate::mesh::{Chunk, MeshBuffer, Surface, Tint, World, tint};
 use crate::relief;
 
@@ -233,7 +234,7 @@ fn piece(city: &City, platform: &Platform, slice: &Slice, world: &mut World) {
             surface(slice, beside, &STRIPS, (Surface::SawnSlabs, MIDDLE), chunk);
         }
         Use::Crossing => {
-            let asphalt = (Surface::Asphalt, [1.0; 4]);
+            let asphalt = (Surface::Asphalt, ASPHALT);
             surface(slice, [true; 2], &[LINE], asphalt, chunk);
         }
     }

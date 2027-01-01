@@ -37,7 +37,7 @@ use rimini_worldgen::{Detail, Grove, MeshBuffer, World, build_with};
 use serde_json::{Value, json};
 
 use crate::lights;
-use crate::picture::{Picture, has_relief, jpeg, pixels};
+use crate::picture::{Picture, has_relief, jpeg, no_larger_than_needed, pixels};
 
 /// Whose data the city is made of, for the page's own list: every licence of
 /// theirs asks to be named with it.
@@ -49,7 +49,7 @@ const CREDITS: &str = "Mappa © OpenStreetMap contributors (ODbL) · cartografia
 /// Map cells merged into one mesh, per side: fewer, larger meshes for a
 /// browser, which pays for every single one it draws.
 const GROUP: i32 = 3;
-/// A mesh wider than this keeps full-precision positions.
+/// A mesh wider than this keeps full-precision positions, and so do signs.
 const WIDEST_PACKED: f32 = 600.0;
 /// Side of the cells of the map of where one can stand, in metres.
 const STANDING_CELL: f32 = 2.0;
@@ -147,7 +147,8 @@ fn pack(surface: Surface, mesh: &MeshBuffer, file: &mut Vec<u8>) -> Value {
         }
     }
     let size = [0, 1, 2].map(|axis| (high[axis] - low[axis]).max(1e-3));
-    let packed = size.iter().all(|side| *side <= WIDEST_PACKED);
+    // Letters a hair before their board want every place as it is.
+    let packed = size.iter().all(|side| *side <= WIDEST_PACKED) && !surface.is_a_sign();
     let positions: Vec<u8> = if packed {
         mesh.positions
             .iter()
@@ -665,6 +666,15 @@ fn pictures(
 ) -> Result<serde_json::Map<String, Value>, String> {
     let mut surfaces = serde_json::Map::new();
     for surface in Surface::ALL {
+        let pictured = surface.pictured_as();
+        if pictured != surface {
+            // The pictures are there already, and so is what they are like.
+            if let Some(mut entry) = surfaces.get(pictured.slug()).cloned() {
+                entry["figura"] = json!(pictured.slug());
+                surfaces.insert(surface.slug().to_owned(), entry);
+            }
+            continue;
+        }
         let mut facts = None;
         for (size, folder_name) in PICTURES {
             let pictures = folder.join(folder_name);
@@ -685,7 +695,8 @@ fn pictures(
                 )
             });
             let named = |kind: &str| pictures.join(format!("{}_{kind}.jpg", surface.slug()));
-            save_jpeg(&named("c"), texture.size, &texture.albedo, Picture::Colours)?;
+            let (side, colours) = no_larger_than_needed(texture.size, &texture.albedo);
+            save_jpeg(&named("c"), side, colours, Picture::Colours)?;
             if relief {
                 save_jpeg(&named("n"), texture.size, &texture.normal, Picture::Relief)?;
             }
@@ -1161,7 +1172,10 @@ mod tests {
             assert_eq!(entry.get("soglia").is_some(), surface.cut_out());
             // And only the films have a picture of how much one sees through them.
             let veil = folder.join(format!("tex512/{}_v.jpg", surface.slug()));
-            assert_eq!(veil.is_file(), surface.is_film(), "{surface:?}");
+            // What is lit is drawn with the pictures of the same thing unlit.
+            let own = surface.pictured_as() == surface;
+            assert_eq!(veil.is_file(), surface.is_film() && own, "{surface:?}");
+            assert_eq!(entry.get("figura").is_none(), own);
             assert_eq!(entry["velo"] == true, surface.is_film());
         }
         let file = std::fs::File::open(folder.join("tex/fronds_a.png")).expect("there");
@@ -1343,6 +1357,7 @@ mod tests {
         let surfaces = index["superfici"].as_object().expect("surfaces");
         assert_eq!(surfaces.len(), Surface::ALL.len());
         for (name, facts) in surfaces {
+            let name = facts["figura"].as_str().unwrap_or(name);
             for (_, pictures) in PICTURES {
                 assert!(
                     folder.join(format!("{pictures}/{name}_c.jpg")).is_file(),

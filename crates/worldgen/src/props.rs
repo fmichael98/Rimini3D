@@ -81,7 +81,11 @@ pub(crate) fn prop(prop: &Prop, chunk: &mut Chunk) {
             );
         }
         PropKind::TwinLamp(high, bearing) => {
-            twin_lamp(prop.at, f32::from(high) / 10.0, f32::from(bearing), chunk);
+            let hands = [1.0, -1.0];
+            crook_lamp(prop.at, f32::from(high) / 10.0, bearing, &hands, chunk);
+        }
+        PropKind::HookLamp(high, bearing) => {
+            crook_lamp(prop.at, f32::from(high) / 10.0, bearing, &[1.0], chunk);
         }
         PropKind::Lantern(high) => lantern(prop.at, f32::from(high) / 10.0, chunk),
         PropKind::CarriageLamp(high) => {
@@ -374,15 +378,16 @@ fn cast_iron_pole(at: Vec2, top: f32, chunk: &mut Chunk) {
     sweep(stone, at, &ring, &slab, Shading::Flat, PALE_STONE);
 }
 
-/// A tall lamp with two arms: each goes up beside the stem, bends over like a
-/// crook and carries a lamp under a wide hat.
-fn twin_lamp(at: Vec2, high: f32, bearing: f32, chunk: &mut Chunk) {
+/// A tall lamp with an arm for each hand it has, one way or the other: it
+/// goes up beside the stem, bends over like a crook and carries a lamp under
+/// a wide hat.
+fn crook_lamp(at: Vec2, high: f32, bearing: u16, hands: &[f32], chunk: &mut Chunk) {
     const REACH: f32 = TWIN_LAMP.0;
     cast_iron_pole(at, high, chunk);
-    let (east, north) = sin_cos(bearing.to_radians());
+    let (east, north) = sin_cos(f32::from(bearing).to_radians());
     let along = Vec2::new(east, north);
     let bend = high - 0.42;
-    for hand in [-1.0_f32, 1.0] {
+    for &hand in hands {
         let point = |out: f32, up: f32| to_world(at + along * out * hand, up);
         // The arm: out of the stem, then half a circle over the lamp.
         let radius = REACH * 0.36;
@@ -505,6 +510,7 @@ mod tests {
         for (index, kind) in [
             PropKind::Lamp,
             PropKind::TwinLamp(62, 50),
+            PropKind::HookLamp(62, 50),
             PropKind::Lantern(46),
             PropKind::CarriageLamp(41),
             PropKind::Mast(Mast::new(12.0, 57.0).expect("a pole")),
@@ -543,7 +549,7 @@ mod tests {
                 // Planted, not built here: `trees` has its own tests.
                 PropKind::Tree(_) | PropKind::Bollard(_) | PropKind::Planter(_) => (0.0, 0.0),
                 PropKind::Lamp => (4.6, 0.4),
-                PropKind::TwinLamp(..) => (6.3, 1.25),
+                PropKind::TwinLamp(..) | PropKind::HookLamp(..) => (6.3, 1.25),
                 PropKind::Lantern(_) => (4.65, 0.4),
                 PropKind::CarriageLamp(_) => (4.15, 0.4),
                 PropKind::Mast(mast) => {

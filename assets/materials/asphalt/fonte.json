@@ -10,8 +10,9 @@
   "lato_metri": 3.0,
   "risoluzione": "1k",
   "file": {
-    "colore.jpg": 731707,
-    "normale.jpg": 1240122,
-    "arm.jpg": 296770
-  }
+    "colore.jpg": 621512,
+    "normale.jpg": 1035178,
+    "arm.jpg": 523370
+  },
+  "modifiche": "Senza crepe e schiarita da scripts/asfalto_liscio.py: pezzi della stessa fotografia, ricuciti."
 }

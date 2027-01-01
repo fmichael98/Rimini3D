@@ -54,6 +54,11 @@ pub enum LightKind {
         /// where somebody saw it by day.
         arm: Option<f32>,
     },
+    /// A sign that shines; `out` is the way its wall looks.
+    Sign {
+        /// The way the wall it hangs on looks, on the plan.
+        out: Vec2,
+    },
     /// A floodlight, at the foot of what it lights.
     Flood {
         /// The way it is turned, on the plan.
@@ -125,6 +130,9 @@ impl Light {
             LightKind::Wall { out, arm } => LightKind::Wall {
                 out: direction(out)?,
                 arm: arm.filter(|arm| (0.1..=2.0).contains(arm)),
+            },
+            LightKind::Sign { out } => LightKind::Sign {
+                out: direction(out)?,
             },
             LightKind::Flood {
                 towards,
@@ -206,8 +214,8 @@ fn lamps(prop: &Prop) -> Vec<(Vec2, f32, f32)> {
 }
 
 /// Every light of a city: those somebody wrote down, one for each street
-/// lamp that stands in it, and the lanterns of the streets where nobody
-/// looked ([`usual::lanterns`]).
+/// lamp that stands in it, the lanterns of the streets where nobody
+/// looked ([`usual::lanterns`]), and the signs that shine.
 #[must_use]
 pub fn of_the_town(city: &City) -> Vec<Light> {
     let posts = city.props().iter().flat_map(|prop| {
@@ -234,6 +242,9 @@ pub fn of_the_town(city: &City) -> Vec<Light> {
     let mut lights: Vec<Light> = city.lights().iter().copied().chain(posts).collect();
     let estimated = usual::lanterns(city, &lights);
     lights.extend(estimated);
+    // The signs of the shops last: a street has its lamps whether or not a
+    // shop in it is open.
+    lights.extend(city.signs().iter().filter_map(crate::sign::Sign::light));
     lights
 }
 
@@ -351,6 +362,7 @@ mod tests {
         // One with two arms has two lights, at the ends of its arms.
         let twin = PropKind::TwinLamp(62, 90).lamps();
         assert!(twin[0].0.distance(Vec2::X * 0.92) < 1e-4 && (twin[1].1 - 5.25).abs() < 1e-4);
+        assert_eq!(PropKind::HookLamp(62, 90).lamps(), twin[..1]);
         assert_eq!(PropKind::Bench.lamps(), []);
         // Together they give what one post gives: a square of twins is not
         // twice as bright.

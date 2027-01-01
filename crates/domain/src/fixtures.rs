@@ -269,6 +269,7 @@ pub fn district_parts() -> CityParts {
             lights: Vec::new(),
             cables: Vec::new(),
             murals: Vec::new(),
+            signs: Vec::new(),
             walkways: Vec::new(),
             tracks: Vec::new(),
             platforms: Vec::new(),

@@ -1059,6 +1059,7 @@ mod tests {
             covers: Vec::new(),
             lights: Vec::new(),
             cables: Vec::new(),
+            signs: Vec::new(),
             ..fixtures::district_parts()
         })
         .expect("a city");

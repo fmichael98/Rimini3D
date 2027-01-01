@@ -103,7 +103,7 @@ pub(super) fn skeleton(form: TreeForm, reach: f32, deep: f32, rng: &mut DetRng) 
         TreeForm::Plane => (Spray::Plane, 1.75, 0.45, [78, 108, 44], [200, 193, 164]),
         TreeForm::Linden => (Spray::Linden, 1.45, 0.38, [62, 96, 40], [96, 86, 74]),
         TreeForm::HolmOak => (Spray::HolmOak, 1.3, 0.3, [50, 68, 40], [84, 76, 68]),
-        TreeForm::StonePine => (Spray::Pine, 1.35, 0.35, [60, 86, 40], [140, 96, 72]),
+        TreeForm::StonePine => (Spray::Pine, 1.35, 0.35, [82, 106, 50], [140, 116, 98]),
         TreeForm::Cypress => (Spray::Cypress, 1.6, 0.35, [70, 90, 62], [92, 80, 70]),
         TreeForm::Poplar => (Spray::Poplar, 1.4, 0.4, [92, 118, 62], [168, 168, 156]),
         TreeForm::Palm => (Spray::Palm, 1.0, 0.5, [74, 98, 48], [110, 96, 78]),
@@ -349,8 +349,9 @@ impl Frame {
         drawn
     }
 
-    /// An umbrella: bare ribs that open from the top of the trunk, and flat
-    /// cushions of needles on them, side by side; nothing underneath.
+    /// An umbrella: bare ribs that open from the top of the trunk, and
+    /// cushions of needles on them, side by side, in a low dome; nothing
+    /// underneath.
     fn stone_pine(&self, rng: &mut DetRng) -> Drawn {
         let mut drawn = Drawn::default();
         let start = rng.range(0.0, TAU);
@@ -365,7 +366,7 @@ impl Frame {
                     size.1,
                 );
                 pad.radii *= rng.range(0.86, 1.14);
-                pad.under = 0.28;
+                pad.under = 0.42;
                 pad.rise = Vec3::Y * 0.9;
                 pad.leafy = 1.25;
                 let end = pad.centre - Vec3::Y * pad.radii.y * 0.35;
@@ -377,9 +378,9 @@ impl Frame {
                 drawn.boughs.push(pad);
             }
         };
-        ring(9, 0.72, 0.5, (0.28, 0.2), 0.0);
-        ring(6, 0.4, 0.66, (0.3, 0.2), 0.35);
-        ring(2, 0.12, 0.76, (0.3, 0.2), 0.9);
+        ring(9, 0.72, 0.5, (0.29, 0.21), 0.0);
+        ring(6, 0.43, 0.68, (0.31, 0.2), 0.35);
+        ring(2, 0.14, 0.8, (0.3, 0.17), 0.9);
         drawn
     }
 

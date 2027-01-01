@@ -176,13 +176,23 @@ geometria, tranne ai mattoni, che portano il loro. Per guardarlo:
 `rimini-tools textures --only stains --size 1024`. Come si dice dove va:
 `docs/DATI.md`, «Superfici vissute».
 
+Le **lettere** (`lettering`, `crates/materials/src/letters.rs`, ADR 0031) sono un
+foglio solo con ogni carattere che un'insegna può volere, in Lato, Lato grassetto e
+Cardo, dipinto dai contorni dei file in `assets/fonts`: bianco, col disegno nel
+quarto numero. È un velo come la patina; ogni lettera è un ritaglio, tinto dal
+vertice. Si scrive al doppio dei punti delle altre superfici, come le fronde. La
+**faccia di un'insegna** (`board`) è liscia e d'un colore solo. `lit_lettering` e
+`lit_board` sono le stesse due con una lampada dentro: usano le stesse immagini
+(`Surface::pictured_as`) e di notte fanno luce. Per guardarlo:
+`rimini-tools textures --only lettering --size 2048`.
+
 L'**erba** è una sola immagine, ma la tinta va da verde a consunta a chiazze di
 una ventina di metri (`lawn`, `worldgen/src/ground.rs`), senza triangoli in
 più. Le due tinte sono scelte a occhio sull'ortofoto, le chiazze non sono posti
 veri.
 
-Intonaco, mattone chiaro, pietra d'Istria, marmo, legno, metallo, coppi, corteccia chiara e vernice
-sono **colorati dalla geometria**:
+Intonaco, mattone chiaro, pietra d'Istria, marmo, legno, metallo, coppi, corteccia chiara, vernice,
+lettere e facce delle insegne sono **colorati dalla geometria**:
 la texture è tenuta chiara (`PALE`) e porta solo la grana, il colore lo dà
 ogni muro, tetto o striscia (`Surface::coloured_by_geometry`).
 

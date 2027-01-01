@@ -1,0 +1,1600 @@
+{
+  "_": "Insegne dei negozi, targhe delle vie, numeri civici, letti sulle fotografie: vedi docs/DATI.md, «Insegne, targhe e civici». Solo nomi scritti coi nostri caratteri: niente marchi disegnati, persone, telefoni, indirizzi web.",
+  "fronti": [
+    {
+      "_nota": "Palazzo dei portici, lato sul corso d'Augusto: le insegne stanno sulla parete di fondo del portico, a 5 m dal filo. Fonte: rimini3dproject2027, zona_arco_augusto, foto 8, 10, 12, 14. MISURATE sulla foto 10 (posa dai pilastri, passo 4,44 m; quote riferite al soffitto del portico): altezze ± 0,1 m. Il posto lungo il muro è il mezzo delle vetrine come sono scritte oggi nella mappa: dal vero stanno fino a 0,9 m più a destra. Senza il disegno della mela e il simbolo dell'insegna verde. Manca il civico 5, che dal vero sta su un pilastrino che la mappa non ha.",
+      "edificio": "relation/2970624",
+      "da": [
+        44.0574918,
+        12.5705881
+      ],
+      "a": [
+        44.0572754,
+        12.5708517
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@3.1:3.18-4.7x3.6x0.05 dietro=5",
+          "testo": [
+            {
+              "testo": "mela",
+              "carattere": "grassetto",
+              "colore": "#9aa62a",
+              "alta": 0.36,
+              "larga": 1.14,
+              "posto": [
+                -0.72,
+                0.66
+              ]
+            },
+            {
+              "testo": "boss",
+              "carattere": "lineare",
+              "colore": "#45464a",
+              "alta": 0.36,
+              "larga": 1.04,
+              "posto": [
+                0.4,
+                0.66
+              ]
+            },
+            {
+              "testo": "gli esperti della mela",
+              "carattere": "lineare",
+              "colore": "#8d9192",
+              "alta": 0.075,
+              "larga": 1.15,
+              "posto": [
+                -0.12,
+                0.45
+              ]
+            }
+          ],
+          "fondo": "#69a62c",
+          "campi": [
+            {
+              "posto": [
+                -0.16,
+                0.79
+              ],
+              "largo": 2.5,
+              "alto": 0.87,
+              "colore": "#e4e6e4"
+            }
+          ]
+        },
+        {
+          "dove": "dipinta@5.22:2.7-2.82x0.07 dietro=5",
+          "testo": "7",
+          "lettere": "#3b3632"
+        },
+        {
+          "dove": "cassonetto@8.3:3.25-3.85x1.9x0.05 dietro=5",
+          "fondo": "#a01f30"
+        },
+        {
+          "dove": "cassonetto@11.88:3.25-3.85x3.7x0.05 dietro=5",
+          "testo": [
+            {
+              "testo": "la",
+              "carattere": "grazie corsivo",
+              "colore": "#f2e9e2",
+              "alta": 0.34,
+              "larga": 0.42,
+              "posto": [
+                -0.93,
+                0.14
+              ]
+            },
+            {
+              "testo": "Feltrinelli",
+              "carattere": "grazie",
+              "colore": "#f2e9e2",
+              "alta": 0.33,
+              "larga": 1.95,
+              "posto": [
+                0.38,
+                0.14
+              ]
+            }
+          ],
+          "fondo": "#a01f30"
+        },
+        {
+          "dove": "dipinta@14.1:2.7-2.82x0.17 dietro=5",
+          "testo": "3F",
+          "lettere": "#3b3632"
+        },
+        {
+          "dove": "cassonetto@16.32:3.25-3.85x3.7x0.05 dietro=5",
+          "testo": [
+            {
+              "testo": "la",
+              "carattere": "grazie corsivo",
+              "colore": "#f2e9e2",
+              "alta": 0.34,
+              "larga": 0.42,
+              "posto": [
+                -0.93,
+                0.14
+              ]
+            },
+            {
+              "testo": "Feltrinelli",
+              "carattere": "grazie",
+              "colore": "#f2e9e2",
+              "alta": 0.33,
+              "larga": 1.95,
+              "posto": [
+                0.38,
+                0.14
+              ]
+            }
+          ],
+          "fondo": "#a01f30"
+        }
+      ]
+    },
+    {
+      "_nota": "Palazzo dei portici, lato su largo Giulio Cesare, parete di fondo del portico. Fonte: rimini3dproject2027, zona_arco_augusto, foto 5, 6, 7, 17. Quale nome sta in quale campata è letto sulle foto; altezze come sul corso; posto lungo il muro: le campate della mappa (± 0,5 m). Le fasce rosse senza scritta dal vero non ne hanno (quella a 12,6 m è coperta dal chiosco: si vede che c'è, non se è scritta).",
+      "edificio": "relation/2970624",
+      "da": [
+        44.0572754,
+        12.5708517
+      ],
+      "a": [
+        44.0574986,
+        12.5712316
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@7.75:3.2-4.7x4.1x0.02 dietro=5",
+          "fondo": "#8d9193"
+        },
+        {
+          "dove": "cassonetto@6.75:3.45-4.6x1.6x0.02 dietro=4.97",
+          "testo": [
+            "Caffè",
+            "Gelateria"
+          ],
+          "carattere": "grazie corsivo",
+          "lettere": "#1d1e20",
+          "fondo": "#d5d9d9"
+        },
+        {
+          "dove": "cassonetto@12.57:3.25-3.85x3.9x0.05 dietro=5",
+          "fondo": "#a01f30"
+        },
+        {
+          "dove": "cassonetto@17.39:3.25-3.85x4.0x0.05 dietro=5",
+          "testo": [
+            {
+              "testo": "la",
+              "carattere": "grazie corsivo",
+              "colore": "#f2e9e2",
+              "alta": 0.34,
+              "larga": 0.42,
+              "posto": [
+                -0.93,
+                0.14
+              ]
+            },
+            {
+              "testo": "Feltrinelli",
+              "carattere": "grazie",
+              "colore": "#f2e9e2",
+              "alta": 0.33,
+              "larga": 1.95,
+              "posto": [
+                0.38,
+                0.14
+              ]
+            }
+          ],
+          "fondo": "#a01f30"
+        },
+        {
+          "dove": "cassonetto@22.21:3.25-3.85x4.0x0.05 dietro=5",
+          "fondo": "#a01f30"
+        },
+        {
+          "dove": "cassonetto@27.03:3.25-3.85x4.0x0.05 dietro=5",
+          "fondo": "#a01f30"
+        },
+        {
+          "dove": "cassonetto@31.85:3.25-3.85x4.0x0.05 dietro=5",
+          "testo": [
+            {
+              "testo": "la",
+              "carattere": "grazie corsivo",
+              "colore": "#f2e9e2",
+              "alta": 0.34,
+              "larga": 0.42,
+              "posto": [
+                -0.93,
+                0.14
+              ]
+            },
+            {
+              "testo": "Feltrinelli",
+              "carattere": "grazie",
+              "colore": "#f2e9e2",
+              "alta": 0.33,
+              "larga": 1.95,
+              "posto": [
+                0.38,
+                0.14
+              ]
+            }
+          ],
+          "fondo": "#a01f30"
+        }
+      ]
+    },
+    {
+      "_nota": "L'ala su largo Giulio Cesare, parete di fondo del portico. Fonte: rimini3dproject2027, zona_arco_augusto, foto 5 e 6. Nomi letti; posto e misure STIMATI dal passo dei pilastri (± 0,5 m). Senza il disegnino dell'arco e il cibo disegnato. L'insegna rossa sul fianco, col disegno di un kebab, ha una scritta che non si legge: non c'è.",
+      "edificio": "relation/2970624",
+      "da": [
+        44.0574625,
+        12.5711701
+      ],
+      "a": [
+        44.0573773,
+        12.5712635
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@2.6:3.2-3.85x3.3x0.05 dietro=5",
+          "testo": {
+            "testo": "Arco d’Augusto",
+            "alta": 0.27,
+            "larga": 2.3,
+            "posto": [
+              -0.3,
+              0.19
+            ]
+          },
+          "carattere": "grazie corsivo",
+          "lettere": "#f2e9e2",
+          "fondo": "#5b1620"
+        },
+        {
+          "dove": "cassonetto@6.4:3.2-3.85x3.3x0.05 dietro=5",
+          "testo": {
+            "testo": "TACOS",
+            "alta": 0.34,
+            "larga": 1.75,
+            "posto": [
+              -0.45,
+              0.16
+            ]
+          },
+          "lettere": "#f4f2ee",
+          "fondo": "#5b1620"
+        },
+        {
+          "dove": "cassonetto@9.9:3.2-3.85x2.6x0.05 dietro=5",
+          "testo": {
+            "testo": "KEBAB",
+            "alta": 0.36,
+            "larga": 1.95,
+            "posto": [
+              -0.1,
+              0.15
+            ]
+          },
+          "lettere": "#f4f2ee",
+          "fondo": "#5b1620"
+        }
+      ]
+    },
+    {
+      "_nota": "Poste, lato sul corso d'Augusto. Fonte: rimini3dproject2027, zona_arco_augusto, foto 9, 13, 15, 16. L'ingresso (prima campata chiusa dopo l'angolo) ha la fascia gialla; le tre finestre dopo hanno un adesivo giallo sul vetro in alto; la bandiera gialla è sul secondo pilastro. MISURATE in proporzione al passo dei pilastri (4,49 m) e al soffitto: ± 0,15 m. Il simbolo dell'azienda non c'è: solo il nome. Targa del corso sul pilastro d'angolo: larga quasi quanto il pilastro, letta sulla foto 16.",
+      "edificio": "way/223827931",
+      "da": [
+        44.0571963,
+        12.5707287
+      ],
+      "a": [
+        44.0574283,
+        12.5704738
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@7.1:2.45-2.95x2.15x0.04 dietro=5",
+          "testo": [
+            {
+              "testo": "Poste",
+              "carattere": "grassetto",
+              "colore": "#1c2c50",
+              "alta": 0.24,
+              "larga": 0.714,
+              "posto": [
+                -0.493,
+                0.14
+              ]
+            },
+            {
+              "testo": "italiane",
+              "carattere": "lineare",
+              "colore": "#1c2c50",
+              "alta": 0.24,
+              "larga": 0.9520000000000001,
+              "posto": [
+                0.374,
+                0.14
+              ]
+            }
+          ],
+          "fondo": "#ece01c"
+        },
+        {
+          "dove": "cassonetto@11.75:3.0-3.28x1.45x0.01 dietro=5.2",
+          "testo": [
+            {
+              "testo": "Poste",
+              "carattere": "grassetto",
+              "colore": "#1c2c50",
+              "alta": 0.14,
+              "larga": 0.504,
+              "posto": [
+                -0.348,
+                0.075
+              ]
+            },
+            {
+              "testo": "italiane",
+              "carattere": "lineare",
+              "colore": "#1c2c50",
+              "alta": 0.14,
+              "larga": 0.672,
+              "posto": [
+                0.264,
+                0.075
+              ]
+            }
+          ],
+          "fondo": "#ece01c"
+        },
+        {
+          "dove": "cassonetto@16.17:3.0-3.28x1.45x0.01 dietro=5.2",
+          "testo": [
+            {
+              "testo": "Poste",
+              "carattere": "grassetto",
+              "colore": "#1c2c50",
+              "alta": 0.14,
+              "larga": 0.504,
+              "posto": [
+                -0.348,
+                0.075
+              ]
+            },
+            {
+              "testo": "italiane",
+              "carattere": "lineare",
+              "colore": "#1c2c50",
+              "alta": 0.14,
+              "larga": 0.672,
+              "posto": [
+                0.264,
+                0.075
+              ]
+            }
+          ],
+          "fondo": "#ece01c"
+        },
+        {
+          "dove": "cassonetto@20.59:3.0-3.28x1.45x0.01 dietro=5.2",
+          "testo": [
+            {
+              "testo": "Poste",
+              "carattere": "grassetto",
+              "colore": "#1c2c50",
+              "alta": 0.14,
+              "larga": 0.504,
+              "posto": [
+                -0.348,
+                0.075
+              ]
+            },
+            {
+              "testo": "italiane",
+              "carattere": "lineare",
+              "colore": "#1c2c50",
+              "alta": 0.14,
+              "larga": 0.672,
+              "posto": [
+                0.264,
+                0.075
+              ]
+            }
+          ],
+          "fondo": "#ece01c"
+        },
+        {
+          "dove": "bandiera@4.45:3.65-4.05x0.95x0.1 fuori=-0.15 braccio=0.03",
+          "testo": [
+            {
+              "testo": "Poste",
+              "carattere": "grassetto",
+              "colore": "#1c2c50",
+              "alta": 0.15,
+              "larga": 0.336,
+              "posto": [
+                -0.232,
+                0.13
+              ]
+            },
+            {
+              "testo": "italiane",
+              "carattere": "lineare",
+              "colore": "#1c2c50",
+              "alta": 0.15,
+              "larga": 0.44800000000000006,
+              "posto": [
+                0.176,
+                0.13
+              ]
+            }
+          ],
+          "fondo": "#ece01c"
+        },
+        {
+          "dove": "targa@0.37:3.05-3.45x0.6 dietro=0.15",
+          "testo": [
+            "CORSO",
+            "D’AUGUSTO"
+          ]
+        }
+      ]
+    },
+    {
+      "_nota": "La banca allo slargo di Porta Montanara, lato verso la porta. Fonte: rimini3dproject2027, foto 08 e 09, e una fotografia dell'autore. MISURATE in proporzione alla fascia chiara (3,35-4,25 m) e alle vetrate già misurate: ± 0,1 m. Il simbolo e il bollino rotondo non ci sono: solo il nome.",
+      "edificio": "way/223832878",
+      "da": [
+        44.0573523,
+        12.5650682
+      ],
+      "a": [
+        44.0574154,
+        12.5652082
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@2.2:3.3-4.35x4.4x0.12 fuori=0.05",
+          "testo": [
+            {
+              "testo": "RIVIERABANCA",
+              "carattere": "lineare",
+              "alta": 0.4,
+              "larga": 3.39,
+              "posto": [
+                0.33,
+                0.36
+              ]
+            },
+            {
+              "testo": "credito cooperativo",
+              "carattere": "grassetto",
+              "alta": 0.11,
+              "larga": 1.28,
+              "posto": [
+                1.1,
+                0.14
+              ]
+            }
+          ],
+          "lettere": "#54565b",
+          "fondo": "#eceeed",
+          "rilievo": 0.03
+        },
+        {
+          "dove": "civico@2.05:2.55-2.75x0.28",
+          "testo": "147",
+          "lettere": "#2f3335",
+          "fondo": "#a3a9ab"
+        },
+        {
+          "dove": "vetrofania@6.35:0.97-1.4x2.7",
+          "testo": {
+            "testo": "RIVIERABANCA",
+            "carattere": "lineare",
+            "alta": 0.075,
+            "larga": 0.78,
+            "posto": [
+              0.72,
+              0.2
+            ]
+          },
+          "lettere": "#f2f4f2",
+          "fondo": "#93a19b"
+        },
+        {
+          "dove": "vetrofania@10.45:0.97-1.4x2.7",
+          "testo": {
+            "testo": "RIVIERABANCA",
+            "carattere": "lineare",
+            "alta": 0.075,
+            "larga": 0.78,
+            "posto": [
+              0.72,
+              0.2
+            ]
+          },
+          "lettere": "#f2f4f2",
+          "fondo": "#93a19b"
+        }
+      ]
+    },
+    {
+      "_nota": "La stessa insegna gira sull'altro lato, verso via Bastioni Occidentali. Fonte: rimini3dproject2027, foto 08 (di taglio). STIMATE la larghezza (3 m) e il posto: attaccata allo spigolo.",
+      "edificio": "way/223832878",
+      "da": [
+        44.0575459,
+        12.5648891
+      ],
+      "a": [
+        44.0573523,
+        12.5650682
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@24.1:3.3-4.35x3.2x0.12 fuori=0.05",
+          "testo": [
+            {
+              "testo": "RIVIERABANCA",
+              "carattere": "lineare",
+              "alta": 0.4,
+              "larga": 2.46,
+              "posto": [
+                0.24,
+                0.36
+              ]
+            },
+            {
+              "testo": "credito cooperativo",
+              "carattere": "grassetto",
+              "alta": 0.11,
+              "larga": 0.93,
+              "posto": [
+                0.8,
+                0.14
+              ]
+            }
+          ],
+          "lettere": "#54565b",
+          "fondo": "#eceeed",
+          "rilievo": 0.03
+        }
+      ]
+    },
+    {
+      "_nota": "Piazza Tre Martiri, casa gialla d'angolo con via IV Novembre: il negozio sotto il portico (parete di fondo, a 4,2 m dal filo). Fonte: galleria del 30/12/2026, foto 13; nome letto su quella verso via IV Novembre (foto 16 della terza serie). I pannelli scuri stanno in cima alle vetrine. MISURATE in proporzione alle finestre di sopra: ± 0,2 m.",
+      "edificio": "relation/2970652",
+      "da": [
+        44.0592793,
+        12.5688072
+      ],
+      "a": [
+        44.059154,
+        12.5689409
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@2.6:2.95-3.85x2.75x0.04 dietro=4.2",
+          "testo": {
+            "testo": "MaxMara",
+            "alta": 0.3,
+            "larga": 1.45,
+            "posto": [
+              0,
+              0.3
+            ]
+          },
+          "carattere": "grazie",
+          "lettere": "#efece4",
+          "fondo": "#23241f"
+        },
+        {
+          "dove": "cassonetto@6.2:2.95-3.85x2.75x0.04 dietro=4.2",
+          "testo": {
+            "testo": "MaxMara",
+            "alta": 0.3,
+            "larga": 1.45,
+            "posto": [
+              0,
+              0.3
+            ]
+          },
+          "carattere": "grazie",
+          "lettere": "#efece4",
+          "fondo": "#23241f"
+        }
+      ]
+    },
+    {
+      "_nota": "La stessa casa su via IV Novembre: due vetrine. Fonte: come sopra, foto 16 della terza serie (di scorcio). MISURATE in proporzione alla vetrina già misurata: ± 0,2 m.",
+      "edificio": "relation/2970652",
+      "da": [
+        44.0594184,
+        12.5690577
+      ],
+      "a": [
+        44.0592793,
+        12.5688072
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@16.7:2.95-4.18x4.15x0.04",
+          "testo": {
+            "testo": "MaxMara",
+            "alta": 0.32,
+            "larga": 1.6,
+            "posto": [
+              0,
+              0.34
+            ]
+          },
+          "carattere": "grazie",
+          "lettere": "#efece4",
+          "fondo": "#23241f"
+        },
+        {
+          "dove": "cassonetto@13.0:2.95-4.18x1.65x0.04",
+          "testo": {
+            "testo": "MaxMara",
+            "alta": 0.26,
+            "larga": 1.05,
+            "posto": [
+              0,
+              0.32
+            ]
+          },
+          "carattere": "grazie",
+          "lettere": "#efece4",
+          "fondo": "#23241f"
+        }
+      ]
+    },
+    {
+      "_nota": "Piazza Tre Martiri, casa rosata a destra della torre: la targa della piazza vicino allo spigolo con via IV Novembre, fra la fascia rossa e il davanzale. Fonte: foto 16 della terza serie e 19 della seconda. MISURATA in proporzione alla finestra accanto: ± 0,1 m. Una terza riga piccola non si legge.",
+      "edificio": "nuovo/tre-martiri-casa-a-destra-della-torre",
+      "da": [
+        44.0594935,
+        12.5685697
+      ],
+      "a": [
+        44.0594021,
+        12.5686578
+      ],
+      "insegne": [
+        {
+          "dove": "targa@11.2:3.58-3.96x0.62",
+          "testo": [
+            "PIAZZA",
+            "TRE MARTIRI"
+          ]
+        }
+      ]
+    },
+    {
+      "_nota": "Piazza Cavour, casa crema d'angolo accanto alla Vecchia Pescheria, lato sulla piazza: la gelateria al civico 11. Fonte: galleria del 30/12/2026, terza serie foto 08, seconda serie foto 07. MISURATE sulla foto 08 in proporzione al rivestimento di pietra (3,92 m) e alla vetrina (3,2 m): ± 0,1 m. Una fotografia più vecchia (terza serie, 13) mostra al suo posto un'altra gelateria: vale la più recente. Senza il disegno del cono; la scritta sul volant aspetta la tenda.",
+      "edificio": "relation/2970653",
+      "da": [
+        44.0605853,
+        12.566097
+      ],
+      "a": [
+        44.0605333,
+        12.5660037
+      ],
+      "insegne": [
+        {
+          "dove": "lettere@6.6:3.44-3.62x1.1",
+          "testo": "Mastro Cono",
+          "carattere": "grazie corsivo",
+          "lettere": "#8fd0b8"
+        },
+        {
+          "dove": "dipinta@3.35:2.75-2.89x0.17",
+          "testo": "10",
+          "lettere": "#5b5a56"
+        },
+        {
+          "dove": "dipinta@8.35:2.8-2.93x0.13",
+          "testo": "11",
+          "lettere": "#5b5a56"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 43-47, raddrizzate sul muro misurato: posto e misure ±10 cm (43-45 la parte verso la rotatoria). Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/223787655",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0648008,
+        12.5620362
+      ],
+      "a": [
+        44.065017,
+        12.561721
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@15.28:3.3-3.84x4.05x0.2",
+          "testo": [
+            {
+              "testo": "KEBAB",
+              "alta": 0.24,
+              "larga": 1.0,
+              "posto": [
+                -1.35,
+                0.16
+              ]
+            },
+            {
+              "testo": "ISTANBUL DONER KEBAB",
+              "alta": 0.1,
+              "larga": 1.5,
+              "posto": [
+                0,
+                0.06
+              ],
+              "colore": "#e8c23c"
+            },
+            {
+              "testo": "PIZZA",
+              "alta": 0.24,
+              "larga": 1.0,
+              "posto": [
+                1.35,
+                0.16
+              ]
+            }
+          ],
+          "fondo": "#a8262b",
+          "lettere": "#f4f0ea"
+        },
+        {
+          "dove": "cassonetto@23.98:3.27-3.81x4.05x0.2",
+          "testo": [
+            {
+              "testo": "SoloAffitti",
+              "alta": 0.28,
+              "larga": 2.1,
+              "posto": [
+                0.1,
+                0.13
+              ]
+            }
+          ],
+          "fondo": "#f2f2f0",
+          "lettere": "#232a44"
+        },
+        {
+          "dove": "vetrofania@28.2:3.02-3.12x1.7",
+          "testo": "HAIRDRESSER",
+          "carattere": "lineare",
+          "lettere": "#c9ccd0"
+        },
+        {
+          "dove": "cassonetto@32.68:3.27-3.77x4.0x0.2",
+          "testo": [
+            {
+              "testo": "MERCATO DI RIMINI",
+              "alta": 0.19,
+              "larga": 3.0,
+              "posto": [
+                -0.1,
+                0.15
+              ]
+            }
+          ],
+          "fondo": "#e0b04e",
+          "lettere": "#4a3a2c"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 43-45, raddrizzate sul muro misurato: posto e misure ±10 cm. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/223787655",
+      "_via": "viale Tiberio",
+      "da": [
+        44.065017,
+        12.561721
+      ],
+      "a": [
+        44.0652214,
+        12.561423
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@2.40:3.27-3.77x4.05x0.2",
+          "fondo": "#ece7d8",
+          "campi": [
+            {
+              "posto": [
+                -1.45,
+                0.25
+              ],
+              "largo": 1.05,
+              "alto": 0.46,
+              "colore": "#e3b048"
+            },
+            {
+              "posto": [
+                1.5,
+                0.25
+              ],
+              "largo": 0.9,
+              "alto": 0.46,
+              "colore": "#e3b048"
+            }
+          ]
+        },
+        {
+          "dove": "cassonetto@6.80:3.27-3.77x4.05x0.2",
+          "testo": [
+            {
+              "testo": "CAMPAGNA AMICA",
+              "alta": 0.23,
+              "larga": 2.95,
+              "posto": [
+                -0.05,
+                0.14
+              ]
+            }
+          ],
+          "fondo": "#e3b048",
+          "lettere": "#5a3c28"
+        },
+        {
+          "dove": "cassonetto@10.93:3.27-3.77x4.05x0.2",
+          "testo": [
+            {
+              "testo": "L’Ottica del Borgo",
+              "alta": 0.24,
+              "larga": 2.5,
+              "posto": [
+                0.35,
+                0.16
+              ],
+              "carattere": "grazie corsivo"
+            }
+          ],
+          "fondo": "#e6e0cb",
+          "lettere": "#3c4038"
+        },
+        {
+          "dove": "cassonetto@15.25:3.27-3.77x4.05x0.2",
+          "testo": [
+            {
+              "testo": "L’Oro del",
+              "alta": 0.14,
+              "larga": 0.75,
+              "posto": [
+                -1.1,
+                0.27
+              ],
+              "carattere": "grazie corsivo"
+            },
+            {
+              "testo": "Borgo",
+              "alta": 0.17,
+              "larga": 0.8,
+              "posto": [
+                -0.95,
+                0.06
+              ],
+              "carattere": "grazie corsivo"
+            },
+            {
+              "testo": "LABORATORIO",
+              "alta": 0.12,
+              "larga": 1.2,
+              "posto": [
+                0.95,
+                0.28
+              ],
+              "carattere": "lineare"
+            },
+            {
+              "testo": "ORAFO",
+              "alta": 0.15,
+              "larga": 0.9,
+              "posto": [
+                0.95,
+                0.08
+              ],
+              "carattere": "lineare"
+            }
+          ],
+          "fondo": "#201f21",
+          "lettere": "#d9d4cb"
+        },
+        {
+          "dove": "cassonetto@19.65:3.27-3.77x4.05x0.2",
+          "testo": [
+            {
+              "testo": "Rimini Bici",
+              "alta": 0.28,
+              "larga": 2.35,
+              "posto": [
+                0.15,
+                0.13
+              ],
+              "carattere": "grassetto corsivo"
+            }
+          ],
+          "fondo": "#efeeec",
+          "lettere": "#b0343a"
+        },
+        {
+          "dove": "cassonetto@24.30:3.27-3.77x4.05x0.2",
+          "testo": [
+            {
+              "testo": "oro:cannella",
+              "alta": 0.2,
+              "larga": 2.2,
+              "posto": [
+                0,
+                0.16
+              ],
+              "carattere": "lineare"
+            }
+          ],
+          "fondo": "#2b2a2c",
+          "lettere": "#8f8c8a"
+        },
+        {
+          "dove": "cassonetto@28.45:3.27-3.77x3.75x0.2",
+          "testo": [
+            {
+              "testo": "FOTOGRAFO",
+              "alta": 0.25,
+              "larga": 2.1,
+              "posto": [
+                -0.6,
+                0.15
+              ],
+              "carattere": "grazie"
+            }
+          ],
+          "fondo": "#23302a",
+          "lettere": "#d8d3bd"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 42, 80, 83, raddrizzate sul muro misurato: posto e misure ±10 cm. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/223788277",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0656363,
+        12.5613838
+      ],
+      "a": [
+        44.0655481,
+        12.5615124
+      ],
+      "insegne": [
+        {
+          "dove": "dipinta@3.1:2.88-3.12x2.3 fuori=0.19",
+          "testo": "RIVIERABANCA",
+          "carattere": "lineare",
+          "lettere": "#5b5d63"
+        },
+        {
+          "dove": "dipinta@7.3:2.88-3.12x2.3 fuori=0.19",
+          "testo": "RIVIERABANCA",
+          "carattere": "lineare",
+          "lettere": "#5b5d63"
+        },
+        {
+          "dove": "dipinta@12.0:2.88-3.12x2.3 fuori=0.19",
+          "testo": "RIVIERABANCA",
+          "carattere": "lineare",
+          "lettere": "#5b5d63"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 42, raddrizzate sul muro misurato: posto e misure ±10 cm. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/223788277",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0655481,
+        12.5615124
+      ],
+      "a": [
+        44.0657304,
+        12.5617546
+      ],
+      "insegne": [
+        {
+          "dove": "dipinta@3.0:2.97-3.21x2.3 fuori=0.19",
+          "testo": "RIVIERABANCA",
+          "carattere": "lineare",
+          "lettere": "#5b5d63"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 27, 33, raddrizzate sul muro misurato: posto e misure ±10 cm; la croce nella realta' e' stesa sul muro fra le due parole. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "nuovo/tiberio-palazzo-tondo",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0647619,
+        12.5626146
+      ],
+      "a": [
+        44.0647115,
+        12.5626895
+      ],
+      "insegne": [
+        {
+          "dove": "lettere@3.94:4.2-4.52x3.65x0.08 fuori=0.05",
+          "testo": "FARMACIA",
+          "carattere": "grazie",
+          "lettere": "#5f7d66"
+        },
+        {
+          "dove": "croce@6.28:4.0-4.68x0.68x0.14 braccio=0.06",
+          "fondo": "#45634f"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 33, raddrizzate sul muro misurato: posto e misure ±10 cm. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "nuovo/tiberio-palazzo-tondo",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0647195,
+        12.5626775
+      ],
+      "a": [
+        44.0647041,
+        12.5627108
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@1.60:4.12-4.66x3.3x0.1 fuori=0.1",
+          "fondo": "#dcb94e"
+        },
+        {
+          "dove": "lettere@1.6:4.2-4.55x3.1x0.06 fuori=0.22",
+          "testo": "VERSARI",
+          "carattere": "grazie",
+          "lettere": "#5f7d66"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 71, 73, raddrizzate sul muro misurato: posto e misure ±10 cm. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/223787597",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0660676,
+        12.5607037
+      ],
+      "a": [
+        44.0660401,
+        12.5607121
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@1.56:3.13-3.88x3.14x0.18 fuori=0.32",
+          "testo": [
+            {
+              "testo": "TABACCHI",
+              "alta": 0.32,
+              "larga": 2.6,
+              "posto": [
+                0.2,
+                0.34
+              ]
+            },
+            {
+              "testo": "CARTOLERIA PROFUMERIA ARTICOLI DA REGALO",
+              "alta": 0.11,
+              "larga": 2.75,
+              "posto": [
+                0.05,
+                0.08
+              ],
+              "colore": "#1f4f86"
+            },
+            {
+              "testo": "NON SOLO",
+              "alta": 0.09,
+              "larga": 0.33,
+              "posto": [
+                -1.36,
+                0.5
+              ],
+              "colore": "#e8c33c"
+            },
+            {
+              "testo": "FUMO",
+              "alta": 0.1,
+              "larga": 0.3,
+              "posto": [
+                -1.36,
+                0.34
+              ],
+              "colore": "#e8c33c"
+            }
+          ],
+          "fondo": "#3f86b4",
+          "lettere": "#f2f4f2",
+          "campi": [
+            {
+              "posto": [
+                0,
+                0.14
+              ],
+              "largo": 3.1,
+              "alto": 0.25,
+              "colore": "#e6bd3e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 73, raddrizzate sul muro misurato: posto e misure ±10 cm. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/223787597",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0660418,
+        12.560711
+      ],
+      "a": [
+        44.0660334,
+        12.5607172
+      ],
+      "insegne": [
+        {
+          "dove": "civico@0.55:2.38-2.54x0.2",
+          "testo": "113"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 71, 73, 74, raddrizzate sul muro misurato: posto e misure ±10 cm. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/223787597",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0660208,
+        12.5607126
+      ],
+      "a": [
+        44.0659562,
+        12.5608068
+      ],
+      "insegne": [
+        {
+          "dove": "bandiera@0.5:2.75-3.7x0.72x0.14 braccio=0.12",
+          "testo": [
+            {
+              "testo": "T",
+              "alta": 0.5,
+              "larga": 0.42,
+              "posto": [
+                0,
+                0.33
+              ]
+            },
+            {
+              "testo": "TABACCHI",
+              "alta": 0.09,
+              "larga": 0.56,
+              "posto": [
+                0,
+                0.1
+              ]
+            }
+          ],
+          "fondo": "#1d3d78",
+          "lettere": "#f1f2f2"
+        },
+        {
+          "dove": "cassonetto@8.03:2.57-2.96x2.05x0.12",
+          "testo": [
+            {
+              "testo": "energypoint",
+              "alta": 0.18,
+              "larga": 1.15,
+              "posto": [
+                -0.35,
+                0.12
+              ],
+              "carattere": "grassetto corsivo"
+            },
+            {
+              "testo": "SGR",
+              "alta": 0.13,
+              "larga": 0.36,
+              "posto": [
+                0.72,
+                0.17
+              ]
+            },
+            {
+              "testo": "LUCE e GAS",
+              "alta": 0.05,
+              "larga": 0.36,
+              "posto": [
+                0.72,
+                0.07
+              ],
+              "carattere": "lineare"
+            }
+          ],
+          "fondo": "#2b7ba8",
+          "lettere": "#f2f5f6"
+        },
+        {
+          "dove": "civico@9.47:2.58-2.72x0.16",
+          "testo": "107"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 75, raddrizzate sul muro misurato: posto e misure ±10 cm. Il lato sinistro del cartello e' coperto dal pino: POLLO e DE sono completati. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/223787949",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0659379,
+        12.5609259
+      ],
+      "a": [
+        44.065877,
+        12.5610147
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@4.82:1.62-2.97x1.7x0.05",
+          "testo": [
+            {
+              "testo": "POLLO",
+              "alta": 0.27,
+              "larga": 1.15,
+              "posto": [
+                0,
+                0.98
+              ]
+            },
+            {
+              "testo": "DE BORG",
+              "alta": 0.3,
+              "larga": 1.5,
+              "posto": [
+                0,
+                0.55
+              ]
+            },
+            {
+              "testo": "arrosto a legna",
+              "alta": 0.11,
+              "larga": 1.2,
+              "posto": [
+                0,
+                0.2
+              ],
+              "carattere": "lineare"
+            }
+          ],
+          "fondo": "#eceae4",
+          "lettere": "#2a2c2b"
+        },
+        {
+          "dove": "civico@0.42:2.26-2.4x0.18",
+          "testo": "103"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 55, 56, raddrizzate sul muro misurato: posto e misure ±10 cm. Senza il simbolo dell'azienda: il suo posto, a sinistra, resta bianco. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/223787664",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0656421,
+        12.5608703
+      ],
+      "a": [
+        44.065834,
+        12.5605905
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@4.55:2.58-4.54x8.3x0.34",
+          "testo": [
+            {
+              "testo": "CONAD",
+              "alta": 0.92,
+              "larga": 4.5,
+              "posto": [
+                -0.15,
+                0.5
+              ],
+              "carattere": "grassetto"
+            },
+            {
+              "testo": "CITY",
+              "alta": 0.55,
+              "larga": 1.7,
+              "posto": [
+                3.1,
+                0.5
+              ],
+              "carattere": "grassetto corsivo"
+            }
+          ],
+          "fondo": "#f4f2ec",
+          "lettere": "#7c2233",
+          "rilievo": 0.06
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 56, raddrizzate sul muro misurato: posto e misure ±10 cm. Il cartello degli studi e' bianco: ci sono nomi di persone. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "nuovo/tiberio-326-mezzo",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0656726,
+        12.560833
+      ],
+      "a": [
+        44.0658055,
+        12.5606392
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@9.85:8.56-9.5x3.9x0.04",
+          "fondo": "#eff2f4"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 53, raddrizzate sul muro misurato: posto e misure ±10 cm. Il nome prima di «immobiliare» e' coperto da un albero. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/223788405",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0653309,
+        12.5613087
+      ],
+      "a": [
+        44.0654227,
+        12.5610243
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@11.80:2.67-3.24x2.4x0.08",
+          "testo": [
+            {
+              "testo": "immobiliare",
+              "alta": 0.25,
+              "larga": 1.85,
+              "posto": [
+                0.25,
+                0.16
+              ]
+            }
+          ],
+          "fondo": "#e9e7e3",
+          "lettere": "#33363a"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 53, 54, raddrizzate sul muro misurato: posto e misure ±10 cm. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "way/1395134803",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0654289,
+        12.5611912
+      ],
+      "a": [
+        44.0654704,
+        12.5610562
+      ],
+      "insegne": [
+        {
+          "dove": "lettere@6.4:3.2-3.4x3.4x0.03 fuori=0.3",
+          "testo": "OSTERIA ROMANA",
+          "carattere": "lineare",
+          "lettere": "#d8d2c4"
+        },
+        {
+          "dove": "cassonetto@3.05:3.12-3.58x1.2x0.3",
+          "testo": [
+            {
+              "testo": "Daje Va’",
+              "alta": 0.22,
+              "larga": 0.85,
+              "posto": [
+                0,
+                0.12
+              ]
+            }
+          ],
+          "fondo": "#e5d6ae",
+          "lettere": "#6e2b26"
+        },
+        {
+          "dove": "cassonetto@11.00:3.3-3.78x1.4x0.3",
+          "testo": [
+            {
+              "testo": "Daje Va’",
+              "alta": 0.22,
+              "larga": 0.9,
+              "posto": [
+                0,
+                0.13
+              ]
+            }
+          ],
+          "fondo": "#e5d6ae",
+          "lettere": "#6e2b26"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 35, raddrizzate sul muro misurato: posto e misure ±10 cm. La fine della scritta e' coperta dalla tenda. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "relation/2970115",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0648932,
+        12.5624203
+      ],
+      "a": [
+        44.0648203,
+        12.5625329
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@3.45:2.24-2.6x2.2x0.06",
+          "testo": [
+            {
+              "testo": "CINEMA TIBERIO",
+              "alta": 0.2,
+              "larga": 2.0,
+              "posto": [
+                0,
+                0.08
+              ],
+              "carattere": "grazie"
+            }
+          ],
+          "fondo": "#efeeea",
+          "lettere": "#2c2c2e"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 34, raddrizzate sul muro misurato: posto e misure ±10 cm. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "nuovo/tiberio-palazzo-tondo",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0648088,
+        12.5625452
+      ],
+      "a": [
+        44.0647622,
+        12.5626149
+      ],
+      "insegne": [
+        {
+          "dove": "volant@5.6:2.2-2.31x1.5 fuori=1.33",
+          "testo": "SALUMERIA",
+          "carattere": "grassetto",
+          "lettere": "#cf7d78"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 37, raddrizzate sul muro misurato: posto e misure ±10 cm. La prima parola e' dietro un albero. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "relation/2970115",
+      "_via": "viale Tiberio",
+      "da": [
+        44.065053,
+        12.5621791
+      ],
+      "a": [
+        44.0650061,
+        12.5622484
+      ],
+      "insegne": [
+        {
+          "dove": "volant@3.65:2.36-2.52x1.85 fuori=1.53",
+          "testo": "VERDE “Ciro”",
+          "carattere": "grassetto",
+          "lettere": "#4f7d52"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 15, 16, raddrizzate sul muro misurato: posto e misure ±10 cm. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "relation/2970119",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0641791,
+        12.5635088
+      ],
+      "a": [
+        44.0641263,
+        12.5635548
+      ],
+      "insegne": [
+        {
+          "dove": "dipinta@5.17:2.5-3.0x1.25",
+          "testo": [
+            {
+              "testo": "PASTICCERIA",
+              "alta": 0.13,
+              "larga": 1.1,
+              "posto": [
+                0,
+                0.27
+              ],
+              "carattere": "grazie"
+            },
+            {
+              "testo": "Vecchi",
+              "alta": 0.17,
+              "larga": 0.65,
+              "posto": [
+                0,
+                0.03
+              ],
+              "carattere": "grazie corsivo"
+            }
+          ],
+          "lettere": "#4a4a3c"
+        }
+      ]
+    },
+    {
+      "_nota": "Fotografie rimini3dproject2027 23, raddrizzate sul muro misurato: posto e misure ±10 cm. La meta' sinistra e' dietro una pianta. Solo i nomi, coi nostri caratteri: niente marchi, disegni, persone, telefoni.",
+      "edificio": "relation/2970119",
+      "_via": "viale Tiberio",
+      "da": [
+        44.0642626,
+        12.5634378
+      ],
+      "a": [
+        44.0641791,
+        12.5635088
+      ],
+      "insegne": [
+        {
+          "dove": "cassonetto@4.10:1.27-2.08x0.82x0.04",
+          "testo": [
+            {
+              "testo": "SOTTO",
+              "alta": 0.15,
+              "larga": 0.62,
+              "posto": [
+                0,
+                0.45
+              ]
+            },
+            {
+              "testo": "SALE",
+              "alta": 0.19,
+              "larga": 0.62,
+              "posto": [
+                0,
+                0.2
+              ]
+            }
+          ],
+          "fondo": "#f0efec",
+          "lettere": "#232323"
+        }
+      ]
+    }
+  ]
+}

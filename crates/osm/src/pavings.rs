@@ -25,6 +25,8 @@
 //! (47 cm) or `stretti` (37.5 cm); `cerchi` are cubes in rows round a
 //! `centro`, out to a `raggio`.
 //!
+//! `crepe` are the cracks of an asphalt, corner after corner, filled with tar;
+//! `"asfalto nuovo"` and `"asfalto vecchio"` are the stones of its patches.
 //! `chiusini` are round lids (`centro`, `largo` the diameter in metres) and
 //! `caditoie` the grates of the drains (`centro`, `lunga` along the bearing
 //! `verso`, `larga` across it).
@@ -76,6 +78,10 @@ enum Written {
     RedPaint,
     #[serde(rename = "bitume")]
     Tar,
+    #[serde(rename = "asfalto nuovo")]
+    FreshAsphalt,
+    #[serde(rename = "asfalto vecchio")]
+    WornAsphalt,
 }
 
 impl From<Written> for Stone {
@@ -92,6 +98,8 @@ impl From<Written> for Stone {
             Written::YellowPaint => Self::YellowPaint,
             Written::RedPaint => Self::RedPaint,
             Written::Tar => Self::Tar,
+            Written::FreshAsphalt => Self::FreshAsphalt,
+            Written::WornAsphalt => Self::WornAsphalt,
         }
     }
 }
@@ -189,11 +197,21 @@ struct Grate {
     verso: f32,
 }
 
+/// A crack in the asphalt: where it goes, corner after corner, and how wide
+/// it gapes, in metres.
+#[derive(Debug, Clone, Deserialize)]
+struct Crack {
+    punti: Vec<[f64; 2]>,
+    larga: f32,
+}
+
 /// The design of one place.
 #[derive(Debug, Clone, Default, Deserialize)]
 struct Drawing {
     #[serde(default)]
     fasce: Vec<Stripe>,
+    #[serde(default)]
+    crepe: Vec<Crack>,
     #[serde(default)]
     anelli: Vec<Ring>,
     #[serde(default)]
@@ -273,6 +291,12 @@ impl Pavings {
                 let laid = Inlay::stripe(plan(stripe.da)?, plan(stripe.a)?, stripe.larga).ok()?;
                 Some(laid.in_stone(stripe.pietra.into()))
             }));
+            for crack in &drawing.crepe {
+                pieces.extend(crack.punti.windows(2).map(|ends| {
+                    let laid = Inlay::stripe(plan(ends[0])?, plan(ends[1])?, crack.larga).ok()?;
+                    Some(laid.in_stone(Stone::Tar))
+                }));
+            }
             pieces.extend(drawing.anelli.iter().map(|ring| {
                 let whole = Inlay::ring(plan(ring.centro)?, ring.raggio, ring.larga).ok()?;
                 let laid = match ring.arco {
@@ -589,6 +613,30 @@ mod tests {
         assert_eq!(report.covers, (2, 2));
         assert!(matches!(covers[0], Cover::Round { diameter, .. } if diameter == 0.6));
         assert!(matches!(covers[1], Cover::Grate { along, .. } if along.distance(Vec2::X) < 1e-5));
+    }
+
+    #[test]
+    fn a_crack_is_tar_from_corner_to_corner_and_a_patch_is_asphalt() {
+        let (projection, window) = rimini();
+        let (lat, lon) = (LatLon::RIMINI.lat(), LatLon::RIMINI.lon());
+        let (north, east) = (lat + 0.00002, lon + 0.00003);
+        let text = format!(
+            r#"{{"viale": {{
+                "crepe": [{{"punti": [[{lat}, {lon}], [{north}, {lon}], [{north}, {east}]], "larga": 0.03}}],
+                "fasce": [{{"da": [{lat}, {lon}], "a": [{north}, {east}], "larga": 0.8, "pietra": "asfalto nuovo"}},
+                          {{"da": [{lat}, {lon}], "a": [{north}, {east}], "larga": 2, "pietra": "asfalto vecchio"}}]}}}}"#
+        );
+        let pavings = parse_pavings(text.as_bytes()).expect("valid");
+        let (pieces, left_out) = pavings.inlays(&projection, window);
+        assert_eq!(left_out, 0);
+        let stones: Vec<Stone> = pieces.iter().map(Inlay::stone).collect();
+        let expected = [
+            Stone::FreshAsphalt,
+            Stone::WornAsphalt,
+            Stone::Tar,
+            Stone::Tar,
+        ];
+        assert_eq!(stones, expected);
     }
 
     #[test]

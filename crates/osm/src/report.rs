@@ -29,6 +29,8 @@ pub struct Report {
     pub roofs_by_eye: usize,
     /// What stands on the roofs: seen there, or put where it usually is.
     pub on_roofs: crate::on_roofs::OnRoofCount,
+    /// The signs that hang on the walls.
+    pub signs: crate::signs::SignCount,
     /// Roofs whose colour was seen in the picture from the air: those of
     /// tiles, and those of anything else.
     pub roofs_seen: (usize, usize),
@@ -139,6 +141,13 @@ impl Report {
                 f,
                 "scale della mappa: {} coi loro gradini, {} in piano (lì il terreno non sale)",
                 self.stairs.0, self.stairs.1
+            )?;
+        }
+        if self.signs != crate::signs::SignCount::default() {
+            writeln!(
+                f,
+                "insegne, targhe e civici: {} ({} senza scritta perché non si legge, {} luminose)",
+                self.signs.hung, self.signs.blank, self.signs.lit
             )?;
         }
         if self.quays != 0 {

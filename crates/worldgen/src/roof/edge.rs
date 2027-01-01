@@ -218,21 +218,41 @@ fn rafters(
     }
 }
 
-/// The railing of a terrace on a roof: how high its foot and its top are over
-/// the roof, how far inside the wall it stands, how far apart its bars are and
-/// how thick, and how far it goes along the two sides.
-const RAILING: ((f32, f32), f32, (f32, f32), f32) = ((0.45, 1.25), 0.12, (0.15, 0.016), 3.0);
+/// The railing of a terrace on a roof: how far inside the wall it stands, how
+/// far apart its bars are and how thick.
+const RAILING: (f32, (f32, f32)) = (0.12, (0.15, 0.016));
+
+/// Where such a railing is: how high its foot and its top are over the roof,
+/// and how far it goes along the two sides.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct Railing {
+    levels: (f32, f32),
+    back: f32,
+}
+
+/// On the parapet of a flat roof, round its front.
+pub(super) const ON_A_PARAPET: Railing = Railing {
+    levels: (0.45, 1.25),
+    back: 3.0,
+};
+/// On the edge of a roof with a great cornice, as far back as the house goes:
+/// there is no parapet to end behind.
+pub(super) const ON_A_CORNICE: Railing = Railing {
+    levels: (0.0, 1.0),
+    back: f32::INFINITY,
+};
 
 /// The iron railing somebody saw round the terrace of a house: along its
-/// front and the first metres of its sides, on the parapet.
-pub(super) fn railing(building: &Building, top: f32, chunk: &mut Chunk) {
+/// front and its sides.
+pub(super) fn railing(building: &Building, top: f32, kind: Railing, chunk: &mut Chunk) {
     let Some((lot, colour)) = building
         .lot()
         .and_then(|lot| Some((lot, lot.look().terrace_rail?)))
     else {
         return;
     };
-    let ((foot, head), inside, (apart, thick), back) = RAILING;
+    let ((foot, head), (inside, (apart, thick))) = (kind.levels, RAILING);
+    let back = kind.back.min(lot.depth() - inside);
     let (along, inwards) = (lot.along(), lot.inwards());
     let corner = |x: f32, y: f32| lot.from() + along * x + inwards * y;
     let (left, right) = (inside, lot.width() - inside);
@@ -512,5 +532,20 @@ mod tests {
         assert!(west > 0.1 && east < 11.9 && east - west > 11.7);
         let (back, front) = span(rail.iter().map(|p| p.z));
         assert!((front + 0.12).abs() < 0.02 && (back + 3.0).abs() < 0.02);
+        // On a great cornice there is no parapet: from the floor, and as far
+        // back as the house goes.
+        let look = HouseLook {
+            terrace_rail: Some(DARK),
+            ..HouseLook::default()
+        };
+        let tall = house(RoofShape::Flat, look, false);
+        let deep = tall.lot().expect("a house").depth();
+        let mut chunk = Chunk::default();
+        railing(&tall, 6.0, ON_A_CORNICE, &mut chunk);
+        let rail = points(&chunk, Surface::Metal);
+        let (low, high) = span(rail.iter().map(|p| p.y));
+        assert!((low - 6.0).abs() < 0.01 && (high - 7.0).abs() < 0.01);
+        let (back, _) = span(rail.iter().map(|p| p.z));
+        assert!((back + deep - 0.12).abs() < 0.02, "{back} of {deep}");
     }
 }

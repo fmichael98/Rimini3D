@@ -309,6 +309,7 @@ pub fn square_with(buildings: Vec<Building>) -> CityParts {
         covers: Vec::new(),
         lights: Vec::new(),
         cables: Vec::new(),
+        signs: Vec::new(),
         terrain: Terrain::flat(),
         patinas: Vec::new(),
     }
@@ -357,6 +358,7 @@ pub fn station_parts() -> CityParts {
             fall: Vec2::ZERO,
             make: Make::Stone,
             colour: None,
+            edge: None,
         }),
         ..BuildingSpec::new(
             ElementId(9013),

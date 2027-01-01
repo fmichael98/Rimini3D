@@ -179,6 +179,7 @@ pub fn draw(city: &City) -> String {
             | PropKind::Pole(_)
             | PropKind::LightTower(_)
             | PropKind::TwinLamp(..)
+            | PropKind::HookLamp(..)
             | PropKind::Lantern(_)
             | PropKind::CarriageLamp(_) => ("#222222", 0.3),
             PropKind::Fountain => ("#6fa8c8", 2.5),

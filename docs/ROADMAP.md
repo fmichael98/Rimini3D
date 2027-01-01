@@ -317,8 +317,10 @@ una pull request piccola; quando è unito lo si spunta qui.
 10. [ ] **Intonaci vissuti**: macchie di umido in basso, colature sotto i
         davanzali, zoccolature scrostate (oggi il colore è uniforme).
 11. [ ] **Dettagli di strada**: grondaie e pluviali fra una casa e l'altra,
-        insegne (inventate), tende, lampioni a braccio sui muri, dehors,
-        biciclette, cassonetti.
+        tende, lampioni a braccio sui muri, dehors, biciclette, cassonetti.
+        Le **insegne** sì (ADR 0031): si scrivono in `data/osm/insegne.json`,
+        coi nomi letti sulle fotografie; restano le vie che nessuno ha
+        fotografato, un corsivo da insegna e un carattere stretto.
 11a. [ ] **La città per centri** (richiesta dell'autore, dicembre 2026): si lavora
        da quattro centri (piazza Cavour, Arco d'Augusto, Ponte di Tiberio,
        Stazione) e ci si allarga solo dopo aver chiuso lì palazzi e strade.
@@ -428,10 +430,13 @@ qui (ADR 0012, contratto in `docs/PACCHETTO.md`).
       dipinti, sporco e danni dove le fotografie li mostrano; sagrato più basso
       della via coi due gradini e i suoi paracarri. Restano: il lato sinistro
       dietro la cancellata, i palazzi attorno, l'interno.
-- [ ] **Viale Tiberio** dalle fotografie: fatti il palazzo tondo (fronte curvo,
-      ADR 0030) e le due case all'angolo di via San Giuliano. Restano: le altre
-      case dei due lati, la strada coi suoi arredi, i pini, il giardino verso la
-      rotatoria.
+- [x] **Viale Tiberio** dalle fotografie, dal ponte alla rotatoria: le case dei
+      due lati (fronte curvo, ADR 0030), strada, pini uno per uno, insegne (ADR
+      0031) e arredo. Restano pochi dettagli, scritti nella sua scheda.
+- [ ] **Ogni strada diversa**: la texture dell'asfalto non ha più crepe sue;
+      tono, toppe, crepe e chiusini si scrivono strada per strada quando la si
+      passa con le fotografie. Fatto: viale Tiberio. Le altre hanno un grigio
+      loro, ricavato dal nome.
 - [x] **Le texture non si ripetono** (ADR 0023): nella pagina intonaco, prati,
       asfalto, mattoni, pietre, lastre e coppi prendono ogni volta un pezzo
       diverso della loro immagine, sui giunti veri. Restano: il gioco Bevy, il

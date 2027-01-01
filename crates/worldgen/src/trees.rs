@@ -59,8 +59,8 @@ fn stem(form: TreeForm) -> (Surface, [u8; 3], (f32, f32)) {
         TreeForm::Plane => (Surface::PaleBark, [206, 200, 170], (0.26, 0.34)),
         TreeForm::Linden => (Surface::Bark, [230, 230, 226], (0.2, 0.27)),
         TreeForm::HolmOak => (Surface::Bark, [206, 198, 190], (0.2, 0.28)),
-        // Plates of red-brown bark.
-        TreeForm::StonePine => (Surface::PaleBark, [150, 100, 72], (0.58, 0.7)),
+        // Thick plates of bark, grey outside and brown in the cracks.
+        TreeForm::StonePine => (Surface::PaleBark, [150, 124, 104], (0.42, 0.54)),
         TreeForm::Cypress => (Surface::Bark, [206, 198, 190], (0.04, 0.07)),
         // A pale grey trunk.
         TreeForm::Poplar => (Surface::PaleBark, [190, 192, 180], (0.24, 0.32)),
@@ -339,7 +339,7 @@ mod tests {
             (TreeForm::Plane, 878, 294),
             (TreeForm::Linden, 1590, 442),
             (TreeForm::HolmOak, 1384, 410),
-            (TreeForm::StonePine, 1342, 462),
+            (TreeForm::StonePine, 1522, 504),
             (TreeForm::Cypress, 1796, 506),
             (TreeForm::Poplar, 1172, 394),
             (TreeForm::Palm, 680, 240),

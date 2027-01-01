@@ -343,10 +343,12 @@ fn flat(building: &Building, footprint: &Region, style: &Style, chunk: &mut Chun
         .seen()
         .is_some_and(|(_, seen)| seen.crown().is_some())
     {
-        // The great cornice is the edge of the roof: nothing stands on it.
+        // The great cornice is the edge of the roof: no parapet stands on
+        // it, only the railing somebody saw.
+        edge::railing(building, top, edge::ON_A_CORNICE, chunk);
         return;
     }
-    edge::railing(building, top, chunk);
+    edge::railing(building, top, edge::ON_A_PARAPET, chunk);
     let fortified = building.kind() == BuildingKind::Fortification;
     let (height, thickness) = if fortified { (1.0, 0.55) } else { (0.45, 0.3) };
     let (mesh, tile) = (chunk.surface(style.wall), style.wall.tile_metres());

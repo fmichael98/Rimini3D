@@ -131,6 +131,20 @@ progetto.
 - **Cardo** — © David J. Perry, SIL Open Font License 1.1
   (`assets/fonts/Cardo-LICENZA.txt`).
 
+Con questi tre file sono scritte anche le insegne dei negozi, le targhe delle vie
+e i numeri civici della mappa (ADR 0031): le lettere sono dipinte dai contorni del
+carattere, senza cambiarlo.
+
+## Nomi e insegne dei negozi
+
+I nomi sono quelli che si leggono sulle fotografie **rimini3dproject2027** (uso
+libero per questo progetto; non sono nella repo) e su quelle dell'autore, dei suoi
+familiari e amici, e dicono solo che lì c'è quel negozio. Nomi e marchi restano dei
+loro proprietari, che con questa mappa non hanno a che fare. Dove più sotto è
+scritto che le insegne restano fuori, vale per com'era prima del 31 dicembre 2026.
+I marchi disegnati, i caratteri propri di un'azienda, i nomi di persone, i telefoni
+e gli indirizzi web restano fuori.
+
 ## Programmi
 
 Il gioco è scritto in Rust con il motore **Bevy** (MIT o Apache 2.0) e con le

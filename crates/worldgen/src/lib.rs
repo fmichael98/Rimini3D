@@ -48,11 +48,13 @@ mod relief;
 mod roof;
 mod rough;
 mod shrubs;
+mod signs;
 pub mod skylight;
 mod statue;
 mod stone_bridge;
 mod street_things;
 mod temple;
+mod tent;
 mod trees;
 mod tube;
 mod turned;
@@ -473,6 +475,11 @@ fn houses(city: &City, detail: Detail, world: &mut World) {
             chunk.root_since(&mark, &|_| level, DUG_IN);
             continue;
         }
+        if tent::is_one(building) {
+            tent::tent(building, chunk);
+            chunk.lift_since(&mark, &|_| level);
+            continue;
+        }
         let fronts = building::walls_with(city, building, &style, chunk, detail);
         // The roof of an open hall is built with it (one sees it from below),
         // and so are those of a church with a lantern.
@@ -514,6 +521,7 @@ fn raised<'a>(city: &'a City, detail: Detail, mut loose: Option<&mut Vec<Loose<'
     furniture(city, detail, &mut world, loose.as_deref_mut());
     fixtures::hang(city, &mut world);
     algae(city, &waters, &mut world);
+    signs::hang(city, &mut world);
     street_things::overhead(city, &mut world);
     mural::paintings(city, &mut world);
     // Walls, fences and hedges follow the ground, and so do bridges: every
@@ -869,6 +877,23 @@ mod tests {
         arch.surveyed(&gate).ok().map(Monument::Arch)
     }
 
+    /// Every vertex is complete and every index points at one.
+    fn assert_complete(mesh: &MeshBuffer) {
+        let count = mesh.positions.len();
+        assert!(
+            mesh.normals.len() == count
+                && mesh.uvs.len() == count
+                && mesh.tangents.len() == count
+                && mesh.colours.len() == count
+        );
+        assert!(mesh.indices.iter().all(|index| (*index as usize) < count));
+        let at = mesh.positions.iter().flatten();
+        let all = at.chain(mesh.uvs.iter().flatten());
+        assert!(all.copied().all(f32::is_finite));
+        let long = |n: &[f32; 3]| n[0] * n[0] + n[1] * n[1] + n[2] * n[2];
+        assert!(mesh.normals.iter().all(|n| (long(n) - 1.0).abs() < 1e-3));
+    }
+
     #[test]
     fn the_district_becomes_a_world_and_always_the_same_one() {
         use rimini_domain::city::{Area, AreaKind, ElementId, Paving, Street, StreetKind};
@@ -936,27 +961,7 @@ mod tests {
         for (_, chunk) in world.chunks() {
             for (surface, mesh) in chunk.surfaces() {
                 surfaces.insert(surface);
-                // Every vertex is complete and every index points at one.
-                let count = mesh.positions.len();
-                assert!(
-                    mesh.normals.len() == count
-                        && mesh.uvs.len() == count
-                        && mesh.tangents.len() == count
-                        && mesh.colours.len() == count
-                );
-                assert!(mesh.indices.iter().all(|index| (*index as usize) < count));
-                assert!(
-                    mesh.positions
-                        .iter()
-                        .flatten()
-                        .chain(mesh.uvs.iter().flatten())
-                        .all(|value| value.is_finite())
-                );
-                assert!(
-                    mesh.normals
-                        .iter()
-                        .all(|n| (n[0] * n[0] + n[1] * n[1] + n[2] * n[2] - 1.0).abs() < 1e-3)
-                );
+                assert_complete(mesh);
             }
         }
         // The crowns are in the grove, planted.
@@ -971,8 +976,14 @@ mod tests {
         // Nor is anything there of the new brickwork of piazza sull'Acqua.
         let (red, _) = brickwork::laid(rimini_domain::city::Colour([160, 98, 66]));
         surfaces.insert(red);
-        // And no wall of the district is painted.
+        // And no wall of the district is painted, and no sign hangs on one
+        // (`signs` has its own tests).
         surfaces.insert(Surface::Mural);
+        surfaces.extend(
+            Surface::ALL
+                .into_iter()
+                .filter(|surface| surface.is_a_sign()),
+        );
         assert_eq!(
             surfaces.len(),
             Surface::ALL.len(),

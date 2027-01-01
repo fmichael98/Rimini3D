@@ -56,6 +56,7 @@ pub mod ruin;
 pub mod seen;
 pub mod shape;
 pub mod shrubs;
+pub mod sign;
 pub mod standing;
 pub mod statue;
 pub mod stops;

@@ -107,7 +107,12 @@ const BRICKS: Tint = [0.42, 0.15, 0.07, 1.0];
 /// the picture a colour is has to be reckoned in light. (The others stay
 /// within a shade or two of their picture, and their tints were chosen by
 /// eye with the numbers of the picture itself.)
-const PAINTED_PALE: [Surface; 3] = [Surface::SawnSlabs, Surface::Concrete, Surface::PaleBrick];
+const PAINTED_PALE: [Surface; 4] = [
+    Surface::SawnSlabs,
+    Surface::Concrete,
+    Surface::PaleBrick,
+    Surface::Asphalt,
+];
 /// From the numbers of a picture to light, as a power.
 const GAMMA: f32 = 2.2;
 /// The middle colour of each stone paving as it is laid (red, green, blue
@@ -115,9 +120,11 @@ const GAMMA: f32 = 2.2;
 /// `assets/materials`, and of the others as they are painted (a test paints
 /// them and compares). A tint is a part of this, so this is the lightest
 /// and warmest they can be.
-const AS_LAID: [(Surface, [f32; 3]); 13] = [
+const AS_LAID: [(Surface, [f32; 3]); 14] = [
     (Surface::Slabs, [158.0, 144.0, 126.0]),
     (Surface::Sett, [145.0, 139.0, 127.0]),
+    // Made paler than any road by `scripts/asfalto_liscio.py`.
+    (Surface::Asphalt, [150.0, 148.0, 144.0]),
     (Surface::Porphyry, PAINTED[0]),
     (Surface::Flagstone, PAINTED[1]),
     (Surface::Granite, PAINTED[2]),
@@ -203,8 +210,16 @@ const ROUND: (f32, u16, u16) = (7.0, 16, 96);
 const GRAVEL: Tint = [0.95, 0.9, 0.8, 1.0];
 /// The middle colour of the photograph of the gravel.
 const GRAVEL_AS_LAID: [f32; 3] = [170.0, 166.0, 155.0];
-/// Cycle paths: red asphalt.
-const CYCLE_PATH: Tint = [1.0, 0.44, 0.36, 1.0];
+/// The asphalt of a road nobody saw the colour of: from the darkest, laid
+/// last, to the palest, that has been in the sun for years.
+const ROADS: (f32, f32) = (94.0, 122.0);
+/// Asphalt in a place that is not a street, as a tint.
+pub(crate) const ASPHALT: Tint = [0.52, 0.52, 0.52, 1.0];
+/// A trench closed not long ago, and a strip the sun has bleached.
+const FRESH: Colour = Colour([78, 78, 80]);
+const BLEACHED: Colour = Colour([139, 137, 132]);
+/// Cycle paths: asphalt that was red.
+const CYCLE_PATH: Colour = Colour([112, 78, 71]);
 /// Road paint.
 const WHITE: Tint = [0.95, 0.95, 0.92, 1.0];
 /// The same for the buses, worn by them.
@@ -694,16 +709,32 @@ impl<'a> Grains<'a> {
 /// A tint a little darker or lighter than the next: the same name (or, for
 /// a street without one, the same number), the same shade.
 fn shaded(tint: Tint, name: Option<&str>, number: u64) -> Tint {
+    shade(tint, 1.0 - SHADES * chance_of(name, number).unit())
+}
+
+/// The asphalt of a street nobody saw the colour of: some grey, warmer or
+/// colder, always the same for the same street.
+fn of_its_year(name: Option<&str>, number: u64) -> Tint {
+    let mut chance = chance_of(name, number);
+    let (light, warm) = (chance.range(ROADS.0, ROADS.1), chance.range(-2.0, 3.0));
+    let colour = [light + warm, light, light - warm].map(|channel| channel.round() as u8);
+    asphalt_seen(Colour(colour))
+}
+
+/// The tint that gives asphalt a colour somebody saw from the ground.
+fn asphalt_seen(colour: Colour) -> Tint {
+    seen_as(Surface::Asphalt, Tone::FromTheGround(colour))
+}
+
+/// The chance that belongs to a street: to its name if it has one.
+fn chance_of(name: Option<&str>, number: u64) -> DetRng {
     // FNV-1a: the same on every machine.
     let seed = name.map_or(number, |name| {
         name.bytes().fold(0xCBF2_9CE4_8422_2325_u64, |hash, byte| {
             (hash ^ u64::from(byte)).wrapping_mul(0x0100_0000_01B3)
         })
     });
-    shade(
-        tint,
-        1.0 - SHADES * DetRng::new(seed ^ 0x53_54_52_41_44_41).unit(),
-    )
+    DetRng::new(seed ^ 0x53_54_52_41_44_41)
 }
 
 /// Streets, the more important first; among equals the wider, then the
@@ -949,6 +980,8 @@ fn drawn_with(stone: Stone) -> (Surface, Tint) {
         Stone::Cast => (Surface::Concrete, WASHED),
         Stone::RedPaint => (Surface::Paint, RED),
         Stone::Tar => (Surface::Paint, TAR),
+        Stone::FreshAsphalt => (Surface::Asphalt, asphalt_seen(FRESH)),
+        Stone::WornAsphalt => (Surface::Asphalt, asphalt_seen(BLEACHED)),
     }
 }
 
@@ -1126,6 +1159,8 @@ fn part_of(surface: Surface, tone: Colour) -> Tint {
     let most = part.iter().copied().fold(1.0, f32::max);
     let darkest = match surface {
         Surface::Wood => DARKEST_PLANKS,
+        // Paler than any road: a fresh trench is half of it.
+        Surface::Asphalt => 0.3,
         // Painted nearly white: the whole colour is in the tint.
         Surface::PaleBrick => 0.0,
         _ => DARKEST_TONE,
@@ -1340,21 +1375,37 @@ fn carriageways(city: &City, grains: &Grains, skin: &mut Skin) -> Vec<Region> {
         );
     }
     squares_of_stone(city, low, skin);
-    // The same asphalt for all the roads: where two of them meet there is
-    // no seam to see, only the mottling of years of traffic. It is laid bed
-    // by bed, each one a small job.
-    let asphalt = Laying {
+    let asphalt = |tint: Tint| Laying {
         height: low,
         surface: Surface::Asphalt,
-        tint: [1.0, 1.0, 1.0, 1.0],
+        tint,
         grain: grains.town,
         walked: true,
     };
-    for bed in &beds {
-        skin.claim(bed, asphalt);
+    // The patches, each one with a tone of its own; then the roads somebody
+    // saw the colour of.
+    for stone in [Stone::FreshAsphalt, Stone::WornAsphalt] {
+        let patches = union(&lines_on_the_road(city, stone));
+        skin.claim(
+            &intersection(&patches, &lower),
+            asphalt(drawn_with(stone).1),
+        );
     }
-    for (_, park) in squares(city, Paving::Asphalt) {
-        skin.claim(&park, asphalt);
+    let (seen, others): (Vec<_>, Vec<_>) =
+        squares(city, Paving::Asphalt).partition(|(square, _)| square.tone().is_some());
+    for (square, park) in seen {
+        let tone = square
+            .tone()
+            .map_or(ASPHALT, |tone| seen_as(Surface::Asphalt, tone));
+        skin.claim(&park, asphalt(tone));
+    }
+    // Every street was laid in a year of its own: no two are of the same
+    // grey. Bed by bed, each one a small job.
+    for (road, bed) in roads.iter().zip(&beds) {
+        skin.claim(bed, asphalt(of_its_year(road.name(), road.id().0)));
+    }
+    for (square, park) in others {
+        skin.claim(&park, asphalt(of_its_year(None, square.id().0)));
     }
     lower
 }
@@ -1451,17 +1502,13 @@ fn paths_and_pavements(city: &City, grains: &Grains, skin: &mut Skin) {
         .filter(|street| street.paving() == Paving::Asphalt && !street.is_carriageway());
     for path in by_importance(asphalt) {
         let tint = if path.kind() == StreetKind::Cycleway {
-            CYCLE_PATH
+            shaded(asphalt_seen(CYCLE_PATH), path.name(), path.id().0)
         } else {
-            [1.0, 1.0, 1.0, 1.0]
+            of_its_year(path.name(), path.id().0)
         };
         skin.claim(
             &band(path.line().points(), path.width()),
-            level(
-                Surface::Asphalt,
-                shaded(tint, path.name(), path.id().0),
-                grains.along(path),
-            ),
+            level(Surface::Asphalt, tint, grains.along(path)),
         );
     }
     for (square, region) in squares(city, Paving::Gravel) {
@@ -2818,6 +2865,29 @@ mod tests {
         let [stone, ..] = under(&world, Surface::Kerb, Vec2::new(0.3, 2.1)).expect("a kerb");
         assert!(stone.2[0] > 2.0 * stone.2[2], "it is brown: {stone:?}");
         assert!(under(&world, Surface::Kerb, Vec2::new(0.3, 3.0)).is_none());
+    }
+
+    #[test]
+    fn no_two_streets_are_of_the_same_grey_and_a_patch_is_darker_than_its_road() {
+        let [first, second]: [&[(f32, f32)]; 2] =
+            [&[(-40.0, 0.0), (40.0, 0.0)], &[(-40.0, 40.0), (40.0, 40.0)]];
+        let streets = [
+            (first, 6.0, Paving::Asphalt, None),
+            (second, 6.0, Paving::Asphalt, None),
+        ];
+        let world = few_streets(&streets, |parts| {
+            let trench = Inlay::stripe(Vec2::new(10.0, -1.0), Vec2::new(14.0, -1.0), 0.8);
+            parts
+                .inlays
+                .push(trench.expect("a trench").in_stone(Stone::FreshAsphalt));
+        });
+        let grey = |at: Vec2| {
+            let [asphalt, ..] = under(&world, Surface::Asphalt, at).expect("asphalt");
+            asphalt.2[1]
+        };
+        let (road, other) = (grey(Vec2::new(-20.0, 0.3)), grey(Vec2::new(-20.0, 40.3)));
+        assert!((road / other - 1.0).abs() > 0.03, "{road} and {other}");
+        assert!(grey(Vec2::new(12.0, -1.1)) < 0.8 * road);
     }
 
     #[test]

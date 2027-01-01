@@ -20,7 +20,7 @@ pub const LARGEST: f32 = 80.0;
 /// The longest stripe, in metres.
 pub const LONGEST: f32 = 600.0;
 /// The narrowest stripe, in metres: a joint between two stones is not a design.
-pub const NARROWEST: f32 = 0.05;
+pub const NARROWEST: f32 = 0.015;
 /// The fewest and the most rays a sun can have.
 pub const RAYS: (u16, u16) = (3, 64);
 
@@ -79,6 +79,10 @@ pub enum Stone {
     RedPaint,
     /// Tar run into a crack of the asphalt, or around a patch.
     Tar,
+    /// Asphalt laid not long ago, nearly black: the fill of a trench.
+    FreshAsphalt,
+    /// Asphalt bleached by the years: a strip nobody laid again.
+    WornAsphalt,
     /// Iron left to rust: a grating in its frame, the grass coming through.
     Grate,
 }
@@ -95,6 +99,12 @@ impl Stone {
     #[must_use]
     pub fn is_let_in(self) -> bool {
         self.is_grate() || self == Self::Cast
+    }
+
+    /// Whether it is a patch in the asphalt of a road.
+    #[must_use]
+    pub fn is_patch(self) -> bool {
+        matches!(self, Self::FreshAsphalt | Self::WornAsphalt)
     }
 
     /// Whether it is painted, not laid.

@@ -50,12 +50,12 @@ const LESENE: &str = "lesena";
 const BLANK: &str = "cieco";
 
 /// A number of a measure, with a point or a comma.
-fn number(text: &str) -> Option<f32> {
+pub(crate) fn number(text: &str) -> Option<f32> {
     text.trim().replace(',', ".").parse().ok()
 }
 
 /// Two numbers with a dash between them.
-fn range(text: &str) -> Option<(f32, f32)> {
+pub(crate) fn range(text: &str) -> Option<(f32, f32)> {
     let (from, to) = text.split_once('-')?;
     Some((number(from)?, number(to)?))
 }
@@ -107,7 +107,7 @@ fn detail(opening: &mut OpeningSpec, word: &str) -> bool {
 
 /// The places of one thing, or of several at the same distance one from the
 /// other: `2.4`, or `2.4+3.1*5`.
-fn places(text: &str) -> Option<Vec<f32>> {
+pub(crate) fn places(text: &str) -> Option<Vec<f32>> {
     let Some((first, rest)) = text.split_once('+') else {
         return Some(vec![number(text)?]);
     };
