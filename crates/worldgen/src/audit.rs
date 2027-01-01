@@ -697,7 +697,9 @@ pub fn check(city: &City, world: &World, sampling: &Sampling) -> Report {
                 edge,
                 of,
             } if (feet - top).abs() > LEVEL && (feet - edge).abs() > LEVEL => {
-                if of == Matter::Asphalt && (feet - top - KERB).abs() <= LEVEL {
+                // The iron that lies so low is a lid or a grate of the road.
+                let road = matches!(of, Matter::Asphalt | Matter::Iron);
+                if road && (feet - top - KERB).abs() <= LEVEL {
                     report.kerbs += 1;
                     None
                 } else if of == Matter::Iron && (top - feet - RAIL_HEIGHT).abs() <= LEVEL {
@@ -751,6 +753,37 @@ mod tests {
                 )
             })
             .collect()
+    }
+
+    #[test]
+    fn a_lid_in_the_road_is_as_low_as_the_asphalt_around_it() {
+        use rimini_domain::city::{ElementId, Paving, Street, StreetKind};
+        use rimini_domain::cover::Cover;
+
+        let line = vec![Vec2::new(-30.0, 0.0), Vec2::new(30.0, 0.0)];
+        let (kind, paving) = (StreetKind::Local, Some(Paving::Asphalt));
+        let road = Street::new(ElementId(1), line, kind, Some(7.0), paving, None, false);
+        // Four rows of them, so that somebody steps on one.
+        let places = (-40..40)
+            .flat_map(|step| [-2.25, -0.75, 0.75, 2.25].map(|y| Vec2::new(step as f32 * 0.7, y)));
+        let lids = places.filter_map(|at| Cover::round(at, 0.65).ok());
+        let parts = CityParts {
+            name: "road".into(),
+            streets: road.into_iter().collect(),
+            covers: lids.collect(),
+            ..district_parts()
+        };
+        assert_eq!(parts.covers.len(), 320);
+        let city = city(CityParts {
+            buildings: Vec::new(),
+            ..parts
+        });
+        let report = check(&city, &build(&city), &Sampling::close());
+        let iron = report
+            .of(Kind::Adrift)
+            .filter(|found| found.matter == Some(Matter::Iron));
+        assert_eq!(iron.count(), 0, "{:?}", told(&report, Kind::Adrift));
+        assert!(report.kerbs > 0);
     }
 
     #[test]

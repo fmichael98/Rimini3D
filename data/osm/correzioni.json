@@ -50252,8 +50252,8 @@
         12.5621289
       ],
       [
-        44.0652452,
-        12.5620949
+        44.0652379,
+        12.5621064
       ],
       [
         44.0651615,
@@ -50356,12 +50356,20 @@
             12.562115
           ],
           [
-            44.0651589,
-            12.562198
+            44.0651444,
+            12.5621789
           ],
           [
-            44.0652287,
-            12.5620961
+            44.0651488,
+            12.5621727
+          ],
+          [
+            44.0651632,
+            12.5621916
+          ],
+          [
+            44.0652292,
+            12.5620953
           ]
         ],
         "fronte": "curvo",
@@ -50403,8 +50411,16 @@
             12.5622614
           ],
           [
-            44.0651589,
-            12.562198
+            44.0651239,
+            12.562249
+          ],
+          [
+            44.0651103,
+            12.5622271
+          ],
+          [
+            44.0651444,
+            12.5621789
           ]
         ],
         "gronda": 4.05,
@@ -50414,7 +50430,7 @@
         "persiane": "no",
         "muri": {
           "finiture": "#b9b6a6",
-          "fronte": "vano@1.65:0-3.2x2.9 fondo=0.9 #4a3f34; blocco@0.45:0.05-3.0x0.5x-0.3/-0.24 metallo #3f3933; zona@5.0:0-3.95x3.4 intonaco #d0c7b2; serranda@5.1:0-2.9x2.3 #9a9d9b; blocco@1.65:3.25-3.7x3.3x0.1 intonaco #cbbfa3; tenda@5.4:3.5x3.1x1.5 giu=0.9 mantovana=0.3 #e6ddd7"
+          "fronte": "vano@1.65:0-3.2x2.9 fondo=0.2 #4a3f34; zona@5.0:0-3.95x3.4 intonaco #d0c7b2; serranda@5.1:0-2.9x2.3 #9a9d9b; blocco@1.65:3.25-3.7x3.3x0.1 intonaco #cbbfa3; tenda@5.4:3.5x3.1x1.5 giu=0.9 mantovana=0.3 #e6ddd7"
         },
         "_pezzo": "androne"
       },
@@ -50577,7 +50593,7 @@
           "finiture": "#d5cdc0",
           "zoccolo": "0.12 #a39b8e",
           "fasce": "3.6-3.72x0.05; 4.5-4.6x0.06",
-          "fronte": "zona@6.35:0-3.55x11.3 intonaco #dccfb6; blocco@1.9:3.25-3.42x3.7x0.8 intonaco #8f9189; blocco@0.5:1.6-2.8x0.85x0.1 metallo #a9b3ad; blocco@0.5:1.7-2.7x0.7x0.12 intonaco #dfe3df; vano@2.0:0-2.75x2.0 fondo=0.9 #cbbd9f; blocco@1.75:0-2.4x0.06x0.03 metallo #6b6a66; blocco@2.75:2.35-2.65x1.6x0.05 intonaco #ece8df; vetrina@5.35:0.1-2.7x2.95 #dfe3e2; vetrina@9.85:0.05-2.7x2.9 #1f1f20; blocco@9.2:0.2-1.6x1.45x0.05 intonaco #e4e2de; tenda@5.2:3.5x4.5x1.2 giu=1.35 mantovana=0.15 cappottina #b6b09c; tenda@9.9:3.5x4.6x1.2 giu=1.35 mantovana=0.15 cappottina #b6b09c"
+          "fronte": "zona@6.35:0-3.55x11.3 intonaco #dccfb6; blocco@1.9:3.25-3.42x3.7x0.8 intonaco #8f9189; blocco@0.5:1.6-2.8x0.85x0.1 metallo #a9b3ad; blocco@0.5:1.7-2.7x0.7x0.12 intonaco #dfe3df; vano@2.0:0-2.75x2.0 fondo=0.3 #cbbd9f; blocco@1.75:0-2.4x0.06x0.03 metallo #6b6a66; blocco@2.75:2.35-2.65x1.6x0.05 intonaco #ece8df; vetrina@5.35:0.1-2.7x2.95 #dfe3e2; vetrina@9.85:0.05-2.7x2.9 #1f1f20; blocco@9.2:0.04-1.6x1.45x0.05 intonaco #e4e2de; tenda@5.2:3.5x4.5x1.2 giu=1.35 mantovana=0.15 cappottina #b6b09c; tenda@9.9:3.5x4.6x1.2 giu=1.35 mantovana=0.15 cappottina #b6b09c"
         }
       },
       {
@@ -50968,109 +50984,6 @@
         "zoccolo": "no",
         "grondaia": "#5a3731",
         "sporto": "0.45 legno #3b2a24",
-        "timpano": "no",
-        "building:material": "plaster"
-      },
-      {
-        "_particella": "H294_0065B0.83",
-        "_nota": "Confini: catasto: Agenzia delle Entrate, CC BY 4.0. Altezza e tetto: rilievi dall'alto. STIMA tutto il resto (colori, finestre, porta, persiane, gronda), coi tipi visti in via Marecchia: DA FOTOGRAFARE.",
-        "da": [
-          44.0653282,
-          12.5621685
-        ],
-        "a": [
-          44.065214,
-          12.5620641
-        ],
-        "pianta": [
-          [
-            44.0653247,
-            12.5618371
-          ],
-          [
-            44.065298,
-            12.5618059
-          ],
-          [
-            44.0651615,
-            12.5620076
-          ],
-          [
-            44.06525,
-            12.5620874
-          ],
-          [
-            44.0652339,
-            12.5621169
-          ],
-          [
-            44.0653538,
-            12.5621768
-          ],
-          [
-            44.0653648,
-            12.5621431
-          ],
-          [
-            44.0654248,
-            12.5621839
-          ],
-          [
-            44.0654647,
-            12.5622114
-          ],
-          [
-            44.0655003,
-            12.5622365
-          ],
-          [
-            44.0654913,
-            12.5622829
-          ],
-          [
-            44.0655298,
-            12.5623119
-          ],
-          [
-            44.0655373,
-            12.5623168
-          ],
-          [
-            44.0656137,
-            12.5621093
-          ],
-          [
-            44.0655318,
-            12.5620457
-          ],
-          [
-            44.0655093,
-            12.5620269
-          ],
-          [
-            44.0654386,
-            12.5619674
-          ],
-          [
-            44.0654305,
-            12.5619606
-          ],
-          [
-            44.0653852,
-            12.5619077
-          ]
-        ],
-        "building:colour": "#7f9fd6",
-        "finestre": 7,
-        "portone": 3,
-        "botteghe": "no",
-        "persiane": "#47727d",
-        "porta": "#8a8378",
-        "marcapiani": "no",
-        "cornici": "no",
-        "zoccolo": "yes",
-        "grondaia": "#6b7075",
-        "sporto": "0.5 liscio #c9c5bd",
         "timpano": "no",
         "building:material": "plaster"
       }
@@ -69077,12 +68990,12 @@
             12.5621779
           ],
           [
-            44.0651125,
-            12.5622619
+            44.0650988,
+            12.5622438
           ],
           [
-            44.0651591,
-            12.562194
+            44.0651454,
+            12.5621759
           ]
         ],
         "gronda": 11.55,
@@ -69109,12 +69022,12 @@
         12.5621779
       ],
       [
-        44.0651125,
-        12.5622619
+        44.0650988,
+        12.5622438
       ],
       [
-        44.0651591,
-        12.562194
+        44.0651454,
+        12.5621759
       ],
       [
         44.0650949,
@@ -69155,8 +69068,16 @@
             12.5621181
           ],
           [
-            44.0651591,
-            12.562194
+            44.0651454,
+            12.5621759
+          ],
+          [
+            44.0651488,
+            12.5621709
+          ],
+          [
+            44.0651625,
+            12.562189
           ],
           [
             44.0652253,
@@ -69191,8 +69112,16 @@
         12.5621181
       ],
       [
-        44.0651591,
-        12.562194
+        44.0651454,
+        12.5621759
+      ],
+      [
+        44.0651488,
+        12.5621709
+      ],
+      [
+        44.0651625,
+        12.562189
       ],
       [
         44.0652253,
@@ -69651,7 +69580,7 @@
           "finiture": "#6d6e76",
           "zoccolo": "1.15 #b3aaa0",
           "fronte": "zona@0.9:3.9-7.5x1.7 mattoni #bd957a; zona@5.05:3.9-7.5x2.45 mattoni #bd957a; zona@9.55:3.9-7.5x2.4 mattoni #bd957a; zona@13.3:3.9-7.5x1.7 mattoni #bd957a; vetrata@2.8:3.95-6.85x1.95 #7a7570; vetrata@7.3:3.95-6.85x1.95 #7a7570; vetrata@11.55:3.95-6.85x1.5 #8f8b86; balcone@7.75:3.9x15.2x1.2 muretto; vetrina@2.6:0.1-2.65x3.3 #3a3f42; vetrina@7.0:0.1-2.65x3.2 #3a3f42; vetrina@11.4:0.05-2.65x3.3 #3a3f42; blocco@7.0:2.68-3.32x12.6x0.18 intonaco #e6e6e6; blocco@7.1:3.55-3.9x14.0x0.9 metallo #5d5a5c; pluviale@0.1 #4a4240",
-          "destra": "zona@1.0:3.9-7.5x1.9 mattoni #bd957a; zona@6.05:3.9-7.5x2.8 mattoni #bd957a; zona@10.3:3.9-7.5x1.5 mattoni #bd957a; zona@13.2:3.9-7.5x2.0 mattoni #bd957a; vetrata@3.55:3.95-6.9x2.0 #7a7570; vetrata@8.45:3.95-6.9x1.95 #7a7570; vetrata@11.55:3.95-6.9x0.9 #7a7570; vetrata@15.4:3.95-6.9x1.8 #7a7570; vetrata@19.5:3.95-6.9x1.8 #7a7570; balcone@11.9:3.9x23.6x1.2 muretto; blocco@11.9:3.55-3.9x23.6x0.9 metallo #5d5a5c; vano@2.9:0-2.6x3.3 fondo=0.9 #cfcbc0; blocco@3.0:2.75-3.45x3.8x0.18 intonaco #e6e6e6; blocco@5.65:0.8-2.1x0.8x0.12 metallo #8d9094; vetrina@9.2:0.1-3.2x1.6 #4b4d4f; porta@12.0:0.1-2.55x1.0 #7f8184; vetrina@14.6:0.1-3.1x1.7 #4b4d4f; vetrina@18.6:0.1-3.1x2.6 #4b4d4f; vetrina@22.3:0.1-3.1x2.6 #4b4d4f",
+          "destra": "zona@1.0:3.9-7.5x1.9 mattoni #bd957a; zona@6.05:3.9-7.5x2.8 mattoni #bd957a; zona@10.3:3.9-7.5x1.5 mattoni #bd957a; zona@13.2:3.9-7.5x2.0 mattoni #bd957a; vetrata@3.55:3.95-6.9x2.0 #7a7570; vetrata@8.45:3.95-6.9x1.95 #7a7570; vetrata@11.55:3.95-6.9x0.9 #7a7570; vetrata@15.4:3.95-6.9x1.8 #7a7570; vetrata@19.5:3.95-6.9x1.8 #7a7570; balcone@11.9:3.9x23.6x1.2 muretto; blocco@11.9:3.55-3.9x23.6x0.9 metallo #5d5a5c; vano@2.9:0-2.6x3.3 fondo=0.3 #cfcbc0; blocco@3.0:2.75-3.45x3.8x0.18 intonaco #e6e6e6; blocco@5.65:0.8-2.1x0.8x0.12 metallo #8d9094; vetrina@9.2:0.1-3.2x1.6 #4b4d4f; porta@12.0:0.1-2.55x1.0 #7f8184; vetrina@14.6:0.1-3.1x1.7 #4b4d4f; vetrina@18.6:0.1-3.1x2.6 #4b4d4f; vetrina@22.3:0.1-3.1x2.6 #4b4d4f",
           "sinistra": "finestra@3+3.6*3:4.9-6.4x1.3 tapparella=0.5; finestra@3+3.6*3:1.2-2.5x1.2 grata"
         }
       }
@@ -70572,6 +70501,10 @@
         12.5611142
       ],
       [
+        44.0657944,
+        12.5610644
+      ],
+      [
         44.0658285,
         12.5610129
       ]
@@ -71124,7 +71057,7 @@
           "finiture": "#ebe8df",
           "zoccolo": "0.5 #9a9a9c",
           "fasce": "11.45-11.75x0.35",
-          "fronte": "vetrina@2.35:0.05-2.5x3.2 #2b2b2d; tenda@2.45:2.95x3.6x1.0 giu=0.7 mantovana=0.15 #5e2f36; finestra@1.75:4.15-7.0x1.05 cornice=0.2 tapparella=0.45; finestra@3.2:4.15-7.0x1.05 cornice=0.2 tapparella=0.5; finestra@1.75:8.6-10.7x1.05 cornice=0.2 tapparella=1; finestra@3.2:8.6-10.7x1.05 cornice=0.2 tapparella=1; balcone@2.5:4.1x4.4x0.95 #46423e; blocco@0.35:0.05-1.3x0.4x0.4 metallo #d8b92a"
+          "fronte": "vetrina@2.35:0.05-2.5x3.2 #2b2b2d; tenda@2.45:2.95x3.6x1.0 giu=0.7 mantovana=0.15 #5e2f36; finestra@1.75:4.15-7.0x1.05 cornice=0.2 tapparella=0.45; finestra@3.2:4.15-7.0x1.05 cornice=0.2 tapparella=0.5; finestra@1.75:8.6-10.7x1.05 cornice=0.2 tapparella=1; finestra@3.2:8.6-10.7x1.05 cornice=0.2 tapparella=1; balcone@2.5:4.1x4.4x0.95 #46423e; blocco@0.35:0.02-1.3x0.4x0.2 metallo #d8b92a"
         },
         "_pezzo": "tabacchi"
       },
@@ -71949,7 +71882,7 @@
         "grondaia": "#4a413c",
         "muri": {
           "finiture": "#eeece6",
-          "fronte": "zona@17.3:0-3.3x34.0 intonaco #ddd5ac; blocco@4.0:11.25-11.45x7.9x0.35 intonaco #e6e1d2; blocco@31.9:11.25-11.45x4.8x0.35 intonaco #e6e1d2; blocco@18.7:8.1-8.32x21.7x0.55 intonaco #e6e1d2; vetrina@1.77:8.95-9.85x1.55 #e9e9e6 cornice=0.1 grata; vetrina@5.8:9.0-9.9x2.1 #e9e9e6 cornice=0.1 grata; vetrina@31.3:9.0-9.9x2.0 #e9e9e6 cornice=0.1; vetrina@31.3:5.6-6.95x2.0 #e9e9e6 cornice=0.1 grata; finestra@1.77:5.6-7.1x1.55 cornice=0.1 tapparella; finestra@5.8:5.6-7.15x2.15 cornice=0.1 tapparella; finestra@9.65:5.6-7.15x2.1 cornice=0.1 tapparella; finestra@13.75:5.6-7.15x2.2 cornice=0.1 tapparella; finestra@18.5:5.6-7.15x2.1 cornice=0.1 tapparella=0.8; finestra@23.4:5.6-7.15x2.2 cornice=0.1 tapparella; finestra@27.6:5.6-7.15x2.1 cornice=0.1 tapparella; pluviale@12.1:4.95-8.1 #54433c; pluviale@25.1:4.95-8.1 #54433c; pluviale@0.12:4.95-12.2 #54433c; blocco@1.94:3.32-4.4x3.45x0.10 metallo #b9bab6; blocco@1.94:3.38-3.45x3.45x0.15 metallo #cfd0cc; blocco@1.94:3.53-3.60x3.45x0.15 metallo #cfd0cc; blocco@1.94:3.68-3.75x3.45x0.15 metallo #cfd0cc; blocco@1.94:3.83-3.90x3.45x0.15 metallo #cfd0cc; blocco@1.94:3.98-4.05x3.45x0.15 metallo #cfd0cc; blocco@1.94:4.13-4.20x3.45x0.15 metallo #cfd0cc; blocco@1.94:4.28-4.35x3.45x0.15 metallo #cfd0cc; blocco@23.07:3.32-4.4x22.00x0.10 metallo #b9bab6; blocco@23.07:3.38-3.45x22.00x0.15 metallo #cfd0cc; blocco@23.07:3.53-3.60x22.00x0.15 metallo #cfd0cc; blocco@23.07:3.68-3.75x22.00x0.15 metallo #cfd0cc; blocco@23.07:3.83-3.90x22.00x0.15 metallo #cfd0cc; blocco@23.07:3.98-4.05x22.00x0.15 metallo #cfd0cc; blocco@23.07:4.13-4.20x22.00x0.15 metallo #cfd0cc; blocco@23.07:4.28-4.35x22.00x0.15 metallo #cfd0cc; vetrina@1.77:0.05-3.2x1.85 #2f2a27; vetrina@5.77:0.05-2.5x3.6 #2f2a27; blocco@4.57:0.32-1.45x1.06x0.04 intonaco #f0a878; blocco@5.77:0.32-1.45x1.06x0.04 intonaco #f0a878; blocco@6.97:0.32-1.45x1.06x0.04 intonaco #f0a878; vetrina@10.07:0.05-2.5x3.4 #2f2a27; blocco@8.94:0.32-2.4x0.99x0.04 intonaco #f0a878; blocco@10.07:0.32-2.4x0.99x0.04 intonaco #f0a878; blocco@11.20:0.32-2.4x0.99x0.04 intonaco #f0a878; vetrina@13.87:0.05-3.25x2.15 #2f2a27; blocco@13.33:0.32-2.45x0.93x0.04 intonaco #f0a878; blocco@14.41:0.32-2.45x0.93x0.04 intonaco #f0a878; vetrina@18.57:0.05-3.25x4.6 #2f2a27; blocco@16.84:0.32-2.45x1.01x0.04 intonaco #f0a878; blocco@18.00:0.32-2.45x1.01x0.04 intonaco #f0a878; blocco@19.14:0.32-2.45x1.01x0.04 intonaco #f0a878; blocco@20.29:0.32-2.45x1.01x0.04 intonaco #f0a878; vetrina@23.37:0.05-3.25x2.05 #2f2a27; blocco@22.86:0.32-1.6x0.88x0.04 intonaco #f0a878; blocco@23.88:0.32-1.6x0.88x0.04 intonaco #f0a878; vetrina@27.17:0.05-3.25x3.35 #2f2a27; blocco@26.05:0.32-2.45x0.98x0.04 intonaco #f0a878; blocco@27.17:0.32-2.45x0.98x0.04 intonaco #f0a878; blocco@28.29:0.32-2.45x0.98x0.04 intonaco #f0a878; vetrina@31.52:0.05-3.25x3.4 #2f2a27; blocco@30.39:0.32-2.45x0.99x0.04 intonaco #f0a878; blocco@31.52:0.32-2.45x0.99x0.04 intonaco #f0a878; blocco@32.65:0.32-2.45x0.99x0.04 intonaco #f0a878"
+          "fronte": "zona@17.3:0-3.3x34.0 intonaco #ddd5ac; blocco@4.0:11.25-11.45x7.9x0.35 intonaco #e6e1d2; blocco@31.9:11.25-11.45x4.8x0.35 intonaco #e6e1d2; blocco@18.7:8.1-8.32x21.7x0.55 intonaco #e6e1d2; vetrina@1.77:8.95-9.85x1.55 #e9e9e6 cornice=0.1 grata; vetrina@5.8:9.0-9.9x2.1 #e9e9e6 cornice=0.1 grata; vetrina@31.3:9.0-9.9x2.0 #e9e9e6 cornice=0.1; vetrina@31.3:5.6-6.95x2.0 #e9e9e6 cornice=0.1 grata; finestra@1.77:5.6-7.1x1.55 cornice=0.1 tapparella; finestra@5.8:5.6-7.15x2.15 cornice=0.1 tapparella; finestra@9.65:5.6-7.15x2.1 cornice=0.1 tapparella; finestra@13.75:5.6-7.15x2.2 cornice=0.1 tapparella; finestra@18.5:5.6-7.15x2.1 cornice=0.1 tapparella=0.8; finestra@23.4:5.6-7.15x2.2 cornice=0.1 tapparella; finestra@27.6:5.6-7.15x2.1 cornice=0.1 tapparella; pluviale@12.1:4.95-8.1 #54433c; pluviale@25.1:4.95-8.1 #54433c; pluviale@0.12:4.95-12.2 #54433c; blocco@1.94:3.32-4.4x3.45x0.10 metallo #b9bab6; blocco@1.94:3.38-3.45x3.45x0.15 metallo #cfd0cc; blocco@1.94:3.53-3.60x3.45x0.15 metallo #cfd0cc; blocco@1.94:3.68-3.75x3.45x0.15 metallo #cfd0cc; blocco@1.94:3.83-3.90x3.45x0.15 metallo #cfd0cc; blocco@1.94:3.98-4.05x3.45x0.15 metallo #cfd0cc; blocco@1.94:4.13-4.20x3.45x0.15 metallo #cfd0cc; blocco@1.94:4.28-4.35x3.45x0.15 metallo #cfd0cc; blocco@23.07:3.32-4.4x22.00x0.10 metallo #b9bab6; blocco@23.07:3.38-3.45x22.00x0.15 metallo #cfd0cc; blocco@23.07:3.53-3.60x22.00x0.15 metallo #cfd0cc; blocco@23.07:3.68-3.75x22.00x0.15 metallo #cfd0cc; blocco@23.07:3.83-3.90x22.00x0.15 metallo #cfd0cc; blocco@23.07:3.98-4.05x22.00x0.15 metallo #cfd0cc; blocco@23.07:4.13-4.20x22.00x0.15 metallo #cfd0cc; blocco@23.07:4.28-4.35x22.00x0.15 metallo #cfd0cc; vetrina@1.77:0.05-3.2x1.85 #2f2a27; vetrina@5.77:0.05-2.5x3.6 #2f2a27; blocco@4.57:0.36-1.45x1.06x0.04 intonaco #f0a878; blocco@5.77:0.36-1.45x1.06x0.04 intonaco #f0a878; blocco@6.97:0.36-1.45x1.06x0.04 intonaco #f0a878; vetrina@10.07:0.05-2.5x3.4 #2f2a27; blocco@8.94:0.36-2.5x0.99x0.04 intonaco #f0a878; blocco@10.07:0.36-2.5x0.99x0.04 intonaco #f0a878; blocco@11.20:0.36-2.5x0.99x0.04 intonaco #f0a878; vetrina@13.87:0.05-3.25x2.15 #2f2a27; blocco@13.33:0.36-2.45x0.93x0.04 intonaco #f0a878; blocco@14.41:0.36-2.45x0.93x0.04 intonaco #f0a878; vetrina@18.57:0.05-3.25x4.6 #2f2a27; blocco@16.84:0.36-2.45x1.01x0.04 intonaco #f0a878; blocco@18.00:0.36-2.45x1.01x0.04 intonaco #f0a878; blocco@19.14:0.36-2.45x1.01x0.04 intonaco #f0a878; blocco@20.29:0.36-2.45x1.01x0.04 intonaco #f0a878; vetrina@23.37:0.05-3.25x2.05 #2f2a27; blocco@22.86:0.36-1.6x0.88x0.04 intonaco #f0a878; blocco@23.88:0.36-1.6x0.88x0.04 intonaco #f0a878; vetrina@27.17:0.05-3.25x3.35 #2f2a27; blocco@26.05:0.36-2.45x0.98x0.04 intonaco #f0a878; blocco@27.17:0.36-2.45x0.98x0.04 intonaco #f0a878; blocco@28.29:0.36-2.45x0.98x0.04 intonaco #f0a878; vetrina@31.52:0.05-3.25x3.4 #2f2a27; blocco@30.39:0.36-2.45x0.99x0.04 intonaco #f0a878; blocco@31.52:0.36-2.45x0.99x0.04 intonaco #f0a878; blocco@32.65:0.36-2.45x0.99x0.04 intonaco #f0a878"
         }
       }
     ]
